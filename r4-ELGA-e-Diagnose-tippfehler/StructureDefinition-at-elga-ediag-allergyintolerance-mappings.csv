@@ -1,0 +1,62 @@
+"Id","rim","w5","v2"
+"","","",""
+"AllergyIntolerance","Entity. Role, or Act
+Observation[classCode=OBS, moodCode=EVN]","",""
+"AllergyIntolerance.id","","",""
+"AllergyIntolerance.meta","","",""
+"AllergyIntolerance.implicitRules","","",""
+"AllergyIntolerance.language","","",""
+"AllergyIntolerance.text","Act.text?","",""
+"AllergyIntolerance.contained","Entity. Role, or Act
+role","",""
+"AllergyIntolerance.extension","","",""
+"AllergyIntolerance.extension:reported","","",""
+"AllergyIntolerance.extension:entered-in-error","","",""
+"AllergyIntolerance.extension:evidence","","",""
+"AllergyIntolerance.modifierExtension","","",""
+"AllergyIntolerance.identifier","id","FiveWs.identifier","IAM-7"
+"AllergyIntolerance.identifier:businessIdentifier","id","FiveWs.identifier","IAM-7"
+"AllergyIntolerance.identifier:businessIdentifier.id","n/a","",""
+"AllergyIntolerance.identifier:businessIdentifier.extension","n/a","",""
+"AllergyIntolerance.identifier:businessIdentifier.use","Role.code or implied by context","","N/A"
+"AllergyIntolerance.identifier:businessIdentifier.type","Role.code or implied by context","","CX.5"
+"AllergyIntolerance.identifier:businessIdentifier.system","II.root or Role.id.root","","CX.4 / EI-2-4"
+"AllergyIntolerance.identifier:businessIdentifier.value","II.extension or II.root if system indicates OID or GUID (Or Role.id.extension or root)","","CX.1 / EI.1"
+"AllergyIntolerance.identifier:businessIdentifier.period","Role.effectiveTime or implied by context","","CX.7 + CX.8"
+"AllergyIntolerance.identifier:businessIdentifier.assigner","II.assigningAuthorityName but note that this is an improper use by the definition of the field.  Also Role.scoper","","CX.4 / (CX.4,CX.9,CX.10)"
+"AllergyIntolerance.clinicalStatus","Observation ACT .inboundRelationship[typeCode=COMP].source[classCode=OBS, code=""clinicalStatus"", moodCode=EVN].value","FiveWs.status",""
+"AllergyIntolerance.verificationStatus","Observation ACT .inboundRelationship[typeCode=COMP].source[classCode=OBS, code=""verificationStatus"", moodCode=EVN].value","FiveWs.status",""
+"AllergyIntolerance.type","code","FiveWs.class","IAM-9"
+"AllergyIntolerance.category","value < IntoleranceValue (Agent)","FiveWs.class","AL1-2"
+"AllergyIntolerance.criticality","inboundRelationship[typeCode=SUBJ].source[classCode=OBS, moodCode=EVN, code=SEV, value <= SeverityObservation (Severity Level)]","FiveWs.grade","AL1-4"
+"AllergyIntolerance.code","substance/product:.participation[typeCode=CAGNT].role[classCode=ADMM].player[classCode=MAT, determinerCode=KIND, code <= ExposureAgentEntityType]negated/excluded substance/product:.participation[typeCode=CAGNT, negationInd=true].role[classCode=ADMM].player[classCode=MAT, determinerCode=KIND, code <= ExposureAgentEntityType]positive or negated/excluded condition/situation:Observation.code=ASSERTION; Observation.value","FiveWs.what[x]","AL1-3 / IAM-3"
+"AllergyIntolerance.code.id","n/a","",""
+"AllergyIntolerance.code.extension","n/a","",""
+"AllergyIntolerance.code.coding","union(., ./translation)","","C*E.1-8, C*E.10-22"
+"AllergyIntolerance.code.text","./originalText[mediaType/code=""text/plain""]/data","","C*E.9. But note many systems use C*E.2 for this"
+"AllergyIntolerance.patient",".participation[typeCode=SBJ].role[classCode=PAT]","FiveWs.subject[x]
+FiveWs.subject","(PID-3)"
+"AllergyIntolerance.encounter",".inboundRelationship[typeCode=COMP].source[classCode=ENC, moodCode=EVN]","FiveWs.context",""
+"AllergyIntolerance.onset[x]","effectiveTime.low","FiveWs.init",""
+"AllergyIntolerance.recordedDate",".participation[typeCode=AUT].time","FiveWs.recorded","IAM-13"
+"AllergyIntolerance.recorder",".participation[typeCode=AUT].role","FiveWs.author",""
+"AllergyIntolerance.asserter",".participation[typeCode=INF].role","FiveWs.source","IAM-14 (if patient) / IAM-18 (if practitioner)"
+"AllergyIntolerance.lastOccurrence","outBoundRelationship[typeCode=SUBJ].target[classCode=OBS, moodCode=EVN, code <= CommonClinicalObservationType, value <= ObservationValue (Reaction Type)].effectiveTime","",""
+"AllergyIntolerance.note","subjectOf.observationEvent[code=""annotation""].value","",""
+"AllergyIntolerance.reaction","outBoundRelationship[typeCode=SUBJ].target[classCode=OBS, moodCode=EVN, code <= CommonClinicalObservationType, value <= ObservationValue (Reaction Type)]","",""
+"AllergyIntolerance.reaction.id","n/a","",""
+"AllergyIntolerance.reaction.extension","","",""
+"AllergyIntolerance.reaction.extension:reactionTime","","",""
+"AllergyIntolerance.reaction.modifierExtension","","",""
+"AllergyIntolerance.reaction.substance","outBoundRelationship[typeCode=SAS].target[classCode=SBADM, code <= ExposureCode].participation[typeCode=CSM].role[classCode=ADMM].player[classCode=MAT, determinerCode=KIND, code <= ExposureAgentEntityType]","",""
+"AllergyIntolerance.reaction.manifestation","code","","AL1-5"
+"AllergyIntolerance.reaction.description","text","",""
+"AllergyIntolerance.reaction.onset","effectiveTime.low","","AL1-6"
+"AllergyIntolerance.reaction.severity","inboundRelationship[typeCode=SUBJ].source[classCode=OBS, moodCode=EVN, code=SEV, value <= SeverityObservation (Severity Level)]","",""
+"AllergyIntolerance.reaction.exposureRoute","outBoundRelationship[typeCode=SAS].target[classCode=SBADM, code <= ExposureCode].routeCode","",""
+"AllergyIntolerance.reaction.note","subjectOf.observationEvent[code=""annotation""].value","",""
+"AllergyIntolerance.reaction.note.id","n/a","",""
+"AllergyIntolerance.reaction.note.extension","n/a","",""
+"AllergyIntolerance.reaction.note.author[x]","Act.participant[typeCode=AUT].role","","N/A"
+"AllergyIntolerance.reaction.note.time","Act.effectiveTime","","N/A"
+"AllergyIntolerance.reaction.note.text","Act.text","","N/A"
