@@ -29,7 +29,7 @@ Amadeus Spital (Allgemeine Krankenanstalt) (OID:1.2.40.0.34.99.4613.3): hub-part
     "profile" : ["http://fhir.hl7.at/brz/providerdirectory/r4/StructureDefinition/pgk-hub-affiliation"],
     "security" : [{
       "system" : "http://pgk.elga.gv.at/CodeSystem/trust-level",
-      "code" : "tl-4"
+      "code" : "tl-2"
     }]
   },
   "active" : true,

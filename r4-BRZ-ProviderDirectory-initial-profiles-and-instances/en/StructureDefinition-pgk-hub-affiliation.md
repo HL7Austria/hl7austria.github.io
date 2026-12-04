@@ -29,7 +29,7 @@ Other representations of profile: [CSV](../StructureDefinition-pgk-hub-affiliati
   "name" : "PGKHubAffiliation",
   "title" : "PGK Hub Affiliation",
   "status" : "draft",
-  "date" : "2026-12-02T14:26:51+00:00",
+  "date" : "2026-12-04T10:14:57+00:00",
   "publisher" : "BRZ - Bundesrechenzentrum",
   "contact" : [{
     "name" : "BRZ - Bundesrechenzentrum",
@@ -82,7 +82,7 @@ Other representations of profile: [CSV](../StructureDefinition-pgk-hub-affiliati
       "max" : "1",
       "patternCoding" : {
         "system" : "http://pgk.elga.gv.at/CodeSystem/trust-level",
-        "code" : "tl-4"
+        "code" : "tl-2"
       }
     },
     {

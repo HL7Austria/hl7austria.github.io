@@ -29,7 +29,7 @@ Other representations of profile: [CSV](../StructureDefinition-pgk-tl3-practitio
   "name" : "PGKTL3PractitionerRole",
   "title" : "PGK TL3 Practitioner Role",
   "status" : "draft",
-  "date" : "2026-12-02T14:26:51+00:00",
+  "date" : "2026-12-04T10:14:57+00:00",
   "publisher" : "BRZ - Bundesrechenzentrum",
   "contact" : [{
     "name" : "BRZ - Bundesrechenzentrum",

@@ -29,7 +29,7 @@ Sanitätshaus AlpenVital GmbH: hub-participant for AlpenConnect Services GmbH (N
     "profile" : ["http://fhir.hl7.at/brz/providerdirectory/r4/StructureDefinition/pgk-hub-affiliation"],
     "security" : [{
       "system" : "http://pgk.elga.gv.at/CodeSystem/trust-level",
-      "code" : "tl-4"
+      "code" : "tl-2"
     }]
   },
   "active" : true,
