@@ -4,7 +4,7 @@
 
 **Usages:**
 
-* Refer to this Profile: [PGK Hub Affiliation](StructureDefinition-pgk-hub-affiliation.md) and [PGK Hub Endpoint](StructureDefinition-pgk-hub-endpoint.md)
+* Refer to this Profile: [PGK Hub Affiliation](StructureDefinition-pgk-hub-affiliation-ehvd.md), [PGK Hub Affiliation](StructureDefinition-pgk-hub-affiliation.md) and [PGK Hub Endpoint](StructureDefinition-pgk-hub-endpoint.md)
 * Examples for this Profile: [AlpenConnect Services GmbH](Organization-OrganizationAlpenConnectServicesGmbH.md)
 
 You can also check for [usages in the FHIR IG Statistics](https://packages2.fhir.org/xig/resource/hl7.at.fhir.brz.providerdirectory.r4|current/StructureDefinition/StructureDefinition-BRZPDOrganizationPGKHubOperator.json)
@@ -30,7 +30,7 @@ Other representations of profile: [CSV](../StructureDefinition-BRZPDOrganization
   "name" : "BRZPDOrganizationPGKHubOperator",
   "title" : "PGK Hub Operator",
   "status" : "draft",
-  "date" : "2026-12-04T10:14:57+00:00",
+  "date" : "2026-12-04T10:26:52+00:00",
   "publisher" : "BRZ - Bundesrechenzentrum",
   "contact" : [{
     "name" : "BRZ - Bundesrechenzentrum",

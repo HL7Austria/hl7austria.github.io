@@ -4,7 +4,7 @@
 
 **Usages:**
 
-* Refer to this Profile: [PGK Hub Affiliation](StructureDefinition-pgk-hub-affiliation.md)
+* Refer to this Profile: [PGK Hub Affiliation](StructureDefinition-pgk-hub-affiliation-ehvd.md) and [PGK Hub Affiliation](StructureDefinition-pgk-hub-affiliation.md)
 * Examples for this Profile: [Sanitätshaus AlpenVital GmbH](Organization-OrganizationSanitaetshausAlpenVital.md)
 
 You can also check for [usages in the FHIR IG Statistics](https://packages2.fhir.org/xig/resource/hl7.at.fhir.brz.providerdirectory.r4|current/StructureDefinition/StructureDefinition-pgk-hub-registered-organization.json)
@@ -30,7 +30,7 @@ Other representations of profile: [CSV](../StructureDefinition-pgk-hub-registere
   "name" : "PGKHubRegisteredOrganization",
   "title" : "PGK Hub-Registrated Organization",
   "status" : "draft",
-  "date" : "2026-12-04T10:14:57+00:00",
+  "date" : "2026-12-04T10:26:52+00:00",
   "publisher" : "BRZ - Bundesrechenzentrum",
   "contact" : [{
     "name" : "BRZ - Bundesrechenzentrum",

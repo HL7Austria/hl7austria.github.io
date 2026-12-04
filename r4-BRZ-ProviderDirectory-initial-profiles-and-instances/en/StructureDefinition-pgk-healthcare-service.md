@@ -29,7 +29,7 @@ Other representations of profile: [CSV](../StructureDefinition-pgk-healthcare-se
   "name" : "PGKHealthcareService",
   "title" : "PGK Healthcare Service",
   "status" : "draft",
-  "date" : "2026-12-04T10:14:57+00:00",
+  "date" : "2026-12-04T10:26:52+00:00",
   "publisher" : "BRZ - Bundesrechenzentrum",
   "contact" : [{
     "name" : "BRZ - Bundesrechenzentrum",
@@ -83,6 +83,116 @@ Other representations of profile: [CSV](../StructureDefinition-pgk-healthcare-se
         "system" : "http://pgk.elga.gv.at/CodeSystem/trust-level",
         "code" : "tl-2"
       }
+    },
+    {
+      "id" : "HealthcareService.providedBy",
+      "path" : "HealthcareService.providedBy",
+      "min" : 1,
+      "type" : [{
+        "code" : "Reference",
+        "targetProfile" : ["http://fhir.hl7.at/brz/providerdirectory/r4/StructureDefinition/pgk-ehvd-organization"]
+      }]
+    },
+    {
+      "id" : "HealthcareService.type",
+      "path" : "HealthcareService.type",
+      "max" : "0"
+    },
+    {
+      "id" : "HealthcareService.specialty",
+      "path" : "HealthcareService.specialty",
+      "max" : "0"
+    },
+    {
+      "id" : "HealthcareService.location",
+      "path" : "HealthcareService.location",
+      "max" : "0"
+    },
+    {
+      "id" : "HealthcareService.name",
+      "path" : "HealthcareService.name",
+      "min" : 1
+    },
+    {
+      "id" : "HealthcareService.comment",
+      "path" : "HealthcareService.comment",
+      "max" : "0"
+    },
+    {
+      "id" : "HealthcareService.extraDetails",
+      "path" : "HealthcareService.extraDetails",
+      "max" : "0"
+    },
+    {
+      "id" : "HealthcareService.photo",
+      "path" : "HealthcareService.photo",
+      "max" : "0"
+    },
+    {
+      "id" : "HealthcareService.telecom",
+      "path" : "HealthcareService.telecom",
+      "min" : 1,
+      "max" : "1"
+    },
+    {
+      "id" : "HealthcareService.telecom.value",
+      "path" : "HealthcareService.telecom.value",
+      "min" : 1
+    },
+    {
+      "id" : "HealthcareService.coverageArea",
+      "path" : "HealthcareService.coverageArea",
+      "max" : "0"
+    },
+    {
+      "id" : "HealthcareService.serviceProvisionCode",
+      "path" : "HealthcareService.serviceProvisionCode",
+      "max" : "0"
+    },
+    {
+      "id" : "HealthcareService.eligibility",
+      "path" : "HealthcareService.eligibility",
+      "max" : "0"
+    },
+    {
+      "id" : "HealthcareService.program",
+      "path" : "HealthcareService.program",
+      "max" : "0"
+    },
+    {
+      "id" : "HealthcareService.communication",
+      "path" : "HealthcareService.communication",
+      "max" : "0"
+    },
+    {
+      "id" : "HealthcareService.referralMethod",
+      "path" : "HealthcareService.referralMethod",
+      "max" : "0"
+    },
+    {
+      "id" : "HealthcareService.appointmentRequired",
+      "path" : "HealthcareService.appointmentRequired",
+      "max" : "0"
+    },
+    {
+      "id" : "HealthcareService.availableTime",
+      "path" : "HealthcareService.availableTime",
+      "max" : "0"
+    },
+    {
+      "id" : "HealthcareService.notAvailable",
+      "path" : "HealthcareService.notAvailable",
+      "max" : "0"
+    },
+    {
+      "id" : "HealthcareService.availabilityExceptions",
+      "path" : "HealthcareService.availabilityExceptions",
+      "max" : "0"
+    },
+    {
+      "id" : "HealthcareService.endpoint",
+      "path" : "HealthcareService.endpoint",
+      "max" : "0"
     }]
   }
 }

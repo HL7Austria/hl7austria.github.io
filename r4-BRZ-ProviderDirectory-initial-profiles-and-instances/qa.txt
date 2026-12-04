@@ -1,10 +1,10 @@
 ProviderDirectory : Validation Results
 =========================================
 
-err = 10, warn = 39, info = 43, broken links = 0
+err = 11, warn = 42, info = 46, broken links = 0
 IG Publisher Version: 3.0.9
-Generated Fri Dec 04 10:16:26 UTC 2026. FHIR version 4.0.1 for hl7.at.fhir.brz.providerdirectory.r4#0.1.0 (canonical = http://fhir.hl7.at/brz/providerdirectory/r4)
- Build Errors : 1 / 4 / 0
+Generated Fri Dec 04 10:28:31 UTC 2026. FHIR version 4.0.1 for hl7.at.fhir.brz.providerdirectory.r4#0.1.0 (canonical = http://fhir.hl7.at/brz/providerdirectory/r4)
+ Build Errors : 2 / 4 / 0
  /home/runner/work/BRZ-ProviderDirectory-R4/BRZ-ProviderDirectory-R4/fsh-generated/resources/Endpoint-EndpointAlpenConnectPGKHub : 1 / 2 / 2
  /home/runner/work/BRZ-ProviderDirectory-R4/BRZ-ProviderDirectory-R4/fsh-generated/resources/ImplementationGuide-hl7.at.fhir.brz.providerdirectory.r4 : 0 / 0 / 2
  /home/runner/work/BRZ-ProviderDirectory-R4/BRZ-ProviderDirectory-R4/fsh-generated/resources/Organization-OrganizationAlpenConnectServicesGmbH : 1 / 4 / 4
@@ -21,6 +21,7 @@ Generated Fri Dec 04 10:16:26 UTC 2026. FHIR version 4.0.1 for hl7.at.fhir.brz.p
  /home/runner/work/BRZ-ProviderDirectory-R4/BRZ-ProviderDirectory-R4/fsh-generated/resources/StructureDefinition-pgk-ehvd-organization : 0 / 1 / 4
  /home/runner/work/BRZ-ProviderDirectory-R4/BRZ-ProviderDirectory-R4/fsh-generated/resources/StructureDefinition-pgk-healthcare-service : 0 / 1 / 4
  /home/runner/work/BRZ-ProviderDirectory-R4/BRZ-ProviderDirectory-R4/fsh-generated/resources/StructureDefinition-pgk-hub-affiliation : 0 / 2 / 4
+ /home/runner/work/BRZ-ProviderDirectory-R4/BRZ-ProviderDirectory-R4/fsh-generated/resources/StructureDefinition-pgk-hub-affiliation-ehvd : 0 / 3 / 4
  /home/runner/work/BRZ-ProviderDirectory-R4/BRZ-ProviderDirectory-R4/fsh-generated/resources/StructureDefinition-pgk-hub-endpoint : 0 / 0 / 6
  /home/runner/work/BRZ-ProviderDirectory-R4/BRZ-ProviderDirectory-R4/fsh-generated/resources/StructureDefinition-pgk-hub-registered-organization : 0 / 0 / 4
  /home/runner/work/BRZ-ProviderDirectory-R4/BRZ-ProviderDirectory-R4/fsh-generated/resources/StructureDefinition-pgk-tl2-practitioner-role : 0 / 2 / 4
@@ -29,6 +30,7 @@ Generated Fri Dec 04 10:16:26 UTC 2026. FHIR version 4.0.1 for hl7.at.fhir.brz.p
 
 == n/a ==
 ERROR: ImplementationGuide: The IG's repository has 8 scripts or programs in its root folder (/home/runner/work/BRZ-ProviderDirectory-R4/BRZ-ProviderDirectory-R4): _build.bat, _build.sh, _gencontinuous.bat, _gencontinuous.sh, _genonce.bat, _genonce.sh, _updatePublisher.bat, _updatePublisher.sh. Scripts and programs don't belong in an IG's repository: they arrive with every pull, and people run them out of habit, so anyone who can change the repository can run code on the computer of everyone who builds the IG. Remove them from the repository (people who want them can get them from their source, and keep them out of the IG's repository). IMPORTANT: in a future version of the IG Publisher, the build will stop here, and the ci-build will refuse to build the IG. If you accept these as they are, you can say so now by running the IG Publisher with '-allow-committed-scripts' (recorded in /home/runner/.fhir/fhir-settings.json, for this IG), and local builds will go on then (but not the ci-build). The IG Publisher doesn't check what they do: accepting them is your decision
+ERROR: There are multiple resources with the same title [PGK Hub Affiliation].  This is not allowed because it produces duplicate entries in the table of contents.
 WARNING: 1: The HTML fragment 'ip-statements.xhtml' is not included anywhere in the produced implementation guide
 WARNING: 2: An HTML fragment from the set [cross-version-analysis.xhtml, cross-version-analysis-inline.xhtml] is not included anywhere in the produced implementation guide
 WARNING: 3: An HTML fragment from the set [dependency-table.xhtml, dependency-table-short.xhtml, dependency-table-nontech.xhtml] is not included anywhere in the produced implementation guide
@@ -150,6 +152,15 @@ WARNING: StructureDefinition/pgk-hub-affiliation: StructureDefinition.snapshot.e
 INFORMATION: StructureDefinition/pgk-hub-affiliation: StructureDefinition.differential.element[2].pattern.ofType(Coding).system: A definition for CodeSystem 'http://pgk.elga.gv.at/CodeSystem/trust-level' could not be found, so the code cannot be validated
 WARNING: StructureDefinition/pgk-hub-affiliation: StructureDefinition.differential.element[7].pattern.ofType(CodeableConcept).coding[0].system: A definition for CodeSystem 'https://pgk.elga.gv.at/CodeSystem/organization-affiliation-code' could not be found, so the code cannot be validated
 INFORMATION: Resource: The resource StructureDefinition/pgk-hub-affiliation could usefully have an OID assigned (OIDs are easy to assign - see https://build.fhir.org/ig/FHIR/ig-guidance/oids.html)
+
+
+== fsh-generated/resources/StructureDefinition-pgk-hub-affiliation-ehvd.json ==
+INFORMATION: StructureDefinition/pgk-hub-affiliation-ehvd: StructureDefinition.snapshot.element[10].pattern.ofType(Coding).system: A definition for CodeSystem 'http://pgk.elga.gv.at/CodeSystem/trust-level' could not be found, so the code cannot be validated
+WARNING: StructureDefinition/pgk-hub-affiliation-ehvd: StructureDefinition.snapshot.element[24].pattern.ofType(CodeableConcept).coding[0].system: A definition for CodeSystem 'https://pgk.elga.gv.at/CodeSystem/organization-affiliation-code' could not be found, so the code cannot be validated
+INFORMATION: StructureDefinition/pgk-hub-affiliation-ehvd: StructureDefinition.differential.element[2].pattern.ofType(Coding).system: A definition for CodeSystem 'http://pgk.elga.gv.at/CodeSystem/trust-level' could not be found, so the code cannot be validated
+WARNING: StructureDefinition/pgk-hub-affiliation-ehvd: StructureDefinition.differential.element[7].pattern.ofType(CodeableConcept).coding[0].system: A definition for CodeSystem 'https://pgk.elga.gv.at/CodeSystem/organization-affiliation-code' could not be found, so the code cannot be validated
+INFORMATION: Resource: The resource StructureDefinition/pgk-hub-affiliation-ehvd could usefully have an OID assigned (OIDs are easy to assign - see https://build.fhir.org/ig/FHIR/ig-guidance/oids.html)
+WARNING: StructureDefinition.where(url = 'http://fhir.hl7.at/brz/providerdirectory/r4/StructureDefinition/pgk-hub-affiliation-ehvd'): The Implementation Guide contains no examples for this profile
 
 
 == fsh-generated/resources/StructureDefinition-pgk-hub-endpoint.json ==
