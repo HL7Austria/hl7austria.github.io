@@ -1,6 +1,6 @@
 # AT ELGA e-Medikation Dosage Category Status CodeSystem - ELGA e-Medikation (R4) DRAFT v0.1.0
 
-## CodeSystem: AT ELGA e-Medikation Dosage Category Status CodeSystem (Experimental) 
+## CodeSystem: AT ELGA e-Medikation Dosage Category Status CodeSystem 
 
 This Code system is referenced in the definition of the following value sets:
 
@@ -23,8 +23,8 @@ This Code system is referenced in the definition of the following value sets:
   "name" : "AtElgaEmedCodeSystemDosageCategory",
   "title" : "AT ELGA e-Medikation Dosage Category Status CodeSystem",
   "status" : "active",
-  "experimental" : true,
-  "date" : "2026-10-29T14:50:53+00:00",
+  "experimental" : false,
+  "date" : "2026-12-09T16:10:48+00:00",
   "publisher" : "ELGA GmbH",
   "contact" : [{
     "name" : "ELGA GmbH",

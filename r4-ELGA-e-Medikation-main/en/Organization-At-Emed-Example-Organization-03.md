@@ -76,7 +76,7 @@ Amadeus Apotheke (Öffentliche Apotheke) (OID:1.2.40.0.34.99.4613.3)
           "valueString" : "Haupteingang"
         },
         {
-          "url" : "http://hl7.at/fhir/HL7ATCoreProfiles/4.0.1/StructureDefinition/at-core-ext-address-additionalInformation",
+          "url" : "https://fhir.hl7.at/core/r4/StructureDefinition/at-core-ext-address-additionalInformation",
           "valueString" : "Barrierefreier Zugang"
         }]
       }],

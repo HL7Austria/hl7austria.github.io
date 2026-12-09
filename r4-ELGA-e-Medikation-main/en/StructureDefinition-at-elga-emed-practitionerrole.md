@@ -34,7 +34,7 @@ Other representations of profile: [CSV](../StructureDefinition-at-elga-emed-prac
   "name" : "AtElgaEmedPractitionerRole",
   "title" : "AT ELGA e-Medikation PractitionerRole",
   "status" : "draft",
-  "date" : "2026-10-29T14:50:53+00:00",
+  "date" : "2026-12-09T16:10:48+00:00",
   "publisher" : "ELGA GmbH",
   "contact" : [{
     "name" : "ELGA GmbH",
@@ -76,7 +76,7 @@ Other representations of profile: [CSV](../StructureDefinition-at-elga-emed-prac
   "kind" : "resource",
   "abstract" : false,
   "type" : "PractitionerRole",
-  "baseDefinition" : "http://hl7.at/fhir/HL7ATCoreProfiles/4.0.1/StructureDefinition/at-core-practitionerRole",
+  "baseDefinition" : "https://fhir.hl7.at/core/r4/StructureDefinition/at-core-practitionerRole",
   "derivation" : "constraint",
   "differential" : {
     "element" : [{

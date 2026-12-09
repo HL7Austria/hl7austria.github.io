@@ -14,7 +14,7 @@
   "name" : "ELGA-e-Medikation-R4",
   "title" : "ELGA e-Medikation (R4) DRAFT",
   "status" : "draft",
-  "date" : "2026-10-29T14:50:53+00:00",
+  "date" : "2026-12-09T16:10:48+00:00",
   "publisher" : "ELGA GmbH",
   "contact" : [{
     "name" : "ELGA GmbH",
@@ -53,13 +53,13 @@
     }],
     "uri" : "http://hl7.org/fhir/extensions/ImplementationGuide/hl7.fhir.uv.extensions",
     "packageId" : "hl7.fhir.uv.extensions.r4",
-    "version" : "5.4.0"
+    "version" : "5.4.1"
   },
   {
     "id" : "hl7_at_fhir_core_r4",
-    "uri" : "http://hl7.at/fhir/HL7ATCoreProfiles/4.0.1/ImplementationGuide/hl7.at.fhir.core.r4",
+    "uri" : "https://fhir.hl7.at/core/r4/ImplementationGuide/hl7.at.fhir.core.r4",
     "packageId" : "hl7.at.fhir.core.r4",
-    "version" : "2.0.0"
+    "version" : "current"
   },
   {
     "id" : "hl7_fhir_uv_xver_r5_r4",
@@ -70,7 +70,7 @@
   "definition" : {
     "extension" : [{
       "url" : "http://hl7.org/fhir/tools/StructureDefinition/ig-internal-dependency",
-      "valueCode" : "hl7.fhir.uv.tools.r4#1.3.0"
+      "valueCode" : "hl7.fhir.uv.tools.r4#1.3.1"
     },
     {
       "extension" : [{
@@ -157,6 +157,28 @@
       {
         "url" : "value",
         "valueString" : "input/liquid"
+      }],
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/ig-parameter"
+    },
+    {
+      "extension" : [{
+        "url" : "code",
+        "valueCode" : "path-image-source"
+      },
+      {
+        "url" : "value",
+        "valueString" : "input/images-source"
+      }],
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/ig-parameter"
+    },
+    {
+      "extension" : [{
+        "url" : "code",
+        "valueCode" : "path-image-source"
+      },
+      {
+        "url" : "value",
+        "valueString" : "template/images-source"
       }],
       "url" : "http://hl7.org/fhir/tools/StructureDefinition/ig-parameter"
     },
@@ -2414,215 +2436,119 @@
       "exampleBoolean" : false
     }],
     "page" : {
-      "extension" : [{
-        "url" : "http://hl7.org/fhir/tools/StructureDefinition/ig-page-name",
-        "valueUrl" : "toc.html"
-      }],
       "nameUrl" : "toc.html",
       "title" : "Table of Contents",
       "generation" : "html",
       "page" : [{
-        "extension" : [{
-          "url" : "http://hl7.org/fhir/tools/StructureDefinition/ig-page-name",
-          "valueUrl" : "index.html"
-        }],
         "nameUrl" : "index.html",
         "title" : "Home",
         "generation" : "markdown"
       },
       {
-        "extension" : [{
-          "url" : "http://hl7.org/fhir/tools/StructureDefinition/ig-page-name",
-          "valueUrl" : "scope_and_content.html"
-        }],
         "nameUrl" : "scope_and_content.html",
         "title" : "Umfang und Inhalt",
         "generation" : "markdown"
       },
       {
-        "extension" : [{
-          "url" : "http://hl7.org/fhir/tools/StructureDefinition/ig-page-name",
-          "valueUrl" : "background.html"
-        }],
         "nameUrl" : "background.html",
         "title" : "Hintergrund",
         "generation" : "markdown"
       },
       {
-        "extension" : [{
-          "url" : "http://hl7.org/fhir/tools/StructureDefinition/ig-page-name",
-          "valueUrl" : "challenges.html"
-        }],
         "nameUrl" : "challenges.html",
         "title" : "Herausforderungen",
         "generation" : "markdown"
       },
       {
-        "extension" : [{
-          "url" : "http://hl7.org/fhir/tools/StructureDefinition/ig-page-name",
-          "valueUrl" : "design_choices.html"
-        }],
         "nameUrl" : "design_choices.html",
         "title" : "Designentscheidungen",
         "generation" : "markdown"
       },
       {
-        "extension" : [{
-          "url" : "http://hl7.org/fhir/tools/StructureDefinition/ig-page-name",
-          "valueUrl" : "workflowmanagement.html"
-        }],
         "nameUrl" : "workflowmanagement.html",
         "title" : "Workflowmanagement",
         "generation" : "markdown"
       },
       {
-        "extension" : [{
-          "url" : "http://hl7.org/fhir/tools/StructureDefinition/ig-page-name",
-          "valueUrl" : "interactions.html"
-        }],
         "nameUrl" : "interactions.html",
         "title" : "Transaktionen",
         "generation" : "markdown"
       },
       {
-        "extension" : [{
-          "url" : "http://hl7.org/fhir/tools/StructureDefinition/ig-page-name",
-          "valueUrl" : "actors.html"
-        }],
         "nameUrl" : "actors.html",
         "title" : "Akteure",
         "generation" : "markdown"
       },
       {
-        "extension" : [{
-          "url" : "http://hl7.org/fhir/tools/StructureDefinition/ig-page-name",
-          "valueUrl" : "dosages.html"
-        }],
         "nameUrl" : "dosages.html",
         "title" : "Dosierungen",
         "generation" : "markdown"
       },
       {
-        "extension" : [{
-          "url" : "http://hl7.org/fhir/tools/StructureDefinition/ig-page-name",
-          "valueUrl" : "medication.html"
-        }],
         "nameUrl" : "medication.html",
         "title" : "Medikation - Repräsentation von Arzneimitteln",
         "generation" : "markdown"
       },
       {
-        "extension" : [{
-          "url" : "http://hl7.org/fhir/tools/StructureDefinition/ig-page-name",
-          "valueUrl" : "overview_sub_use_case.html"
-        }],
         "nameUrl" : "overview_sub_use_case.html",
         "title" : "Use Cases Übersicht (fachlich und technisch)",
         "generation" : "markdown",
         "page" : [{
-          "extension" : [{
-            "url" : "http://hl7.org/fhir/tools/StructureDefinition/ig-page-name",
-            "valueUrl" : "Sub_UC_eMed_01.html"
-          }],
           "nameUrl" : "Sub_UC_eMed_01.html",
           "title" : "​Technische Use Cases für Medikationsplan lesen (UC_eMed_01)",
           "generation" : "markdown"
         },
         {
-          "extension" : [{
-            "url" : "http://hl7.org/fhir/tools/StructureDefinition/ig-page-name",
-            "valueUrl" : "Sub_UC_eMed_02.html"
-          }],
           "nameUrl" : "Sub_UC_eMed_02.html",
           "title" : "​Technische Use Cases für Medikationsplan schreiben (UC_eMed_02)",
           "generation" : "markdown"
         },
         {
-          "extension" : [{
-            "url" : "http://hl7.org/fhir/tools/StructureDefinition/ig-page-name",
-            "valueUrl" : "Sub_UC_eMed_03.html"
-          }],
           "nameUrl" : "Sub_UC_eMed_03.html",
           "title" : "​Technische Use Cases für Geplante und Durchgeführte Abgaben lesen (UC_eMed_03)",
           "generation" : "markdown"
         },
         {
-          "extension" : [{
-            "url" : "http://hl7.org/fhir/tools/StructureDefinition/ig-page-name",
-            "valueUrl" : "Sub_UC_eMed_04.html"
-          }],
           "nameUrl" : "Sub_UC_eMed_04.html",
           "title" : "​Technische Use Cases für Geplante Abgabe schreiben (UC_eMed_04)",
           "generation" : "markdown"
         },
         {
-          "extension" : [{
-            "url" : "http://hl7.org/fhir/tools/StructureDefinition/ig-page-name",
-            "valueUrl" : "Sub_UC_eMed_05.html"
-          }],
           "nameUrl" : "Sub_UC_eMed_05.html",
           "title" : "​Technische Use Cases für Durchgeführte Abgabe schreiben (UC_eMed_05)",
           "generation" : "markdown"
         },
         {
-          "extension" : [{
-            "url" : "http://hl7.org/fhir/tools/StructureDefinition/ig-page-name",
-            "valueUrl" : "patient_journey.html"
-          }],
           "nameUrl" : "patient_journey.html",
           "title" : "Patient Journey",
           "generation" : "markdown"
         },
         {
-          "extension" : [{
-            "url" : "http://hl7.org/fhir/tools/StructureDefinition/ig-page-name",
-            "valueUrl" : "contributors.html"
-          }],
           "nameUrl" : "contributors.html",
           "title" : "Autoren und Mitwirkende",
           "generation" : "markdown"
         },
         {
-          "extension" : [{
-            "url" : "http://hl7.org/fhir/tools/StructureDefinition/ig-page-name",
-            "valueUrl" : "downloads.html"
-          }],
           "nameUrl" : "downloads.html",
           "title" : "Download",
           "generation" : "markdown"
         },
         {
-          "extension" : [{
-            "url" : "http://hl7.org/fhir/tools/StructureDefinition/ig-page-name",
-            "valueUrl" : "publication_info.html"
-          }],
           "nameUrl" : "publication_info.html",
           "title" : "Publikationsinformationen",
           "generation" : "markdown"
         },
         {
-          "extension" : [{
-            "url" : "http://hl7.org/fhir/tools/StructureDefinition/ig-page-name",
-            "valueUrl" : "dependencies.html"
-          }],
           "nameUrl" : "dependencies.html",
           "title" : "Dependencies",
           "generation" : "markdown"
         },
         {
-          "extension" : [{
-            "url" : "http://hl7.org/fhir/tools/StructureDefinition/ig-page-name",
-            "valueUrl" : "copyright.html"
-          }],
           "nameUrl" : "copyright.html",
           "title" : "Copyright",
           "generation" : "markdown"
         },
         {
-          "extension" : [{
-            "url" : "http://hl7.org/fhir/tools/StructureDefinition/ig-page-name",
-            "valueUrl" : "imprint.html"
-          }],
           "nameUrl" : "imprint.html",
           "title" : "Impressum",
           "generation" : "markdown"

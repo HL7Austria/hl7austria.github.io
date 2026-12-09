@@ -5,7 +5,11 @@ window.artifactsTableData = {
       "category":    "Category",
       "useGrouping": "Use grouping",
       "clearAll":      "Clear all",
-      "linkToSection": "Link to this section"
+      "linkToSection": "Link to this section",
+      "headings":      "Headings",
+      "headingsFull":  "Full",
+      "headingsTitle": "Title",
+      "headingsNone":  "None"
     },
     "groupDescriptions": {
       "Medikationsplan": "<p>Medikationsplan</p>\n"

@@ -1,6 +1,6 @@
 # AT ELGA e-Medikation MedicationDispense Type ValueSet - ELGA e-Medikation (R4) DRAFT v0.1.0
 
-## ValueSet: AT ELGA e-Medikation MedicationDispense Type ValueSet (Experimental) 
+## ValueSet: AT ELGA e-Medikation MedicationDispense Type ValueSet 
 
  **References** 
 
@@ -29,8 +29,8 @@
   "name" : "AtElgaEmedMedicationDispenseTypeVS",
   "title" : "AT ELGA e-Medikation MedicationDispense Type ValueSet",
   "status" : "active",
-  "experimental" : true,
-  "date" : "2026-10-29T14:50:53+00:00",
+  "experimental" : false,
+  "date" : "2026-12-09T16:10:48+00:00",
   "publisher" : "ELGA GmbH",
   "contact" : [{
     "name" : "ELGA GmbH",

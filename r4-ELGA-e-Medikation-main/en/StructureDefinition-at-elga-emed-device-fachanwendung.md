@@ -35,7 +35,7 @@ Other representations of profile: [CSV](../StructureDefinition-at-elga-emed-devi
   "name" : "AtElgaEmedDeviceFachanwendung",
   "title" : "AT ELGA e-Medikation Device Fachanwendung",
   "status" : "draft",
-  "date" : "2026-10-29T14:50:53+00:00",
+  "date" : "2026-12-09T16:10:48+00:00",
   "publisher" : "ELGA GmbH",
   "contact" : [{
     "name" : "ELGA GmbH",

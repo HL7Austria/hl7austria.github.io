@@ -35,7 +35,7 @@ Other representations of profile: [CSV](../StructureDefinition-at-elga-emed-pati
   "name" : "AtElgaEmedPatient",
   "title" : "AT ELGA e-Medikation Patient",
   "status" : "draft",
-  "date" : "2026-10-29T14:50:53+00:00",
+  "date" : "2026-12-09T16:10:48+00:00",
   "publisher" : "ELGA GmbH",
   "contact" : [{
     "name" : "ELGA GmbH",
@@ -87,7 +87,7 @@ Other representations of profile: [CSV](../StructureDefinition-at-elga-emed-pati
   "kind" : "resource",
   "abstract" : false,
   "type" : "Patient",
-  "baseDefinition" : "http://hl7.at/fhir/HL7ATCoreProfiles/4.0.1/StructureDefinition/at-core-patient",
+  "baseDefinition" : "https://fhir.hl7.at/core/r4/StructureDefinition/at-core-patient",
   "derivation" : "constraint",
   "differential" : {
     "element" : [{
@@ -199,7 +199,6 @@ Other representations of profile: [CSV](../StructureDefinition-at-elga-emed-pati
       "path" : "Patient.identifier",
       "sliceName" : "bPK",
       "min" : 1,
-      "max" : "1",
       "mustSupport" : true
     },
     {

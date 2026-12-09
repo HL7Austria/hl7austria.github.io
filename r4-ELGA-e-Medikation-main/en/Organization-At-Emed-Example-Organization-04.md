@@ -50,7 +50,7 @@ Unnamed Organization (OID:1.2.40.0.34.99.4613.4)
           "valueString" : "Stiege 2"
         },
         {
-          "url" : "http://hl7.at/fhir/HL7ATCoreProfiles/4.0.1/StructureDefinition/at-core-ext-address-additionalInformation",
+          "url" : "https://fhir.hl7.at/core/r4/StructureDefinition/at-core-ext-address-additionalInformation",
           "valueString" : "Barrierefreier Zugang"
         }]
       }],

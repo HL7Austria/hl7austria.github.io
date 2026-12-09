@@ -58,7 +58,7 @@
   "compose" : {
     "include" : [{
       "extension" : [{
-        "url" : "http://hl7.at/fhir/HL7ATCoreProfiles/4.0.1/StructureDefinition/at-core-ext-valueset-systemoid",
+        "url" : "https://fhir.hl7.at/core/r4/StructureDefinition/at-core-ext-valueset-systemoid",
         "valueOid" : "urn:oid:1.2.40.0.10.1.4.3.4.3.3"
       }],
       "system" : "https://termgit.elga.gv.at/CodeSystem/medikationrezeptart",
