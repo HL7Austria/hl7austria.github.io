@@ -51,7 +51,7 @@ Other representations of profile: [CSV](../StructureDefinition-at-elga-ediag-all
   "name" : "AtEdiagAllergyIntolerance",
   "title" : "AT e-Diagnose AllergyIntolerance",
   "status" : "active",
-  "date" : "2026-12-01T12:39:07+00:00",
+  "date" : "2026-12-10T16:02:43+00:00",
   "publisher" : "ELGA GmbH",
   "contact" : [{
     "name" : "ELGA GmbH",

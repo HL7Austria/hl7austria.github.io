@@ -34,7 +34,7 @@ Other representations of profile: [CSV](../StructureDefinition-at-elga-ediag-ext
   "name" : "AtEdiagExtEvidence",
   "title" : "AT e-Diagnose Evidenz (e-Befund)",
   "status" : "draft",
-  "date" : "2026-12-01T12:39:07+00:00",
+  "date" : "2026-12-10T16:02:43+00:00",
   "publisher" : "ELGA GmbH",
   "contact" : [{
     "name" : "ELGA GmbH",

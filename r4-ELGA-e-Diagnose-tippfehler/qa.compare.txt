@@ -1,10 +1,10 @@
 ELGAeDiagnoseR4 : Validation Results
 =========================================
 
-err = 11, warn = 5, info = 7, broken links = 0
+err = 7, warn = 124, info = 34, broken links = 0
 $--
 Generated $--. FHIR version $-- for hl7.at.fhir.elga.ediag.r4#$-- (canonical = https://fhir.hl7.at/elga/ediag/r4)
- Build Errors : 1 / 2 / 0
+ Build Errors : 1 / 3 / 0
  /home/runner/work/ELGA-e-Diagnose-R4/ELGA-e-Diagnose-R4/fsh-generated/resources/AllergyIntolerance-AllergyEntry01 : 1 / 4 / 2
  /home/runner/work/ELGA-e-Diagnose-R4/ELGA-e-Diagnose-R4/fsh-generated/resources/AllergyIntolerance-AllergyEntry01Request : 1 / 4 / 2
  /home/runner/work/ELGA-e-Diagnose-R4/ELGA-e-Diagnose-R4/fsh-generated/resources/Bundle-AllergyListSearchSet01 : 2 / 5 / 7
@@ -27,7 +27,7 @@ Generated $--. FHIR version $-- for hl7.at.fhir.elga.ediag.r4#$-- (canonical = h
  /home/runner/work/ELGA-e-Diagnose-R4/ELGA-e-Diagnose-R4/fsh-generated/resources/Condition-ConditionEntry06 : 0 / 2 / 1
  /home/runner/work/ELGA-e-Diagnose-R4/ELGA-e-Diagnose-R4/fsh-generated/resources/Condition-ConditionEntryContainedRelatedPerson : 0 / 1 / 3
  /home/runner/work/ELGA-e-Diagnose-R4/ELGA-e-Diagnose-R4/fsh-generated/resources/Device-DeviceExample : 0 / 0 / 1
- /home/runner/work/ELGA-e-Diagnose-R4/ELGA-e-Diagnose-R4/fsh-generated/resources/ImplementationGuide-hl7.at.fhir.elga.ediag.r4 : 4 / 1 / 2
+ /home/runner/work/ELGA-e-Diagnose-R4/ELGA-e-Diagnose-R4/fsh-generated/resources/ImplementationGuide-hl7.at.fhir.elga.ediag.r4 : 0 / 1 / 2
  /home/runner/work/ELGA-e-Diagnose-R4/ELGA-e-Diagnose-R4/fsh-generated/resources/List-AllergyList01 : 0 / 1 / 1
  /home/runner/work/ELGA-e-Diagnose-R4/ELGA-e-Diagnose-R4/fsh-generated/resources/List-AllergyListEmpty : 0 / 1 / 1
  /home/runner/work/ELGA-e-Diagnose-R4/ELGA-e-Diagnose-R4/fsh-generated/resources/List-ConditionList01 : 0 / 1 / 1
@@ -83,80 +83,147 @@ Generated $--. FHIR version $-- for hl7.at.fhir.elga.ediag.r4#$-- (canonical = h
 
 == n/a ==
 ERROR: ImplementationGuide: The IG's repository has 8 scripts or programs in its root folder (/home/runner/work/ELGA-e-Diagnose-R4/ELGA-e-Diagnose-R4): _build.bat, _build.sh, _gencontinuous.bat, _gencontinuous.sh, _genonce.bat, _genonce.sh, _updatePublisher.bat, _updatePublisher.sh. Scripts and programs don't belong in an IG's repository: they arrive with every pull, and people run them out of habit, so anyone who can change the repository can run code on the computer of everyone who builds the IG. Remove them from the repository (people who want them can get them from their source, and keep them out of the IG's repository). IMPORTANT: in a future version of the IG Publisher, the build will stop here, and the ci-build will refuse to build the IG. If you accept these as they are, you can say so now by running the IG Publisher with '-allow-committed-scripts' (recorded in /home/runner/.fhir/fhir-settings.json, for this IG), and local builds will go on then (but not the ci-build). The IG Publisher doesn't check what they do: accepting them is your decision
+WARNING: /home/runner/work/ELGA-e-Diagnose-R4/ELGA-e-Diagnose-R4/output/expansions.xml: The XML can't be checked for what a browser would run if it opened it: JAXP00010003: The length of entity "[xml]" is "100,001" that exceeds the "100,000" limit set by "jdk.xml.maxGeneralEntitySizeLimit". (this is not allowed on the ci-build)
 WARNING: /home/runner/work/ELGA-e-Diagnose-R4/ELGA-e-Diagnose-R4/output/en/use_case_read.html: The html source has duplicate element ids: msg1,msg2,part1-head,part1-lifeline,part1-tail,part2-head,part2-lifeline,part2-tail. An id must be unique in a page - a link to one of these is ambiguous, and it is invalid HTML
 WARNING: /home/runner/work/ELGA-e-Diagnose-R4/ELGA-e-Diagnose-R4/output/en/use_case_write.html: The html source has duplicate element ids: msg1,msg2,msg3,msg4,msg5,msg6,msg7,part1-head,part1-lifeline,part1-tail,part2-head,part2-lifeline,part2-tail. An id must be unique in a page - a link to one of these is ambiguous, and it is invalid HTML
 
 
 == fsh-generated/resources/AllergyIntolerance-AllergyEntry01.json ==
+WARNING: AllergyIntolerance/AllergyEntry01: AllergyIntolerance.code: A definition for the value Set 'https://termgit.elga.gv.at/ValueSet/elga-wirkstoffe-ages' could not be found
+WARNING: AllergyIntolerance/AllergyEntry01: AllergyIntolerance.code.coding[0].system: A definition for CodeSystem 'https://termgit.elga.gv.at/CodeSystem/medikation-ages-wirkstoffe' could not be found, so the code cannot be validated
 ERROR: AllergyIntolerance/AllergyEntry01: AllergyIntolerance.code: None of the codings provided are in the value set 'AT e-Diagnose AllergyIntolerance Code' (https://fhir.hl7.at/elga/ediag/r4/ValueSet/at-ediag-allergyintolerance-code|0.1.0), and a coding from this value set is required) (codes = https://termgit.elga.gv.at/CodeSystem/medikation-ages-wirkstoffe#1708923)
+WARNING: AllergyIntolerance/AllergyEntry01: AllergyIntolerance.patient.identifier.system: No definition could be found for URL value 'urn:oid:1.2.40.0.10.2.1.1.149'
+WARNING: AllergyIntolerance/AllergyEntry01: AllergyIntolerance.asserter.identifier.system: No definition could be found for URL value 'urn:oid:1.2.40.0.10.2.1.1.149'
+INFORMATION: AllergyIntolerance/AllergyEntry01: AllergyIntolerance.reaction[0].extension[0].value.ofType(CodeableConcept): Reference to draft CodeSystem https://fhir.hl7.at/elga/ediag/r4/CodeSystem/at-ediag-reaction-time|0.1.0
 
 
 == fsh-generated/resources/AllergyIntolerance-AllergyEntry01Request.json ==
+WARNING: AllergyIntolerance/AllergyEntry01Request: AllergyIntolerance.code: A definition for the value Set 'https://termgit.elga.gv.at/ValueSet/elga-wirkstoffe-ages' could not be found
+WARNING: AllergyIntolerance/AllergyEntry01Request: AllergyIntolerance.code.coding[0].system: A definition for CodeSystem 'https://termgit.elga.gv.at/CodeSystem/medikation-ages-wirkstoffe' could not be found, so the code cannot be validated
 ERROR: AllergyIntolerance/AllergyEntry01Request: AllergyIntolerance.code: None of the codings provided are in the value set 'AT e-Diagnose AllergyIntolerance Code' (https://fhir.hl7.at/elga/ediag/r4/ValueSet/at-ediag-allergyintolerance-code|0.1.0), and a coding from this value set is required) (codes = https://termgit.elga.gv.at/CodeSystem/medikation-ages-wirkstoffe#1708923)
+WARNING: AllergyIntolerance/AllergyEntry01Request: AllergyIntolerance.patient.identifier.system: No definition could be found for URL value 'urn:oid:1.2.40.0.10.2.1.1.149'
+WARNING: AllergyIntolerance/AllergyEntry01Request: AllergyIntolerance.asserter.identifier.system: No definition could be found for URL value 'urn:oid:1.2.40.0.10.2.1.1.149'
+INFORMATION: AllergyIntolerance/AllergyEntry01Request: AllergyIntolerance.reaction[0].extension[0].value.ofType(CodeableConcept): Reference to draft CodeSystem https://fhir.hl7.at/elga/ediag/r4/CodeSystem/at-ediag-reaction-time|0.1.0
 
 
 == fsh-generated/resources/Bundle-AllergyListSearchSet01.json ==
+WARNING: Bundle/AllergyListSearchSet01: Bundle.entry[0].resource/*List/AllergyList01*/.subject.identifier.system: No definition could be found for URL value 'urn:oid:1.2.40.0.10.2.1.1.149'
 ERROR: Bundle/AllergyListSearchSet01: Bundle.entry[0].resource/*List/AllergyList01*/.entry[0].item: Unable to find a profile match for AllergyIntolerance/AllergyEntry01 among choices: https://fhir.hl7.at/elga/ediag/r4/StructureDefinition/at-elga-ediag-allergyintolerance, https://fhir.hl7.at/elga/ediag/r4/StructureDefinition/at-elga-ediag-condition, https://fhir.hl7.at/elga/ediag/r4/StructureDefinition/at-elga-ediag-procedure
 INFORMATION: Bundle/AllergyListSearchSet01: Bundle.entry[0].resource/*List/AllergyList01*/.entry[0].item: Details for AllergyIntolerance/AllergyEntry01 matching against profile https://fhir.hl7.at/elga/ediag/r4/StructureDefinition/at-elga-ediag-allergyintolerance|0.1.0
+WARNING: Bundle/AllergyListSearchSet01: Bundle.entry[1].resource/*AllergyIntolerance/AllergyEntry01*/.code.coding[0].system: A definition for CodeSystem 'https://termgit.elga.gv.at/CodeSystem/medikation-ages-wirkstoffe' could not be found, so the code cannot be validated
+WARNING: Bundle/AllergyListSearchSet01: Bundle.entry[1].resource/*AllergyIntolerance/AllergyEntry01*/.patient.identifier.system: No definition could be found for URL value 'urn:oid:1.2.40.0.10.2.1.1.149'
+WARNING: Bundle/AllergyListSearchSet01: Bundle.entry[1].resource/*AllergyIntolerance/AllergyEntry01*/.asserter.identifier.system: No definition could be found for URL value 'urn:oid:1.2.40.0.10.2.1.1.149'
+INFORMATION: Bundle/AllergyListSearchSet01: Bundle.entry[1].resource/*AllergyIntolerance/AllergyEntry01*/.reaction[0].extension[0].value.ofType(CodeableConcept): Reference to draft CodeSystem https://fhir.hl7.at/elga/ediag/r4/CodeSystem/at-ediag-reaction-time|0.1.0
+WARNING: Bundle/AllergyListSearchSet01: Bundle.entry[1].resource/*AllergyIntolerance/AllergyEntry01*/.code: A definition for the value Set 'https://termgit.elga.gv.at/ValueSet/elga-wirkstoffe-ages' could not be found
 ERROR: Bundle/AllergyListSearchSet01: Bundle.entry[1].resource/*AllergyIntolerance/AllergyEntry01*/.code: None of the codings provided are in the value set 'AT e-Diagnose AllergyIntolerance Code' (https://fhir.hl7.at/elga/ediag/r4/ValueSet/at-ediag-allergyintolerance-code|0.1.0), and a coding from this value set is required) (codes = https://termgit.elga.gv.at/CodeSystem/medikation-ages-wirkstoffe#1708923)
 
 
 == fsh-generated/resources/Bundle-ConditionListSearchSet01.json ==
+WARNING: Bundle/ConditionListSearchSet01: Bundle.entry[0].resource/*List/ConditionList01*/.subject.identifier.system: No definition could be found for URL value 'urn:oid:1.2.40.0.10.2.1.1.149'
+WARNING: Bundle/ConditionListSearchSet01: Bundle.entry[1].resource/*Condition/ConditionEntry01*/.subject.identifier.system: No definition could be found for URL value 'urn:oid:1.2.40.0.10.2.1.1.149'
+WARNING: Bundle/ConditionListSearchSet01: Bundle.entry[1].resource/*Condition/ConditionEntry01*/.asserter.identifier.system: No definition could be found for URL value 'urn:oid:1.2.40.0.10.2.1.1.149'
 
 
 == fsh-generated/resources/Bundle-ConditionListSearchSet02.json ==
+WARNING: Bundle/ConditionListSearchSet02: Bundle.entry[0].resource/*List/ConditionList02*/.subject.identifier.system: No definition could be found for URL value 'urn:oid:1.2.40.0.10.2.1.1.149'
+WARNING: Bundle/ConditionListSearchSet02: Bundle.entry[1].resource/*Condition/ConditionEntry01*/.subject.identifier.system: No definition could be found for URL value 'urn:oid:1.2.40.0.10.2.1.1.149'
+WARNING: Bundle/ConditionListSearchSet02: Bundle.entry[1].resource/*Condition/ConditionEntry01*/.asserter.identifier.system: No definition could be found for URL value 'urn:oid:1.2.40.0.10.2.1.1.149'
+WARNING: Bundle/ConditionListSearchSet02: Bundle.entry[2].resource/*Condition/ConditionEntry03*/.subject.identifier.system: No definition could be found for URL value 'urn:oid:1.2.40.0.10.2.1.1.149'
+WARNING: Bundle/ConditionListSearchSet02: Bundle.entry[2].resource/*Condition/ConditionEntry03*/.asserter.identifier.system: No definition could be found for URL value 'urn:oid:1.2.40.0.10.2.1.1.149'
 
 
 == fsh-generated/resources/Bundle-ConditionListSearchSet03.json ==
+WARNING: Bundle/ConditionListSearchSet03: Bundle.entry[0].resource/*List/ConditionList03*/.subject.identifier.system: No definition could be found for URL value 'urn:oid:1.2.40.0.10.2.1.1.149'
+WARNING: Bundle/ConditionListSearchSet03: Bundle.entry[1].resource/*Condition/ConditionEntry01*/.subject.identifier.system: No definition could be found for URL value 'urn:oid:1.2.40.0.10.2.1.1.149'
+WARNING: Bundle/ConditionListSearchSet03: Bundle.entry[1].resource/*Condition/ConditionEntry01*/.asserter.identifier.system: No definition could be found for URL value 'urn:oid:1.2.40.0.10.2.1.1.149'
 
 
 == fsh-generated/resources/Bundle-ConditionSearchSet01.json ==
 INFORMATION: Bundle/ConditionSearchSet01: Bundle.entry[0].resource/*Condition/ConditionEntry02*/: 75573002 ('Palatine tonsillar structure') can be on either side, but no side is given - in the code, the body site, or a laterality
+WARNING: Bundle/ConditionSearchSet01: Bundle.entry[0].resource/*Condition/ConditionEntry02*/.subject.identifier.system: No definition could be found for URL value 'urn:oid:1.2.40.0.10.2.1.1.149'
+WARNING: Bundle/ConditionSearchSet01: Bundle.entry[1].resource/*Condition/ConditionEntry01*/.subject.identifier.system: No definition could be found for URL value 'urn:oid:1.2.40.0.10.2.1.1.149'
+WARNING: Bundle/ConditionSearchSet01: Bundle.entry[1].resource/*Condition/ConditionEntry01*/.asserter.identifier.system: No definition could be found for URL value 'urn:oid:1.2.40.0.10.2.1.1.149'
 
 
 == fsh-generated/resources/Bundle-ConditionSearchSet02.json ==
+WARNING: Bundle/ConditionSearchSet02: Bundle.entry[0].resource/*Condition/ConditionEntry06*/.subject.identifier.system: No definition could be found for URL value 'urn:oid:1.2.40.0.10.2.1.1.149'
+WARNING: Bundle/ConditionSearchSet02: Bundle.entry[0].resource/*Condition/ConditionEntry06*/.asserter.identifier.system: No definition could be found for URL value 'urn:oid:1.2.40.0.10.2.1.1.149'
+WARNING: Bundle/ConditionSearchSet02: Bundle.entry[1].resource/*Condition/ConditionEntry05*/.subject.identifier.system: No definition could be found for URL value 'urn:oid:1.2.40.0.10.2.1.1.149'
+WARNING: Bundle/ConditionSearchSet02: Bundle.entry[2].resource/*Condition/ConditionEntry04*/.subject.identifier.system: No definition could be found for URL value 'urn:oid:1.2.40.0.10.2.1.1.149'
+WARNING: Bundle/ConditionSearchSet02: Bundle.entry[3].resource/*Condition/ConditionEntry03EnteredInError*/.subject.identifier.system: No definition could be found for URL value 'urn:oid:1.2.40.0.10.2.1.1.149'
+WARNING: Bundle/ConditionSearchSet02: Bundle.entry[3].resource/*Condition/ConditionEntry03EnteredInError*/.asserter.identifier.system: No definition could be found for URL value 'urn:oid:1.2.40.0.10.2.1.1.149'
 INFORMATION: Bundle/ConditionSearchSet02: Bundle.entry[4].resource/*Condition/ConditionEntry02*/: 75573002 ('Palatine tonsillar structure') can be on either side, but no side is given - in the code, the body site, or a laterality
+WARNING: Bundle/ConditionSearchSet02: Bundle.entry[4].resource/*Condition/ConditionEntry02*/.subject.identifier.system: No definition could be found for URL value 'urn:oid:1.2.40.0.10.2.1.1.149'
+WARNING: Bundle/ConditionSearchSet02: Bundle.entry[5].resource/*Condition/ConditionEntry01*/.subject.identifier.system: No definition could be found for URL value 'urn:oid:1.2.40.0.10.2.1.1.149'
+WARNING: Bundle/ConditionSearchSet02: Bundle.entry[5].resource/*Condition/ConditionEntry01*/.asserter.identifier.system: No definition could be found for URL value 'urn:oid:1.2.40.0.10.2.1.1.149'
 
 
 == fsh-generated/resources/Bundle-ConditionSearchSet03.json ==
+WARNING: Bundle/ConditionSearchSet03: Bundle.entry[0].resource/*Condition/ConditionEntry06*/.subject.identifier.system: No definition could be found for URL value 'urn:oid:1.2.40.0.10.2.1.1.149'
+WARNING: Bundle/ConditionSearchSet03: Bundle.entry[0].resource/*Condition/ConditionEntry06*/.asserter.identifier.system: No definition could be found for URL value 'urn:oid:1.2.40.0.10.2.1.1.149'
+WARNING: Bundle/ConditionSearchSet03: Bundle.entry[1].resource/*Condition/ConditionEntry04*/.subject.identifier.system: No definition could be found for URL value 'urn:oid:1.2.40.0.10.2.1.1.149'
+WARNING: Bundle/ConditionSearchSet03: Bundle.entry[2].resource/*Condition/ConditionEntry03EnteredInError*/.subject.identifier.system: No definition could be found for URL value 'urn:oid:1.2.40.0.10.2.1.1.149'
+WARNING: Bundle/ConditionSearchSet03: Bundle.entry[2].resource/*Condition/ConditionEntry03EnteredInError*/.asserter.identifier.system: No definition could be found for URL value 'urn:oid:1.2.40.0.10.2.1.1.149'
 INFORMATION: Bundle/ConditionSearchSet03: Bundle.entry[3].resource/*Condition/ConditionEntry02*/: 75573002 ('Palatine tonsillar structure') can be on either side, but no side is given - in the code, the body site, or a laterality
+WARNING: Bundle/ConditionSearchSet03: Bundle.entry[3].resource/*Condition/ConditionEntry02*/.subject.identifier.system: No definition could be found for URL value 'urn:oid:1.2.40.0.10.2.1.1.149'
+WARNING: Bundle/ConditionSearchSet03: Bundle.entry[4].resource/*Condition/ConditionEntry01*/.subject.identifier.system: No definition could be found for URL value 'urn:oid:1.2.40.0.10.2.1.1.149'
+WARNING: Bundle/ConditionSearchSet03: Bundle.entry[4].resource/*Condition/ConditionEntry01*/.asserter.identifier.system: No definition could be found for URL value 'urn:oid:1.2.40.0.10.2.1.1.149'
 
 
 == fsh-generated/resources/CodeSystem-at-ediag-business-identifier.json ==
+WARNING: Resource: The resource CodeSystem/at-ediag-business-identifier should have an OID assigned to cater for possible use with OID based terminology systems e.g. CDA usage (OIDs are easy to assign - see https://build.fhir.org/ig/FHIR/ig-guidance/oids.html)
 
 
 == fsh-generated/resources/CodeSystem-at-ediag-operationoutcome-details.json ==
+WARNING: CodeSystem/at-ediag-operationoutcome-details: CodeSystem: When a CodeSystem has content = 'complete', it doesnt make sense for there to be no concepts defined
+WARNING: Resource: The resource CodeSystem/at-ediag-operationoutcome-details should have an OID assigned to cater for possible use with OID based terminology systems e.g. CDA usage (OIDs are easy to assign - see https://build.fhir.org/ig/FHIR/ig-guidance/oids.html)
 
 
 == fsh-generated/resources/CodeSystem-at-ediag-reaction-time.json ==
+WARNING: CodeSystem/at-ediag-reaction-time: CodeSystem.concept[0]: HL7 Defined CodeSystems should ensure that every concept has a definition
+WARNING: Resource: The resource CodeSystem/at-ediag-reaction-time should have an OID assigned to cater for possible use with OID based terminology systems e.g. CDA usage (OIDs are easy to assign - see https://build.fhir.org/ig/FHIR/ig-guidance/oids.html)
 
 
 == fsh-generated/resources/Condition-ConditionEntry01.json ==
+WARNING: Condition/ConditionEntry01: Condition.subject.identifier.system: No definition could be found for URL value 'urn:oid:1.2.40.0.10.2.1.1.149'
+WARNING: Condition/ConditionEntry01: Condition.asserter.identifier.system: No definition could be found for URL value 'urn:oid:1.2.40.0.10.2.1.1.149'
 
 
 == fsh-generated/resources/Condition-ConditionEntry01Request.json ==
+WARNING: Condition/ConditionEntry01Request: Condition.subject.identifier.system: No definition could be found for URL value 'urn:oid:1.2.40.0.10.2.1.1.149'
+WARNING: Condition/ConditionEntry01Request: Condition.asserter.identifier.system: No definition could be found for URL value 'urn:oid:1.2.40.0.10.2.1.1.149'
 
 
 == fsh-generated/resources/Condition-ConditionEntry02.json ==
+WARNING: Condition/ConditionEntry02: Condition.subject.identifier.system: No definition could be found for URL value 'urn:oid:1.2.40.0.10.2.1.1.149'
 INFORMATION: Condition/ConditionEntry02: Condition: 75573002 ('Palatine tonsillar structure') can be on either side, but no side is given - in the code, the body site, or a laterality
 
 
 == fsh-generated/resources/Condition-ConditionEntry03.json ==
+WARNING: Condition/ConditionEntry03: Condition.subject.identifier.system: No definition could be found for URL value 'urn:oid:1.2.40.0.10.2.1.1.149'
+WARNING: Condition/ConditionEntry03: Condition.asserter.identifier.system: No definition could be found for URL value 'urn:oid:1.2.40.0.10.2.1.1.149'
 
 
 == fsh-generated/resources/Condition-ConditionEntry03EnteredInError.json ==
+WARNING: Condition/ConditionEntry03EnteredInError: Condition.subject.identifier.system: No definition could be found for URL value 'urn:oid:1.2.40.0.10.2.1.1.149'
+WARNING: Condition/ConditionEntry03EnteredInError: Condition.asserter.identifier.system: No definition could be found for URL value 'urn:oid:1.2.40.0.10.2.1.1.149'
 
 
 == fsh-generated/resources/Condition-ConditionEntry04.json ==
+WARNING: Condition/ConditionEntry04: Condition.subject.identifier.system: No definition could be found for URL value 'urn:oid:1.2.40.0.10.2.1.1.149'
 
 
 == fsh-generated/resources/Condition-ConditionEntry05.json ==
+WARNING: Condition/ConditionEntry05: Condition.subject.identifier.system: No definition could be found for URL value 'urn:oid:1.2.40.0.10.2.1.1.149'
 
 
 == fsh-generated/resources/Condition-ConditionEntry06.json ==
+WARNING: Condition/ConditionEntry06: Condition.subject.identifier.system: No definition could be found for URL value 'urn:oid:1.2.40.0.10.2.1.1.149'
+WARNING: Condition/ConditionEntry06: Condition.asserter.identifier.system: No definition could be found for URL value 'urn:oid:1.2.40.0.10.2.1.1.149'
 
 
 == fsh-generated/resources/Condition-ConditionEntryContainedRelatedPerson.json ==
+WARNING: Condition/ConditionEntryContainedRelatedPerson: Condition.subject.identifier.system: No definition could be found for URL value 'urn:oid:1.2.40.0.10.2.1.1.149'
 INFORMATION: Condition/ConditionEntryContainedRelatedPerson: Condition: 75573002 ('Palatine tonsillar structure') can be on either side, but no side is given - in the code, the body site, or a laterality
 
 
@@ -164,168 +231,243 @@ INFORMATION: Condition/ConditionEntryContainedRelatedPerson: Condition: 75573002
 
 
 == fsh-generated/resources/ImplementationGuide-hl7.at.fhir.elga.ediag.r4.json ==
-ERROR: ImplementationGuide/hl7.at.fhir.elga.ediag.r4: ImplementationGuide.definition.extension[7].extension[0].value.ofType(code): The System URI could not be determined for the code 'path-image-source' in the ValueSet 'http://hl7.org/fhir/tools/ValueSet/ig-parameters|1.3.0'
-ERROR: ImplementationGuide/hl7.at.fhir.elga.ediag.r4: ImplementationGuide.definition.extension[7].extension[0].value.ofType(code): The value provided ('path-image-source') was not found in the value set 'ig-parameters Codes ValueSet' (http://hl7.org/fhir/tools/ValueSet/ig-parameters|1.3.0), and a code is required from this value set  (error message = The System URI could not be determined for the code 'path-image-source' in the ValueSet 'http://hl7.org/fhir/tools/ValueSet/ig-parameters|1.3.0'; The provided code '#path-image-source' was not found in the value set 'http://hl7.org/fhir/tools/ValueSet/ig-parameters|1.3.0')
-ERROR: ImplementationGuide/hl7.at.fhir.elga.ediag.r4: ImplementationGuide.definition.extension[8].extension[0].value.ofType(code): The System URI could not be determined for the code 'path-image-source' in the ValueSet 'http://hl7.org/fhir/tools/ValueSet/ig-parameters|1.3.0'
-ERROR: ImplementationGuide/hl7.at.fhir.elga.ediag.r4: ImplementationGuide.definition.extension[8].extension[0].value.ofType(code): The value provided ('path-image-source') was not found in the value set 'ig-parameters Codes ValueSet' (http://hl7.org/fhir/tools/ValueSet/ig-parameters|1.3.0), and a code is required from this value set  (error message = The System URI could not be determined for the code 'path-image-source' in the ValueSet 'http://hl7.org/fhir/tools/ValueSet/ig-parameters|1.3.0'; The provided code '#path-image-source' was not found in the value set 'http://hl7.org/fhir/tools/ValueSet/ig-parameters|1.3.0')
+WARNING: ImplementationGuide/hl7.at.fhir.elga.ediag.r4: ImplementationGuide.dependsOn[3]: The ImplementationGuide uses package ihe.iti.mhd#4.2.4 released on 2026-06-15, but the most recent appropriate version is 5.0.0. This reference is getting old and the more recent version should be considered
+INFORMATION: Resource: The resource ImplementationGuide/hl7.at.fhir.elga.ediag.r4 could usefully have an OID assigned (OIDs are easy to assign - see https://build.fhir.org/ig/FHIR/ig-guidance/oids.html)
 
 
 == fsh-generated/resources/List-AllergyList01.json ==
+WARNING: List/AllergyList01: List.subject.identifier.system: No definition could be found for URL value 'urn:oid:1.2.40.0.10.2.1.1.149'
 
 
 == fsh-generated/resources/List-AllergyListEmpty.json ==
+WARNING: List/AllergyListEmpty: List.subject.identifier.system: No definition could be found for URL value 'urn:oid:1.2.40.0.10.2.1.1.149'
 
 
 == fsh-generated/resources/List-ConditionList01.json ==
+WARNING: List/ConditionList01: List.subject.identifier.system: No definition could be found for URL value 'urn:oid:1.2.40.0.10.2.1.1.149'
 
 
 == fsh-generated/resources/List-ConditionList02.json ==
+WARNING: List/ConditionList02: List.subject.identifier.system: No definition could be found for URL value 'urn:oid:1.2.40.0.10.2.1.1.149'
 
 
 == fsh-generated/resources/List-ConditionList03.json ==
+WARNING: List/ConditionList03: List.subject.identifier.system: No definition could be found for URL value 'urn:oid:1.2.40.0.10.2.1.1.149'
 
 
 == fsh-generated/resources/List-ConditionList04.json ==
+WARNING: List/ConditionList04: List.subject.identifier.system: No definition could be found for URL value 'urn:oid:1.2.40.0.10.2.1.1.149'
 
 
 == fsh-generated/resources/List-ConditionListEmpty.json ==
+WARNING: List/ConditionListEmpty: List.subject.identifier.system: No definition could be found for URL value 'urn:oid:1.2.40.0.10.2.1.1.149'
 
 
 == fsh-generated/resources/List-ProcedureList01.json ==
+WARNING: List/ProcedureList01: List.subject.identifier.system: No definition could be found for URL value 'urn:oid:1.2.40.0.10.2.1.1.149'
 
 
 == fsh-generated/resources/List-ProcedureListEmpty.json ==
+WARNING: List/ProcedureListEmpty: List.subject.identifier.system: No definition could be found for URL value 'urn:oid:1.2.40.0.10.2.1.1.149'
 
 
 == fsh-generated/resources/OperationDefinition-at-ediag-operation-entry-delete.json ==
+INFORMATION: Resource: The resource OperationDefinition/at-ediag-operation-entry-delete could usefully have an OID assigned (OIDs are easy to assign - see https://build.fhir.org/ig/FHIR/ig-guidance/oids.html)
 
 
 == fsh-generated/resources/OperationDefinition-at-ediag-operation-entry-entered-in-error.json ==
+INFORMATION: Resource: The resource OperationDefinition/at-ediag-operation-entry-entered-in-error could usefully have an OID assigned (OIDs are easy to assign - see https://build.fhir.org/ig/FHIR/ig-guidance/oids.html)
 
 
 == fsh-generated/resources/OperationDefinition-at-ediag-operation-list-delete-history-version.json ==
+INFORMATION: Resource: The resource OperationDefinition/at-ediag-operation-list-delete-history-version could usefully have an OID assigned (OIDs are easy to assign - see https://build.fhir.org/ig/FHIR/ig-guidance/oids.html)
 
 
 == fsh-generated/resources/OperationDefinition-at-ediag-operation-list-write.json ==
+INFORMATION: Resource: The resource OperationDefinition/at-ediag-operation-list-write could usefully have an OID assigned (OIDs are easy to assign - see https://build.fhir.org/ig/FHIR/ig-guidance/oids.html)
 
 
 == fsh-generated/resources/Parameters-AllergyListWrite01.json ==
+WARNING: Parameters/AllergyListWrite01: Parameters.parameter[0].resource/*List/AllergyList01*/.subject.identifier.system: No definition could be found for URL value 'urn:oid:1.2.40.0.10.2.1.1.149'
+WARNING: Parameters/AllergyListWrite01: Parameters.parameter[0].resource/*List/AllergyList01*/: Constraint failed: dom-6: 'A resource should have narrative for robust management (text.`div`.exists())' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)
 
 
 == fsh-generated/resources/Parameters-ConditionDeleteResponse01.json ==
+WARNING: Parameters/ConditionDeleteResponse01: Parameters.parameter[0].resource/*Condition/ConditionEntry05*/.subject.identifier.system: No definition could be found for URL value 'urn:oid:1.2.40.0.10.2.1.1.149'
+WARNING: Parameters/ConditionDeleteResponse01: Parameters.parameter[0].resource/*Condition/ConditionEntry05*/: Constraint failed: dom-6: 'A resource should have narrative for robust management (text.`div`.exists())' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)
 
 
 == fsh-generated/resources/Parameters-ConditionEnteredInErrorParameters01.json ==
 
 
 == fsh-generated/resources/Parameters-ConditionEnteredInErrorResponse01.json ==
+WARNING: Parameters/ConditionEnteredInErrorResponse01: Parameters.parameter[0].resource/*Condition/ConditionEntry03EnteredInError*/.subject.identifier.system: No definition could be found for URL value 'urn:oid:1.2.40.0.10.2.1.1.149'
+WARNING: Parameters/ConditionEnteredInErrorResponse01: Parameters.parameter[0].resource/*Condition/ConditionEntry03EnteredInError*/.asserter.identifier.system: No definition could be found for URL value 'urn:oid:1.2.40.0.10.2.1.1.149'
+WARNING: Parameters/ConditionEnteredInErrorResponse01: Parameters.parameter[0].resource/*Condition/ConditionEntry03EnteredInError*/: Constraint failed: dom-6: 'A resource should have narrative for robust management (text.`div`.exists())' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)
+WARNING: Parameters/ConditionEnteredInErrorResponse01: Parameters.parameter[1].resource/*List/ConditionList03*/.subject.identifier.system: No definition could be found for URL value 'urn:oid:1.2.40.0.10.2.1.1.149'
+WARNING: Parameters/ConditionEnteredInErrorResponse01: Parameters.parameter[1].resource/*List/ConditionList03*/: Constraint failed: dom-6: 'A resource should have narrative for robust management (text.`div`.exists())' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)
 
 
 == fsh-generated/resources/Parameters-ConditionListWrite01.json ==
+WARNING: Parameters/ConditionListWrite01: Parameters.parameter[0].resource/*List/ConditionList01*/.subject.identifier.system: No definition could be found for URL value 'urn:oid:1.2.40.0.10.2.1.1.149'
+WARNING: Parameters/ConditionListWrite01: Parameters.parameter[0].resource/*List/ConditionList01*/: Constraint failed: dom-6: 'A resource should have narrative for robust management (text.`div`.exists())' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)
 
 
 == fsh-generated/resources/Parameters-ConditionListWrite02.json ==
+WARNING: Parameters/ConditionListWrite02: Parameters.parameter[0].resource/*List/ConditionList02*/.subject.identifier.system: No definition could be found for URL value 'urn:oid:1.2.40.0.10.2.1.1.149'
+WARNING: Parameters/ConditionListWrite02: Parameters.parameter[0].resource/*List/ConditionList02*/: Constraint failed: dom-6: 'A resource should have narrative for robust management (text.`div`.exists())' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)
 
 
 == fsh-generated/resources/Parameters-ConditionListWrite03.json ==
+WARNING: Parameters/ConditionListWrite03: Parameters.parameter[0].resource/*List/ConditionList04*/.subject.identifier.system: No definition could be found for URL value 'urn:oid:1.2.40.0.10.2.1.1.149'
+WARNING: Parameters/ConditionListWrite03: Parameters.parameter[0].resource/*List/ConditionList04*/: Constraint failed: dom-6: 'A resource should have narrative for robust management (text.`div`.exists())' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)
 
 
 == fsh-generated/resources/Parameters-ProcedureListWrite01.json ==
+WARNING: Parameters/ProcedureListWrite01: Parameters.parameter[0].resource/*List/ProcedureList01*/.subject.identifier.system: No definition could be found for URL value 'urn:oid:1.2.40.0.10.2.1.1.149'
+WARNING: Parameters/ProcedureListWrite01: Parameters.parameter[0].resource/*List/ProcedureList01*/: Constraint failed: dom-6: 'A resource should have narrative for robust management (text.`div`.exists())' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)
 
 
 == fsh-generated/resources/Patient-PatientExample.json ==
+WARNING: Patient/PatientExample: Patient.extension[0].value.ofType(CodeableConcept).coding[0].system: A definition for CodeSystem 'https://termgit.elga.gv.at/CodeSystem/hl7-at-religionaustria' could not be found, so the code cannot be validated
+INFORMATION: Patient/PatientExample: Patient.extension[0].value.ofType(CodeableConcept): None of the codings provided are in the value set 'ReligiousAffiliation' (http://terminology.hl7.org/ValueSet/v3-ReligiousAffiliation|3.0.0), and a coding is recommended to come from this value set (codes = https://termgit.elga.gv.at/CodeSystem/hl7-at-religionaustria#162)
+WARNING: Patient/PatientExample: Patient.extension[0].value.ofType(CodeableConcept): ValueSet 'https://termgit.elga.gv.at/ValueSet/elga-religiousaffiliation' not found
+WARNING: Patient/PatientExample: Patient.extension[1].extension[0].value.ofType(CodeableConcept).coding[0].system: A definition for CodeSystem 'https://termgit.elga.gv.at/CodeSystem/iso-3166-1-alpha-3' could not be found, so the code cannot be validated
+INFORMATION: Patient/PatientExample: Patient.extension[1].extension[0].value.ofType(CodeableConcept): None of the codings provided are in the value set 'Country ValueSet' (http://hl7.org/fhir/ValueSet/country|5.0.0), and a coding is recommended to come from this value set (codes = https://termgit.elga.gv.at/CodeSystem/iso-3166-1-alpha-3#AUT)
+WARNING: Patient/PatientExample: Patient.extension[1].extension[0].value.ofType(CodeableConcept): ValueSet 'https://termgit.elga.gv.at/ValueSet/elga-laendercodes' not found
+WARNING: Patient/PatientExample: Patient.identifier[0].system: No definition could be found for URL value 'urn:oid:1.2.40.0.10.1.4.3.1'
+WARNING: Patient/PatientExample: Patient.identifier[0].type: ValueSet 'https://termgit.elga.gv.at/ValueSet/hl7-at-patientidentifier' not found
+WARNING: Patient/PatientExample: Patient.identifier[1].system: No definition could be found for URL value 'urn:oid:1.2.40.0.10.2.1.1.149'
+WARNING: Patient/PatientExample: Patient.identifier[1].type: ValueSet 'https://termgit.elga.gv.at/ValueSet/hl7-at-patientidentifier' not found
+WARNING: Patient/PatientExample: Patient.identifier[2].system: No definition could be found for URL value 'urn:oid:1.2.3.4.5'
+WARNING: Patient/PatientExample: Patient.identifier[2].type: ValueSet 'https://termgit.elga.gv.at/ValueSet/hl7-at-patientidentifier' not found
 
 
 == fsh-generated/resources/Practitioner-PractitionerExample.json ==
+WARNING: Practitioner/PractitionerExample: Practitioner.identifier[1].system: No definition could be found for URL value 'urn:oid:1.2.40.0.10.1.4.3.2'
 
 
 == fsh-generated/resources/Procedure-ProcedureEntry01.json ==
+WARNING: Procedure/ProcedureEntry01: Procedure.subject.identifier.system: No definition could be found for URL value 'urn:oid:1.2.40.0.10.2.1.1.149'
+WARNING: Procedure/ProcedureEntry01: Procedure.asserter.identifier.system: No definition could be found for URL value 'urn:oid:1.2.40.0.10.2.1.1.149'
 
 
 == fsh-generated/resources/Procedure-ProcedureEntry01Request.json ==
+WARNING: Procedure/ProcedureEntry01Request: Procedure.subject.identifier.system: No definition could be found for URL value 'urn:oid:1.2.40.0.10.2.1.1.149'
+WARNING: Procedure/ProcedureEntry01Request: Procedure.asserter.identifier.system: No definition could be found for URL value 'urn:oid:1.2.40.0.10.2.1.1.149'
 
 
 == fsh-generated/resources/SearchParameter-at-elga-ediag-searchparameter-allergyintolerance-evidence.json ==
+INFORMATION: Resource: The resource SearchParameter/at-elga-ediag-searchparameter-allergyintolerance-evidence could usefully have an OID assigned (OIDs are easy to assign - see https://build.fhir.org/ig/FHIR/ig-guidance/oids.html)
 
 
 == fsh-generated/resources/SearchParameter-at-elga-ediag-searchparameter-condition-recorder.json ==
+INFORMATION: Resource: The resource SearchParameter/at-elga-ediag-searchparameter-condition-recorder could usefully have an OID assigned (OIDs are easy to assign - see https://build.fhir.org/ig/FHIR/ig-guidance/oids.html)
 
 
 == fsh-generated/resources/SearchParameter-at-elga-ediag-searchparameter-procedure-asserter.json ==
+INFORMATION: Resource: The resource SearchParameter/at-elga-ediag-searchparameter-procedure-asserter could usefully have an OID assigned (OIDs are easy to assign - see https://build.fhir.org/ig/FHIR/ig-guidance/oids.html)
 
 
 == fsh-generated/resources/SearchParameter-at-elga-ediag-searchparameter-procedure-recorder.json ==
+INFORMATION: Resource: The resource SearchParameter/at-elga-ediag-searchparameter-procedure-recorder could usefully have an OID assigned (OIDs are easy to assign - see https://build.fhir.org/ig/FHIR/ig-guidance/oids.html)
 
 
 == fsh-generated/resources/SearchParameter-at-elga-ediag-searchparameter-procedure-report.json ==
+INFORMATION: Resource: The resource SearchParameter/at-elga-ediag-searchparameter-procedure-report could usefully have an OID assigned (OIDs are easy to assign - see https://build.fhir.org/ig/FHIR/ig-guidance/oids.html)
 
 
 == fsh-generated/resources/StructureDefinition-at-elga-ediag-allergyintolerance.json ==
 INFORMATION: StructureDefinition/at-elga-ediag-allergyintolerance: StructureDefinition.snapshot.element[4].binding.extension[0]: The extension http://hl7.org/fhir/StructureDefinition/elementdefinition-maxValueSet|5.4.1 is deprecated with the note: 'Use additionalBinding extension or element instead'
+INFORMATION: Resource: The resource StructureDefinition/at-elga-ediag-allergyintolerance could usefully have an OID assigned (OIDs are easy to assign - see https://build.fhir.org/ig/FHIR/ig-guidance/oids.html)
 
 
 == fsh-generated/resources/StructureDefinition-at-elga-ediag-condition.json ==
+INFORMATION: Resource: The resource StructureDefinition/at-elga-ediag-condition could usefully have an OID assigned (OIDs are easy to assign - see https://build.fhir.org/ig/FHIR/ig-guidance/oids.html)
 
 
 == fsh-generated/resources/StructureDefinition-at-elga-ediag-ext-entered-in-error.json ==
+INFORMATION: Resource: The resource StructureDefinition/at-elga-ediag-ext-entered-in-error could usefully have an OID assigned (OIDs are easy to assign - see https://build.fhir.org/ig/FHIR/ig-guidance/oids.html)
 
 
 == fsh-generated/resources/StructureDefinition-at-elga-ediag-ext-evidence.json ==
+INFORMATION: Resource: The resource StructureDefinition/at-elga-ediag-ext-evidence could usefully have an OID assigned (OIDs are easy to assign - see https://build.fhir.org/ig/FHIR/ig-guidance/oids.html)
 WARNING: StructureDefinition.where(url = 'https://fhir.hl7.at/elga/ediag/r4/StructureDefinition/at-elga-ediag-ext-evidence'): The Implementation Guide contains no examples for this extension
 
 
 == fsh-generated/resources/StructureDefinition-at-elga-ediag-ext-reaction-time.json ==
+INFORMATION: Resource: The resource StructureDefinition/at-elga-ediag-ext-reaction-time could usefully have an OID assigned (OIDs are easy to assign - see https://build.fhir.org/ig/FHIR/ig-guidance/oids.html)
 
 
 == fsh-generated/resources/StructureDefinition-at-elga-ediag-ext-reported.json ==
+INFORMATION: Resource: The resource StructureDefinition/at-elga-ediag-ext-reported could usefully have an OID assigned (OIDs are easy to assign - see https://build.fhir.org/ig/FHIR/ig-guidance/oids.html)
 
 
 == fsh-generated/resources/StructureDefinition-at-elga-ediag-list.json ==
+INFORMATION: Resource: The resource StructureDefinition/at-elga-ediag-list could usefully have an OID assigned (OIDs are easy to assign - see https://build.fhir.org/ig/FHIR/ig-guidance/oids.html)
 
 
 == fsh-generated/resources/StructureDefinition-at-elga-ediag-operationoutcome.json ==
+INFORMATION: Resource: The resource StructureDefinition/at-elga-ediag-operationoutcome could usefully have an OID assigned (OIDs are easy to assign - see https://build.fhir.org/ig/FHIR/ig-guidance/oids.html)
 WARNING: StructureDefinition.where(url = 'https://fhir.hl7.at/elga/ediag/r4/StructureDefinition/at-elga-ediag-operationoutcome'): The Implementation Guide contains no examples for this profile
 
 
 == fsh-generated/resources/StructureDefinition-at-elga-ediag-procedure.json ==
+INFORMATION: Resource: The resource StructureDefinition/at-elga-ediag-procedure could usefully have an OID assigned (OIDs are easy to assign - see https://build.fhir.org/ig/FHIR/ig-guidance/oids.html)
 
 
 == fsh-generated/resources/StructureDefinition-at-elga-ediag-relatedperson.json ==
+INFORMATION: Resource: The resource StructureDefinition/at-elga-ediag-relatedperson could usefully have an OID assigned (OIDs are easy to assign - see https://build.fhir.org/ig/FHIR/ig-guidance/oids.html)
+INFORMATION: StructureDefinition.where(url = 'https://fhir.hl7.at/elga/ediag/r4/StructureDefinition/at-elga-ediag-relatedperson'): The Implementation Guide contains no explicitly linked examples for this profile
 
 
 == fsh-generated/resources/ValueSet-at-ediag-allergyintolerance-clinical-status.json ==
+WARNING: Resource: The resource ValueSet/at-ediag-allergyintolerance-clinical-status should have an OID assigned to cater for possible use with OID based terminology systems e.g. CDA usage (OIDs are easy to assign - see https://build.fhir.org/ig/FHIR/ig-guidance/oids.html)
 
 
 == fsh-generated/resources/ValueSet-at-ediag-allergyintolerance-code.json ==
+WARNING: ValueSet/at-ediag-allergyintolerance-code: ValueSet.compose.include[0].valueSet[0]: A definition could not be found for Canonical URL 'https://termgit.elga.gv.at/ValueSet/elga-wirkstoffe-ages'
+WARNING: ValueSet/at-ediag-allergyintolerance-code: ValueSet.compose.include[0].valueSet[0]: The value set import https://termgit.elga.gv.at/ValueSet/elga-wirkstoffe-ages could not be found so cannot be checked
 WARNING: ValueSet/at-ediag-allergyintolerance-code: ValueSet.compose.include[1].concept[51]: The concept '37017009' has a status of inactive and its use should be reviewed
+WARNING: Resource: The resource ValueSet/at-ediag-allergyintolerance-code should have an OID assigned to cater for possible use with OID based terminology systems e.g. CDA usage (OIDs are easy to assign - see https://build.fhir.org/ig/FHIR/ig-guidance/oids.html)
 ERROR: ValueSet.where(id = 'at-ediag-allergyintolerance-code'): Unable to find included value set 'https://termgit.elga.gv.at/ValueSet/elga-wirkstoffe-ages'
 ERROR: ValueSet.where(id = 'at-ediag-allergyintolerance-code'): Unable to find included value set 'https://termgit.elga.gv.at/ValueSet/elga-wirkstoffe-ages'
 
 
 == fsh-generated/resources/ValueSet-at-ediag-allergyintolerance-verification-status.json ==
+WARNING: Resource: The resource ValueSet/at-ediag-allergyintolerance-verification-status should have an OID assigned to cater for possible use with OID based terminology systems e.g. CDA usage (OIDs are easy to assign - see https://build.fhir.org/ig/FHIR/ig-guidance/oids.html)
 
 
 == fsh-generated/resources/ValueSet-at-ediag-condition-clinical-status.json ==
+WARNING: Resource: The resource ValueSet/at-ediag-condition-clinical-status should have an OID assigned to cater for possible use with OID based terminology systems e.g. CDA usage (OIDs are easy to assign - see https://build.fhir.org/ig/FHIR/ig-guidance/oids.html)
 
 
 == fsh-generated/resources/ValueSet-at-ediag-condition-code.json ==
+INFORMATION: ValueSet/at-ediag-condition-code: ValueSet.compose.include[0]: The value set include has too many concepts to validate (79,394, more than the limit of 1,000), so each individual code has not been checked
+WARNING: Resource: The resource ValueSet/at-ediag-condition-code should have an OID assigned to cater for possible use with OID based terminology systems e.g. CDA usage (OIDs are easy to assign - see https://build.fhir.org/ig/FHIR/ig-guidance/oids.html)
 
 
 == fsh-generated/resources/ValueSet-at-ediag-condition-verification-status.json ==
+WARNING: Resource: The resource ValueSet/at-ediag-condition-verification-status should have an OID assigned to cater for possible use with OID based terminology systems e.g. CDA usage (OIDs are easy to assign - see https://build.fhir.org/ig/FHIR/ig-guidance/oids.html)
 
 
 == fsh-generated/resources/ValueSet-at-ediag-list-code.json ==
+WARNING: Resource: The resource ValueSet/at-ediag-list-code should have an OID assigned to cater for possible use with OID based terminology systems e.g. CDA usage (OIDs are easy to assign - see https://build.fhir.org/ig/FHIR/ig-guidance/oids.html)
 
 
 == fsh-generated/resources/ValueSet-at-ediag-list-emptyreason.json ==
+WARNING: Resource: The resource ValueSet/at-ediag-list-emptyreason should have an OID assigned to cater for possible use with OID based terminology systems e.g. CDA usage (OIDs are easy to assign - see https://build.fhir.org/ig/FHIR/ig-guidance/oids.html)
 
 
 == fsh-generated/resources/ValueSet-at-ediag-operationoutcome-details.json ==
+WARNING: Resource: The resource ValueSet/at-ediag-operationoutcome-details should have an OID assigned to cater for possible use with OID based terminology systems e.g. CDA usage (OIDs are easy to assign - see https://build.fhir.org/ig/FHIR/ig-guidance/oids.html)
 
 
 == fsh-generated/resources/ValueSet-at-ediag-procedure-code.json ==
+WARNING: Resource: The resource ValueSet/at-ediag-procedure-code should have an OID assigned to cater for possible use with OID based terminology systems e.g. CDA usage (OIDs are easy to assign - see https://build.fhir.org/ig/FHIR/ig-guidance/oids.html)
 
 
 == fsh-generated/resources/ValueSet-at-ediag-reaction-time.json ==
+WARNING: Resource: The resource ValueSet/at-ediag-reaction-time should have an OID assigned to cater for possible use with OID based terminology systems e.g. CDA usage (OIDs are easy to assign - see https://build.fhir.org/ig/FHIR/ig-guidance/oids.html)
 
 
