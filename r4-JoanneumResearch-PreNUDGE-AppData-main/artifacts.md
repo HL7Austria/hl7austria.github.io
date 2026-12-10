@@ -244,11 +244,3 @@ These are example instances that show what data produced and consumed by systems
 | [Work-SoC Q - Example](QuestionnaireResponse-work-soc-response-example.md) | Example of a Work-SoC questionnaire response with nine raw item answers. |
 | [Work-SoC Score O mapped from Q - Example](Observation-work-soc-score-example.md) | Example of a calculated Work-SoC category score observation derived from the WorkSocQuestionnaire. |
 
-IG © 2026+
-[The PreNUDGE Consortium](https://prenudge.at). Package hl7.at.fhir.prenudge.appdata.r4#0.1.0 based on
-[FHIR® 4.0.1](http://hl7.org/fhir/R4/). Generated
-2026-11-23
-
-Links:
-[Table of Contents](toc.md)|
-[QA Report](qa.md)
