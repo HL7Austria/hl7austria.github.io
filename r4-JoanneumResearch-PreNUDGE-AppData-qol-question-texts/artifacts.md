@@ -92,7 +92,7 @@ These define sets of codes used by systems conforming to this implementation gui
 | [AT PreNUDGE Physical Activity Classification Method ValueSet](ValueSet-prenudge-physical-activity-classification-method-vs.md) | ValueSet containing all codes from the AT PreNUDGE Physical Activity Classification Method CodeSystem. Used as the required binding for component[classificationMethod].value[x] in the AT PreNUDGE Observation Physical Activity Minutes profile. |
 | [AT PreNUDGE ValueSet Whooley Screen Result](ValueSet-at-prenudge-whooley-screen-result.md) | Binary result of the Whooley Questions (yes/no). Positive = both questions answered 'Ja'; Negative = at least one question answered 'Nein'. |
 | [AT PreNUDGE WAI Physical Demands Answer ValueSet](ValueSet-prenudge-wai-physical-demands-answer.md) | Permitted categorical answers for current work ability in relation to physical work demands. |
-| [AT PreNUDGE WHOQOL-BREF Score Type ValueSet](ValueSet-prenudge-whoqol-bref-score-type.md) | ValueSet containing SNOMED CT codes for differentiating WHOQOL-BREF overall, single-item and domain scores. |
+| [AT PreNUDGE WHOQOL-BREF Score Type ValueSet](ValueSet-prenudge-whoqol-bref-score-type.md) | ValueSet for differentiating WHOQOL-BREF overall, single-item and domain scores: SNOMED CT codes for the general and domain scores, PreNUDGE codes q1-score and q2-score for the transformed single items Q1 (LOINC item 98918-6) and Q2 (LOINC item 98919-4). |
 
 ### Terminology: Code Systems 
 
@@ -106,7 +106,7 @@ These define new code systems used by systems conforming to this implementation 
 | [AT PreNUDGE Physical Activity Classification Method CodeSystem](CodeSystem-at-prenudge-physical-activity-classification-method-cs.md) | Codes for the algorithm or technique used to classify the intensity of a physical activity measurement into moderate / vigorous categories. |
 | [AT PreNUDGE WAI Answer Codes](CodeSystem-prenudge-wai-answer.md) | Local answer codes for categorical Work Ability Index answer options. |
 | [AT PreNUDGE WHOQOL-BREF Answer Scales](CodeSystem-whoqol-bref-scale.md) | Consolidated CodeSystem for all answer scales of the WHOQOL-BREF questionnaire. |
-| [AT PreNUDGE WHOQOL-BREF Scores](CodeSystem-whoqol-bref-score.md) | PreNUDGE codes for WHOQOL-BREF scores that have no standard code. Q1 and Q2 transformed to 0–100 correspond to the variables f1b and f2b of the WHO scoring syntax. LOINC 98918-6 and 98919-4 code the ordinal answers (1–5), not the transformed scores, and are therefore not used here. |
+| [AT PreNUDGE WHOQOL-BREF Scores](CodeSystem-whoqol-bref-score.md) | PreNUDGE codes for WHOQOL-BREF scores that have no standard code. Q1 and Q2 transformed to 0–100 correspond to the variables f1b and f2b of the WHO scoring syntax (https://www.who.int/tools/whoqol/whoqol-bref). The property loinc-item names the LOINC code of the underlying item. That LOINC code covers the ordinal answer (1–5), not the transformed score, and is therefore not used as the score code. |
 | [AT PreNUDGE Workability Codes](CodeSystem-prenudge-workability.md) | Local PreNUDGE codes for workability questionnaires and derived Work-SoC score observations. Work-SoC source DOI: https://doi.org/10.4102/sajip.v39i1.1111 |
 
 ### Terminology: Structure Maps 

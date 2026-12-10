@@ -84,7 +84,7 @@ An Observation is incomplete and does not conform to the PreNUDGE data quality e
   "name" : "PreNUDGE-Appdata-R4",
   "title" : "PreNUDGE FHIR® IG for Data Provider / Data from Apps (R4)",
   "status" : "draft",
-  "date" : "2026-12-10T11:00:57+00:00",
+  "date" : "2026-12-10T11:17:31+00:00",
   "publisher" : "The PreNUDGE Consortium",
   "contact" : [{
     "name" : "The PreNUDGE Consortium",
@@ -1258,7 +1258,7 @@ An Observation is incomplete and does not conform to the PreNUDGE data quality e
         "reference" : "ValueSet/prenudge-whoqol-bref-score-type"
       },
       "name" : "AT PreNUDGE WHOQOL-BREF Score Type ValueSet",
-      "description" : "ValueSet containing SNOMED CT codes for differentiating WHOQOL-BREF overall, single-item and domain scores.",
+      "description" : "ValueSet for differentiating WHOQOL-BREF overall, single-item and domain scores: SNOMED CT codes for the general and domain scores, PreNUDGE codes q1-score and q2-score for the transformed single items Q1 (LOINC item 98918-6) and Q2 (LOINC item 98919-4).",
       "exampleBoolean" : false
     },
     {
@@ -1274,7 +1274,7 @@ An Observation is incomplete and does not conform to the PreNUDGE data quality e
         "reference" : "CodeSystem/whoqol-bref-score"
       },
       "name" : "AT PreNUDGE WHOQOL-BREF Scores",
-      "description" : "PreNUDGE codes for WHOQOL-BREF scores that have no standard code. Q1 and Q2 transformed to 0–100 correspond to the variables f1b and f2b of the WHO scoring syntax. LOINC 98918-6 and 98919-4 code the ordinal answers (1–5), not the transformed scores, and are therefore not used here.",
+      "description" : "PreNUDGE codes for WHOQOL-BREF scores that have no standard code. Q1 and Q2 transformed to 0–100 correspond to the variables f1b and f2b of the WHO scoring syntax (https://www.who.int/tools/whoqol/whoqol-bref). The property loinc-item names the LOINC code of the underlying item. That LOINC code covers the ordinal answer (1–5), not the transformed score, and is therefore not used as the score code.",
       "exampleBoolean" : false
     },
     {

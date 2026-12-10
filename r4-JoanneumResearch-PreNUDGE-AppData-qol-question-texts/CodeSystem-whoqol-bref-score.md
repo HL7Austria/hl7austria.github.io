@@ -12,7 +12,7 @@
 | Active as of 2026-12-10 | *Responsible:*[The PreNUDGE Consortium](https://prenudge.at) | *Computable Name*:WHOQOLBrefScore |
 
  
-PreNUDGE codes for WHOQOL-BREF scores that have no standard code. Q1 and Q2 transformed to 0–100 correspond to the variables f1b and f2b of the WHO scoring syntax. LOINC 98918-6 and 98919-4 code the ordinal answers (1–5), not the transformed scores, and are therefore not used here. 
+PreNUDGE codes for WHOQOL-BREF scores that have no standard code. Q1 and Q2 transformed to 0–100 correspond to the variables f1b and f2b of the WHO scoring syntax (https://www.who.int/tools/whoqol/whoqol-bref). The property loinc-item names the LOINC code of the underlying item. That LOINC code covers the ordinal answer (1–5), not the transformed score, and is therefore not used as the score code. 
 
  This Code system is referenced in the content logical definition of the following value sets: 
 
@@ -32,7 +32,7 @@ PreNUDGE codes for WHOQOL-BREF scores that have no standard code. Q1 and Q2 tran
   "title" : "AT PreNUDGE WHOQOL-BREF Scores",
   "status" : "active",
   "experimental" : false,
-  "date" : "2026-12-10T11:00:57+00:00",
+  "date" : "2026-12-10T11:17:31+00:00",
   "publisher" : "The PreNUDGE Consortium",
   "contact" : [{
     "name" : "The PreNUDGE Consortium",
@@ -49,19 +49,40 @@ PreNUDGE codes for WHOQOL-BREF scores that have no standard code. Q1 and Q2 tran
       "use" : "work"
     }]
   }],
-  "description" : "PreNUDGE codes for WHOQOL-BREF scores that have no standard code. Q1 and Q2 transformed to 0–100 correspond to the variables f1b and f2b of the WHO scoring syntax. LOINC 98918-6 and 98919-4 code the ordinal answers (1–5), not the transformed scores, and are therefore not used here.",
+  "description" : "PreNUDGE codes for WHOQOL-BREF scores that have no standard code. Q1 and Q2 transformed to 0–100 correspond to the variables f1b and f2b of the WHO scoring syntax (https://www.who.int/tools/whoqol/whoqol-bref). The property loinc-item names the LOINC code of the underlying item. That LOINC code covers the ordinal answer (1–5), not the transformed score, and is therefore not used as the score code.",
   "caseSensitive" : true,
   "content" : "complete",
   "count" : 2,
+  "property" : [{
+    "code" : "loinc-item",
+    "description" : "LOINC code of the WHOQOL-BREF item the score is derived from (codes the ordinal answer 1–5).",
+    "type" : "Coding"
+  }],
   "concept" : [{
     "code" : "q1-score",
     "display" : "Q1 overall quality of life (0–100)",
-    "definition" : "WHOQOL-BREF Q1 (G1) transformed to 0–100: (Q1 − 1) × 25. WHO scoring syntax variable f1b."
+    "definition" : "WHOQOL-BREF Q1 (G1) transformed to 0–100: (Q1 − 1) × 25. WHO scoring syntax variable f1b. Derived from LOINC 98918-6 \"Quality of life in last 2 weeks\".",
+    "property" : [{
+      "code" : "loinc-item",
+      "valueCoding" : {
+        "system" : "http://loinc.org",
+        "code" : "98918-6",
+        "display" : "Quality of life in last 2 weeks"
+      }
+    }]
   },
   {
     "code" : "q2-score",
     "display" : "Q2 satisfaction with health (0–100)",
-    "definition" : "WHOQOL-BREF Q2 (G4) transformed to 0–100: (Q2 − 1) × 25. WHO scoring syntax variable f2b."
+    "definition" : "WHOQOL-BREF Q2 (G4) transformed to 0–100: (Q2 − 1) × 25. WHO scoring syntax variable f2b. Derived from LOINC 98919-4 \"Satisfaction with health in last 2 weeks\".",
+    "property" : [{
+      "code" : "loinc-item",
+      "valueCoding" : {
+        "system" : "http://loinc.org",
+        "code" : "98919-4",
+        "display" : "Satisfaction with health in last 2 weeks"
+      }
+    }]
   }]
 }
 

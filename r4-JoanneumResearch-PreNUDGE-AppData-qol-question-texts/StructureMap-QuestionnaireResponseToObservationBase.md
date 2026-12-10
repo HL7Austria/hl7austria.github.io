@@ -27,7 +27,7 @@ Shared base for Q to O
   "name" : "QuestionnaireResponseToObservationBase",
   "title" : "Shared base for Q to O",
   "status" : "active",
-  "date" : "2026-12-10T11:00:57+00:00",
+  "date" : "2026-12-10T11:17:31+00:00",
   "publisher" : "The PreNUDGE Consortium",
   "contact" : [{
     "name" : "The PreNUDGE Consortium",

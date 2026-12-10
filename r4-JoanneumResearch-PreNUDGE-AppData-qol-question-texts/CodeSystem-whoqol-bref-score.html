@@ -218,7 +218,7 @@
   </table>
 
 <p>
-<p>PreNUDGE codes for WHOQOL-BREF scores that have no standard code. Q1 and Q2 transformed to 0–100 correspond to the variables f1b and f2b of the WHO scoring syntax. LOINC 98918-6 and 98919-4 code the ordinal answers (1–5), not the transformed scores, and are therefore not used here.</p>
+<p>PreNUDGE codes for WHOQOL-BREF scores that have no standard code. Q1 and Q2 transformed to 0–100 correspond to the variables f1b and f2b of the WHO scoring syntax (https://www.who.int/tools/whoqol/whoqol-bref). The property loinc-item names the LOINC code of the underlying item. That LOINC code covers the ordinal answer (1–5), not the transformed score, and is therefore not used as the score code.</p>
 
 </p>
 
@@ -237,14 +237,21 @@
 </ul>
 
 
-  <div xmlns="http://www.w3.org/1999/xhtml" data-fhir="generated"><p class="res-header-id"></p><a name="whoqol-bref-score"> </a><a name="hcwhoqol-bref-score"> </a><p>This case-sensitive code system <code>https://fhir.hl7.at/prenudge/appdata/r4/CodeSystem/whoqol-bref-score</code> defines the following codes:</p>
-<table class="codes" data-fhir="generated"><tr><td style="white-space:nowrap"><b>Code</b></td><td><b>Display</b></td><td><b>Definition</b></td></tr>
+  <div xmlns="http://www.w3.org/1999/xhtml" data-fhir="generated"><p class="res-header-id"></p><a name="whoqol-bref-score"> </a><a name="hcwhoqol-bref-score"> </a><p><b>Properties</b></p><p><b>This code system defines the following properties for its concepts</b></p>
+<table class="grid" data-fhir="generated"><tr><td><b>Name</b></td><td><b>Code</b></td><td><b>Type</b></td><td><b>Description</b></td></tr>
+<tr><td>loinc-item</td>
+<td>loinc-item</td>
+<td>Coding</td>
+<td>LOINC code of the WHOQOL-BREF item the score is derived from (codes the ordinal answer 1–5).</td></tr></table><p><b>Concepts</b></p><p>This case-sensitive code system <code>https://fhir.hl7.at/prenudge/appdata/r4/CodeSystem/whoqol-bref-score</code> defines the following codes:</p>
+<table class="codes" data-fhir="generated"><tr><td style="white-space:nowrap"><b>Code</b></td><td><b>Display</b></td><td><b>Definition</b></td><td><b>loinc-item</b></td></tr>
 <tr><td style="white-space:nowrap">q1-score<a name="whoqol-bref-score-q1-score"> </a></td>
 <td>Q1 overall quality of life (0–100)</td>
-<td>WHOQOL-BREF Q1 (G1) transformed to 0–100: (Q1 − 1) × 25. WHO scoring syntax variable f1b.</td></tr>
+<td>WHOQOL-BREF Q1 (G1) transformed to 0–100: (Q1 − 1) × 25. WHO scoring syntax variable f1b. Derived from LOINC 98918-6 "Quality of life in last 2 weeks".</td>
+<td><a href="http://terminology.hl7.org/6.5.0/CodeSystem-v3-loinc.html" title="{http://loinc.org 98918-6}">Quality of life in last 2 weeks</a></td></tr>
 <tr><td style="white-space:nowrap">q2-score<a name="whoqol-bref-score-q2-score"> </a></td>
 <td>Q2 satisfaction with health (0–100)</td>
-<td>WHOQOL-BREF Q2 (G4) transformed to 0–100: (Q2 − 1) × 25. WHO scoring syntax variable f2b.</td></tr></table></div>
+<td>WHOQOL-BREF Q2 (G4) transformed to 0–100: (Q2 − 1) × 25. WHO scoring syntax variable f2b. Derived from LOINC 98919-4 "Satisfaction with health in last 2 weeks".</td>
+<td><a href="http://terminology.hl7.org/6.5.0/CodeSystem-v3-loinc.html" title="{http://loinc.org 98919-4}">Satisfaction with health in last 2 weeks</a></td></tr></table></div>
 
   
 
@@ -271,7 +278,7 @@
 
 <div class="inner-wrapper">
   <p>
-    IG &#169; 2026+ <a style="color:var(--footer-hyperlink-text-color)" href="https://prenudge.at">The PreNUDGE Consortium</a>.  Package hl7.at.fhir.prenudge.appdata.r4#0.1.0 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR® 4.0.1</a>. Generated <span title="Thu, Dec 10, 2026 11:00+0000">2026-12-10</span>
+    IG &#169; 2026+ <a style="color:var(--footer-hyperlink-text-color)" href="https://prenudge.at">The PreNUDGE Consortium</a>.  Package hl7.at.fhir.prenudge.appdata.r4#0.1.0 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR® 4.0.1</a>. Generated <span title="Thu, Dec 10, 2026 11:17+0000">2026-12-10</span>
     <br/>
     <span style="color: var(--footer-highlight-text-color)"></span>
                 Links: <a style="color: var(--footer-hyperlink-text-color)" href="toc.html">Table of Contents</a> |
