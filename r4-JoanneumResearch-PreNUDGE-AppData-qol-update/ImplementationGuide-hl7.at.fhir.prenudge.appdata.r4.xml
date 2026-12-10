@@ -11,7 +11,7 @@
   <name value="PreNUDGE-Appdata-R4"/>
   <title value="PreNUDGE FHIR® IG for Data Provider / Data from Apps (R4)"/>
   <status value="draft"/>
-  <date value="2026-11-24T13:15:15+00:00"/>
+  <date value="2026-12-10T09:30:39+00:00"/>
   <publisher value="The PreNUDGE Consortium"/>
   <contact>
     <name value="The PreNUDGE Consortium"/>
@@ -46,7 +46,7 @@
     </extension>
     <uri value="http://hl7.org/fhir/extensions/ImplementationGuide/hl7.fhir.uv.extensions"/>
     <packageId value="hl7.fhir.uv.extensions.r4"/>
-    <version value="5.4.0"/>
+    <version value="5.4.1"/>
   </dependsOn>
   <dependsOn id="hl7_at_fhir_elga_aps_r4">
     <uri value="https://fhir.hl7.at/elga/aps/r4/ImplementationGuide/hl7.at.fhir.elga.aps.r4"/>
@@ -60,7 +60,7 @@
   </dependsOn>
   <definition>
     <extension url="http://hl7.org/fhir/tools/StructureDefinition/ig-internal-dependency">
-      <valueCode value="hl7.fhir.uv.tools.r4#1.3.0"/>
+      <valueCode value="hl7.fhir.uv.tools.r4#1.3.1"/>
     </extension>
     <extension url="http://hl7.org/fhir/tools/StructureDefinition/ig-parameter">
       <extension url="code">
@@ -383,6 +383,17 @@
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="CodeSystem"/>
+      </extension>
+      <reference>
+        <reference value="CodeSystem/at-prenudge-bdsst-codes"/>
+      </reference>
+      <name value="AT PreNUDGE BDSST Codes"/>
+      <description value="Local codes for the BDSST questionnaire, its total score and its five response options."/>
+      <exampleBoolean value="false"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
         <valueString value="ValueSet"/>
       </extension>
       <reference>
@@ -474,6 +485,17 @@
         <valueString value="StructureDefinition:resource"/>
       </extension>
       <reference>
+        <reference value="StructureDefinition/at-prenudge-bdsst-score-observation"/>
+      </reference>
+      <name value="AT PreNUDGE Observation BDSST Score"/>
+      <description value="BDSST score for self-reported daily stressors over the past 12 months. The server maps the sum of all ten items from the submitted QuestionnaireResponse to a score of 0–40. The individual answers are recorded in the source QuestionnaireResponse."/>
+      <exampleBoolean value="false"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="StructureDefinition:resource"/>
+      </extension>
+      <reference>
         <reference value="StructureDefinition/at-prenudge-bloodglucose-observation"/>
       </reference>
       <name value="AT PreNUDGE Observation Blood Glucose (only in mg/dL)"/>
@@ -499,7 +521,7 @@
         <reference value="StructureDefinition/at-prenudge-bmi-observation"/>
       </reference>
       <name value="AT PreNUDGE Observation Body Mass Index"/>
-      <description value="This FHIR profile defines a Body Mass Index (BMI) Observation based on the FHIR R4 Vital Signs BMI concept. BMI is represented using LOINC 39156-5 and UCUM kg/m2."/>
+      <description value="Body Mass Index (BMI) calculated from self-reported body height and weight in a QuestionnaireResponse. The profile follows the FHIR R4 Vital Signs BMI concept and uses LOINC 39156-5 and UCUM kg/m2."/>
       <exampleBoolean value="false"/>
     </resource>
     <resource>
@@ -617,28 +639,6 @@
         <valueString value="StructureDefinition:resource"/>
       </extension>
       <reference>
-        <reference value="StructureDefinition/at-prenudge-pss10-score-observation"/>
-      </reference>
-      <name value="AT PreNUDGE Observation PSS-10 Score"/>
-      <description value="Observation profile for recording the calculated PSS-10 total score (LOINC 106860-0). Observation.value holds the integer total score (0–40). Components hold the raw categorical answers per item (bound to the PSS frequency ValueSet). Derived from a completed PSS-10 QuestionnaireResponse."/>
-      <exampleBoolean value="false"/>
-    </resource>
-    <resource>
-      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
-        <valueString value="StructureDefinition:resource"/>
-      </extension>
-      <reference>
-        <reference value="StructureDefinition/at-prenudge-pss4-score-observation"/>
-      </reference>
-      <name value="AT PreNUDGE Observation PSS-4 Score"/>
-      <description value="Observation profile for recording the calculated PSS-4 total score. Observation.value holds the integer total score (0–16). Components hold the raw categorical answers per item (bound to the PSS frequency ValueSet). Derived from a completed PSS-4 QuestionnaireResponse."/>
-      <exampleBoolean value="false"/>
-    </resource>
-    <resource>
-      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
-        <valueString value="StructureDefinition:resource"/>
-      </extension>
-      <reference>
         <reference value="StructureDefinition/at-prenudge-sitting-hours-observation"/>
       </reference>
       <name value="AT PreNUDGE Observation Sitting Hours"/>
@@ -697,7 +697,7 @@
         <reference value="StructureDefinition/at-prenudge-whooley-observation"/>
       </reference>
       <name value="AT PreNUDGE Observation Whooley Depression Screening"/>
-      <description value="Records the binary result of the PHQ-2/Whooley depression screening (Ja/Nein-Version) as referenced in the Nationale VersorgungsLeitlinie Depression (AWMF nvl-005, https://register.awmf.org/de/leitlinien/detail/nvl-005). The reference period is the last month (letzter Monat), not the standard PHQ-2 period of two weeks. Interpretation of valueCodeableConcept: SNOMED CT 10828004 (Positive) = both Whooley questions answered 'Ja' (positive depression screen); SNOMED CT 260385009 (Negative) = at least one answer was 'Nein' (negative screen). Werden beide Fragen mit 'Ja' beantwortet, identifiziert der Test das Vorliegen depressiver Störungen mit einer Sensitivität von 96 % und einer Spezifität von 57 % (NVL Depression, AWMF nvl-005)."/>
+      <description value="Records the binary result of the Whooley Questions (yes/no) as referenced in the Nationale VersorgungsLeitlinie Depression (AWMF nvl-005, https://register.awmf.org/de/leitlinien/detail/nvl-005). The reference period is the last month (letzter Monat). Interpretation of valueCodeableConcept: SNOMED CT 10828004 (Positive) = both Whooley questions answered 'Ja' (positive depression screen); SNOMED CT 260385009 (Negative) = at least one answer was 'Nein' (negative screen). Werden beide Fragen mit 'Ja' beantwortet, identifiziert der Test das Vorliegen depressiver Störungen mit einer Sensitivität von 96 % und einer Spezifität von 57 % (NVL Depression, AWMF nvl-005)."/>
       <exampleBoolean value="false"/>
     </resource>
     <resource>
@@ -708,7 +708,7 @@
         <reference value="StructureDefinition/at-prenudge-whoqol-bref-score-observation"/>
       </reference>
       <name value="AT PreNUDGE Observation WHOQOL-BREF Score"/>
-      <description value="Observation profile for recording WHOQOL-BREF domain scores. The overall score is represented in Observation.value, individual domain scores are recorded as components."/>
+      <description value="Observation profile for recording WHOQOL-BREF scores. The general score (Q1 and Q2) and the four domain scores are recorded as components on a 0–100 scale; Observation.value is not used."/>
       <exampleBoolean value="false"/>
     </resource>
     <resource>
@@ -768,28 +768,6 @@
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
-        <valueString value="CodeSystem"/>
-      </extension>
-      <reference>
-        <reference value="CodeSystem/at-prenudge-pss-frequency-codesystem"/>
-      </reference>
-      <name value="AT PreNUDGE PSS Frequency Answer Scale"/>
-      <description value="5-point frequency answer scale (0–4) used by the Perceived Stress Scale (PSS-4 and PSS-10) instruments. Based on Cohen, S., Kamarck, T., &amp; Mermelstein, R. (1983). A global measure of perceived stress. Journal of Health and Social Behavior, 24(4), 385–396."/>
-      <exampleBoolean value="false"/>
-    </resource>
-    <resource>
-      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
-        <valueString value="CodeSystem"/>
-      </extension>
-      <reference>
-        <reference value="CodeSystem/at-prenudge-pss-codes-codesystem"/>
-      </reference>
-      <name value="AT PreNUDGE PSS Instrument Codes"/>
-      <description value="IG-internal codes for PSS-4 instrument identification and per-item Observation component codes for PSS-4 and PSS-10."/>
-      <exampleBoolean value="false"/>
-    </resource>
-    <resource>
-      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
         <valueString value="StructureDefinition:resource:abstract"/>
       </extension>
       <reference>
@@ -815,21 +793,10 @@
         <valueString value="ValueSet"/>
       </extension>
       <reference>
-        <reference value="ValueSet/at-prenudge-pss-frequency-valueset"/>
-      </reference>
-      <name value="AT PreNUDGE ValueSet PSS Frequency Answer Scale"/>
-      <description value="All five PSS frequency answer options (Nie–Sehr oft) used in PSS-4 and PSS-10 questionnaire items."/>
-      <exampleBoolean value="false"/>
-    </resource>
-    <resource>
-      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
-        <valueString value="ValueSet"/>
-      </extension>
-      <reference>
         <reference value="ValueSet/at-prenudge-whooley-screen-result"/>
       </reference>
       <name value="AT PreNUDGE ValueSet Whooley Screen Result"/>
-      <description value="Binary result of the PHQ-2; &quot;Whooley&quot; Questions (Ja/Nein-Version). Positive = both questions answered 'Ja'; Negative = at least one question answered 'Nein'."/>
+      <description value="Binary result of the Whooley Questions (yes/no). Positive = both questions answered 'Ja'; Negative = at least one question answered 'Nein'."/>
       <exampleBoolean value="false"/>
     </resource>
     <resource>
@@ -897,6 +864,28 @@
       <name value="AtApsPatient-example"/>
       <description value="An example of a patient with a license to krill."/>
       <exampleBoolean value="true"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="QuestionnaireResponse"/>
+      </extension>
+      <reference>
+        <reference value="QuestionnaireResponse/bdsst-response-example"/>
+      </reference>
+      <name value="BDSST QuestionnaireResponse Example"/>
+      <description value="Completed BDSST response. All ten items sum to 20."/>
+      <exampleCanonical value="https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-questionnaireresponse"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="Observation"/>
+      </extension>
+      <reference>
+        <reference value="Observation/bdsst-score-example"/>
+      </reference>
+      <name value="BDSST Score Observation Example"/>
+      <description value="Server-generated BDSST score of 20 derived from bdsst-response-example."/>
+      <exampleCanonical value="https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-bdsst-score-observation"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -975,7 +964,7 @@
         <reference value="QuestionnaireResponse/bmi-questionnaire-response-example"/>
       </reference>
       <name value="BMI Questionnaire Response Example"/>
-      <description value="Example of a BMI questionnaire response with body height, body weight and a calculated BMI value."/>
+      <description value="Example of self-reported body height and weight used to calculate BMI."/>
       <exampleCanonical value="https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-questionnaireresponse"/>
     </resource>
     <resource>
@@ -1010,6 +999,20 @@
       <name value="Body Weight O - Example"/>
       <description value="Example body weight Observation derived from a BMI questionnaire response."/>
       <exampleCanonical value="https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-bodyweight-observation"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="Questionnaire"/>
+      </extension>
+      <extension url="http://hl7.org/fhir/5.0/StructureDefinition/extension-ImplementationGuide.definition.resource.profile">
+        <valueCanonical value="https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-questionnaire"/>
+      </extension>
+      <reference>
+        <reference value="Questionnaire/BdsstQuestionnaire"/>
+      </reference>
+      <name value="Brief Daily Stressors Screening Tool (BDSST)"/>
+      <description value="German BDSST for self-reported daily stressors over the past 12 months. PreNUDGE sums all ten items (0–40)."/>
+      <exampleBoolean value="false"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -1208,7 +1211,7 @@
         <reference value="Questionnaire/BmiQuestionnaire"/>
       </reference>
       <name value="Körpergröße, Körpergewicht und Body Mass Index (BMI)"/>
-      <description value="Questionnaire for self-reporting body height and body weight. The Body Mass Index (BMI) is defined as an SDC calculated expression based on height in cm and weight in kg. The QuestionnaireResponse may be mapped to separate body height, body weight and BMI Observations."/>
+      <description value="Questionnaire for self-reporting body height in cm and current body weight in kg. The server-side StructureMap extracts separate height and weight Observations and calculates the BMI Observation from these answers."/>
       <exampleBoolean value="false"/>
     </resource>
     <resource>
@@ -1447,48 +1450,6 @@
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
-        <valueString value="Questionnaire"/>
-      </extension>
-      <extension url="http://hl7.org/fhir/5.0/StructureDefinition/extension-ImplementationGuide.definition.resource.profile">
-        <valueCanonical value="https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-questionnaire"/>
-      </extension>
-      <reference>
-        <reference value="Questionnaire/Pss10Questionnaire"/>
-      </reference>
-      <name value="Perceived Stress Scale (PSS-10)"/>
-      <description value="10-item Perceived Stress Scale (PSS-10; LOINC 106875-8) measuring subjective experience of stress over the past four weeks. Scoring: items q4, q5, q7, q8 are positive items reversed (4 – ordinal); items q1, q2, q3, q6, q9, q10 are used as-is. Total score range 0–40; higher scores indicate greater perceived stress."/>
-      <exampleBoolean value="false"/>
-    </resource>
-    <resource>
-      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
-        <valueString value="Questionnaire"/>
-      </extension>
-      <extension url="http://hl7.org/fhir/5.0/StructureDefinition/extension-ImplementationGuide.definition.resource.profile">
-        <valueCanonical value="https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-questionnaire"/>
-      </extension>
-      <reference>
-        <reference value="Questionnaire/Pss4Questionnaire"/>
-      </reference>
-      <name value="Perceived Stress Scale (PSS-4)"/>
-      <description value="4-item short version of the Perceived Stress Scale (PSS-4) measuring subjective experience of stress over the past month. Scoring: items pss4-q2 and pss4-q3 are positive items reversed (4 – ordinal); items pss4-q1 and pss4-q4 are used as-is. Total score range 0–16; higher scores indicate greater perceived stress."/>
-      <exampleBoolean value="false"/>
-    </resource>
-    <resource>
-      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
-        <valueString value="Questionnaire"/>
-      </extension>
-      <extension url="http://hl7.org/fhir/5.0/StructureDefinition/extension-ImplementationGuide.definition.resource.profile">
-        <valueCanonical value="https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-questionnaire"/>
-      </extension>
-      <reference>
-        <reference value="Questionnaire/WhooleyQuestionnaire"/>
-      </reference>
-      <name value="PHQ-2; &quot;Whooley Questions&quot;"/>
-      <description value="Short screening for emotional burden and depressive disorders (Whooley Questions / PHQ-2 Yes/No version) as referenced in the Nationale VersorgungsLeitlinie (NVL) Depression (AWMF nvl-005, https://register.awmf.org/de/leitlinien/detail/nvl-005). Reference period: last month (deviating from the standard PHQ-2 period of two weeks). When both questions are answered 'Yes', the instrument identifies depressive disorders with a sensitivity of 96% and a specificity of 57%."/>
-      <exampleBoolean value="false"/>
-    </resource>
-    <resource>
-      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
         <valueString value="Observation"/>
       </extension>
       <reference>
@@ -1588,50 +1549,6 @@
       <name value="PreNUDGE Wearable Device Example"/>
       <description value="Example of a wearable fitness tracker referenced from the physical activity wearable observation example."/>
       <exampleBoolean value="true"/>
-    </resource>
-    <resource>
-      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
-        <valueString value="QuestionnaireResponse"/>
-      </extension>
-      <reference>
-        <reference value="QuestionnaireResponse/pss10-response-example"/>
-      </reference>
-      <name value="PSS-10 Q - Example"/>
-      <description value="Example of a completed PSS-10 QuestionnaireResponse with all ten items answered and the pre-computed total score. Derived Observation: score = 19 (see pss10-score-example)."/>
-      <exampleCanonical value="https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-questionnaireresponse"/>
-    </resource>
-    <resource>
-      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
-        <valueString value="Observation"/>
-      </extension>
-      <reference>
-        <reference value="Observation/pss10-score-example"/>
-      </reference>
-      <name value="PSS-10 Score O mapped from Q - Example"/>
-      <description value="Example of a PSS-10 score Observation derived from pss10-response-example. Total score = 19."/>
-      <exampleCanonical value="https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-pss10-score-observation"/>
-    </resource>
-    <resource>
-      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
-        <valueString value="QuestionnaireResponse"/>
-      </extension>
-      <reference>
-        <reference value="QuestionnaireResponse/pss4-response-example"/>
-      </reference>
-      <name value="PSS-4 Q - Example"/>
-      <description value="Example of a completed PSS-4 QuestionnaireResponse with all four items answered and the pre-computed total score. Derived Observation: score = 8 (see pss4-score-example)."/>
-      <exampleCanonical value="https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-questionnaireresponse"/>
-    </resource>
-    <resource>
-      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
-        <valueString value="Observation"/>
-      </extension>
-      <reference>
-        <reference value="Observation/pss4-score-example"/>
-      </reference>
-      <name value="PSS-4 Score O mapped from Q - Example"/>
-      <description value="Example of a PSS-4 score Observation derived from pss4-response-example. Total score = 8."/>
-      <exampleCanonical value="https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-pss4-score-observation"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -1991,7 +1908,7 @@
         <reference value="QuestionnaireResponse/whooley-response-negative-example"/>
       </reference>
       <name value="Whooley Q - Negative Screen Example (q1 Ja, q2 Nein)"/>
-      <description value="Example of a Whooley (PHQ-2 Ja/Nein-Version) questionnaire response where the first question is answered 'Ja' but the second is 'Nein'. The derived Observation maps to valueBoolean = false (negative depression screen)."/>
+      <description value="Example of a response to the Whooley Questions where the first question is answered 'Ja' but the second is 'Nein'. The derived Observation records a negative depression screen."/>
       <exampleCanonical value="https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-questionnaireresponse"/>
     </resource>
     <resource>
@@ -2002,8 +1919,22 @@
         <reference value="QuestionnaireResponse/whooley-response-positive-example"/>
       </reference>
       <name value="Whooley Q - Positive Screen Example (both Ja)"/>
-      <description value="Example of a Whooley (PHQ-2 Ja/Nein-Version) questionnaire response where both questions are answered 'Ja'. The derived Observation maps to valueBoolean = true (positive depression screen)."/>
+      <description value="Example of a response to the Whooley Questions where both questions are answered 'Ja'. The derived Observation records a positive depression screen."/>
       <exampleCanonical value="https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-questionnaireresponse"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="Questionnaire"/>
+      </extension>
+      <extension url="http://hl7.org/fhir/5.0/StructureDefinition/extension-ImplementationGuide.definition.resource.profile">
+        <valueCanonical value="https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-questionnaire"/>
+      </extension>
+      <reference>
+        <reference value="Questionnaire/WhooleyQuestionnaire"/>
+      </reference>
+      <name value="Whooley Questions"/>
+      <description value="Short screening for emotional burden and depressive disorders (Whooley Questions, yes/no) as referenced in the Nationale VersorgungsLeitlinie (NVL) Depression (AWMF nvl-005, https://register.awmf.org/de/leitlinien/detail/nvl-005). Reference period: last month. When both questions are answered 'Yes', the instrument identifies depressive disorders with a sensitivity of 96% and a specificity of 57%."/>
+      <exampleBoolean value="false"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -2072,6 +2003,16 @@
       </reference>
       <name value="Alcohol Use Q mapping frequency to O drinks per day"/>
       <description value="Alcohol Use Q mapping frequency to O drinks per day"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="StructureMap"/>
+      </extension>
+      <reference>
+        <reference value="StructureMap/BdsstQuestionnaireResponseToObservation"/>
+      </reference>
+      <name value="BDSST QuestionnaireResponse to score Observation"/>
+      <description value="BDSST QuestionnaireResponse to score Observation"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -2168,26 +2109,6 @@
         <valueString value="StructureMap"/>
       </extension>
       <reference>
-        <reference value="StructureMap/Pss10QuestionnaireResponseToObservation"/>
-      </reference>
-      <name value="PSS-10 Q score to O score"/>
-      <description value="PSS-10 Q score to O score"/>
-    </resource>
-    <resource>
-      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
-        <valueString value="StructureMap"/>
-      </extension>
-      <reference>
-        <reference value="StructureMap/Pss4QuestionnaireResponseToObservation"/>
-      </reference>
-      <name value="PSS-4 Q score to O score"/>
-      <description value="PSS-4 Q score to O score"/>
-    </resource>
-    <resource>
-      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
-        <valueString value="StructureMap"/>
-      </extension>
-      <reference>
         <reference value="StructureMap/QuestionnaireResponseToObservationBase"/>
       </reference>
       <name value="Shared base for Q to O"/>
@@ -2260,8 +2181,8 @@
       <reference>
         <reference value="StructureMap/WhooleyQuestionnaireResponseToObservation"/>
       </reference>
-      <name value="PHQ-2/Whooley Q to O"/>
-      <description value="PHQ-2/Whooley Q to O"/>
+      <name value="Whooley Q to O"/>
+      <description value="Whooley Q to O"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -2274,48 +2195,30 @@
       <description value="Work-SoC Q score to O score"/>
     </resource>
     <page>
-      <extension url="http://hl7.org/fhir/tools/StructureDefinition/ig-page-name">
-        <valueUrl value="toc.html"/>
-      </extension>
       <nameUrl value="toc.html"/>
       <title value="Table of Contents"/>
       <generation value="html"/>
       <page>
-        <extension url="http://hl7.org/fhir/tools/StructureDefinition/ig-page-name">
-          <valueUrl value="index.html"/>
-        </extension>
         <nameUrl value="index.html"/>
         <title value="Home"/>
         <generation value="markdown"/>
       </page>
       <page>
-        <extension url="http://hl7.org/fhir/tools/StructureDefinition/ig-page-name">
-          <valueUrl value="background.html"/>
-        </extension>
         <nameUrl value="background.html"/>
         <title value="Background"/>
         <generation value="markdown"/>
       </page>
       <page>
-        <extension url="http://hl7.org/fhir/tools/StructureDefinition/ig-page-name">
-          <valueUrl value="workflow.html"/>
-        </extension>
         <nameUrl value="workflow.html"/>
         <title value="Workflow"/>
         <generation value="markdown"/>
       </page>
       <page>
-        <extension url="http://hl7.org/fhir/tools/StructureDefinition/ig-page-name">
-          <valueUrl value="about.html"/>
-        </extension>
         <nameUrl value="about.html"/>
         <title value="About"/>
         <generation value="markdown"/>
       </page>
       <page>
-        <extension url="http://hl7.org/fhir/tools/StructureDefinition/ig-page-name">
-          <valueUrl value="downloads.html"/>
-        </extension>
         <nameUrl value="downloads.html"/>
         <title value="Downloads"/>
         <generation value="markdown"/>

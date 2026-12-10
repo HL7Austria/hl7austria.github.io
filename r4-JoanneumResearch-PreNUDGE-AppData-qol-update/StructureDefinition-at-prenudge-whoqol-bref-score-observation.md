@@ -9,10 +9,10 @@
 | | | |
 | :--- | :--- | :--- |
 | *Official URL*:https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-whoqol-bref-score-observation | *Version*:0.1.0 | |
-| Draft as of 2026-11-24 | *Responsible:*[The PreNUDGE Consortium](https://prenudge.at) | *Computable Name*:AtPrenudgeObservationWHOQOLBrefScore |
+| Draft as of 2026-12-10 | *Responsible:*[The PreNUDGE Consortium](https://prenudge.at) | *Computable Name*:AtPrenudgeObservationWHOQOLBrefScore |
 
  
-Observation profile for recording WHOQOL-BREF domain scores. The overall score is represented in Observation.value, individual domain scores are recorded as components. 
+Observation profile for recording WHOQOL-BREF scores. The general score (Q1 and Q2) and the four domain scores are recorded as components on a 0–100 scale; Observation.value is not used. 
 
 **Usages:**
 
@@ -28,14 +28,7 @@ You can also check for [usages in the FHIR IG Statistics](https://packages2.fhir
 
 Other representations of profile: [CSV](StructureDefinition-at-prenudge-whoqol-bref-score-observation.csv), [Excel](StructureDefinition-at-prenudge-whoqol-bref-score-observation.xlsx), [Schematron](StructureDefinition-at-prenudge-whoqol-bref-score-observation.sch) 
 
-IG © 2026+
-[The PreNUDGE Consortium](https://prenudge.at). Package hl7.at.fhir.prenudge.appdata.r4#0.1.0 based on
-[FHIR® 4.0.1](http://hl7.org/fhir/R4/). Generated
-2026-11-24
 
-Links:
-[Table of Contents](toc.md)|
-[QA Report](qa.md)
 
 ## Resource Content
 
@@ -48,7 +41,7 @@ Links:
   "name" : "AtPrenudgeObservationWHOQOLBrefScore",
   "title" : "AT PreNUDGE Observation WHOQOL-BREF Score",
   "status" : "draft",
-  "date" : "2026-11-24T13:15:15+00:00",
+  "date" : "2026-12-10T09:30:39+00:00",
   "publisher" : "The PreNUDGE Consortium",
   "contact" : [{
     "name" : "The PreNUDGE Consortium",
@@ -65,7 +58,7 @@ Links:
       "use" : "work"
     }]
   }],
-  "description" : "Observation profile for recording WHOQOL-BREF domain scores. The overall score is represented in Observation.value, individual domain scores are recorded as components.",
+  "description" : "Observation profile for recording WHOQOL-BREF scores. The general score (Q1 and Q2) and the four domain scores are recorded as components on a 0–100 scale; Observation.value is not used.",
   "fhirVersion" : "4.0.1",
   "mapping" : [{
     "identity" : "workflow",
@@ -120,11 +113,8 @@ Links:
       "patternCodeableConcept" : {
         "coding" : [{
           "system" : "http://loinc.org",
-          "code" : "98917-8"
-        },
-        {
-          "system" : "http://snomed.info/sct",
-          "code" : "405152002"
+          "code" : "98917-8",
+          "display" : "WHO Quality of life-BREF [WHOQOL_BREF]"
         }]
       }
     },

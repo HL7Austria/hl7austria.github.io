@@ -3,7 +3,7 @@
 <html xml:lang="en" xmlns="http://www.w3.org/1999/xhtml" lang="en">
   <head>
     <meta content="text/html;charset=utf-8" http-equiv="Content-Type"/>
-    <title>HL7.AT.FHIR.PRENUDGE.APPDATA.R4\PHQ-2/Whooley Q to O - FHIR® v4.0.1</title>
+    <title>HL7.AT.FHIR.PRENUDGE.APPDATA.R4\Whooley Q to O - FHIR® v4.0.1</title>
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <meta name="author" content="http://hl7.org/fhir"/>
@@ -42,8 +42,8 @@
     <script type="text/javascript" src="assets/js/mermaid.js"></script>
     <script type="text/javascript" src="assets/js/mermaid-init.js"></script>
 
-    <style type="text/css">h2{--heading-prefix:"6.88"}
-    h3,h4,h5,h6{--heading-prefix:"6.88"}</style>
+    <style type="text/css">h2{--heading-prefix:"6.83"}
+    h3,h4,h5,h6{--heading-prefix:"6.83"}</style>
     <div id="segment-header" class="segment">  <!-- segment-header -->
       <div class="container">  <!-- container -->
         <!-- at-fhir-ig-template begin -->
@@ -114,7 +114,7 @@
     <div id="segment-breadcrumb" class="segment">  <!-- segment-breadcrumb -->
       <div class="container">  <!-- container -->
         <ul class="breadcrumb">
-          <li><a href='toc.html'><b>Table of Contents</b></a></li><li><a href='artifacts.html'><b>Artifacts Summary</b></a></li><li><b>PHQ-2/Whooley Q to O</b></li>
+          <li><a href='toc.html'><b>Table of Contents</b></a></li><li><a href='artifacts.html'><b>Artifacts Summary</b></a></li><li><b>Whooley Q to O</b></li>
 
         </ul>
       </div>  <!-- /container -->
@@ -170,7 +170,7 @@
 
   <a name="root"> </a>
 
-  <h2 id="root">StructureMap: PHQ-2/Whooley Q to O
+  <h2 id="root">StructureMap: Whooley Q to O
 
   </h2>
 
@@ -196,7 +196,7 @@
         
           Active
           
-            as of 2026-11-24
+            as of 2026-12-10
           
         
       </td>
@@ -220,7 +220,7 @@
 
 
 <p>
-<p>PHQ-2/Whooley Q to O</p>
+<p>Whooley Q to O</p>
 
 </p>
 
@@ -240,7 +240,7 @@
   <div data-fhir="generated"><p class="res-header-id"/><a name="WhooleyQuestionnaireResponseToObservation"> </a><a name="hcWhooleyQuestionnaireResponseToObservation"> </a><pre class="fml">
 <b>map</b><span style="color: navy"> &quot;</span>https://fhir.hl7.at/prenudge/appdata/r4/StructureMap/WhooleyQuestionnaireResponseToObservation<span style="color: navy">&quot; = &quot;</span>WhooleyQuestionnaireResponseToObservation<span style="color: navy">&quot;
 
-</span><span style="color: navy">// </span><span style="color: green">PHQ-2/Whooley Q to O</span>
+</span><span style="color: navy">// </span><span style="color: green">Whooley Q to O</span>
 
 <b>uses</b><span style="color: navy"> &quot;</span><a href="http://hl7.org/fhir/R4/questionnaireresponse.html" title="QuestionnaireResponse">http://hl7.org/fhir/StructureDefinition/QuestionnaireResponse</a><span style="color: navy">&quot; </span><b>alias </b>QR <b>as </b><b>source</b>
 <b>uses</b><span style="color: navy"> &quot;</span><a href="http://hl7.org/fhir/R4/observation.html" title="Observation">http://hl7.org/fhir/StructureDefinition/Observation</a><span style="color: navy">&quot; </span><b>alias </b>Obs <b>as </b><b>target</b>
@@ -251,8 +251,7 @@
   src.subject<b> as </b><span style="color: maroon">subject</span><span style="color: navy"><b> -&gt; </b></span>tgt.subject = <span style="color: maroon">subject</span> <i>&quot;copySubject&quot;</i><span style="color: navy">;</span>
   src.authored<b> as </b><span style="color: maroon">authored</span><span style="color: navy"><b> -&gt; </b></span>tgt.effective = <span style="color: maroon">authored</span> <i>&quot;copyAuthoredToEffective&quot;</i><span style="color: navy">;</span>
   src.authored<b> as </b><span style="color: maroon">authored</span><span style="color: navy"><b> -&gt; </b></span>tgt.issued = <span style="color: maroon">authored</span> <i>&quot;copyAuthoredToIssued&quot;</i><span style="color: navy">;</span>
-  <span style="color: navy">// </span><span style="color: green">LOINC 55757-9: closest available code for a PHQ-2 screening result.</span>
-  <span style="color: navy">// </span><span style="color: green">The Whooley Ja/Nein variant over the last month differs from the standard scored PHQ-2.</span>
+  <span style="color: navy">// </span><span style="color: green">LOINC 73832-8 identifies the adult depression screening assessment.</span>
   src<span style="color: navy"><b> -&gt; </b></span>tgt.code = <b>cc</b><span style="color: navy">(</span><span style="color: blue">'http://loinc.org'</span><span style="color: navy">, </span><span style="color: blue">'73832-8'</span><span style="color: navy">, </span><span style="color: blue">'Adult depression screening assessment'</span><span style="color: navy">)</span> <i>&quot;setCode&quot;</i><span style="color: navy">;</span>
   src<span style="color: navy"><b> -&gt; </b></span>tgt.method = <b>cc</b><span style="color: navy">(</span><span style="color: blue">'http://snomed.info/sct'</span><span style="color: navy">, </span><span style="color: blue">'87982008'</span><span style="color: navy">, </span><span style="color: blue">'Manual'</span><span style="color: navy">)</span> <i>&quot;setManualMethod&quot;</i><span style="color: navy">;</span>
   src.id<b> as </b><span style="color: maroon">id</span><span style="color: navy"><b> -&gt; </b></span>tgt.derivedFrom = <b>create</b><span style="color: navy">(</span><span style="color: blue">'Reference'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">reference</span><b> then</b><span style="color: navy"> {
@@ -306,7 +305,7 @@
 
 <div class="inner-wrapper">
   <p>
-    IG &#169; 2026+ <a style="color:var(--footer-hyperlink-text-color)" href="https://prenudge.at">The PreNUDGE Consortium</a>.  Package hl7.at.fhir.prenudge.appdata.r4#0.1.0 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR® 4.0.1</a>. Generated <span title="Tue, Nov 24, 2026 13:15+0000">2026-11-24</span>
+    IG &#169; 2026+ <a style="color:var(--footer-hyperlink-text-color)" href="https://prenudge.at">The PreNUDGE Consortium</a>.  Package hl7.at.fhir.prenudge.appdata.r4#0.1.0 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR® 4.0.1</a>. Generated <span title="Thu, Dec 10, 2026 09:30+0000">2026-12-10</span>
     <br/>
     <span style="color: var(--footer-highlight-text-color)"></span>
                 Links: <a style="color: var(--footer-hyperlink-text-color)" href="toc.html">Table of Contents</a> |
