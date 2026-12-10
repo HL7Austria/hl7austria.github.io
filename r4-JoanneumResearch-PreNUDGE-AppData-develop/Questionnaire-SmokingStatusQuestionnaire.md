@@ -31,7 +31,7 @@ ATHIS 2025-based questionnaire module for smoking status, cigarette consumption,
   "title" : "Rauchstatus und Nikotinkonsum",
   "status" : "active",
   "subjectType" : ["Patient"],
-  "date" : "2026-12-10T09:41:23+00:00",
+  "date" : "2026-12-10T11:55:58+00:00",
   "publisher" : "The PreNUDGE Consortium",
   "contact" : [{
     "name" : "The PreNUDGE Consortium",

@@ -37,7 +37,7 @@ Assessment of subjective quality of life in the general population and in patien
   "status" : "active",
   "experimental" : false,
   "subjectType" : ["Patient"],
-  "date" : "2026-12-10T09:41:23+00:00",
+  "date" : "2026-12-10T11:55:58+00:00",
   "publisher" : "The PreNUDGE Consortium",
   "contact" : [{
     "name" : "The PreNUDGE Consortium",
@@ -306,7 +306,7 @@ Assessment of subjective quality of life in the general population and in patien
         "system" : "http://loinc.org",
         "code" : "98922-8"
       }],
-      "text" : "Wie sehr genießen Sie das Leben?",
+      "text" : "Wie gut können Sie Ihr Leben genießen?",
       "type" : "choice",
       "required" : true,
       "answerOption" : [{
@@ -351,7 +351,7 @@ Assessment of subjective quality of life in the general population and in patien
         "system" : "http://loinc.org",
         "code" : "98923-6"
       }],
-      "text" : "In welchem Ausmaß empfinden Sie Ihr Leben als sinnvoll?",
+      "text" : "Betrachten Sie Ihr Leben als sinnvoll?",
       "type" : "choice",
       "required" : true,
       "answerOption" : [{
@@ -486,7 +486,7 @@ Assessment of subjective quality of life in the general population and in patien
         "system" : "http://loinc.org",
         "code" : "98926-9"
       }],
-      "text" : "Wie gesund ist Ihre unmittelbare Umgebung?",
+      "text" : "Wie gesund sind die Umweltbedingungen in Ihrem Wohngebiet?",
       "type" : "choice",
       "required" : true,
       "answerOption" : [{
@@ -676,7 +676,7 @@ Assessment of subjective quality of life in the general population and in patien
         "system" : "http://loinc.org",
         "code" : "98930-1"
       }],
-      "text" : "Wie verfügbar sind die Informationen für Sie, die Sie im Alltag brauchen?",
+      "text" : "Haben Sie Zugang zu den Informationen, die Sie für das tägliche Leben brauchen?",
       "type" : "choice",
       "required" : true,
       "answerOption" : [{
@@ -1396,13 +1396,41 @@ Assessment of subjective quality of life in the general population and in patien
       "extension" : [{
         "url" : "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-calculatedExpression",
         "valueExpression" : {
-          "description" : "Transformierter Score: ((Mittelwert - 1) * 25)",
+          "description" : "PreNUDGE-Erweiterung: WHO overall (Mittelwert Q1, Q2) transformiert auf 0-100: ((Mittelwert - 1) * 25)",
           "language" : "text/fhirpath",
           "expression" : "((%resource.repeat(item).where(linkId='general-raw').answer.valueDecimal / 2) - 1) * 25"
         }
       }],
       "linkId" : "general-score",
       "text" : "Allgemeiner Score (0-100)",
+      "type" : "decimal",
+      "readOnly" : true
+    },
+    {
+      "extension" : [{
+        "url" : "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-calculatedExpression",
+        "valueExpression" : {
+          "description" : "Transformierter Score: (Q1 - 1) * 25 (WHO f1b)",
+          "language" : "text/fhirpath",
+          "expression" : "(%resource.repeat(item).where(linkId='Q1').answer.valueCoding.code.substring(1).toInteger() - 1) * 25"
+        }
+      }],
+      "linkId" : "q1-score",
+      "text" : "Q1 Lebensqualität (0-100)",
+      "type" : "decimal",
+      "readOnly" : true
+    },
+    {
+      "extension" : [{
+        "url" : "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-calculatedExpression",
+        "valueExpression" : {
+          "description" : "Transformierter Score: (Q2 - 1) * 25 (WHO f2b)",
+          "language" : "text/fhirpath",
+          "expression" : "(%resource.repeat(item).where(linkId='Q2').answer.valueCoding.code.substring(1).toInteger() - 1) * 25"
+        }
+      }],
+      "linkId" : "q2-score",
+      "text" : "Q2 Zufriedenheit mit der Gesundheit (0-100)",
       "type" : "decimal",
       "readOnly" : true
     },

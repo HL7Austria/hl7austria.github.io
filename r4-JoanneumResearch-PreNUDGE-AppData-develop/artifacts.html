@@ -629,7 +629,13 @@ implementation guidance rather than a machine-checkable rule.</p>
                   title="StructureDefinition/at-prenudge-whoqol-bref-score-observation">AT PreNUDGE Observation WHOQOL-BREF Score</a>
             </td>
             <td>
-<p>Observation profile for recording WHOQOL-BREF scores. The general score (Q1 and Q2) and the four domain scores are recorded as components on a 0–100 scale; Observation.value is not used.</p>
+<p>Observation profile for recording WHOQOL-BREF scores. All scores are recorded as components on a 0–100 scale; Observation.value is not used.</p>
+
+<p>The four domain scores and the single items Q1 and Q2 follow the WHO scoring syntax (WHOQOL-BREF.SPS, variables dom1b–dom4b, f1b and f2b).</p>
+
+<p><strong>PreNUDGE extension:</strong> the component <code class="language-plaintext highlighter-rouge">generalized</code> is not part of the WHO 0–100 output. The WHO syntax computes <code class="language-plaintext highlighter-rouge">overall</code> = mean(Q1, Q2) × 4 on a 4–20 scale only. PreNUDGE transforms it to 0–100 with the same formula used for the domains: (overall − 4) × 100/16, which equals (mean(Q1, Q2) − 1) × 25.</p>
+
+<p>LOINC 98944-2 "Total score [WHOQOL_BREF]" is not used: the WHO scoring defines no total score across all items.</p>
 </td>
          </tr>
          <tr>
@@ -772,7 +778,7 @@ implementation guidance rather than a machine-checkable rule.</p>
                   title="ValueSet/prenudge-whoqol-bref-score-type">AT PreNUDGE WHOQOL-BREF Score Type ValueSet</a>
             </td>
             <td>
-<p>ValueSet containing SNOMED CT codes for differentiating WHOQOL-BREF overall and domain scores.</p>
+<p>ValueSet for differentiating WHOQOL-BREF overall, single-item and domain scores: SNOMED CT codes for the general and domain scores, PreNUDGE codes q1-score and q2-score for the transformed single items Q1 (LOINC item 98918-6) and Q2 (LOINC item 98919-4).</p>
 </td>
          </tr>
       </tbody>
@@ -834,6 +840,15 @@ implementation guidance rather than a machine-checkable rule.</p>
             </td>
             <td>
 <p>Consolidated CodeSystem for all answer scales of the WHOQOL-BREF questionnaire.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="CodeSystem-whoqol-bref-score.html"
+                  title="CodeSystem/whoqol-bref-score">AT PreNUDGE WHOQOL-BREF Scores</a>
+            </td>
+            <td>
+<p>PreNUDGE codes for WHOQOL-BREF scores that have no standard code. Q1 and Q2 transformed to 0–100 correspond to the variables f1b and f2b of the WHO scoring syntax (https://www.who.int/tools/whoqol/whoqol-bref). The property loinc-item names the LOINC code of the underlying item. That LOINC code covers the ordinal answer (1–5), not the transformed score, and is therefore not used as the score code.</p>
 </td>
          </tr>
          <tr>
@@ -1832,7 +1847,7 @@ need either figure.</p>
                   title="Observation/whoqol-bref-score-example">WHOQOL-BREF O Score only mapped from Q</a>
             </td>
             <td>
-<p>Example of a WHOQOL-BREF score observation with a general score and all four domain scores.</p>
+<p>Example of a WHOQOL-BREF score observation with the general score, the Q1 and Q2 scores and all four domain scores.</p>
 </td>
          </tr>
          <tr>
@@ -1909,7 +1924,7 @@ need either figure.</p>
 
 <div class="inner-wrapper">
   <p>
-    IG &#169; 2026+ <a style="color:var(--footer-hyperlink-text-color)" href="https://prenudge.at">The PreNUDGE Consortium</a>.  Package hl7.at.fhir.prenudge.appdata.r4#0.1.0 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR® 4.0.1</a>. Generated <span title="Thu, Dec 10, 2026 09:41+0000">2026-12-10</span>
+    IG &#169; 2026+ <a style="color:var(--footer-hyperlink-text-color)" href="https://prenudge.at">The PreNUDGE Consortium</a>.  Package hl7.at.fhir.prenudge.appdata.r4#0.1.0 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR® 4.0.1</a>. Generated <span title="Thu, Dec 10, 2026 11:55+0000">2026-12-10</span>
     <br/>
     <span style="color: var(--footer-highlight-text-color)"></span>
                 Links: <a style="color: var(--footer-hyperlink-text-color)" href="toc.html">Table of Contents</a> |

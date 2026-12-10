@@ -30,7 +30,7 @@ EHIS-PAQ Q8 / ATHIS PE8: number of days per week on which the respondent perform
   "name" : "EhisPaqMuscleStrengtheningQuestionnaire",
   "title" : "EHIS-PAQ Q8 / ATHIS PE8: Muskelkräftigungsübungen",
   "status" : "active",
-  "date" : "2026-12-10T09:41:23+00:00",
+  "date" : "2026-12-10T11:55:58+00:00",
   "publisher" : "The PreNUDGE Consortium",
   "contact" : [{
     "name" : "The PreNUDGE Consortium",

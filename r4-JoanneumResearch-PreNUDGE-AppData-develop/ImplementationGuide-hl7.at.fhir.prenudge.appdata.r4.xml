@@ -11,7 +11,7 @@
   <name value="PreNUDGE-Appdata-R4"/>
   <title value="PreNUDGE FHIR® IG for Data Provider / Data from Apps (R4)"/>
   <status value="draft"/>
-  <date value="2026-12-10T09:41:23+00:00"/>
+  <date value="2026-12-10T11:55:58+00:00"/>
   <publisher value="The PreNUDGE Consortium"/>
   <contact>
     <name value="The PreNUDGE Consortium"/>
@@ -708,7 +708,7 @@
         <reference value="StructureDefinition/at-prenudge-whoqol-bref-score-observation"/>
       </reference>
       <name value="AT PreNUDGE Observation WHOQOL-BREF Score"/>
-      <description value="Observation profile for recording WHOQOL-BREF scores. The general score (Q1 and Q2) and the four domain scores are recorded as components on a 0–100 scale; Observation.value is not used."/>
+      <description value="Observation profile for recording WHOQOL-BREF scores. All scores are recorded as components on a 0–100 scale; Observation.value is not used.&#xA;&#xA;The four domain scores and the single items Q1 and Q2 follow the WHO scoring syntax (WHOQOL-BREF.SPS, variables dom1b–dom4b, f1b and f2b).&#xA;&#xA;**PreNUDGE extension:** the component `generalized` is not part of the WHO 0–100 output. The WHO syntax computes `overall` = mean(Q1, Q2) × 4 on a 4–20 scale only. PreNUDGE transforms it to 0–100 with the same formula used for the domains: (overall − 4) × 100/16, which equals (mean(Q1, Q2) − 1) × 25.&#xA;&#xA;LOINC 98944-2 &quot;Total score [WHOQOL_BREF]&quot; is not used: the WHO scoring defines no total score across all items."/>
       <exampleBoolean value="false"/>
     </resource>
     <resource>
@@ -840,7 +840,18 @@
         <reference value="ValueSet/prenudge-whoqol-bref-score-type"/>
       </reference>
       <name value="AT PreNUDGE WHOQOL-BREF Score Type ValueSet"/>
-      <description value="ValueSet containing SNOMED CT codes for differentiating WHOQOL-BREF overall and domain scores."/>
+      <description value="ValueSet for differentiating WHOQOL-BREF overall, single-item and domain scores: SNOMED CT codes for the general and domain scores, PreNUDGE codes q1-score and q2-score for the transformed single items Q1 (LOINC item 98918-6) and Q2 (LOINC item 98919-4)."/>
+      <exampleBoolean value="false"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="CodeSystem"/>
+      </extension>
+      <reference>
+        <reference value="CodeSystem/whoqol-bref-score"/>
+      </reference>
+      <name value="AT PreNUDGE WHOQOL-BREF Scores"/>
+      <description value="PreNUDGE codes for WHOQOL-BREF scores that have no standard code. Q1 and Q2 transformed to 0–100 correspond to the variables f1b and f2b of the WHO scoring syntax (https://www.who.int/tools/whoqol/whoqol-bref). The property loinc-item names the LOINC code of the underlying item. That LOINC code covers the ordinal answer (1–5), not the transformed score, and is therefore not used as the score code."/>
       <exampleBoolean value="false"/>
     </resource>
     <resource>
@@ -1958,7 +1969,7 @@
         <reference value="Observation/whoqol-bref-score-example"/>
       </reference>
       <name value="WHOQOL-BREF O Score only mapped from Q"/>
-      <description value="Example of a WHOQOL-BREF score observation with a general score and all four domain scores."/>
+      <description value="Example of a WHOQOL-BREF score observation with the general score, the Q1 and Q2 scores and all four domain scores."/>
       <exampleCanonical value="https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-whoqol-bref-score-observation"/>
     </resource>
     <resource>

@@ -26,6 +26,10 @@ Profile: [AT PreNUDGE Observation WHOQOL-BREF Score](StructureDefinition-at-pren
 
 > **component****code**: Generalized**value**: 75 score (Details: UCUM code{score} = '{score}')
 
+> **component****code**: Q1 overall quality of life (0–100)**value**: 75 score (Details: UCUM code{score} = '{score}')
+
+> **component****code**: Q2 satisfaction with health (0–100)**value**: 75 score (Details: UCUM code{score} = '{score}')
+
 > **component****code**: Physical**value**: 75 score (Details: UCUM code{score} = '{score}')
 
 > **component****code**: Psychologic**value**: 62.5 score (Details: UCUM code{score} = '{score}')
@@ -83,6 +87,36 @@ Profile: [AT PreNUDGE Observation WHOQOL-BREF Score](StructureDefinition-at-pren
         "system" : "http://snomed.info/sct",
         "code" : "60132005",
         "display" : "Generalized"
+      }]
+    },
+    "valueQuantity" : {
+      "value" : 75,
+      "unit" : "score",
+      "system" : "http://unitsofmeasure.org",
+      "code" : "{score}"
+    }
+  },
+  {
+    "code" : {
+      "coding" : [{
+        "system" : "https://fhir.hl7.at/prenudge/appdata/r4/CodeSystem/whoqol-bref-score",
+        "code" : "q1-score",
+        "display" : "Q1 overall quality of life (0–100)"
+      }]
+    },
+    "valueQuantity" : {
+      "value" : 75,
+      "unit" : "score",
+      "system" : "http://unitsofmeasure.org",
+      "code" : "{score}"
+    }
+  },
+  {
+    "code" : {
+      "coding" : [{
+        "system" : "https://fhir.hl7.at/prenudge/appdata/r4/CodeSystem/whoqol-bref-score",
+        "code" : "q2-score",
+        "display" : "Q2 satisfaction with health (0–100)"
       }]
     },
     "valueQuantity" : {
