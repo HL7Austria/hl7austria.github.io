@@ -1,0 +1,349 @@
+@prefix fhir: <http://hl7.org/fhir/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# - resource -------------------------------------------------------------------
+
+<https://fhir.hl7.at/prenudge/appdata/r4/StructureMap/AlcoholQuestionnaireResponseToObservation> a fhir:StructureMap ;
+  fhir:nodeRole fhir:treeRoot ;
+  fhir:Resource.id [ fhir:value "AlcoholQuestionnaireResponseToObservation"] ;
+  fhir:DomainResource.text [
+     fhir:Narrative.status [ fhir:value "generated" ] ;
+     fhir:Narrative.div "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p class=\"res-header-id\"><b>Generated Narrative: StructureMap AlcoholQuestionnaireResponseToObservation</b></p><a name=\"AlcoholQuestionnaireResponseToObservation\"> </a><a name=\"hcAlcoholQuestionnaireResponseToObservation\"> </a><pre class=\"fml\">&#xD;\n<b>map</b><span style=\"color: navy\"> \"</span>https://fhir.hl7.at/prenudge/appdata/r4/StructureMap/AlcoholQuestionnaireResponseToObservation<span style=\"color: navy\">\" = \"</span>AlcoholQuestionnaireResponseToObservation<span style=\"color: navy\">\"&#xD;\n&#xD;\n</span><span style=\"color: navy\">// </span><span style=\"color: green\">Alcohol Use QuestionnaireResponse to APS-based Observation</span>&#xD;\n&#xD;\n<b>uses</b><span style=\"color: navy\"> \"</span><a href=\"http://hl7.org/fhir/R4/questionnaireresponse.html\" title=\"QuestionnaireResponse\">http://hl7.org/fhir/StructureDefinition/QuestionnaireResponse</a><span style=\"color: navy\">\" </span><b>alias </b>QR <b>as </b><b>source</b>&#xD;\n<b>uses</b><span style=\"color: navy\"> \"</span><a href=\"http://hl7.org/fhir/R4/observation.html\" title=\"Observation\">http://hl7.org/fhir/StructureDefinition/Observation</a><span style=\"color: navy\">\" </span><b>alias </b>Obs <b>as </b><b>target</b>&#xD;\n&#xD;\n<b>imports</b><span style=\"color: navy\"> \"</span><a href=\"StructureMap-QuestionnaireResponseToObservationBase.html\" title=\"Shared base for Q to O\">https://fhir.hl7.at/prenudge/appdata/r4/StructureMap/QuestionnaireResponseToObservationBase</a><span style=\"color: navy\">\"&#xD;\n</span>&#xD;\n<b>group </b>AlcoholQuestionnaireResponseToObservation<span style=\"color: navy\">(</span><b>source</b> <span style=\"color: maroon\">src</span><span style=\"color: navy\"> : </span>QR, <b>target</b> <span style=\"color: maroon\">tgt</span><span style=\"color: navy\"> : </span>Obs<span style=\"color: navy\">)</span><span style=\"color: navy\"> {&#xD;\n</span>  src<b> then </b>SetObservationBase<span style=\"color: navy\">(</span><span style=\"color: maroon\">src</span><span style=\"color: navy\">, </span><span style=\"color: maroon\">tgt</span><span style=\"color: navy\">)</span> <i>\"Base\"</i><span style=\"color: navy\">;</span>&#xD;\n  src<span style=\"color: navy\"><b> -&gt; </b></span> tgt.meta = <b>create</b><span style=\"color: navy\">(</span><span style=\"color: blue\">'Meta'</span><span style=\"color: navy\">)</span><b> as </b><span style=\"color: maroon\">meta</span><span style=\"color: navy\">, </span> meta.profile = <span style=\"color: blue\">'https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-alcoholuse-observation'</span> <i>\"SetProfile\"</i><span style=\"color: navy\">;</span>&#xD;\n  <span style=\"color: navy\">// </span><span style=\"color: green\">Preserve the supplied precision. A date without a time cannot be copied to issued (instant).</span>&#xD;\n  src<b> as </b><span style=\"color: maroon\">response</span><b> where </b><span style=\"color: navy\">(</span>authored.exists()<span style=\"color: navy\">)</span><span style=\"color: navy\"><b> -&gt; </b></span> tgt.effective = <b>create</b><span style=\"color: navy\">(</span><span style=\"color: blue\">'dateTime'</span><span style=\"color: navy\">)</span><b> as </b><span style=\"color: maroon\">effective</span><span style=\"color: navy\">, </span> effective.value = <span style=\"color: navy\">(</span>%response.authored.toString()<span style=\"color: navy\">)</span> <i>\"SetEffective\"</i><span style=\"color: navy\">;</span>&#xD;\n  src<b> as </b><span style=\"color: maroon\">response</span><b> where </b><span style=\"color: navy\">(</span>authored.toString().length() &lt;= 10<span style=\"color: navy\">)</span><span style=\"color: navy\"><b> -&gt; </b></span>tgt.issued = <span style=\"color: navy\">(</span>now()<span style=\"color: navy\">)</span> <i>\"SetIssuedForDateOnly\"</i><span style=\"color: navy\">;</span>&#xD;\n  <span style=\"color: navy\">// </span><span style=\"color: green\">Use category midpoints. The two open frequency categories are represented by</span>&#xD;\n  <span style=\"color: navy\">// </span><span style=\"color: green\">6.5 days/week (daily or almost daily) and 6 days/year (less than monthly).</span>&#xD;\n  <span style=\"color: navy\">// </span><span style=\"color: green\">The open quantity category 16 or more is represented by 16.</span>&#xD;\n  <span style=\"color: navy\">// </span><span style=\"color: green\">Keep eight decimal places on the frequency numerators so the HL7 engine</span>&#xD;\n  <span style=\"color: navy\">// </span><span style=\"color: green\">retains enough precision during division. Round the estimate after multiplication.</span>&#xD;\n  src<b> as </b><span style=\"color: maroon\">response</span><span style=\"color: navy\"><b> -&gt; </b></span> tgt.code = <b>cc</b><span style=\"color: navy\">(</span><span style=\"color: blue\">'http://loinc.org'</span><span style=\"color: navy\">, </span><span style=\"color: blue\">'74013-4'</span><span style=\"color: navy\">, </span><span style=\"color: blue\">'Alcoholic drinks per day'</span><span style=\"color: navy\">)</span><b> as </b><span style=\"color: maroon\">measure</span><span style=\"color: navy\">, </span> <span style=\"color: navy\">(</span>%response.item.where(linkId = 'alcohol-frequency').answer.value.ofType(Coding).where(system = 'http://snomed.info/sct').code.select(iif($this = '69620002', 6.50000000 / 7, iif($this = '307447001', 5.50000000 / 7, iif($this = '396113003', 3.50000000 / 7, iif($this = '229800002', 1.50000000 / 7, iif($this = '307452006', 30.00000000 / 365, iif($this = '307450003', 12.00000000 / 365, iif($this = '445547001', 6.00000000 / 365, iif(($this = '105542008') or ($this = '783261004'), 0.0, {}))))))))).toDecimal()<span style=\"color: navy\">)</span><b> as </b><span style=\"color: maroon\">drinkingDayRate</span><span style=\"color: navy\">, </span> <span style=\"color: navy\">(</span>%response.item.where(linkId = 'alcohol-drinks-per-drinking-day').answer.value.ofType(Coding).where(system = 'https://fhir.hl7.at/prenudge/appdata/r4/CodeSystem/prenudge-alcoholuse-drinks-per-drinking-day').code.select(iif($this = '16-or-more', 16.0, iif($this = '10-15', 12.5, iif($this = '6-9', 7.5, iif($this = '4-5', 4.5, iif($this = '3', 3.0, iif($this = '2', 2.0, iif($this = '1', 1.0, iif($this = '0', 0.0, {}))))))))).toDecimal()<span style=\"color: navy\">)</span><b> as </b><span style=\"color: maroon\">drinksOnDrinkingDay</span><b> then</b><span style=\"color: navy\"> {&#xD;\n</span>    <span style=\"color: navy\">// </span><span style=\"color: green\">The note uses a fixed literal. See MaLaC-HD issue #128 for mapping a FHIR string to Annotation.text.</span>&#xD;\n    <span style=\"color: navy\">// </span><span style=\"color: green\">https://gitlab.com/cdehealth/malac-hd/-/issues/128</span>&#xD;\n    response<b> as </b><span style=\"color: maroon\">answers</span><b> where </b><span style=\"color: navy\">(</span>((%drinkingDayRate &gt; 0) and (%drinksOnDrinkingDay &gt; 0)) or ((%drinkingDayRate = 0) and (%drinksOnDrinkingDay = 0))<span style=\"color: navy\">)</span><span style=\"color: navy\"><b> -&gt; </b></span> measure.text = <span style=\"color: blue\">'Estimated average alcoholic drinks per calendar day over the previous 12 months'</span><span style=\"color: navy\">, </span> tgt.value = <b>create</b><span style=\"color: navy\">(</span><span style=\"color: blue\">'Quantity'</span><span style=\"color: navy\">)</span><b> as </b><span style=\"color: maroon\">qty</span><span style=\"color: navy\">, </span> qty.value = <span style=\"color: navy\">(</span>(%drinkingDayRate * %drinksOnDrinkingDay).round(2)<span style=\"color: navy\">)</span><span style=\"color: navy\">, </span> qty.unit = <span style=\"color: blue\">'drinks/day'</span><span style=\"color: navy\">, </span> qty.system = <span style=\"color: blue\">'http://unitsofmeasure.org'</span><span style=\"color: navy\">, </span> qty.code = <span style=\"color: blue\">'{drinks}/d'</span><span style=\"color: navy\">, </span> tgt.note = <b>create</b><span style=\"color: navy\">(</span><span style=\"color: blue\">'Annotation'</span><span style=\"color: navy\">)</span><b> as </b><span style=\"color: maroon\">estimate</span><span style=\"color: navy\">, </span> estimate.text = <span style=\"color: blue\">'Estimated average per calendar day over the 12 months before assessment, based on self-reported frequency and quantity categories.'</span> <i>\"SetEstimatedDailyAverage\"</i><span style=\"color: navy\">;</span>&#xD;\n    response<b> as </b><span style=\"color: maroon\">answers</span><b> where </b><span style=\"color: navy\">(</span>%drinkingDayRate.empty() or %drinksOnDrinkingDay.empty() or ((%drinkingDayRate = 0) and (%drinksOnDrinkingDay &gt; 0)) or ((%drinkingDayRate &gt; 0) and (%drinksOnDrinkingDay = 0))<span style=\"color: navy\">)</span><span style=\"color: navy\"><b> -&gt; </b></span>tgt.dataAbsentReason = <b>cc</b><span style=\"color: navy\">(</span><span style=\"color: blue\">'http://terminology.hl7.org/CodeSystem/data-absent-reason'</span><span style=\"color: navy\">, </span><span style=\"color: blue\">'unknown'</span><span style=\"color: navy\">, </span><span style=\"color: blue\">'Unknown'</span><span style=\"color: navy\">)</span> <i>\"SetAbsentDailyAverage\"</i><span style=\"color: navy\">;</span>&#xD;\n  <span style=\"color: navy\">}</span> <i>\"EstimateDailyAverage\"</i><span style=\"color: navy\">;</span>&#xD;\n<span style=\"color: navy\">}&#xD;\n&#xD;\n</span></pre></div>"
+  ] ;
+  fhir:StructureMap.url [ fhir:value "https://fhir.hl7.at/prenudge/appdata/r4/StructureMap/AlcoholQuestionnaireResponseToObservation"] ;
+  fhir:StructureMap.version [ fhir:value "0.1.0"] ;
+  fhir:StructureMap.name [ fhir:value "AlcoholQuestionnaireResponseToObservation"] ;
+  fhir:StructureMap.title [ fhir:value "Alcohol Use QuestionnaireResponse to APS-based Observation"] ;
+  fhir:StructureMap.status [ fhir:value "active"] ;
+  fhir:StructureMap.date [ fhir:value "2026-12-10T08:58:15+00:00"^^xsd:dateTime] ;
+  fhir:StructureMap.publisher [ fhir:value "The PreNUDGE Consortium"] ;
+  fhir:StructureMap.contact [
+     fhir:index 0 ;
+     fhir:ContactDetail.name [ fhir:value "The PreNUDGE Consortium" ] ;
+     fhir:ContactDetail.telecom [
+       fhir:index 0 ;
+       fhir:ContactPoint.system [ fhir:value "url" ] ;
+       fhir:ContactPoint.value [ fhir:value "https://prenudge.at" ]
+     ]
+  ], [
+     fhir:index 1 ;
+     fhir:ContactDetail.name [ fhir:value "The PreNUDGE Consortium" ] ;
+     fhir:ContactDetail.telecom [
+       fhir:index 0 ;
+       fhir:ContactPoint.system [ fhir:value "url" ] ;
+       fhir:ContactPoint.value [ fhir:value "https://prenudge.at" ] ;
+       fhir:ContactPoint.use [ fhir:value "work" ]
+     ]
+  ] ;
+  fhir:StructureMap.description [ fhir:value "Alcohol Use QuestionnaireResponse to APS-based Observation"] ;
+  fhir:StructureMap.structure [
+     fhir:index 0 ;
+     fhir:StructureMap.structure.url [
+       fhir:value "http://hl7.org/fhir/StructureDefinition/QuestionnaireResponse" ;
+       fhir:link <http://hl7.org/fhir/StructureDefinition/QuestionnaireResponse>
+     ] ;
+     fhir:StructureMap.structure.mode [ fhir:value "source" ] ;
+     fhir:StructureMap.structure.alias [ fhir:value "QR" ]
+  ], [
+     fhir:index 1 ;
+     fhir:StructureMap.structure.url [
+       fhir:value "http://hl7.org/fhir/StructureDefinition/Observation" ;
+       fhir:link <http://hl7.org/fhir/StructureDefinition/Observation>
+     ] ;
+     fhir:StructureMap.structure.mode [ fhir:value "target" ] ;
+     fhir:StructureMap.structure.alias [ fhir:value "Obs" ]
+  ] ;
+  fhir:StructureMap.import [
+     fhir:value "https://fhir.hl7.at/prenudge/appdata/r4/StructureMap/QuestionnaireResponseToObservationBase" ;
+     fhir:index 0 ;
+     fhir:link <https://fhir.hl7.at/prenudge/appdata/r4/StructureMap/QuestionnaireResponseToObservationBase>
+  ] ;
+  fhir:StructureMap.group [
+     fhir:index 0 ;
+     fhir:StructureMap.group.name [ fhir:value "AlcoholQuestionnaireResponseToObservation" ] ;
+     fhir:StructureMap.group.typeMode [ fhir:value "none" ] ;
+     fhir:StructureMap.group.input [
+       fhir:index 0 ;
+       fhir:StructureMap.group.input.name [ fhir:value "src" ] ;
+       fhir:StructureMap.group.input.type [ fhir:value "QR" ] ;
+       fhir:StructureMap.group.input.mode [ fhir:value "source" ]
+     ], [
+       fhir:index 1 ;
+       fhir:StructureMap.group.input.name [ fhir:value "tgt" ] ;
+       fhir:StructureMap.group.input.type [ fhir:value "Obs" ] ;
+       fhir:StructureMap.group.input.mode [ fhir:value "target" ]
+     ] ;
+     fhir:StructureMap.group.rule [
+       fhir:index 0 ;
+       fhir:StructureMap.group.rule.name [ fhir:value "Base" ] ;
+       fhir:StructureMap.group.rule.source [
+         fhir:index 0 ;
+         fhir:StructureMap.group.rule.source.context [ fhir:value "src" ]
+       ] ;
+       fhir:StructureMap.group.rule.dependent [
+         fhir:index 0 ;
+         fhir:StructureMap.group.rule.dependent.name [ fhir:value "SetObservationBase" ] ;
+         fhir:StructureMap.group.rule.dependent.variable [
+           fhir:value "src" ;
+           fhir:index 0
+         ], [
+           fhir:value "tgt" ;
+           fhir:index 1
+         ]
+       ]
+     ], [
+       fhir:index 1 ;
+       fhir:StructureMap.group.rule.name [ fhir:value "SetProfile" ] ;
+       fhir:StructureMap.group.rule.source [
+         fhir:index 0 ;
+         fhir:StructureMap.group.rule.source.context [ fhir:value "src" ]
+       ] ;
+       fhir:StructureMap.group.rule.target [
+         fhir:index 0 ;
+         fhir:StructureMap.group.rule.target.context [ fhir:value "tgt" ] ;
+         fhir:StructureMap.group.rule.target.contextType [ fhir:value "variable" ] ;
+         fhir:StructureMap.group.rule.target.element [ fhir:value "meta" ] ;
+         fhir:StructureMap.group.rule.target.variable [ fhir:value "meta" ] ;
+         fhir:StructureMap.group.rule.target.transform [ fhir:value "create" ] ;
+         fhir:StructureMap.group.rule.target.parameter [
+           fhir:index 0 ;
+           fhir:StructureMap.group.rule.target.parameter.valueString [ fhir:value "Meta" ]
+         ]
+       ], [
+         fhir:index 1 ;
+         fhir:StructureMap.group.rule.target.context [ fhir:value "meta" ] ;
+         fhir:StructureMap.group.rule.target.contextType [ fhir:value "variable" ] ;
+         fhir:StructureMap.group.rule.target.element [ fhir:value "profile" ] ;
+         fhir:StructureMap.group.rule.target.transform [ fhir:value "copy" ] ;
+         fhir:StructureMap.group.rule.target.parameter [
+           fhir:index 0 ;
+           fhir:StructureMap.group.rule.target.parameter.valueString [ fhir:value "https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-alcoholuse-observation" ]
+         ]
+       ]
+     ], [
+       fhir:index 2 ;
+       fhir:StructureMap.group.rule.name [ fhir:value "SetEffective" ] ;
+       fhir:StructureMap.group.rule.source [
+         fhir:index 0 ;
+         fhir:StructureMap.group.rule.source.context [ fhir:value "src" ] ;
+         fhir:StructureMap.group.rule.source.variable [ fhir:value "response" ] ;
+         fhir:StructureMap.group.rule.source.condition [ fhir:value "authored.exists()" ]
+       ] ;
+       fhir:StructureMap.group.rule.target [
+         fhir:index 0 ;
+         fhir:StructureMap.group.rule.target.context [ fhir:value "tgt" ] ;
+         fhir:StructureMap.group.rule.target.contextType [ fhir:value "variable" ] ;
+         fhir:StructureMap.group.rule.target.element [ fhir:value "effective" ] ;
+         fhir:StructureMap.group.rule.target.variable [ fhir:value "effective" ] ;
+         fhir:StructureMap.group.rule.target.transform [ fhir:value "create" ] ;
+         fhir:StructureMap.group.rule.target.parameter [
+           fhir:index 0 ;
+           fhir:StructureMap.group.rule.target.parameter.valueString [ fhir:value "dateTime" ]
+         ]
+       ], [
+         fhir:index 1 ;
+         fhir:StructureMap.group.rule.target.context [ fhir:value "effective" ] ;
+         fhir:StructureMap.group.rule.target.contextType [ fhir:value "variable" ] ;
+         fhir:StructureMap.group.rule.target.element [ fhir:value "value" ] ;
+         fhir:StructureMap.group.rule.target.transform [ fhir:value "evaluate" ] ;
+         fhir:StructureMap.group.rule.target.parameter [
+           fhir:index 0 ;
+           fhir:StructureMap.group.rule.target.parameter.valueString [ fhir:value "%response.authored.toString()" ]
+         ]
+       ] ;
+       fhir:StructureMap.group.rule.documentation [ fhir:value "Preserve the supplied precision. A date without a time cannot be copied to issued (instant)." ]
+     ], [
+       fhir:index 3 ;
+       fhir:StructureMap.group.rule.name [ fhir:value "SetIssuedForDateOnly" ] ;
+       fhir:StructureMap.group.rule.source [
+         fhir:index 0 ;
+         fhir:StructureMap.group.rule.source.context [ fhir:value "src" ] ;
+         fhir:StructureMap.group.rule.source.variable [ fhir:value "response" ] ;
+         fhir:StructureMap.group.rule.source.condition [ fhir:value "authored.toString().length() <= 10" ]
+       ] ;
+       fhir:StructureMap.group.rule.target [
+         fhir:index 0 ;
+         fhir:StructureMap.group.rule.target.context [ fhir:value "tgt" ] ;
+         fhir:StructureMap.group.rule.target.contextType [ fhir:value "variable" ] ;
+         fhir:StructureMap.group.rule.target.element [ fhir:value "issued" ] ;
+         fhir:StructureMap.group.rule.target.transform [ fhir:value "evaluate" ] ;
+         fhir:StructureMap.group.rule.target.parameter [
+           fhir:index 0 ;
+           fhir:StructureMap.group.rule.target.parameter.valueString [ fhir:value "now()" ]
+         ]
+       ]
+     ], [
+       fhir:index 4 ;
+       fhir:StructureMap.group.rule.name [ fhir:value "EstimateDailyAverage" ] ;
+       fhir:StructureMap.group.rule.source [
+         fhir:index 0 ;
+         fhir:StructureMap.group.rule.source.context [ fhir:value "src" ] ;
+         fhir:StructureMap.group.rule.source.variable [ fhir:value "response" ]
+       ] ;
+       fhir:StructureMap.group.rule.target [
+         fhir:index 0 ;
+         fhir:StructureMap.group.rule.target.context [ fhir:value "tgt" ] ;
+         fhir:StructureMap.group.rule.target.contextType [ fhir:value "variable" ] ;
+         fhir:StructureMap.group.rule.target.element [ fhir:value "code" ] ;
+         fhir:StructureMap.group.rule.target.variable [ fhir:value "measure" ] ;
+         fhir:StructureMap.group.rule.target.transform [ fhir:value "cc" ] ;
+         fhir:StructureMap.group.rule.target.parameter [
+           fhir:index 0 ;
+           fhir:StructureMap.group.rule.target.parameter.valueString [ fhir:value "http://loinc.org" ]
+         ], [
+           fhir:index 1 ;
+           fhir:StructureMap.group.rule.target.parameter.valueString [ fhir:value "74013-4" ]
+         ], [
+           fhir:index 2 ;
+           fhir:StructureMap.group.rule.target.parameter.valueString [ fhir:value "Alcoholic drinks per day" ]
+         ]
+       ], [
+         fhir:index 1 ;
+         fhir:StructureMap.group.rule.target.variable [ fhir:value "drinkingDayRate" ] ;
+         fhir:StructureMap.group.rule.target.transform [ fhir:value "evaluate" ] ;
+         fhir:StructureMap.group.rule.target.parameter [
+           fhir:index 0 ;
+           fhir:StructureMap.group.rule.target.parameter.valueString [ fhir:value "%response.item.where(linkId = 'alcohol-frequency').answer.value.ofType(Coding).where(system = 'http://snomed.info/sct').code.select(iif($this = '69620002', 6.50000000 / 7, iif($this = '307447001', 5.50000000 / 7, iif($this = '396113003', 3.50000000 / 7, iif($this = '229800002', 1.50000000 / 7, iif($this = '307452006', 30.00000000 / 365, iif($this = '307450003', 12.00000000 / 365, iif($this = '445547001', 6.00000000 / 365, iif(($this = '105542008') or ($this = '783261004'), 0.0, {}))))))))).toDecimal()" ]
+         ]
+       ], [
+         fhir:index 2 ;
+         fhir:StructureMap.group.rule.target.variable [ fhir:value "drinksOnDrinkingDay" ] ;
+         fhir:StructureMap.group.rule.target.transform [ fhir:value "evaluate" ] ;
+         fhir:StructureMap.group.rule.target.parameter [
+           fhir:index 0 ;
+           fhir:StructureMap.group.rule.target.parameter.valueString [ fhir:value "%response.item.where(linkId = 'alcohol-drinks-per-drinking-day').answer.value.ofType(Coding).where(system = 'https://fhir.hl7.at/prenudge/appdata/r4/CodeSystem/prenudge-alcoholuse-drinks-per-drinking-day').code.select(iif($this = '16-or-more', 16.0, iif($this = '10-15', 12.5, iif($this = '6-9', 7.5, iif($this = '4-5', 4.5, iif($this = '3', 3.0, iif($this = '2', 2.0, iif($this = '1', 1.0, iif($this = '0', 0.0, {}))))))))).toDecimal()" ]
+         ]
+       ] ;
+       fhir:StructureMap.group.rule.rule [
+         fhir:index 0 ;
+         fhir:StructureMap.group.rule.name [ fhir:value "SetEstimatedDailyAverage" ] ;
+         fhir:StructureMap.group.rule.source [
+           fhir:index 0 ;
+           fhir:StructureMap.group.rule.source.context [ fhir:value "response" ] ;
+           fhir:StructureMap.group.rule.source.variable [ fhir:value "answers" ] ;
+           fhir:StructureMap.group.rule.source.condition [ fhir:value "((%drinkingDayRate > 0) and (%drinksOnDrinkingDay > 0)) or ((%drinkingDayRate = 0) and (%drinksOnDrinkingDay = 0))" ]
+         ] ;
+         fhir:StructureMap.group.rule.target [
+           fhir:index 0 ;
+           fhir:StructureMap.group.rule.target.context [ fhir:value "measure" ] ;
+           fhir:StructureMap.group.rule.target.contextType [ fhir:value "variable" ] ;
+           fhir:StructureMap.group.rule.target.element [ fhir:value "text" ] ;
+           fhir:StructureMap.group.rule.target.transform [ fhir:value "copy" ] ;
+           fhir:StructureMap.group.rule.target.parameter [
+             fhir:index 0 ;
+             fhir:StructureMap.group.rule.target.parameter.valueString [ fhir:value "Estimated average alcoholic drinks per calendar day over the previous 12 months" ]
+           ]
+         ], [
+           fhir:index 1 ;
+           fhir:StructureMap.group.rule.target.context [ fhir:value "tgt" ] ;
+           fhir:StructureMap.group.rule.target.contextType [ fhir:value "variable" ] ;
+           fhir:StructureMap.group.rule.target.element [ fhir:value "value" ] ;
+           fhir:StructureMap.group.rule.target.variable [ fhir:value "qty" ] ;
+           fhir:StructureMap.group.rule.target.transform [ fhir:value "create" ] ;
+           fhir:StructureMap.group.rule.target.parameter [
+             fhir:index 0 ;
+             fhir:StructureMap.group.rule.target.parameter.valueString [ fhir:value "Quantity" ]
+           ]
+         ], [
+           fhir:index 2 ;
+           fhir:StructureMap.group.rule.target.context [ fhir:value "qty" ] ;
+           fhir:StructureMap.group.rule.target.contextType [ fhir:value "variable" ] ;
+           fhir:StructureMap.group.rule.target.element [ fhir:value "value" ] ;
+           fhir:StructureMap.group.rule.target.transform [ fhir:value "evaluate" ] ;
+           fhir:StructureMap.group.rule.target.parameter [
+             fhir:index 0 ;
+             fhir:StructureMap.group.rule.target.parameter.valueString [ fhir:value "(%drinkingDayRate * %drinksOnDrinkingDay).round(2)" ]
+           ]
+         ], [
+           fhir:index 3 ;
+           fhir:StructureMap.group.rule.target.context [ fhir:value "qty" ] ;
+           fhir:StructureMap.group.rule.target.contextType [ fhir:value "variable" ] ;
+           fhir:StructureMap.group.rule.target.element [ fhir:value "unit" ] ;
+           fhir:StructureMap.group.rule.target.transform [ fhir:value "copy" ] ;
+           fhir:StructureMap.group.rule.target.parameter [
+             fhir:index 0 ;
+             fhir:StructureMap.group.rule.target.parameter.valueString [ fhir:value "drinks/day" ]
+           ]
+         ], [
+           fhir:index 4 ;
+           fhir:StructureMap.group.rule.target.context [ fhir:value "qty" ] ;
+           fhir:StructureMap.group.rule.target.contextType [ fhir:value "variable" ] ;
+           fhir:StructureMap.group.rule.target.element [ fhir:value "system" ] ;
+           fhir:StructureMap.group.rule.target.transform [ fhir:value "copy" ] ;
+           fhir:StructureMap.group.rule.target.parameter [
+             fhir:index 0 ;
+             fhir:StructureMap.group.rule.target.parameter.valueString [ fhir:value "http://unitsofmeasure.org" ]
+           ]
+         ], [
+           fhir:index 5 ;
+           fhir:StructureMap.group.rule.target.context [ fhir:value "qty" ] ;
+           fhir:StructureMap.group.rule.target.contextType [ fhir:value "variable" ] ;
+           fhir:StructureMap.group.rule.target.element [ fhir:value "code" ] ;
+           fhir:StructureMap.group.rule.target.transform [ fhir:value "copy" ] ;
+           fhir:StructureMap.group.rule.target.parameter [
+             fhir:index 0 ;
+             fhir:StructureMap.group.rule.target.parameter.valueString [ fhir:value "{drinks}/d" ]
+           ]
+         ], [
+           fhir:index 6 ;
+           fhir:StructureMap.group.rule.target.context [ fhir:value "tgt" ] ;
+           fhir:StructureMap.group.rule.target.contextType [ fhir:value "variable" ] ;
+           fhir:StructureMap.group.rule.target.element [ fhir:value "note" ] ;
+           fhir:StructureMap.group.rule.target.variable [ fhir:value "estimate" ] ;
+           fhir:StructureMap.group.rule.target.transform [ fhir:value "create" ] ;
+           fhir:StructureMap.group.rule.target.parameter [
+             fhir:index 0 ;
+             fhir:StructureMap.group.rule.target.parameter.valueString [ fhir:value "Annotation" ]
+           ]
+         ], [
+           fhir:index 7 ;
+           fhir:StructureMap.group.rule.target.context [ fhir:value "estimate" ] ;
+           fhir:StructureMap.group.rule.target.contextType [ fhir:value "variable" ] ;
+           fhir:StructureMap.group.rule.target.element [ fhir:value "text" ] ;
+           fhir:StructureMap.group.rule.target.transform [ fhir:value "copy" ] ;
+           fhir:StructureMap.group.rule.target.parameter [
+             fhir:index 0 ;
+             fhir:StructureMap.group.rule.target.parameter.valueString [ fhir:value "Estimated average per calendar day over the 12 months before assessment, based on self-reported frequency and quantity categories." ]
+           ]
+         ] ;
+         fhir:StructureMap.group.rule.documentation [ fhir:value "The note uses a fixed literal. See MaLaC-HD issue #128 for mapping a FHIR string to Annotation.text.\r\nhttps://gitlab.com/cdehealth/malac-hd/-/issues/128" ]
+       ], [
+         fhir:index 1 ;
+         fhir:StructureMap.group.rule.name [ fhir:value "SetAbsentDailyAverage" ] ;
+         fhir:StructureMap.group.rule.source [
+           fhir:index 0 ;
+           fhir:StructureMap.group.rule.source.context [ fhir:value "response" ] ;
+           fhir:StructureMap.group.rule.source.variable [ fhir:value "answers" ] ;
+           fhir:StructureMap.group.rule.source.condition [ fhir:value "%drinkingDayRate.empty() or %drinksOnDrinkingDay.empty() or ((%drinkingDayRate = 0) and (%drinksOnDrinkingDay > 0)) or ((%drinkingDayRate > 0) and (%drinksOnDrinkingDay = 0))" ]
+         ] ;
+         fhir:StructureMap.group.rule.target [
+           fhir:index 0 ;
+           fhir:StructureMap.group.rule.target.context [ fhir:value "tgt" ] ;
+           fhir:StructureMap.group.rule.target.contextType [ fhir:value "variable" ] ;
+           fhir:StructureMap.group.rule.target.element [ fhir:value "dataAbsentReason" ] ;
+           fhir:StructureMap.group.rule.target.transform [ fhir:value "cc" ] ;
+           fhir:StructureMap.group.rule.target.parameter [
+             fhir:index 0 ;
+             fhir:StructureMap.group.rule.target.parameter.valueString [ fhir:value "http://terminology.hl7.org/CodeSystem/data-absent-reason" ]
+           ], [
+             fhir:index 1 ;
+             fhir:StructureMap.group.rule.target.parameter.valueString [ fhir:value "unknown" ]
+           ], [
+             fhir:index 2 ;
+             fhir:StructureMap.group.rule.target.parameter.valueString [ fhir:value "Unknown" ]
+           ]
+         ]
+       ] ;
+       fhir:StructureMap.group.rule.documentation [ fhir:value "Use category midpoints. The two open frequency categories are represented by\r\n6.5 days/week (daily or almost daily) and 6 days/year (less than monthly).\r\nThe open quantity category 16 or more is represented by 16.\r\nKeep eight decimal places on the frequency numerators so the HL7 engine\r\nretains enough precision during division. Round the estimate after multiplication." ]
+     ]
+  ] .
+
+# - ontology header ------------------------------------------------------------
+
+<https://fhir.hl7.at/prenudge/appdata/r4/StructureMap/AlcoholQuestionnaireResponseToObservation.ttl> a owl:Ontology ;
+  owl:imports fhir:fhir.ttl .
+
+# -------------------------------------------------------------------------------------
+

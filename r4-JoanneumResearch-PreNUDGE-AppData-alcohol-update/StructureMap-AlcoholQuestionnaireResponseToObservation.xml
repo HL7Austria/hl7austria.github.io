@@ -1,0 +1,310 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<StructureMap xmlns="http://hl7.org/fhir">
+  <id value="AlcoholQuestionnaireResponseToObservation"/>
+  <text>
+    <status value="generated"/><div xmlns="http://www.w3.org/1999/xhtml"><p class="res-header-id"><b>Generated Narrative: StructureMap AlcoholQuestionnaireResponseToObservation</b></p><a name="AlcoholQuestionnaireResponseToObservation"> </a><a name="hcAlcoholQuestionnaireResponseToObservation"> </a><pre class="fml">
+<b>map</b><span style="color: navy"> &quot;</span>https://fhir.hl7.at/prenudge/appdata/r4/StructureMap/AlcoholQuestionnaireResponseToObservation<span style="color: navy">&quot; = &quot;</span>AlcoholQuestionnaireResponseToObservation<span style="color: navy">&quot;
+
+</span><span style="color: navy">// </span><span style="color: green">Alcohol Use QuestionnaireResponse to APS-based Observation</span>
+
+<b>uses</b><span style="color: navy"> &quot;</span><a href="http://hl7.org/fhir/R4/questionnaireresponse.html" title="QuestionnaireResponse">http://hl7.org/fhir/StructureDefinition/QuestionnaireResponse</a><span style="color: navy">&quot; </span><b>alias </b>QR <b>as </b><b>source</b>
+<b>uses</b><span style="color: navy"> &quot;</span><a href="http://hl7.org/fhir/R4/observation.html" title="Observation">http://hl7.org/fhir/StructureDefinition/Observation</a><span style="color: navy">&quot; </span><b>alias </b>Obs <b>as </b><b>target</b>
+
+<b>imports</b><span style="color: navy"> &quot;</span><a href="StructureMap-QuestionnaireResponseToObservationBase.html" title="Shared base for Q to O">https://fhir.hl7.at/prenudge/appdata/r4/StructureMap/QuestionnaireResponseToObservationBase</a><span style="color: navy">&quot;
+</span>
+<b>group </b>AlcoholQuestionnaireResponseToObservation<span style="color: navy">(</span><b>source</b> <span style="color: maroon">src</span><span style="color: navy"> : </span>QR, <b>target</b> <span style="color: maroon">tgt</span><span style="color: navy"> : </span>Obs<span style="color: navy">)</span><span style="color: navy"> {
+</span>  src<b> then </b>SetObservationBase<span style="color: navy">(</span><span style="color: maroon">src</span><span style="color: navy">, </span><span style="color: maroon">tgt</span><span style="color: navy">)</span> <i>&quot;Base&quot;</i><span style="color: navy">;</span>
+  src<span style="color: navy"><b> -&gt; </b></span> tgt.meta = <b>create</b><span style="color: navy">(</span><span style="color: blue">'Meta'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">meta</span><span style="color: navy">, </span> meta.profile = <span style="color: blue">'https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-alcoholuse-observation'</span> <i>&quot;SetProfile&quot;</i><span style="color: navy">;</span>
+  <span style="color: navy">// </span><span style="color: green">Preserve the supplied precision. A date without a time cannot be copied to issued (instant).</span>
+  src<b> as </b><span style="color: maroon">response</span><b> where </b><span style="color: navy">(</span>authored.exists()<span style="color: navy">)</span><span style="color: navy"><b> -&gt; </b></span> tgt.effective = <b>create</b><span style="color: navy">(</span><span style="color: blue">'dateTime'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">effective</span><span style="color: navy">, </span> effective.value = <span style="color: navy">(</span>%response.authored.toString()<span style="color: navy">)</span> <i>&quot;SetEffective&quot;</i><span style="color: navy">;</span>
+  src<b> as </b><span style="color: maroon">response</span><b> where </b><span style="color: navy">(</span>authored.toString().length() &lt;= 10<span style="color: navy">)</span><span style="color: navy"><b> -&gt; </b></span>tgt.issued = <span style="color: navy">(</span>now()<span style="color: navy">)</span> <i>&quot;SetIssuedForDateOnly&quot;</i><span style="color: navy">;</span>
+  <span style="color: navy">// </span><span style="color: green">Use category midpoints. The two open frequency categories are represented by</span>
+  <span style="color: navy">// </span><span style="color: green">6.5 days/week (daily or almost daily) and 6 days/year (less than monthly).</span>
+  <span style="color: navy">// </span><span style="color: green">The open quantity category 16 or more is represented by 16.</span>
+  <span style="color: navy">// </span><span style="color: green">Keep eight decimal places on the frequency numerators so the HL7 engine</span>
+  <span style="color: navy">// </span><span style="color: green">retains enough precision during division. Round the estimate after multiplication.</span>
+  src<b> as </b><span style="color: maroon">response</span><span style="color: navy"><b> -&gt; </b></span> tgt.code = <b>cc</b><span style="color: navy">(</span><span style="color: blue">'http://loinc.org'</span><span style="color: navy">, </span><span style="color: blue">'74013-4'</span><span style="color: navy">, </span><span style="color: blue">'Alcoholic drinks per day'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">measure</span><span style="color: navy">, </span> <span style="color: navy">(</span>%response.item.where(linkId = 'alcohol-frequency').answer.value.ofType(Coding).where(system = 'http://snomed.info/sct').code.select(iif($this = '69620002', 6.50000000 / 7, iif($this = '307447001', 5.50000000 / 7, iif($this = '396113003', 3.50000000 / 7, iif($this = '229800002', 1.50000000 / 7, iif($this = '307452006', 30.00000000 / 365, iif($this = '307450003', 12.00000000 / 365, iif($this = '445547001', 6.00000000 / 365, iif(($this = '105542008') or ($this = '783261004'), 0.0, {}))))))))).toDecimal()<span style="color: navy">)</span><b> as </b><span style="color: maroon">drinkingDayRate</span><span style="color: navy">, </span> <span style="color: navy">(</span>%response.item.where(linkId = 'alcohol-drinks-per-drinking-day').answer.value.ofType(Coding).where(system = 'https://fhir.hl7.at/prenudge/appdata/r4/CodeSystem/prenudge-alcoholuse-drinks-per-drinking-day').code.select(iif($this = '16-or-more', 16.0, iif($this = '10-15', 12.5, iif($this = '6-9', 7.5, iif($this = '4-5', 4.5, iif($this = '3', 3.0, iif($this = '2', 2.0, iif($this = '1', 1.0, iif($this = '0', 0.0, {}))))))))).toDecimal()<span style="color: navy">)</span><b> as </b><span style="color: maroon">drinksOnDrinkingDay</span><b> then</b><span style="color: navy"> {
+</span>    <span style="color: navy">// </span><span style="color: green">The note uses a fixed literal. See MaLaC-HD issue #128 for mapping a FHIR string to Annotation.text.</span>
+    <span style="color: navy">// </span><span style="color: green">https://gitlab.com/cdehealth/malac-hd/-/issues/128</span>
+    response<b> as </b><span style="color: maroon">answers</span><b> where </b><span style="color: navy">(</span>((%drinkingDayRate &gt; 0) and (%drinksOnDrinkingDay &gt; 0)) or ((%drinkingDayRate = 0) and (%drinksOnDrinkingDay = 0))<span style="color: navy">)</span><span style="color: navy"><b> -&gt; </b></span> measure.text = <span style="color: blue">'Estimated average alcoholic drinks per calendar day over the previous 12 months'</span><span style="color: navy">, </span> tgt.value = <b>create</b><span style="color: navy">(</span><span style="color: blue">'Quantity'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">qty</span><span style="color: navy">, </span> qty.value = <span style="color: navy">(</span>(%drinkingDayRate * %drinksOnDrinkingDay).round(2)<span style="color: navy">)</span><span style="color: navy">, </span> qty.unit = <span style="color: blue">'drinks/day'</span><span style="color: navy">, </span> qty.system = <span style="color: blue">'http://unitsofmeasure.org'</span><span style="color: navy">, </span> qty.code = <span style="color: blue">'{drinks}/d'</span><span style="color: navy">, </span> tgt.note = <b>create</b><span style="color: navy">(</span><span style="color: blue">'Annotation'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">estimate</span><span style="color: navy">, </span> estimate.text = <span style="color: blue">'Estimated average per calendar day over the 12 months before assessment, based on self-reported frequency and quantity categories.'</span> <i>&quot;SetEstimatedDailyAverage&quot;</i><span style="color: navy">;</span>
+    response<b> as </b><span style="color: maroon">answers</span><b> where </b><span style="color: navy">(</span>%drinkingDayRate.empty() or %drinksOnDrinkingDay.empty() or ((%drinkingDayRate = 0) and (%drinksOnDrinkingDay &gt; 0)) or ((%drinkingDayRate &gt; 0) and (%drinksOnDrinkingDay = 0))<span style="color: navy">)</span><span style="color: navy"><b> -&gt; </b></span>tgt.dataAbsentReason = <b>cc</b><span style="color: navy">(</span><span style="color: blue">'http://terminology.hl7.org/CodeSystem/data-absent-reason'</span><span style="color: navy">, </span><span style="color: blue">'unknown'</span><span style="color: navy">, </span><span style="color: blue">'Unknown'</span><span style="color: navy">)</span> <i>&quot;SetAbsentDailyAverage&quot;</i><span style="color: navy">;</span>
+  <span style="color: navy">}</span> <i>&quot;EstimateDailyAverage&quot;</i><span style="color: navy">;</span>
+<span style="color: navy">}
+
+</span></pre></div>
+  </text>
+  <url value="https://fhir.hl7.at/prenudge/appdata/r4/StructureMap/AlcoholQuestionnaireResponseToObservation"/>
+  <version value="0.1.0"/>
+  <name value="AlcoholQuestionnaireResponseToObservation"/>
+  <title value="Alcohol Use QuestionnaireResponse to APS-based Observation"/>
+  <status value="active"/>
+  <date value="2026-12-10T08:58:15+00:00"/>
+  <publisher value="The PreNUDGE Consortium"/>
+  <contact>
+    <name value="The PreNUDGE Consortium"/>
+    <telecom>
+      <system value="url"/>
+      <value value="https://prenudge.at"/>
+    </telecom>
+  </contact>
+  <contact>
+    <name value="The PreNUDGE Consortium"/>
+    <telecom>
+      <system value="url"/>
+      <value value="https://prenudge.at"/>
+      <use value="work"/>
+    </telecom>
+  </contact>
+  <description value="Alcohol Use QuestionnaireResponse to APS-based Observation"/>
+  <structure>
+    <url value="http://hl7.org/fhir/StructureDefinition/QuestionnaireResponse"/>
+    <mode value="source"/>
+    <alias value="QR"/>
+  </structure>
+  <structure>
+    <url value="http://hl7.org/fhir/StructureDefinition/Observation"/>
+    <mode value="target"/>
+    <alias value="Obs"/>
+  </structure>
+  <import value="https://fhir.hl7.at/prenudge/appdata/r4/StructureMap/QuestionnaireResponseToObservationBase"/>
+  <group>
+    <name value="AlcoholQuestionnaireResponseToObservation"/>
+    <typeMode value="none"/>
+    <input>
+      <name value="src"/>
+      <type value="QR"/>
+      <mode value="source"/>
+    </input>
+    <input>
+      <name value="tgt"/>
+      <type value="Obs"/>
+      <mode value="target"/>
+    </input>
+    <rule>
+      <name value="Base"/>
+      <source>
+        <context value="src"/>
+      </source>
+      <dependent>
+        <name value="SetObservationBase"/>
+        <variable value="src"/>
+        <variable value="tgt"/>
+      </dependent>
+    </rule>
+    <rule>
+      <name value="SetProfile"/>
+      <source>
+        <context value="src"/>
+      </source>
+      <target>
+        <context value="tgt"/>
+        <contextType value="variable"/>
+        <element value="meta"/>
+        <variable value="meta"/>
+        <transform value="create"/>
+        <parameter>
+          <valueString value="Meta"/>
+        </parameter>
+      </target>
+      <target>
+        <context value="meta"/>
+        <contextType value="variable"/>
+        <element value="profile"/>
+        <transform value="copy"/>
+        <parameter>
+          <valueString value="https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-alcoholuse-observation"/>
+        </parameter>
+      </target>
+    </rule>
+    <rule>
+      <name value="SetEffective"/>
+      <source>
+        <context value="src"/>
+        <variable value="response"/>
+        <condition value="authored.exists()"/>
+      </source>
+      <target>
+        <context value="tgt"/>
+        <contextType value="variable"/>
+        <element value="effective"/>
+        <variable value="effective"/>
+        <transform value="create"/>
+        <parameter>
+          <valueString value="dateTime"/>
+        </parameter>
+      </target>
+      <target>
+        <context value="effective"/>
+        <contextType value="variable"/>
+        <element value="value"/>
+        <transform value="evaluate"/>
+        <parameter>
+          <valueString value="%response.authored.toString()"/>
+        </parameter>
+      </target>
+      <documentation value="Preserve the supplied precision. A date without a time cannot be copied to issued (instant)."/>
+    </rule>
+    <rule>
+      <name value="SetIssuedForDateOnly"/>
+      <source>
+        <context value="src"/>
+        <variable value="response"/>
+        <condition value="authored.toString().length() &lt;= 10"/>
+      </source>
+      <target>
+        <context value="tgt"/>
+        <contextType value="variable"/>
+        <element value="issued"/>
+        <transform value="evaluate"/>
+        <parameter>
+          <valueString value="now()"/>
+        </parameter>
+      </target>
+    </rule>
+    <rule>
+      <name value="EstimateDailyAverage"/>
+      <source>
+        <context value="src"/>
+        <variable value="response"/>
+      </source>
+      <target>
+        <context value="tgt"/>
+        <contextType value="variable"/>
+        <element value="code"/>
+        <variable value="measure"/>
+        <transform value="cc"/>
+        <parameter>
+          <valueString value="http://loinc.org"/>
+        </parameter>
+        <parameter>
+          <valueString value="74013-4"/>
+        </parameter>
+        <parameter>
+          <valueString value="Alcoholic drinks per day"/>
+        </parameter>
+      </target>
+      <target>
+        <variable value="drinkingDayRate"/>
+        <transform value="evaluate"/>
+        <parameter>
+          <valueString value="%response.item.where(linkId = 'alcohol-frequency').answer.value.ofType(Coding).where(system = 'http://snomed.info/sct').code.select(iif($this = '69620002', 6.50000000 / 7, iif($this = '307447001', 5.50000000 / 7, iif($this = '396113003', 3.50000000 / 7, iif($this = '229800002', 1.50000000 / 7, iif($this = '307452006', 30.00000000 / 365, iif($this = '307450003', 12.00000000 / 365, iif($this = '445547001', 6.00000000 / 365, iif(($this = '105542008') or ($this = '783261004'), 0.0, {}))))))))).toDecimal()"/>
+        </parameter>
+      </target>
+      <target>
+        <variable value="drinksOnDrinkingDay"/>
+        <transform value="evaluate"/>
+        <parameter>
+          <valueString value="%response.item.where(linkId = 'alcohol-drinks-per-drinking-day').answer.value.ofType(Coding).where(system = 'https://fhir.hl7.at/prenudge/appdata/r4/CodeSystem/prenudge-alcoholuse-drinks-per-drinking-day').code.select(iif($this = '16-or-more', 16.0, iif($this = '10-15', 12.5, iif($this = '6-9', 7.5, iif($this = '4-5', 4.5, iif($this = '3', 3.0, iif($this = '2', 2.0, iif($this = '1', 1.0, iif($this = '0', 0.0, {}))))))))).toDecimal()"/>
+        </parameter>
+      </target>
+      <rule>
+        <name value="SetEstimatedDailyAverage"/>
+        <source>
+          <context value="response"/>
+          <variable value="answers"/>
+          <condition value="((%drinkingDayRate &gt; 0) and (%drinksOnDrinkingDay &gt; 0)) or ((%drinkingDayRate = 0) and (%drinksOnDrinkingDay = 0))"/>
+        </source>
+        <target>
+          <context value="measure"/>
+          <contextType value="variable"/>
+          <element value="text"/>
+          <transform value="copy"/>
+          <parameter>
+            <valueString value="Estimated average alcoholic drinks per calendar day over the previous 12 months"/>
+          </parameter>
+        </target>
+        <target>
+          <context value="tgt"/>
+          <contextType value="variable"/>
+          <element value="value"/>
+          <variable value="qty"/>
+          <transform value="create"/>
+          <parameter>
+            <valueString value="Quantity"/>
+          </parameter>
+        </target>
+        <target>
+          <context value="qty"/>
+          <contextType value="variable"/>
+          <element value="value"/>
+          <transform value="evaluate"/>
+          <parameter>
+            <valueString value="(%drinkingDayRate * %drinksOnDrinkingDay).round(2)"/>
+          </parameter>
+        </target>
+        <target>
+          <context value="qty"/>
+          <contextType value="variable"/>
+          <element value="unit"/>
+          <transform value="copy"/>
+          <parameter>
+            <valueString value="drinks/day"/>
+          </parameter>
+        </target>
+        <target>
+          <context value="qty"/>
+          <contextType value="variable"/>
+          <element value="system"/>
+          <transform value="copy"/>
+          <parameter>
+            <valueString value="http://unitsofmeasure.org"/>
+          </parameter>
+        </target>
+        <target>
+          <context value="qty"/>
+          <contextType value="variable"/>
+          <element value="code"/>
+          <transform value="copy"/>
+          <parameter>
+            <valueString value="{drinks}/d"/>
+          </parameter>
+        </target>
+        <target>
+          <context value="tgt"/>
+          <contextType value="variable"/>
+          <element value="note"/>
+          <variable value="estimate"/>
+          <transform value="create"/>
+          <parameter>
+            <valueString value="Annotation"/>
+          </parameter>
+        </target>
+        <target>
+          <context value="estimate"/>
+          <contextType value="variable"/>
+          <element value="text"/>
+          <transform value="copy"/>
+          <parameter>
+            <valueString value="Estimated average per calendar day over the 12 months before assessment, based on self-reported frequency and quantity categories."/>
+          </parameter>
+        </target>
+        <documentation value="The note uses a fixed literal. See MaLaC-HD issue #128 for mapping a FHIR string to Annotation.text.&#xD;&#xA;https://gitlab.com/cdehealth/malac-hd/-/issues/128"/>
+      </rule>
+      <rule>
+        <name value="SetAbsentDailyAverage"/>
+        <source>
+          <context value="response"/>
+          <variable value="answers"/>
+          <condition value="%drinkingDayRate.empty() or %drinksOnDrinkingDay.empty() or ((%drinkingDayRate = 0) and (%drinksOnDrinkingDay &gt; 0)) or ((%drinkingDayRate &gt; 0) and (%drinksOnDrinkingDay = 0))"/>
+        </source>
+        <target>
+          <context value="tgt"/>
+          <contextType value="variable"/>
+          <element value="dataAbsentReason"/>
+          <transform value="cc"/>
+          <parameter>
+            <valueString value="http://terminology.hl7.org/CodeSystem/data-absent-reason"/>
+          </parameter>
+          <parameter>
+            <valueString value="unknown"/>
+          </parameter>
+          <parameter>
+            <valueString value="Unknown"/>
+          </parameter>
+        </target>
+      </rule>
+      <documentation value="Use category midpoints. The two open frequency categories are represented by&#xD;&#xA;6.5 days/week (daily or almost daily) and 6 days/year (less than monthly).&#xD;&#xA;The open quantity category 16 or more is represented by 16.&#xD;&#xA;Keep eight decimal places on the frequency numerators so the HL7 engine&#xD;&#xA;retains enough precision during division. Round the estimate after multiplication."/>
+    </rule>
+  </group>
+</StructureMap>
