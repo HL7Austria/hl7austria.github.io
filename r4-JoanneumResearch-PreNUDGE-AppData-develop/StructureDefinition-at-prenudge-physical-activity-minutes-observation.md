@@ -47,7 +47,7 @@ Other representations of profile: [CSV](StructureDefinition-at-prenudge-physical
   "name" : "AtPrenudgeObservationPhysicalActivity",
   "title" : "AT PreNUDGE Observation Physical Activity Minutes",
   "status" : "draft",
-  "date" : "2026-12-10T09:07:33+00:00",
+  "date" : "2026-12-10T09:41:23+00:00",
   "publisher" : "The PreNUDGE Consortium",
   "contact" : [{
     "name" : "The PreNUDGE Consortium",

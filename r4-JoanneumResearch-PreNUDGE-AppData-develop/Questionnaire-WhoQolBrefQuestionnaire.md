@@ -37,7 +37,7 @@ Assessment of subjective quality of life in the general population and in patien
   "status" : "active",
   "experimental" : false,
   "subjectType" : ["Patient"],
-  "date" : "2026-12-10T09:07:33+00:00",
+  "date" : "2026-12-10T09:41:23+00:00",
   "publisher" : "The PreNUDGE Consortium",
   "contact" : [{
     "name" : "The PreNUDGE Consortium",
@@ -58,6 +58,11 @@ Assessment of subjective quality of life in the general population and in patien
   "purpose" : "Assessment of subjective quality of life in the general population and in patients.",
   "copyright" : "© World Health Organization. Usage with permission from WHO.",
   "code" : [{
+    "system" : "http://loinc.org",
+    "code" : "98917-8",
+    "display" : "WHO Quality of life-BREF [WHOQOL_BREF]"
+  },
+  {
     "system" : "http://snomed.info/sct",
     "code" : "405152002"
   }],
@@ -71,6 +76,10 @@ Assessment of subjective quality of life in the general population and in patien
     "type" : "group",
     "item" : [{
       "linkId" : "Q1",
+      "code" : [{
+        "system" : "http://loinc.org",
+        "code" : "98918-6"
+      }],
       "text" : "Wie würden Sie Ihre Lebensqualität beurteilen?",
       "type" : "choice",
       "required" : true,
@@ -112,6 +121,10 @@ Assessment of subjective quality of life in the general population and in patien
     },
     {
       "linkId" : "Q2",
+      "code" : [{
+        "system" : "http://loinc.org",
+        "code" : "98919-4"
+      }],
       "text" : "Wie zufrieden sind Sie mit Ihrer Gesundheit?",
       "type" : "choice",
       "required" : true,
@@ -163,6 +176,10 @@ Assessment of subjective quality of life in the general population and in patien
     "type" : "group",
     "item" : [{
       "linkId" : "Q3",
+      "code" : [{
+        "system" : "http://loinc.org",
+        "code" : "98920-2"
+      }],
       "text" : "Wie stark werden Sie durch Schmerzen daran gehindert, notwendige Dinge zu tun?",
       "type" : "choice",
       "required" : true,
@@ -222,6 +239,10 @@ Assessment of subjective quality of life in the general population and in patien
     },
     {
       "linkId" : "Q4",
+      "code" : [{
+        "system" : "http://loinc.org",
+        "code" : "98921-0"
+      }],
       "text" : "Wie sehr sind Sie auf medizinische Behandlung angewiesen, um das tägliche Leben zu meistern?",
       "type" : "choice",
       "required" : true,
@@ -281,6 +302,10 @@ Assessment of subjective quality of life in the general population and in patien
     },
     {
       "linkId" : "Q5",
+      "code" : [{
+        "system" : "http://loinc.org",
+        "code" : "98922-8"
+      }],
       "text" : "Wie sehr genießen Sie das Leben?",
       "type" : "choice",
       "required" : true,
@@ -322,6 +347,10 @@ Assessment of subjective quality of life in the general population and in patien
     },
     {
       "linkId" : "Q6",
+      "code" : [{
+        "system" : "http://loinc.org",
+        "code" : "98923-6"
+      }],
       "text" : "In welchem Ausmaß empfinden Sie Ihr Leben als sinnvoll?",
       "type" : "choice",
       "required" : true,
@@ -363,6 +392,10 @@ Assessment of subjective quality of life in the general population and in patien
     },
     {
       "linkId" : "Q7",
+      "code" : [{
+        "system" : "http://loinc.org",
+        "code" : "98924-4"
+      }],
       "text" : "Wie gut können Sie sich konzentrieren?",
       "type" : "choice",
       "required" : true,
@@ -404,6 +437,10 @@ Assessment of subjective quality of life in the general population and in patien
     },
     {
       "linkId" : "Q8",
+      "code" : [{
+        "system" : "http://loinc.org",
+        "code" : "98925-1"
+      }],
       "text" : "Wie sicher fühlen Sie sich in Ihrem täglichen Leben?",
       "type" : "choice",
       "required" : true,
@@ -445,6 +482,10 @@ Assessment of subjective quality of life in the general population and in patien
     },
     {
       "linkId" : "Q9",
+      "code" : [{
+        "system" : "http://loinc.org",
+        "code" : "98926-9"
+      }],
       "text" : "Wie gesund ist Ihre unmittelbare Umgebung?",
       "type" : "choice",
       "required" : true,
@@ -496,6 +537,10 @@ Assessment of subjective quality of life in the general population and in patien
     "type" : "group",
     "item" : [{
       "linkId" : "Q10",
+      "code" : [{
+        "system" : "http://loinc.org",
+        "code" : "98927-7"
+      }],
       "text" : "Haben Sie genug Energie für das tägliche Leben?",
       "type" : "choice",
       "required" : true,
@@ -537,6 +582,10 @@ Assessment of subjective quality of life in the general population and in patien
     },
     {
       "linkId" : "Q11",
+      "code" : [{
+        "system" : "http://loinc.org",
+        "code" : "98928-5"
+      }],
       "text" : "Können Sie Ihr Aussehen akzeptieren?",
       "type" : "choice",
       "required" : true,
@@ -578,6 +627,10 @@ Assessment of subjective quality of life in the general population and in patien
     },
     {
       "linkId" : "Q12",
+      "code" : [{
+        "system" : "http://loinc.org",
+        "code" : "98929-3"
+      }],
       "text" : "Haben Sie genug Geld, um Ihre Bedürfnisse erfüllen zu können?",
       "type" : "choice",
       "required" : true,
@@ -619,6 +672,10 @@ Assessment of subjective quality of life in the general population and in patien
     },
     {
       "linkId" : "Q13",
+      "code" : [{
+        "system" : "http://loinc.org",
+        "code" : "98930-1"
+      }],
       "text" : "Wie verfügbar sind die Informationen für Sie, die Sie im Alltag brauchen?",
       "type" : "choice",
       "required" : true,
@@ -660,6 +717,10 @@ Assessment of subjective quality of life in the general population and in patien
     },
     {
       "linkId" : "Q14",
+      "code" : [{
+        "system" : "http://loinc.org",
+        "code" : "98931-9"
+      }],
       "text" : "Haben Sie ausreichend Möglichkeiten zu Freizeitaktivitäten?",
       "type" : "choice",
       "required" : true,
@@ -701,6 +762,10 @@ Assessment of subjective quality of life in the general population and in patien
     },
     {
       "linkId" : "Q15",
+      "code" : [{
+        "system" : "http://loinc.org",
+        "code" : "98932-7"
+      }],
       "text" : "Wie gut können Sie sich fortbewegen?",
       "type" : "choice",
       "required" : true,
@@ -752,6 +817,11 @@ Assessment of subjective quality of life in the general population and in patien
     "type" : "group",
     "item" : [{
       "linkId" : "Q16",
+      "code" : [{
+        "system" : "http://loinc.org",
+        "code" : "98933-5",
+        "display" : "Satisfaction with sleep in last 2 weeks"
+      }],
       "text" : "Wie zufrieden sind Sie mit Ihrem Schlaf?",
       "type" : "choice",
       "required" : true,
@@ -793,6 +863,10 @@ Assessment of subjective quality of life in the general population and in patien
     },
     {
       "linkId" : "Q17",
+      "code" : [{
+        "system" : "http://loinc.org",
+        "code" : "98934-3"
+      }],
       "text" : "Wie zufrieden sind Sie mit Ihrer Fähigkeit, alltägliche Dinge erledigen zu können?",
       "type" : "choice",
       "required" : true,
@@ -834,6 +908,10 @@ Assessment of subjective quality of life in the general population and in patien
     },
     {
       "linkId" : "Q18",
+      "code" : [{
+        "system" : "http://loinc.org",
+        "code" : "98935-0"
+      }],
       "text" : "Wie zufrieden sind Sie mit Ihrer Arbeitsfähigkeit?",
       "type" : "choice",
       "required" : true,
@@ -875,6 +953,10 @@ Assessment of subjective quality of life in the general population and in patien
     },
     {
       "linkId" : "Q19",
+      "code" : [{
+        "system" : "http://loinc.org",
+        "code" : "98936-8"
+      }],
       "text" : "Wie zufrieden sind Sie mit sich selbst?",
       "type" : "choice",
       "required" : true,
@@ -916,6 +998,10 @@ Assessment of subjective quality of life in the general population and in patien
     },
     {
       "linkId" : "Q20",
+      "code" : [{
+        "system" : "http://loinc.org",
+        "code" : "98937-6"
+      }],
       "text" : "Wie zufrieden sind Sie mit Ihren persönlichen Beziehungen?",
       "type" : "choice",
       "required" : true,
@@ -957,6 +1043,10 @@ Assessment of subjective quality of life in the general population and in patien
     },
     {
       "linkId" : "Q21",
+      "code" : [{
+        "system" : "http://loinc.org",
+        "code" : "98938-4"
+      }],
       "text" : "Wie zufrieden sind Sie mit Ihrem Sexualleben?",
       "type" : "choice",
       "required" : true,
@@ -998,6 +1088,10 @@ Assessment of subjective quality of life in the general population and in patien
     },
     {
       "linkId" : "Q22",
+      "code" : [{
+        "system" : "http://loinc.org",
+        "code" : "98939-2"
+      }],
       "text" : "Wie zufrieden sind Sie mit der Unterstützung durch Ihre Freunde?",
       "type" : "choice",
       "required" : true,
@@ -1039,6 +1133,10 @@ Assessment of subjective quality of life in the general population and in patien
     },
     {
       "linkId" : "Q23",
+      "code" : [{
+        "system" : "http://loinc.org",
+        "code" : "98940-0"
+      }],
       "text" : "Wie zufrieden sind Sie mit Ihren Wohnbedingungen?",
       "type" : "choice",
       "required" : true,
@@ -1080,6 +1178,10 @@ Assessment of subjective quality of life in the general population and in patien
     },
     {
       "linkId" : "Q24",
+      "code" : [{
+        "system" : "http://loinc.org",
+        "code" : "98941-8"
+      }],
       "text" : "Wie zufrieden sind Sie mit Ihren Möglichkeiten, Gesundheitsdienste in Anspruch nehmen zu können?",
       "type" : "choice",
       "required" : true,
@@ -1121,6 +1223,10 @@ Assessment of subjective quality of life in the general population and in patien
     },
     {
       "linkId" : "Q25",
+      "code" : [{
+        "system" : "http://loinc.org",
+        "code" : "98942-6"
+      }],
       "text" : "Wie zufrieden sind Sie mit den Beförderungsmitteln, die Ihnen zur Verfügung stehen?",
       "type" : "choice",
       "required" : true,
@@ -1172,6 +1278,10 @@ Assessment of subjective quality of life in the general population and in patien
     "type" : "group",
     "item" : [{
       "linkId" : "Q26",
+      "code" : [{
+        "system" : "http://loinc.org",
+        "code" : "98943-4"
+      }],
       "text" : "Wie häufig haben Sie negative Gefühle wie Traurigkeit, Verzweiflung, Angst oder Depression?",
       "type" : "choice",
       "required" : true,

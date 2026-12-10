@@ -12,7 +12,7 @@ Profile: [AT PreNUDGE Observation WHOQOL-BREF Score](StructureDefinition-at-pren
 
 **status**: Final
 
-**code**: Quality of life
+**code**: WHO Quality of life-BREF [WHOQOL_BREF]
 
 **subject**: [James Pond Male, DoB: 1990-01-01 ( urn:oid:1.2.40.0.10.1.4.3.1#1234567890)](Patient-example.md)
 
@@ -26,13 +26,13 @@ Profile: [AT PreNUDGE Observation WHOQOL-BREF Score](StructureDefinition-at-pren
 
 > **component****code**: Generalized**value**: 75 score (Details: UCUM code{score} = '{score}')
 
-> **component****code**: Physical**value**: 78.6 score (Details: UCUM code{score} = '{score}')
+> **component****code**: Physical**value**: 75 score (Details: UCUM code{score} = '{score}')
 
-> **component****code**: Psychologic**value**: 70.8 score (Details: UCUM code{score} = '{score}')
+> **component****code**: Psychologic**value**: 62.5 score (Details: UCUM code{score} = '{score}')
 
 > **component****code**: Relationships**value**: 66.7 score (Details: UCUM code{score} = '{score}')
 
-> **component****code**: Environment**value**: 62.5 score (Details: UCUM code{score} = '{score}')
+> **component****code**: Environment**value**: 59.4 score (Details: UCUM code{score} = '{score}')
 
 
 
@@ -52,6 +52,11 @@ Profile: [AT PreNUDGE Observation WHOQOL-BREF Score](StructureDefinition-at-pren
   "status" : "final",
   "code" : {
     "coding" : [{
+      "system" : "http://loinc.org",
+      "code" : "98917-8",
+      "display" : "WHO Quality of life-BREF [WHOQOL_BREF]"
+    },
+    {
       "system" : "http://snomed.info/sct",
       "code" : "405152002",
       "display" : "Quality of life"
@@ -96,7 +101,7 @@ Profile: [AT PreNUDGE Observation WHOQOL-BREF Score](StructureDefinition-at-pren
       }]
     },
     "valueQuantity" : {
-      "value" : 78.6,
+      "value" : 75,
       "unit" : "score",
       "system" : "http://unitsofmeasure.org",
       "code" : "{score}"
@@ -111,7 +116,7 @@ Profile: [AT PreNUDGE Observation WHOQOL-BREF Score](StructureDefinition-at-pren
       }]
     },
     "valueQuantity" : {
-      "value" : 70.8,
+      "value" : 62.5,
       "unit" : "score",
       "system" : "http://unitsofmeasure.org",
       "code" : "{score}"
@@ -141,7 +146,7 @@ Profile: [AT PreNUDGE Observation WHOQOL-BREF Score](StructureDefinition-at-pren
       }]
     },
     "valueQuantity" : {
-      "value" : 62.5,
+      "value" : 59.4,
       "unit" : "score",
       "system" : "http://unitsofmeasure.org",
       "code" : "{score}"

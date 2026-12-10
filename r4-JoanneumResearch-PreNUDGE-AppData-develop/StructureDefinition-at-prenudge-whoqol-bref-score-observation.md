@@ -12,7 +12,7 @@
 | Draft as of 2026-12-10 | *Responsible:*[The PreNUDGE Consortium](https://prenudge.at) | *Computable Name*:AtPrenudgeObservationWHOQOLBrefScore |
 
  
-Observation profile for recording WHOQOL-BREF domain scores. The overall score is represented in Observation.value, individual domain scores are recorded as components. 
+Observation profile for recording WHOQOL-BREF scores. The general score (Q1 and Q2) and the four domain scores are recorded as components on a 0–100 scale; Observation.value is not used. 
 
 **Usages:**
 
@@ -41,7 +41,7 @@ Other representations of profile: [CSV](StructureDefinition-at-prenudge-whoqol-b
   "name" : "AtPrenudgeObservationWHOQOLBrefScore",
   "title" : "AT PreNUDGE Observation WHOQOL-BREF Score",
   "status" : "draft",
-  "date" : "2026-12-10T09:07:33+00:00",
+  "date" : "2026-12-10T09:41:23+00:00",
   "publisher" : "The PreNUDGE Consortium",
   "contact" : [{
     "name" : "The PreNUDGE Consortium",
@@ -58,7 +58,7 @@ Other representations of profile: [CSV](StructureDefinition-at-prenudge-whoqol-b
       "use" : "work"
     }]
   }],
-  "description" : "Observation profile for recording WHOQOL-BREF domain scores. The overall score is represented in Observation.value, individual domain scores are recorded as components.",
+  "description" : "Observation profile for recording WHOQOL-BREF scores. The general score (Q1 and Q2) and the four domain scores are recorded as components on a 0–100 scale; Observation.value is not used.",
   "fhirVersion" : "4.0.1",
   "mapping" : [{
     "identity" : "workflow",
@@ -112,8 +112,9 @@ Other representations of profile: [CSV](StructureDefinition-at-prenudge-whoqol-b
       "path" : "Observation.code",
       "patternCodeableConcept" : {
         "coding" : [{
-          "system" : "http://snomed.info/sct",
-          "code" : "405152002"
+          "system" : "http://loinc.org",
+          "code" : "98917-8",
+          "display" : "WHO Quality of life-BREF [WHOQOL_BREF]"
         }]
       }
     },

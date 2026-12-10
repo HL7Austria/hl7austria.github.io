@@ -27,7 +27,7 @@ WHOQOL-BREF Q score to O score
   "name" : "WHOQOLBrefQuestionnaireResponseToObservation",
   "title" : "WHOQOL-BREF Q score to O score",
   "status" : "active",
-  "date" : "2026-12-10T09:07:33+00:00",
+  "date" : "2026-12-10T09:41:23+00:00",
   "publisher" : "The PreNUDGE Consortium",
   "contact" : [{
     "name" : "The PreNUDGE Consortium",
@@ -110,14 +110,52 @@ WHOQOL-BREF Q score to O score
         "context" : "tgt",
         "contextType" : "variable",
         "element" : "code",
+        "variable" : "code",
         "transform" : "cc",
         "parameter" : [{
+          "valueString" : "http://loinc.org"
+        },
+        {
+          "valueString" : "98917-8"
+        },
+        {
+          "valueString" : "WHO Quality of life-BREF [WHOQOL_BREF]"
+        }]
+      },
+      {
+        "context" : "code",
+        "contextType" : "variable",
+        "element" : "coding",
+        "variable" : "sct",
+        "transform" : "create",
+        "parameter" : [{
+          "valueString" : "Coding"
+        }]
+      },
+      {
+        "context" : "sct",
+        "contextType" : "variable",
+        "element" : "system",
+        "transform" : "copy",
+        "parameter" : [{
           "valueString" : "http://snomed.info/sct"
-        },
-        {
+        }]
+      },
+      {
+        "context" : "sct",
+        "contextType" : "variable",
+        "element" : "code",
+        "transform" : "copy",
+        "parameter" : [{
           "valueString" : "405152002"
-        },
-        {
+        }]
+      },
+      {
+        "context" : "sct",
+        "contextType" : "variable",
+        "element" : "display",
+        "transform" : "copy",
+        "parameter" : [{
           "valueString" : "Quality of life"
         }]
       }]
@@ -151,17 +189,17 @@ WHOQOL-BREF Q score to O score
       "documentation" : "EffectiveDateTime from authored"
     },
     {
-      "name" : "ProcessGeneral",
+      "name" : "ProcessScores",
       "source" : [{
         "context" : "src",
         "element" : "item",
-        "variable" : "generalGroup",
-        "condition" : "linkId = 'general'"
+        "variable" : "scoreGroup",
+        "condition" : "linkId = 'section-5'"
       }],
       "rule" : [{
         "name" : "MapGeneralScore",
         "source" : [{
-          "context" : "generalGroup",
+          "context" : "scoreGroup",
           "element" : "item",
           "variable" : "scoreItem",
           "condition" : "linkId = 'general-score'"
@@ -170,20 +208,11 @@ WHOQOL-BREF Q score to O score
           "name" : "MapGeneralScore",
           "variable" : ["scoreItem", "tgt"]
         }]
-      }]
-    },
-    {
-      "name" : "ProcessDomain1",
-      "source" : [{
-        "context" : "src",
-        "element" : "item",
-        "variable" : "domain1Group",
-        "condition" : "linkId = 'domain1'"
-      }],
-      "rule" : [{
+      },
+      {
         "name" : "MapDomain1Score",
         "source" : [{
-          "context" : "domain1Group",
+          "context" : "scoreGroup",
           "element" : "item",
           "variable" : "scoreItem",
           "condition" : "linkId = 'domain1-score'"
@@ -192,20 +221,11 @@ WHOQOL-BREF Q score to O score
           "name" : "MapPhysicalScore",
           "variable" : ["scoreItem", "tgt"]
         }]
-      }]
-    },
-    {
-      "name" : "ProcessDomain2",
-      "source" : [{
-        "context" : "src",
-        "element" : "item",
-        "variable" : "domain2Group",
-        "condition" : "linkId = 'domain2'"
-      }],
-      "rule" : [{
+      },
+      {
         "name" : "MapDomain2Score",
         "source" : [{
-          "context" : "domain2Group",
+          "context" : "scoreGroup",
           "element" : "item",
           "variable" : "scoreItem",
           "condition" : "linkId = 'domain2-score'"
@@ -214,20 +234,11 @@ WHOQOL-BREF Q score to O score
           "name" : "MapPsychologicalScore",
           "variable" : ["scoreItem", "tgt"]
         }]
-      }]
-    },
-    {
-      "name" : "ProcessDomain3",
-      "source" : [{
-        "context" : "src",
-        "element" : "item",
-        "variable" : "domain3Group",
-        "condition" : "linkId = 'domain3'"
-      }],
-      "rule" : [{
+      },
+      {
         "name" : "MapDomain3Score",
         "source" : [{
-          "context" : "domain3Group",
+          "context" : "scoreGroup",
           "element" : "item",
           "variable" : "scoreItem",
           "condition" : "linkId = 'domain3-score'"
@@ -236,20 +247,11 @@ WHOQOL-BREF Q score to O score
           "name" : "MapRelationshipsScore",
           "variable" : ["scoreItem", "tgt"]
         }]
-      }]
-    },
-    {
-      "name" : "ProcessDomain4",
-      "source" : [{
-        "context" : "src",
-        "element" : "item",
-        "variable" : "domain4Group",
-        "condition" : "linkId = 'domain4'"
-      }],
-      "rule" : [{
+      },
+      {
         "name" : "MapDomain4Score",
         "source" : [{
-          "context" : "domain4Group",
+          "context" : "scoreGroup",
           "element" : "item",
           "variable" : "scoreItem",
           "condition" : "linkId = 'domain4-score'"
