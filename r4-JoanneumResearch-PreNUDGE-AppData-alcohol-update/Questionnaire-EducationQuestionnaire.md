@@ -9,10 +9,10 @@
 | | | |
 | :--- | :--- | :--- |
 | *Official URL*:https://fhir.hl7.at/prenudge/appdata/r4/Questionnaire/EducationQuestionnaire | *Version*:0.1.0 | |
-| Active as of 2026-12-10 | *Responsible:*[The PreNUDGE Consortium](https://prenudge.at) | *Computable Name*:EducationQuestionnaire |
+| Active as of 2026-12-11 | *Responsible:*[The PreNUDGE Consortium](https://prenudge.at) | *Computable Name*:EducationQuestionnaire |
 
  
-A simple questionnaire asking for the person's highest completed education level using eight ISCED-based answer categories. 
+A simple questionnaire asking for the person's highest completed education level using six ISCED-based answer categories. 
 
 
 
@@ -32,7 +32,7 @@ A simple questionnaire asking for the person's highest completed education level
   "status" : "active",
   "experimental" : false,
   "subjectType" : ["Patient"],
-  "date" : "2026-12-10T08:58:15+00:00",
+  "date" : "2026-12-11T18:34:40+00:00",
   "publisher" : "The PreNUDGE Consortium",
   "contact" : [{
     "name" : "The PreNUDGE Consortium",
@@ -49,7 +49,7 @@ A simple questionnaire asking for the person's highest completed education level
       "use" : "work"
     }]
   }],
-  "description" : "A simple questionnaire asking for the person's highest completed education level using eight ISCED-based answer categories.",
+  "description" : "A simple questionnaire asking for the person's highest completed education level using six ISCED-based answer categories.",
   "item" : [{
     "linkId" : "highest-completed-education",
     "code" : [{
@@ -57,63 +57,49 @@ A simple questionnaire asking for the person's highest completed education level
       "code" : "82589-3",
       "display" : "Highest level of education"
     }],
-    "text" : "Was ist Ihr höchster abgeschlossener Bildungsabschluss?",
+    "text" : "Was ist Ihre höchste erfolgreich abgeschlossene Ausbildung / Ihr höchster Schul- bzw. Berufsbildungsabschluss?",
     "type" : "choice",
     "required" : true,
     "answerOption" : [{
       "valueCoding" : {
         "system" : "https://fhir.hl7.at/prenudge/appdata/r4/CodeSystem/prenudge-isced-2011-education-level",
         "code" : "isced-1",
-        "display" : "ISCED 1: Volksschule"
+        "display" : "ISCED 1: Volksschule, Sonderschule"
       }
     },
     {
       "valueCoding" : {
         "system" : "https://fhir.hl7.at/prenudge/appdata/r4/CodeSystem/prenudge-isced-2011-education-level",
         "code" : "isced-2",
-        "display" : "ISCED 2: Hauptschule, Mittelschulen, Unterstufen von AHS"
+        "display" : "ISCED 2: Hauptschule, Neue Mittelschule, AHS-Unterstufe"
       }
     },
     {
       "valueCoding" : {
         "system" : "https://fhir.hl7.at/prenudge/appdata/r4/CodeSystem/prenudge-isced-2011-education-level",
-        "code" : "isced-3a",
-        "display" : "ISCED 3a: Polytechnische Schule"
-      }
-    },
-    {
-      "valueCoding" : {
-        "system" : "https://fhir.hl7.at/prenudge/appdata/r4/CodeSystem/prenudge-isced-2011-education-level",
-        "code" : "isced-3b",
-        "display" : "ISCED 3b: Berufsbildende mittlere Schulen (HASCH, Fachschulen)"
-      }
-    },
-    {
-      "valueCoding" : {
-        "system" : "https://fhir.hl7.at/prenudge/appdata/r4/CodeSystem/prenudge-isced-2011-education-level",
-        "code" : "isced-3c",
-        "display" : "ISCED 3c: Berufsbildende höhere Schulen (HAK, HBLA, HTL) und AHS-Oberstufe"
+        "code" : "isced-3",
+        "display" : "ISCED 3: AHS-Oberstufe (mit Matura), Polytechnische Schulen, Lehre ohne Matura, berufsbildende Pflichtschulen, berufs- und lehrerbildende mittlere Schulen, sonstige berufsbildende Schulen, Schulen für den medizinisch-technischen Fachdienst"
       }
     },
     {
       "valueCoding" : {
         "system" : "https://fhir.hl7.at/prenudge/appdata/r4/CodeSystem/prenudge-isced-2011-education-level",
         "code" : "isced-4",
-        "display" : "ISCED 4: Lehre mit Matura, Gesundheits- und Krankenpflegeschule (nicht-tertiär), Meister- oder Diplomprüfung"
+        "display" : "ISCED 4: Berufsreifeprüfung (Lehre mit Matura), Gesundheits- und Krankenpflegeschule, mittlere und höhere Speziallehrgänge"
       }
     },
     {
       "valueCoding" : {
         "system" : "https://fhir.hl7.at/prenudge/appdata/r4/CodeSystem/prenudge-isced-2011-education-level",
         "code" : "isced-5",
-        "display" : "ISCED 5: Kolleg, tertiäre Hebammenakademien bzw. medizinisch-technische Ausbildungen im Kurzzyklus"
+        "display" : "ISCED 5: BHS-Abschluss (HAK, HLW, HTL), Meister-, Werkmeister- und Bauhandwerkerschule, Aufbaulehrgänge, Kollegs, berufsbildende Akademie, Universitätslehrgang (unter 2 Jahren)"
       }
     },
     {
       "valueCoding" : {
         "system" : "https://fhir.hl7.at/prenudge/appdata/r4/CodeSystem/prenudge-isced-2011-education-level",
         "code" : "isced-6-8",
-        "display" : "ISCED 6–8: Hochschulabschlüsse (Bachelor, Master, Doktor)"
+        "display" : "ISCED 6–8: Bachelor-, Master-, Diplom- und Doktoratstudium"
       }
     }],
     "item" : [{

@@ -9,7 +9,7 @@
 | | | |
 | :--- | :--- | :--- |
 | *Official URL*:https://fhir.hl7.at/prenudge/appdata/r4/StructureMap/MuscleStrengtheningQuestionnaireResponseToObservation | *Version*:0.1.0 | |
-| Active as of 2026-12-10 | *Responsible:*[The PreNUDGE Consortium](https://prenudge.at) | *Computable Name*:MuscleStrengtheningQuestionnaireResponseToObservation |
+| Active as of 2026-12-11 | *Responsible:*[The PreNUDGE Consortium](https://prenudge.at) | *Computable Name*:MuscleStrengtheningQuestionnaireResponseToObservation |
 
  
 Muscle Strengthening Sessions Q to O 
@@ -27,7 +27,7 @@ Muscle Strengthening Sessions Q to O
   "name" : "MuscleStrengtheningQuestionnaireResponseToObservation",
   "title" : "Muscle Strengthening Sessions Q to O",
   "status" : "active",
-  "date" : "2026-12-10T08:58:15+00:00",
+  "date" : "2026-12-11T18:34:40+00:00",
   "publisher" : "The PreNUDGE Consortium",
   "contact" : [{
     "name" : "The PreNUDGE Consortium",

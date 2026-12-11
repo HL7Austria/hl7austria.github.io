@@ -9,7 +9,7 @@
 | | | |
 | :--- | :--- | :--- |
 | *Official URL*:https://fhir.hl7.at/prenudge/appdata/r4/StructureMap/WhooleyQuestionnaireResponseToObservation | *Version*:0.1.0 | |
-| Active as of 2026-12-10 | *Responsible:*[The PreNUDGE Consortium](https://prenudge.at) | *Computable Name*:WhooleyQuestionnaireResponseToObservation |
+| Active as of 2026-12-11 | *Responsible:*[The PreNUDGE Consortium](https://prenudge.at) | *Computable Name*:WhooleyQuestionnaireResponseToObservation |
 
  
 Whooley Q to O 
@@ -27,7 +27,7 @@ Whooley Q to O
   "name" : "WhooleyQuestionnaireResponseToObservation",
   "title" : "Whooley Q to O",
   "status" : "active",
-  "date" : "2026-12-10T08:58:15+00:00",
+  "date" : "2026-12-11T18:34:40+00:00",
   "publisher" : "The PreNUDGE Consortium",
   "contact" : [{
     "name" : "The PreNUDGE Consortium",

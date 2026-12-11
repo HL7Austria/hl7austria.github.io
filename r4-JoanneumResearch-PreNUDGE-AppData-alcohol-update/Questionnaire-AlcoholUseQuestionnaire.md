@@ -9,7 +9,7 @@
 | | | |
 | :--- | :--- | :--- |
 | *Official URL*:https://fhir.hl7.at/prenudge/appdata/r4/Questionnaire/AlcoholUseQuestionnaire | *Version*:0.1.0 | |
-| Active as of 2026-12-10 | *Responsible:*[The PreNUDGE Consortium](https://prenudge.at) | *Computable Name*:AlcoholUseQuestionnaire |
+| Active as of 2026-12-11 | *Responsible:*[The PreNUDGE Consortium](https://prenudge.at) | *Computable Name*:AlcoholUseQuestionnaire |
 
  
 PreNUDGE Health Profile questionnaire for drinking frequency in the last 12 months (ATHIS AL1) and the consumption category on a typical drinking day. 
@@ -31,7 +31,7 @@ PreNUDGE Health Profile questionnaire for drinking frequency in the last 12 mont
   "title" : "Alkoholkonsum im letzten Jahr",
   "status" : "active",
   "subjectType" : ["Patient"],
-  "date" : "2026-12-10T08:58:15+00:00",
+  "date" : "2026-12-11T18:34:40+00:00",
   "publisher" : "The PreNUDGE Consortium",
   "contact" : [{
     "name" : "The PreNUDGE Consortium",
@@ -65,6 +65,24 @@ PreNUDGE Health Profile questionnaire for drinking frequency in the last 12 mont
     "linkId" : "alcohol-drinks-per-drinking-day",
     "text" : "Wie viele Getränke trinken Sie im Durchschnitt an einem solchen Tag, wenn Sie Alkohol trinken? 1 Glas = 0,3 l Bier, 1/8 l Wein, 4 cl Spirituosen",
     "type" : "choice",
+    "enableWhen" : [{
+      "question" : "alcohol-frequency",
+      "operator" : "!=",
+      "answerCoding" : {
+        "system" : "http://snomed.info/sct",
+        "code" : "105542008"
+      }
+    },
+    {
+      "question" : "alcohol-frequency",
+      "operator" : "!=",
+      "answerCoding" : {
+        "system" : "http://snomed.info/sct",
+        "code" : "783261004"
+      }
+    }],
+    "enableBehavior" : "all",
+    "required" : true,
     "answerOption" : [{
       "valueCoding" : {
         "system" : "https://fhir.hl7.at/prenudge/appdata/r4/CodeSystem/prenudge-alcoholuse-drinks-per-drinking-day",

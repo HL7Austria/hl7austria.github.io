@@ -12,7 +12,7 @@ Profile: [AT PreNUDGE Observation Sleep Quality](StructureDefinition-at-prenudge
 
 **status**: Final
 
-**code**: My sleep quality was...in past 7 days [PROMIS]
+**code**: Satisfaction with sleep in last 2 weeks
 
 **subject**: [James Pond Male, DoB: 1990-01-01 ( urn:oid:1.2.40.0.10.1.4.3.1#1234567890)](Patient-example.md)
 
@@ -20,7 +20,7 @@ Profile: [AT PreNUDGE Observation Sleep Quality](StructureDefinition-at-prenudge
 
 **issued**: 2026-03-10 08:00:00+0000
 
-**value**: Good
+**value**: Satisfied
 
 **method**: Manual
 
@@ -45,8 +45,8 @@ Profile: [AT PreNUDGE Observation Sleep Quality](StructureDefinition-at-prenudge
   "code" : {
     "coding" : [{
       "system" : "http://loinc.org",
-      "code" : "61987-4",
-      "display" : "My sleep quality was...in past 7 days [PROMIS]"
+      "code" : "98933-5",
+      "display" : "Satisfaction with sleep in last 2 weeks"
     }]
   },
   "subject" : {
@@ -57,8 +57,8 @@ Profile: [AT PreNUDGE Observation Sleep Quality](StructureDefinition-at-prenudge
   "valueCodeableConcept" : {
     "coding" : [{
       "system" : "http://loinc.org",
-      "code" : "LA8967-7",
-      "display" : "Good"
+      "code" : "LA29495-1",
+      "display" : "Satisfied"
     }]
   },
   "method" : {

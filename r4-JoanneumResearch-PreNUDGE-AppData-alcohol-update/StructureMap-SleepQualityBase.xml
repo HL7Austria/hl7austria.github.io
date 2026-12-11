@@ -15,18 +15,17 @@
 </span>
 <b>group </b>SetSleepQualityObservation<span style="color: navy">(</span><b>source</b> <span style="color: maroon">src</span><span style="color: navy"> : </span>QR, <b>target</b> <span style="color: maroon">tgt</span><span style="color: navy"> : </span>Obs<span style="color: navy">)</span><span style="color: navy"> {
 </span>  src<span style="color: navy"><b> -&gt; </b></span> tgt.meta = <b>create</b><span style="color: navy">(</span><span style="color: blue">'Meta'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">meta</span><span style="color: navy">, </span> meta.profile = <span style="color: blue">'https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-sleep-quality-observation'</span> <i>&quot;SetProfile&quot;</i><span style="color: navy">;</span>
-  src<span style="color: navy"><b> -&gt; </b></span>tgt.code = <b>cc</b><span style="color: navy">(</span><span style="color: blue">'http://loinc.org'</span><span style="color: navy">, </span><span style="color: blue">'61987-4'</span><span style="color: navy">, </span><span style="color: blue">'My sleep quality was...in past 7 days [PROMIS]'</span><span style="color: navy">)</span> <i>&quot;SetCode&quot;</i><span style="color: navy">;</span>
+  src<span style="color: navy"><b> -&gt; </b></span>tgt.code = <b>cc</b><span style="color: navy">(</span><span style="color: blue">'http://loinc.org'</span><span style="color: navy">, </span><span style="color: blue">'98933-5'</span><span style="color: navy">, </span><span style="color: blue">'Satisfaction with sleep in last 2 weeks'</span><span style="color: navy">)</span> <i>&quot;SetCode&quot;</i><span style="color: navy">;</span>
   src.authored<b> as </b><span style="color: maroon">authored</span><span style="color: navy"><b> -&gt; </b></span> tgt.effectiveDateTime = <b>create</b><span style="color: navy">(</span><span style="color: blue">'dateTime'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">dt</span><span style="color: navy">, </span> dt.value = <span style="color: maroon">authored</span> <i>&quot;SetEffective&quot;</i><span style="color: navy">;</span>
 <span style="color: navy">}
 
-</span><span style="color: navy">// </span><span style="color: green">https://loinc.org/61987-4 My sleep quality was...in past 7 days [PROMIS]</span>
-<span style="color: navy">// </span><span style="color: green">https://loinc.org/LL1023-2 [PROMIS] Very poor|Poor|Fair|Good|Very good</span>
+</span><span style="color: navy">// </span><span style="color: green">WHOQOL-BREF Q16 answer list: https://loinc.org/LL6072-4</span>
 <b>group </b>MapWhoQolToLoinc<span style="color: navy">(</span><b>source</b> <span style="color: maroon">coding</span><span style="color: navy"> : </span>Coding, <b>target</b> <span style="color: maroon">tgt</span><span style="color: navy"> : </span>Obs<span style="color: navy">)</span><span style="color: navy"> {
-</span>  coding.code<b> as </b><span style="color: maroon">c</span><b> where </b><span style="color: navy">(</span>$this = 'S1'<span style="color: navy">)</span><span style="color: navy"><b> -&gt; </b></span> tgt.value = <b>create</b><span style="color: navy">(</span><span style="color: blue">'CodeableConcept'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">cc</span><span style="color: navy">, </span> cc.coding = <b>create</b><span style="color: navy">(</span><span style="color: blue">'Coding'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">loinc</span><span style="color: navy">, </span> loinc.system = <span style="color: blue">'http://loinc.org'</span><span style="color: navy">, </span> loinc.code = <span style="color: blue">'LA9615-1'</span><span style="color: navy">, </span> loinc.display = <span style="color: blue">'Very poor'</span> <i>&quot;MapS1&quot;</i><span style="color: navy">;</span>
-  coding.code<b> as </b><span style="color: maroon">c</span><b> where </b><span style="color: navy">(</span>$this = 'S2'<span style="color: navy">)</span><span style="color: navy"><b> -&gt; </b></span> tgt.value = <b>create</b><span style="color: navy">(</span><span style="color: blue">'CodeableConcept'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">cc</span><span style="color: navy">, </span> cc.coding = <b>create</b><span style="color: navy">(</span><span style="color: blue">'Coding'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">loinc</span><span style="color: navy">, </span> loinc.system = <span style="color: blue">'http://loinc.org'</span><span style="color: navy">, </span> loinc.code = <span style="color: blue">'LA8969-3'</span><span style="color: navy">, </span> loinc.display = <span style="color: blue">'Poor'</span> <i>&quot;MapS2&quot;</i><span style="color: navy">;</span>
-  coding.code<b> as </b><span style="color: maroon">c</span><b> where </b><span style="color: navy">(</span>$this = 'S3'<span style="color: navy">)</span><span style="color: navy"><b> -&gt; </b></span> tgt.value = <b>create</b><span style="color: navy">(</span><span style="color: blue">'CodeableConcept'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">cc</span><span style="color: navy">, </span> cc.coding = <b>create</b><span style="color: navy">(</span><span style="color: blue">'Coding'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">loinc</span><span style="color: navy">, </span> loinc.system = <span style="color: blue">'http://loinc.org'</span><span style="color: navy">, </span> loinc.code = <span style="color: blue">'LA8968-5'</span><span style="color: navy">, </span> loinc.display = <span style="color: blue">'Fair'</span> <i>&quot;MapS3&quot;</i><span style="color: navy">;</span>
-  coding.code<b> as </b><span style="color: maroon">c</span><b> where </b><span style="color: navy">(</span>$this = 'S4'<span style="color: navy">)</span><span style="color: navy"><b> -&gt; </b></span> tgt.value = <b>create</b><span style="color: navy">(</span><span style="color: blue">'CodeableConcept'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">cc</span><span style="color: navy">, </span> cc.coding = <b>create</b><span style="color: navy">(</span><span style="color: blue">'Coding'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">loinc</span><span style="color: navy">, </span> loinc.system = <span style="color: blue">'http://loinc.org'</span><span style="color: navy">, </span> loinc.code = <span style="color: blue">'LA8967-7'</span><span style="color: navy">, </span> loinc.display = <span style="color: blue">'Good'</span> <i>&quot;MapS4&quot;</i><span style="color: navy">;</span>
-  coding.code<b> as </b><span style="color: maroon">c</span><b> where </b><span style="color: navy">(</span>$this = 'S5'<span style="color: navy">)</span><span style="color: navy"><b> -&gt; </b></span> tgt.value = <b>create</b><span style="color: navy">(</span><span style="color: blue">'CodeableConcept'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">cc</span><span style="color: navy">, </span> cc.coding = <b>create</b><span style="color: navy">(</span><span style="color: blue">'Coding'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">loinc</span><span style="color: navy">, </span> loinc.system = <span style="color: blue">'http://loinc.org'</span><span style="color: navy">, </span> loinc.code = <span style="color: blue">'LA13913-1'</span><span style="color: navy">, </span> loinc.display = <span style="color: blue">'Very Good'</span> <i>&quot;MapS5&quot;</i><span style="color: navy">;</span>
+</span>  coding.code<b> as </b><span style="color: maroon">c</span><b> where </b><span style="color: navy">(</span>$this = 'S1'<span style="color: navy">)</span><span style="color: navy"><b> -&gt; </b></span> tgt.value = <b>create</b><span style="color: navy">(</span><span style="color: blue">'CodeableConcept'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">cc</span><span style="color: navy">, </span> cc.coding = <b>create</b><span style="color: navy">(</span><span style="color: blue">'Coding'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">loinc</span><span style="color: navy">, </span> loinc.system = <span style="color: blue">'http://loinc.org'</span><span style="color: navy">, </span> loinc.code = <span style="color: blue">'LA14638-3'</span><span style="color: navy">, </span> loinc.display = <span style="color: blue">'Very dissatisfied'</span> <i>&quot;MapS1&quot;</i><span style="color: navy">;</span>
+  coding.code<b> as </b><span style="color: maroon">c</span><b> where </b><span style="color: navy">(</span>$this = 'S2'<span style="color: navy">)</span><span style="color: navy"><b> -&gt; </b></span> tgt.value = <b>create</b><span style="color: navy">(</span><span style="color: blue">'CodeableConcept'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">cc</span><span style="color: navy">, </span> cc.coding = <b>create</b><span style="color: navy">(</span><span style="color: blue">'Coding'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">loinc</span><span style="color: navy">, </span> loinc.system = <span style="color: blue">'http://loinc.org'</span><span style="color: navy">, </span> loinc.code = <span style="color: blue">'LA29496-9'</span><span style="color: navy">, </span> loinc.display = <span style="color: blue">'Dissatisfied'</span> <i>&quot;MapS2&quot;</i><span style="color: navy">;</span>
+  coding.code<b> as </b><span style="color: maroon">c</span><b> where </b><span style="color: navy">(</span>$this = 'S3'<span style="color: navy">)</span><span style="color: navy"><b> -&gt; </b></span> tgt.value = <b>create</b><span style="color: navy">(</span><span style="color: blue">'CodeableConcept'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">cc</span><span style="color: navy">, </span> cc.coding = <b>create</b><span style="color: navy">(</span><span style="color: blue">'Coding'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">loinc</span><span style="color: navy">, </span> loinc.system = <span style="color: blue">'http://loinc.org'</span><span style="color: navy">, </span> loinc.code = <span style="color: blue">'LA31733-1'</span><span style="color: navy">, </span> loinc.display = <span style="color: blue">'Neither satisfied nor dissatisfied'</span> <i>&quot;MapS3&quot;</i><span style="color: navy">;</span>
+  coding.code<b> as </b><span style="color: maroon">c</span><b> where </b><span style="color: navy">(</span>$this = 'S4'<span style="color: navy">)</span><span style="color: navy"><b> -&gt; </b></span> tgt.value = <b>create</b><span style="color: navy">(</span><span style="color: blue">'CodeableConcept'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">cc</span><span style="color: navy">, </span> cc.coding = <b>create</b><span style="color: navy">(</span><span style="color: blue">'Coding'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">loinc</span><span style="color: navy">, </span> loinc.system = <span style="color: blue">'http://loinc.org'</span><span style="color: navy">, </span> loinc.code = <span style="color: blue">'LA29495-1'</span><span style="color: navy">, </span> loinc.display = <span style="color: blue">'Satisfied'</span> <i>&quot;MapS4&quot;</i><span style="color: navy">;</span>
+  coding.code<b> as </b><span style="color: maroon">c</span><b> where </b><span style="color: navy">(</span>$this = 'S5'<span style="color: navy">)</span><span style="color: navy"><b> -&gt; </b></span> tgt.value = <b>create</b><span style="color: navy">(</span><span style="color: blue">'CodeableConcept'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">cc</span><span style="color: navy">, </span> cc.coding = <b>create</b><span style="color: navy">(</span><span style="color: blue">'Coding'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">loinc</span><span style="color: navy">, </span> loinc.system = <span style="color: blue">'http://loinc.org'</span><span style="color: navy">, </span> loinc.code = <span style="color: blue">'LA14642-5'</span><span style="color: navy">, </span> loinc.display = <span style="color: blue">'Very satisfied'</span> <i>&quot;MapS5&quot;</i><span style="color: navy">;</span>
 <span style="color: navy">}
 
 </span></pre></div>
@@ -36,7 +35,7 @@
   <name value="SleepQualityBase"/>
   <title value="Sleep Quality Base (WHOQOL-BREF scale to LOINC)"/>
   <status value="active"/>
-  <date value="2026-12-10T08:58:15+00:00"/>
+  <date value="2026-12-11T18:34:40+00:00"/>
   <publisher value="The PreNUDGE Consortium"/>
   <contact>
     <name value="The PreNUDGE Consortium"/>
@@ -117,10 +116,10 @@
           <valueString value="http://loinc.org"/>
         </parameter>
         <parameter>
-          <valueString value="61987-4"/>
+          <valueString value="98933-5"/>
         </parameter>
         <parameter>
-          <valueString value="My sleep quality was...in past 7 days [PROMIS]"/>
+          <valueString value="Satisfaction with sleep in last 2 weeks"/>
         </parameter>
       </target>
     </rule>
@@ -155,7 +154,7 @@
   <group>
     <name value="MapWhoQolToLoinc"/>
     <typeMode value="none"/>
-    <documentation value="https://loinc.org/61987-4 My sleep quality was...in past 7 days [PROMIS]&#xD;&#xA;https://loinc.org/LL1023-2 [PROMIS] Very poor|Poor|Fair|Good|Very good"/>
+    <documentation value="WHOQOL-BREF Q16 answer list: https://loinc.org/LL6072-4"/>
     <input>
       <name value="coding"/>
       <type value="Coding"/>
@@ -209,7 +208,7 @@
         <element value="code"/>
         <transform value="copy"/>
         <parameter>
-          <valueString value="LA9615-1"/>
+          <valueString value="LA14638-3"/>
         </parameter>
       </target>
       <target>
@@ -218,7 +217,7 @@
         <element value="display"/>
         <transform value="copy"/>
         <parameter>
-          <valueString value="Very poor"/>
+          <valueString value="Very dissatisfied"/>
         </parameter>
       </target>
     </rule>
@@ -265,7 +264,7 @@
         <element value="code"/>
         <transform value="copy"/>
         <parameter>
-          <valueString value="LA8969-3"/>
+          <valueString value="LA29496-9"/>
         </parameter>
       </target>
       <target>
@@ -274,7 +273,7 @@
         <element value="display"/>
         <transform value="copy"/>
         <parameter>
-          <valueString value="Poor"/>
+          <valueString value="Dissatisfied"/>
         </parameter>
       </target>
     </rule>
@@ -321,7 +320,7 @@
         <element value="code"/>
         <transform value="copy"/>
         <parameter>
-          <valueString value="LA8968-5"/>
+          <valueString value="LA31733-1"/>
         </parameter>
       </target>
       <target>
@@ -330,7 +329,7 @@
         <element value="display"/>
         <transform value="copy"/>
         <parameter>
-          <valueString value="Fair"/>
+          <valueString value="Neither satisfied nor dissatisfied"/>
         </parameter>
       </target>
     </rule>
@@ -377,7 +376,7 @@
         <element value="code"/>
         <transform value="copy"/>
         <parameter>
-          <valueString value="LA8967-7"/>
+          <valueString value="LA29495-1"/>
         </parameter>
       </target>
       <target>
@@ -386,7 +385,7 @@
         <element value="display"/>
         <transform value="copy"/>
         <parameter>
-          <valueString value="Good"/>
+          <valueString value="Satisfied"/>
         </parameter>
       </target>
     </rule>
@@ -433,7 +432,7 @@
         <element value="code"/>
         <transform value="copy"/>
         <parameter>
-          <valueString value="LA13913-1"/>
+          <valueString value="LA14642-5"/>
         </parameter>
       </target>
       <target>
@@ -442,7 +441,7 @@
         <element value="display"/>
         <transform value="copy"/>
         <parameter>
-          <valueString value="Very Good"/>
+          <valueString value="Very satisfied"/>
         </parameter>
       </target>
     </rule>

@@ -9,10 +9,10 @@
 | | | |
 | :--- | :--- | :--- |
 | *Official URL*:https://fhir.hl7.at/prenudge/appdata/r4/ValueSet/prenudge-nutrition-sugarsalty-frequency-vs | *Version*:0.1.0 | |
-| Active as of 2026-12-10 | *Responsible:*[The PreNUDGE Consortium](https://prenudge.at) | *Computable Name*:AtPrenudgeValueSetNutritionSugarSaltyFrequency |
+| Active as of 2026-12-11 | *Responsible:*[The PreNUDGE Consortium](https://prenudge.at) | *Computable Name*:AtPrenudgeValueSetNutritionSugarSaltyFrequency |
 
  
-Analytical frequency values for sugary, fatty, and salty food consumption (ATHIS 2025 question DH6). The questionnaire's universal metadata answers are represented in Observation.dataAbsentReason and are therefore excluded from this ValueSet. 
+Frequency categories from ATHIS 2025 item DH6 used for the combined PreNUDGE question on fatty, sugary, and salty foods and energy-dense drinks. The questionnaire's universal metadata answers are represented in Observation.dataAbsentReason and are therefore excluded from this ValueSet. 
 
  **References** 
 
@@ -51,7 +51,7 @@ Analytical frequency values for sugary, fatty, and salty food consumption (ATHIS
   "title" : "AT PreNUDGE Nutrition Sugar Salty Consumption Frequency",
   "status" : "active",
   "experimental" : false,
-  "date" : "2026-12-10T08:58:15+00:00",
+  "date" : "2026-12-11T18:34:40+00:00",
   "publisher" : "The PreNUDGE Consortium",
   "contact" : [{
     "name" : "The PreNUDGE Consortium",
@@ -68,7 +68,7 @@ Analytical frequency values for sugary, fatty, and salty food consumption (ATHIS
       "use" : "work"
     }]
   }],
-  "description" : "Analytical frequency values for sugary, fatty, and salty food consumption (ATHIS 2025 question DH6). The questionnaire's universal metadata answers are represented in Observation.dataAbsentReason and are therefore excluded from this ValueSet.",
+  "description" : "Frequency categories from ATHIS 2025 item DH6 used for the combined PreNUDGE question on fatty, sugary, and salty foods and energy-dense drinks. The questionnaire's universal metadata answers are represented in Observation.dataAbsentReason and are therefore excluded from this ValueSet.",
   "compose" : {
     "include" : [{
       "system" : "https://fhir.hl7.at/prenudge/appdata/r4/CodeSystem/athis-answers",

@@ -1,18 +1,18 @@
-# HL7.AT.FHIR.PRENUDGE.APPDATA.R4\Konsumhäufigkeit fett-, zucker- und salzreicher Lebensmittel - FHIR® v4.0.1
+# HL7.AT.FHIR.PRENUDGE.APPDATA.R4\Konsumhäufigkeit fett-, zucker- und salzreicher Lebensmittel und energiereicher Getränke - FHIR® v4.0.1
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)
-* **Konsumhäufigkeit fett-, zucker- und salzreicher Lebensmittel**
+* **Konsumhäufigkeit fett-, zucker- und salzreicher Lebensmittel und energiereicher Getränke**
 
-## Questionnaire: Konsumhäufigkeit fett-, zucker- und salzreicher Lebensmittel 
+## Questionnaire: Konsumhäufigkeit fett-, zucker- und salzreicher Lebensmittel und energiereicher Getränke 
 
 | | | |
 | :--- | :--- | :--- |
 | *Official URL*:https://fhir.hl7.at/prenudge/appdata/r4/Questionnaire/NutritionSugarSaltyQuestionnaire | *Version*:0.1.0 | |
-| Active as of 2026-12-10 | *Responsible:*[The PreNUDGE Consortium](https://prenudge.at) | *Computable Name*:NutritionSugarSaltyQuestionnaire |
+| Active as of 2026-12-11 | *Responsible:*[The PreNUDGE Consortium](https://prenudge.at) | *Computable Name*:NutritionSugarSaltyQuestionnaire |
 
  
-Questionnaire based on ATHIS 2025 question DH6 (STATISTIK AUSTRIA) to self-report the weekly consumption frequency of sugary, fatty, and salty foods and energy-dense drinks. 
+PreNUDGE minimal-set questionnaire on the consumption frequency of fatty, sugary, and salty foods and energy-dense drinks in a typical week. The question groups foods and drinks in line with the Austrian dietary guidelines. The question reuses the frequency categories and soft-drink guidance from ATHIS 2025 item DH6. 
 
 
 
@@ -28,11 +28,11 @@ Questionnaire based on ATHIS 2025 question DH6 (STATISTIK AUSTRIA) to self-repor
   "url" : "https://fhir.hl7.at/prenudge/appdata/r4/Questionnaire/NutritionSugarSaltyQuestionnaire",
   "version" : "0.1.0",
   "name" : "NutritionSugarSaltyQuestionnaire",
-  "title" : "Konsumhäufigkeit fett-, zucker- und salzreicher Lebensmittel",
+  "title" : "Konsumhäufigkeit fett-, zucker- und salzreicher Lebensmittel und energiereicher Getränke",
   "status" : "active",
   "experimental" : false,
   "subjectType" : ["Patient"],
-  "date" : "2026-12-10T08:58:15+00:00",
+  "date" : "2026-12-11T18:34:40+00:00",
   "publisher" : "The PreNUDGE Consortium",
   "contact" : [{
     "name" : "The PreNUDGE Consortium",
@@ -49,10 +49,10 @@ Questionnaire based on ATHIS 2025 question DH6 (STATISTIK AUSTRIA) to self-repor
       "use" : "work"
     }]
   }],
-  "description" : "Questionnaire based on ATHIS 2025 question DH6 (STATISTIK AUSTRIA) to self-report the weekly consumption frequency of sugary, fatty, and salty foods and energy-dense drinks.",
+  "description" : "PreNUDGE minimal-set questionnaire on the consumption frequency of fatty, sugary, and salty foods and energy-dense drinks in a typical week. The question groups foods and drinks in line with the Austrian dietary guidelines. The question reuses the frequency categories and soft-drink guidance from ATHIS 2025 item DH6.",
   "item" : [{
     "linkId" : "DH6",
-    "text" : "DH6: Wie oft konsumieren Sie fett-, zucker- und salzreiche Lebensmittel, wie Süßigkeiten, Mehlspeisen, Knabbereien und trinken Sie energiereiche Getränke wie Limonaden?\n\nDazu zählen: zuckerhaltige Erfrischungsgetränke (\"Softdrinks\") wie Cola, Fanta, Sprite, Eistee, Energy-Drinks; zuckerhaltige Limonaden; zuckerhaltige Sirup-Getränke.\n\nNicht dazu zählen: Erfrischungsgetränke mit ausschließlich künstlichen Süßstoffen; Diät-, Light- und Zero-Getränke; gezuckerter Tee oder Kaffee.",
+    "text" : "DH6: Wie oft konsumieren Sie fett-, zucker- und salzreiche Lebensmittel, wie Süßigkeiten, Mehlspeisen, Knabbereien und trinken Sie energiereiche Getränke wie Limonaden in einer typischen Woche?\n\nDazu zählen: zuckerhaltige Erfrischungsgetränke (\"Softdrinks\") wie Cola, Fanta, Sprite, Eistee, Energy-Drinks; zuckerhaltige Limonaden; zuckerhaltige Sirup-Getränke.\n\nNicht dazu zählen: Erfrischungsgetränke mit ausschließlich künstlichen Süßstoffen; Diät-, Light- und Zero-Getränke; gezuckerter Tee oder Kaffee.",
     "type" : "choice",
     "required" : true,
     "repeats" : false,

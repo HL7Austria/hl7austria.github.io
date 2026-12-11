@@ -193,15 +193,6 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
          </tr>
          <tr>
             <td style="column-width:30%">
-               <a href="Questionnaire-WorkSocQuestionnaire.html"
-                  title="Questionnaire/WorkSocQuestionnaire">Arbeitsbezogenes Kohärenzgefühl (Work-SoC)</a>
-            </td>
-            <td>
-<p>Work-related Sense of Coherence (Work-SoC) questionnaire. The raw item responses are collected in the QuestionnaireResponse. Category scores are defined as SDC calculated expressions and may be mapped to a Work-SoC score Observation.</p>
-</td>
-         </tr>
-         <tr>
-            <td style="column-width:30%">
                <a href="Questionnaire-WorkAbilityIndexQuestionnaire.html"
                   title="Questionnaire/WorkAbilityIndexQuestionnaire">Arbeitsfähigkeit (WAI Kurzmodul)</a>
             </td>
@@ -246,11 +237,11 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
 days per week on which the respondent performs physical activities specifically aimed at
 building or strengthening muscles (e.g. weight training, resistance-band exercises,
 bodyweight exercises, squats, push-ups, sit-ups). Answer options use existing ATHIS
-CodeSystem codes activity-1-day through activity-7-days. Two mapping paths to
+CodeSystem codes activity-never-or-rarely and activity-1-day through activity-7-days. Two mapping paths to
 AtPrenudgeObservationMuscleStrengthening are available: (1) directly from this
 questionnaire via MuscleStrengtheningEhisPaqQuestionnaireResponseToObservation
-(translates coded day-count to numeric sessions/wk: 1 day = 1 session/wk, …, 7 days
-= 7 sessions/wk); (2) via MuscleStrengtheningQuantityQuestionnaire and
+(translates never or less than once a week to 0 sessions/wk and 1–7 days to 1–7
+sessions/wk); (2) via MuscleStrengtheningQuantityQuestionnaire and
 MuscleStrengtheningQuestionnaireResponseToObservation when a numeric quantity answer
 is preferred.</p>
 </td>
@@ -300,16 +291,16 @@ duration of that walking per day (Q3/PE3, coded using ATHIS group 9 answer set).
                   title="Questionnaire/EducationQuestionnaire">Höchster abgeschlossener Bildungsabschluss</a>
             </td>
             <td>
-<p>A simple questionnaire asking for the person's highest completed education level using eight ISCED-based answer categories.</p>
+<p>A simple questionnaire asking for the person's highest completed education level using six ISCED-based answer categories.</p>
 </td>
          </tr>
          <tr>
             <td style="column-width:30%">
                <a href="Questionnaire-NutritionSugarSaltyQuestionnaire.html"
-                  title="Questionnaire/NutritionSugarSaltyQuestionnaire">Konsumhäufigkeit fett-, zucker- und salzreicher Lebensmittel</a>
+                  title="Questionnaire/NutritionSugarSaltyQuestionnaire">Konsumhäufigkeit fett-, zucker- und salzreicher Lebensmittel und energiereicher Getränke</a>
             </td>
             <td>
-<p>Questionnaire based on ATHIS 2025 question DH6 (STATISTIK AUSTRIA) to self-report the weekly consumption frequency of sugary, fatty, and salty foods and energy-dense drinks.</p>
+<p>PreNUDGE minimal-set questionnaire on the consumption frequency of fatty, sugary, and salty foods and energy-dense drinks in a typical week. The question groups foods and drinks in line with the Austrian dietary guidelines. The question reuses the frequency categories and soft-drink guidance from ATHIS 2025 item DH6.</p>
 </td>
          </tr>
          <tr>
@@ -336,7 +327,7 @@ duration of that walking per day (Q3/PE3, coded using ATHIS group 9 answer set).
                   title="Questionnaire/NutritionFruitVegetableQuestionnaire">Portionen Obst und Gemüse pro Tag</a>
             </td>
             <td>
-<p>Questionnaire based on ATHIS 2025 questions DH1–DH4 (STATISTIK AUSTRIA) to self-report daily portions of fruit and vegetables. DH2 is only enabled when DH1 = 'Täglich oder mehrmals täglich'; DH4 is only enabled when DH3 = 'Täglich oder mehrmals täglich'.</p>
+<p>PreNUDGE minimal-set questionnaire adapted from ATHIS 2025 items DH1–DH4 (Statistics Austria). It asks how often respondents consume fruit and vegetables. DH2 and DH4 ask about portions on a typical day whenever the corresponding food is consumed at least occasionally. The portion definitions and examples are based on ATHIS.</p>
 </td>
          </tr>
          <tr>
@@ -478,7 +469,7 @@ duration of that walking per day (Q3/PE3, coded using ATHIS group 9 answer set).
                   title="StructureDefinition/at-prenudge-education-observation">AT PreNUDGE Observation Highest Completed Education</a>
             </td>
             <td>
-<p>This FHIR profile defines the person's highest completed education level using the eight ISCED-based PreNUDGE answer categories. It is intended for sociodemographic data collected by a simple questionnaire.</p>
+<p>This FHIR profile defines the person's highest completed education level using the six ISCED-based PreNUDGE answer groups. It is intended for sociodemographic data collected by a questionnaire.</p>
 </td>
          </tr>
          <tr>
@@ -496,7 +487,7 @@ duration of that walking per day (Q3/PE3, coded using ATHIS group 9 answer set).
                   title="StructureDefinition/at-prenudge-nutrition-fruitportions-observation">AT PreNUDGE Observation Nutrition Fruit Portions</a>
             </td>
             <td>
-<p>Records self-reported daily portions of fruit based on ATHIS 2025 question DH2. Applicable only for respondents who eat fruit daily (DH1 = 'Täglich oder mehrmals täglich'). Observation code: LOINC 80457-5 'Fruit servings 24 hour Estimated'.</p>
+<p>Records self-reported portions of fruit on a typical day, from item DH2 of the PreNUDGE minimal-set questionnaire adapted from ATHIS 2025. The questionnaire records this value for both daily and occasional consumers. Observation code: LOINC 80457-5 'Fruit servings 24 hour Estimated'.</p>
 </td>
          </tr>
          <tr>
@@ -505,7 +496,7 @@ duration of that walking per day (Q3/PE3, coded using ATHIS group 9 answer set).
                   title="StructureDefinition/at-prenudge-nutrition-sugarsalty-observation">AT PreNUDGE Observation Nutrition Sugar Salty Frequency</a>
             </td>
             <td>
-<p>Records self-reported consumption frequency of sugary, fatty, and salty foods and energy-dense drinks, based on ATHIS 2025 question DH6. Coded using SNOMED CT 364395008 'Dietary intake (observable entity)' as the observation concept; update if a more specific LOINC code is identified for this measurement.</p>
+<p>Records the self-reported consumption frequency category for fatty, sugary, and salty foods and energy-dense drinks in a typical week, as reported in the PreNUDGE minimal-set questionnaire. The questionnaire groups foods and drinks in line with the Austrian dietary guidelines and uses frequency categories from ATHIS 2025 item DH6. Coded using SNOMED CT 364395008 'Dietary intake (observable entity)' as the observation concept; update if a more specific LOINC code is identified for this measurement.</p>
 </td>
          </tr>
          <tr>
@@ -514,7 +505,7 @@ duration of that walking per day (Q3/PE3, coded using ATHIS group 9 answer set).
                   title="StructureDefinition/at-prenudge-nutrition-vegetableportions-observation">AT PreNUDGE Observation Nutrition Vegetable Portions</a>
             </td>
             <td>
-<p>Records self-reported daily portions of vegetables or salad based on ATHIS 2025 question DH4. Applicable only for respondents who eat vegetables daily (DH3 = 'Täglich oder mehrmals täglich'). Observation code: LOINC 80459-1 'Vegetable servings 24 hour Estimated'.</p>
+<p>Records self-reported portions of vegetables or salad on a typical day, from item DH4 of the PreNUDGE minimal-set questionnaire adapted from ATHIS 2025. The questionnaire records this value for both daily and occasional consumers. Observation code: LOINC 80459-1 'Vegetable servings 24 hour Estimated'.</p>
 </td>
          </tr>
          <tr>
@@ -544,6 +535,11 @@ duration of that walking per day (Q3/PE3, coded using ATHIS group 9 answer set).
 <p>Observation profile for recording physical activity duration as a panel
 (moderate, vigorous, and two alternative aggregate components) derived from either a
 wearable device or the EHIS-PAQ/ATHIS questionnaire (Q7/PE7).</p>
+
+<p>Weekly durations are recorded in min/wk. For values that refer to a calendar
+week, effectiveDateTime is Monday at 00:00 in the local time of the reporting
+week. EHIS-PAQ/ATHIS Q7/PE7 describes a typical week without a calendar date.
+For this source, effectiveDateTime records when the questionnaire was answered.</p>
 
 <p>Two aggregate flavors may be sent independently of each other:</p>
 <ul>
@@ -602,7 +598,7 @@ implementation guidance rather than a machine-checkable rule.</p>
                   title="StructureDefinition/at-prenudge-sleep-quality-observation">AT PreNUDGE Observation Sleep Quality</a>
             </td>
             <td>
-<p>Records the self-assessed sleep quality from PROMIS (My sleep quality was…in past 7 days). Also used to map WHOQOL-BREF Q16 from standalone SleepQualityQuestionnaire or the full WhoQolBrefQuestionnaire.</p>
+<p>Records self-reported satisfaction with sleep over the past two weeks (WHOQOL-BREF Q16), collected via the standalone sleep questionnaire or the full WHOQOL-BREF.</p>
 </td>
          </tr>
          <tr>
@@ -629,7 +625,13 @@ implementation guidance rather than a machine-checkable rule.</p>
                   title="StructureDefinition/at-prenudge-whoqol-bref-score-observation">AT PreNUDGE Observation WHOQOL-BREF Score</a>
             </td>
             <td>
-<p>Observation profile for recording WHOQOL-BREF domain scores. The overall score is represented in Observation.value, individual domain scores are recorded as components.</p>
+<p>Observation profile for recording WHOQOL-BREF scores. All scores are recorded as components on a 0–100 scale; Observation.value is not used.</p>
+
+<p>The four domain scores and the single items Q1 and Q2 follow the WHO scoring syntax (WHOQOL-BREF.SPS, variables dom1b–dom4b, f1b and f2b).</p>
+
+<p><strong>PreNUDGE extension:</strong> the component <code class="language-plaintext highlighter-rouge">generalized</code> is not part of the WHO 0–100 output. The WHO syntax computes <code class="language-plaintext highlighter-rouge">overall</code> = mean(Q1, Q2) × 4 on a 4–20 scale only. PreNUDGE transforms it to 0–100 with the same formula used for the domains: (overall − 4) × 100/16, which equals (mean(Q1, Q2) − 1) × 25.</p>
+
+<p>LOINC 98944-2 "Total score [WHOQOL_BREF]" is not used: the WHO scoring defines no total score across all items.</p>
 </td>
          </tr>
          <tr>
@@ -639,15 +641,6 @@ implementation guidance rather than a machine-checkable rule.</p>
             </td>
             <td>
 <p>Records the binary result of the Whooley Questions (yes/no) as referenced in the Nationale VersorgungsLeitlinie Depression (AWMF nvl-005, https://register.awmf.org/de/leitlinien/detail/nvl-005). The reference period is the last month (letzter Monat). Interpretation of valueCodeableConcept: SNOMED CT 10828004 (Positive) = both Whooley questions answered 'Ja' (positive depression screen); SNOMED CT 260385009 (Negative) = at least one answer was 'Nein' (negative screen). Werden beide Fragen mit 'Ja' beantwortet, identifiziert der Test das Vorliegen depressiver Störungen mit einer Sensitivität von 96 % und einer Spezifität von 57 % (NVL Depression, AWMF nvl-005).</p>
-</td>
-         </tr>
-         <tr>
-            <td style="column-width:30%">
-               <a href="StructureDefinition-at-prenudge-work-soc-score-observation.html"
-                  title="StructureDefinition/at-prenudge-work-soc-score-observation">AT PreNUDGE Observation Work-SoC Category Score</a>
-            </td>
-            <td>
-<p>This FHIR profile defines the calculated work-related sense of coherence (Work-SoC) category score observation. It contains the category scores for comprehensibility, manageability and meaningfulness as Observation components. The raw Work-SoC item answers are represented in the source QuestionnaireResponse.</p>
 </td>
          </tr>
          <tr>
@@ -691,7 +684,7 @@ implementation guidance rather than a machine-checkable rule.</p>
                   title="ValueSet/prenudge-isced-2011-education-level">AT PreNUDGE ISCED-based Education Category ValueSet</a>
             </td>
             <td>
-<p>Permitted ISCED-based answer categories for the highest completed education level.</p>
+<p>The six current answer groups for highest completed education in PreNUDGE.</p>
 </td>
          </tr>
          <tr>
@@ -700,7 +693,7 @@ implementation guidance rather than a machine-checkable rule.</p>
                   title="ValueSet/prenudge-nutrition-consumption-frequency-vs">AT PreNUDGE Nutrition Consumption Frequency</a>
             </td>
             <td>
-<p>All frequency options for fruit and vegetable consumption questions DH1 and DH3 from ATHIS 2025, including the two universal ATHIS metadata answers.</p>
+<p>Frequency options from ATHIS 2025 items DH1 and DH3 for fruit and vegetable consumption, including the shared answers for unknown and not stated.</p>
 </td>
          </tr>
          <tr>
@@ -709,7 +702,7 @@ implementation guidance rather than a machine-checkable rule.</p>
                   title="ValueSet/prenudge-nutrition-sugarsalty-frequency-vs">AT PreNUDGE Nutrition Sugar Salty Consumption Frequency</a>
             </td>
             <td>
-<p>Analytical frequency values for sugary, fatty, and salty food consumption (ATHIS 2025 question DH6). The questionnaire's universal metadata answers are represented in Observation.dataAbsentReason and are therefore excluded from this ValueSet.</p>
+<p>Frequency categories from ATHIS 2025 item DH6 used for the combined PreNUDGE question on fatty, sugary, and salty foods and energy-dense drinks. The questionnaire's universal metadata answers are represented in Observation.dataAbsentReason and are therefore excluded from this ValueSet.</p>
 </td>
          </tr>
          <tr>
@@ -750,6 +743,15 @@ implementation guidance rather than a machine-checkable rule.</p>
          </tr>
          <tr>
             <td style="column-width:30%">
+               <a href="ValueSet-at-prenudge-sleep-satisfaction.html"
+                  title="ValueSet/at-prenudge-sleep-satisfaction">AT PreNUDGE Sleep Satisfaction Answers</a>
+            </td>
+            <td>
+<p>The five answers from the WHOQOL-BREF Q16 LOINC answer list LL6072-4.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
                <a href="ValueSet-at-prenudge-whooley-screen-result.html"
                   title="ValueSet/at-prenudge-whooley-screen-result">AT PreNUDGE ValueSet Whooley Screen Result</a>
             </td>
@@ -772,7 +774,7 @@ implementation guidance rather than a machine-checkable rule.</p>
                   title="ValueSet/prenudge-whoqol-bref-score-type">AT PreNUDGE WHOQOL-BREF Score Type ValueSet</a>
             </td>
             <td>
-<p>ValueSet containing SNOMED CT codes for differentiating WHOQOL-BREF overall and domain scores.</p>
+<p>ValueSet for differentiating WHOQOL-BREF overall, single-item and domain scores: SNOMED CT codes for the general and domain scores, PreNUDGE codes q1-score and q2-score for the transformed single items Q1 (LOINC item 98918-6) and Q2 (LOINC item 98919-4).</p>
 </td>
          </tr>
       </tbody>
@@ -815,7 +817,7 @@ implementation guidance rather than a machine-checkable rule.</p>
                   title="CodeSystem/prenudge-isced-2011-education-level">AT PreNUDGE ISCED-based Education Category Codes</a>
             </td>
             <td>
-<p>Local representation of the eight ISCED-based answer categories for the highest completed education level used in PreNUDGE.</p>
+<p>Local representation of the six ISCED-based answer groups for the highest completed education level used in PreNUDGE.</p>
 </td>
          </tr>
          <tr>
@@ -842,7 +844,16 @@ implementation guidance rather than a machine-checkable rule.</p>
                   title="CodeSystem/whoqol-bref-scale">AT PreNUDGE WHOQOL-BREF Answer Scales</a>
             </td>
             <td>
-<p>Consolidated CodeSystem for all answer scales of the WHOQOL-BREF questionnaire.</p>
+<p>Consolidated CodeSystem for all answer scales of the WHOQOL-BREF questionnaire. The correspondence to the LOINC answer lists is documented on this page.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="CodeSystem-whoqol-bref-score.html"
+                  title="CodeSystem/whoqol-bref-score">AT PreNUDGE WHOQOL-BREF Scores</a>
+            </td>
+            <td>
+<p>PreNUDGE codes for WHOQOL-BREF scores that have no standard code. Q1 and Q2 transformed to 0–100 correspond to the variables f1b and f2b of the WHO scoring syntax (https://www.who.int/tools/whoqol/whoqol-bref). The property loinc-item names the LOINC code of the underlying item. That LOINC code covers the ordinal answer (1–5), not the transformed score, and is therefore not used as the score code.</p>
 </td>
          </tr>
          <tr>
@@ -851,7 +862,7 @@ implementation guidance rather than a machine-checkable rule.</p>
                   title="CodeSystem/prenudge-workability">AT PreNUDGE Workability Codes</a>
             </td>
             <td>
-<p>Local PreNUDGE codes for workability questionnaires and derived Work-SoC score observations. Work-SoC source DOI: https://doi.org/10.4102/sajip.v39i1.1111</p>
+<p>Local PreNUDGE codes for the Work Ability Index questionnaire and its items.</p>
 </td>
          </tr>
       </tbody>
@@ -1026,20 +1037,20 @@ implementation guidance rather than a machine-checkable rule.</p>
          </tr>
          <tr>
             <td style="column-width:30%">
+               <a href="StructureMap-WhoQolBrefSleepQualityQuestionnaireResponseToObservation.html"
+                  title="StructureMap/WhoQolBrefSleepQualityQuestionnaireResponseToObservation">WHOQOL-BREF Q to Sleep Quality O</a>
+            </td>
+            <td>
+<p>WHOQOL-BREF Q to Sleep Quality O</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
                <a href="StructureMap-WhooleyQuestionnaireResponseToObservation.html"
                   title="StructureMap/WhooleyQuestionnaireResponseToObservation">Whooley Q to O</a>
             </td>
             <td>
 <p>Whooley Q to O</p>
-</td>
-         </tr>
-         <tr>
-            <td style="column-width:30%">
-               <a href="StructureMap-WorkSocQuestionnaireResponseToObservation.html"
-                  title="StructureMap/WorkSocQuestionnaireResponseToObservation">Work-SoC Q score to O score</a>
-            </td>
-            <td>
-<p>Work-SoC Q score to O score</p>
 </td>
          </tr>
       </tbody>
@@ -1082,7 +1093,7 @@ implementation guidance rather than a machine-checkable rule.</p>
                   title="Observation/alcoholuse-never-example">Alcohol Use O mapped from Q - Non-Drinker</a>
             </td>
             <td>
-<p>Server-generated observation for a non-drinker who reported zero drinks.</p>
+<p>Server-generated observation for a lifetime non-drinker (0 drinks per day; the quantity question is not shown).</p>
 </td>
          </tr>
          <tr>
@@ -1100,7 +1111,7 @@ implementation guidance rather than a machine-checkable rule.</p>
                   title="QuestionnaireResponse/AlcoholResponseNever">Alcohol Use Q - Non-Drinker</a>
             </td>
             <td>
-<p>Example response reporting lifetime non-drinking and the zero drinks answer.</p>
+<p>Example response reporting lifetime non-drinking; the quantity question is not shown.</p>
 </td>
          </tr>
          <tr>
@@ -1234,6 +1245,15 @@ Q7 maps to physical-activity-questionnaire-example via the StructureMap.</p>
          </tr>
          <tr>
             <td style="column-width:30%">
+               <a href="QuestionnaireResponse-muscle-strengthening-ehis-paq-response-zero-example.html"
+                  title="QuestionnaireResponse/muscle-strengthening-ehis-paq-response-zero-example">EHIS-PAQ Q8 / ATHIS PE8 Muscle Strengthening Q - Never or Rarely Example</a>
+            </td>
+            <td>
+<p>Example QuestionnaireResponse for muscle-strengthening exercise never or less than once a week.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
                <a href="QuestionnaireResponse-muscle-strengthening-ehis-paq-response-unknown-example.html"
                   title="QuestionnaireResponse/muscle-strengthening-ehis-paq-response-unknown-example">EHIS-PAQ Q8 / ATHIS PE8 Muscle Strengthening Q - Unknown Example</a>
             </td>
@@ -1253,7 +1273,7 @@ Q7 maps to physical-activity-questionnaire-example via the StructureMap.</p>
          <tr>
             <td style="column-width:30%">
                <a href="Observation-education-upper-secondary-example.html"
-                  title="Observation/education-upper-secondary-example">Education O mapped from Q - ISCED 3c Example</a>
+                  title="Observation/education-upper-secondary-example">Education O mapped from Q - ISCED 3 Example</a>
             </td>
             <td>
 <p>Example of a highest completed education observation mapped from the EducationQuestionnaire.</p>
@@ -1271,10 +1291,10 @@ Q7 maps to physical-activity-questionnaire-example via the StructureMap.</p>
          <tr>
             <td style="column-width:30%">
                <a href="QuestionnaireResponse-education-response-upper-secondary-example.html"
-                  title="QuestionnaireResponse/education-response-upper-secondary-example">Education Q - ISCED 3c Example</a>
+                  title="QuestionnaireResponse/education-response-upper-secondary-example">Education Q - ISCED 3 Example</a>
             </td>
             <td>
-<p>Example of a highest completed education questionnaire response using the ISCED 3c category.</p>
+<p>Example of a highest completed education questionnaire response for AHS upper secondary education, in the ISCED 3 group.</p>
 </td>
          </tr>
          <tr>
@@ -1355,7 +1375,7 @@ Q7 maps to physical-activity-questionnaire-example via the StructureMap.</p>
                   title="QuestionnaireResponse/nutrition-fruitvegetable-response-nondaily-example">Nutrition Fruit &amp; Veg Q - Non-Daily Eater Example</a>
             </td>
             <td>
-<p>Example response for a non-daily fruit and vegetable eater: fruit 4–6 times per week (DH1, DH2 not enabled), vegetables 1–3 times per week (DH3, DH4 not enabled).</p>
+<p>Example response for a non-daily consumer: 2 fruit portions and 3 vegetable portions reported for a typical day.</p>
 </td>
          </tr>
          <tr>
@@ -1554,7 +1574,8 @@ Q7/PE7 answer: 2 Stunden + 30 Minuten → aggregateActivity (plain) = (2×60)+30
 No intensity weighting is applied because Q7 does not separate moderate from
 vigorous activity, so the value goes on the plain aggregateActivity component
 rather than aggregateActivityWeighted.  derivedFrom links back to the source
-QuestionnaireResponse.  classificationMethod is absent; pa-manual-comp-01 is
+QuestionnaireResponse. The value describes a typical week, so effectiveDateTime
+is the questionnaire answer time.  classificationMethod is absent; pa-manual-comp-01 is
 satisfied by absence.</p>
 </td>
          </tr>
@@ -1572,6 +1593,15 @@ accelerometer / VO2 proxy). pa-agg-01 and pa-agg-02 are both satisfied — the r
 Observation variant, produced by a wearable pipeline that reports the raw combined
 minutes alongside the WHO/IPAQ moderate-equivalent aggregate for consumers that
 need either figure.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Device-device-glucometer-example.html"
+                  title="Device/device-glucometer-example">PreNUDGE Glucometer Device Example</a>
+            </td>
+            <td>
+<p>Example of a glucometer that automatically transfers capillary blood glucose measurements.</p>
 </td>
          </tr>
          <tr>
@@ -1652,7 +1682,7 @@ need either figure.</p>
                   title="Observation/sleep-quality-dissatisfied-example">Sleep Quality O mapped from Q - Dissatisfied Example</a>
             </td>
             <td>
-<p>Example of a sleep quality observation indicating poor sleep satisfaction (LA8969-3 - Poor), derived from the standalone SleepQualityQuestionnaire (S2 - Unzufrieden mapped to LOINC).</p>
+<p>Sleep satisfaction derived from the standalone questionnaire (S2 - Unzufrieden mapped to the WHOQOL-BREF LOINC answer).</p>
 </td>
          </tr>
          <tr>
@@ -1661,7 +1691,7 @@ need either figure.</p>
                   title="Observation/sleep-quality-satisfied-example">Sleep Quality O mapped from Q - Satisfied Example</a>
             </td>
             <td>
-<p>Example of a sleep quality observation indicating good sleep satisfaction (LA8967-7 - Good), derived from the standalone SleepQualityQuestionnaire (S4 - Zufrieden mapped to LOINC).</p>
+<p>Sleep satisfaction derived from the standalone questionnaire (S4 - Zufrieden mapped to the WHOQOL-BREF LOINC answer).</p>
 </td>
          </tr>
          <tr>
@@ -1832,7 +1862,7 @@ need either figure.</p>
                   title="Observation/whoqol-bref-score-example">WHOQOL-BREF O Score only mapped from Q</a>
             </td>
             <td>
-<p>Example of a WHOQOL-BREF score observation with a general score and all four domain scores.</p>
+<p>Example of a WHOQOL-BREF score observation with the general score, the Q1 and Q2 scores and all four domain scores.</p>
 </td>
          </tr>
          <tr>
@@ -1871,24 +1901,6 @@ need either figure.</p>
 <p>Example of a response to the Whooley Questions where both questions are answered 'Ja'. The derived Observation records a positive depression screen.</p>
 </td>
          </tr>
-         <tr>
-            <td style="column-width:30%">
-               <a href="QuestionnaireResponse-work-soc-response-example.html"
-                  title="QuestionnaireResponse/work-soc-response-example">Work-SoC Q - Example</a>
-            </td>
-            <td>
-<p>Example of a Work-SoC questionnaire response with nine raw item answers.</p>
-</td>
-         </tr>
-         <tr>
-            <td style="column-width:30%">
-               <a href="Observation-work-soc-score-example.html"
-                  title="Observation/work-soc-score-example">Work-SoC Score O mapped from Q - Example</a>
-            </td>
-            <td>
-<p>Example of a calculated Work-SoC category score observation derived from the WorkSocQuestionnaire.</p>
-</td>
-         </tr>
       </tbody>
    </table>
 </div>
@@ -1909,7 +1921,7 @@ need either figure.</p>
 
 <div class="inner-wrapper">
   <p>
-    IG &#169; 2026+ <a style="color:var(--footer-hyperlink-text-color)" href="https://prenudge.at">The PreNUDGE Consortium</a>.  Package hl7.at.fhir.prenudge.appdata.r4#0.1.0 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR® 4.0.1</a>. Generated <span title="Thu, Dec 10, 2026 08:58+0000">2026-12-10</span>
+    IG &#169; 2026+ <a style="color:var(--footer-hyperlink-text-color)" href="https://prenudge.at">The PreNUDGE Consortium</a>.  Package hl7.at.fhir.prenudge.appdata.r4#0.1.0 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR® 4.0.1</a>. Generated <span title="Fri, Dec 11, 2026 18:34+0000">2026-12-11</span>
     <br/>
     <span style="color: var(--footer-highlight-text-color)"></span>
                 Links: <a style="color: var(--footer-hyperlink-text-color)" href="toc.html">Table of Contents</a> |

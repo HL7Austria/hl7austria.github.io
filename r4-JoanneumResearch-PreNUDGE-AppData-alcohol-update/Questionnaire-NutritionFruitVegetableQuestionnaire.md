@@ -9,10 +9,10 @@
 | | | |
 | :--- | :--- | :--- |
 | *Official URL*:https://fhir.hl7.at/prenudge/appdata/r4/Questionnaire/NutritionFruitVegetableQuestionnaire | *Version*:0.1.0 | |
-| Active as of 2026-12-10 | *Responsible:*[The PreNUDGE Consortium](https://prenudge.at) | *Computable Name*:NutritionFruitVegetableQuestionnaire |
+| Active as of 2026-12-11 | *Responsible:*[The PreNUDGE Consortium](https://prenudge.at) | *Computable Name*:NutritionFruitVegetableQuestionnaire |
 
  
-Questionnaire based on ATHIS 2025 questions DH1–DH4 (STATISTIK AUSTRIA) to self-report daily portions of fruit and vegetables. DH2 is only enabled when DH1 = 'Täglich oder mehrmals täglich'; DH4 is only enabled when DH3 = 'Täglich oder mehrmals täglich'. 
+PreNUDGE minimal-set questionnaire adapted from ATHIS 2025 items DH1–DH4 (Statistics Austria). It asks how often respondents consume fruit and vegetables. DH2 and DH4 ask about portions on a typical day whenever the corresponding food is consumed at least occasionally. The portion definitions and examples are based on ATHIS. 
 
 
 
@@ -32,7 +32,7 @@ Questionnaire based on ATHIS 2025 questions DH1–DH4 (STATISTIK AUSTRIA) to sel
   "status" : "active",
   "experimental" : false,
   "subjectType" : ["Patient"],
-  "date" : "2026-12-10T08:58:15+00:00",
+  "date" : "2026-12-11T18:34:40+00:00",
   "publisher" : "The PreNUDGE Consortium",
   "contact" : [{
     "name" : "The PreNUDGE Consortium",
@@ -49,7 +49,7 @@ Questionnaire based on ATHIS 2025 questions DH1–DH4 (STATISTIK AUSTRIA) to sel
       "use" : "work"
     }]
   }],
-  "description" : "Questionnaire based on ATHIS 2025 questions DH1–DH4 (STATISTIK AUSTRIA) to self-report daily portions of fruit and vegetables. DH2 is only enabled when DH1 = 'Täglich oder mehrmals täglich'; DH4 is only enabled when DH3 = 'Täglich oder mehrmals täglich'.",
+  "description" : "PreNUDGE minimal-set questionnaire adapted from ATHIS 2025 items DH1–DH4 (Statistics Austria). It asks how often respondents consume fruit and vegetables. DH2 and DH4 ask about portions on a typical day whenever the corresponding food is consumed at least occasionally. The portion definitions and examples are based on ATHIS.",
   "item" : [{
     "linkId" : "DH1",
     "text" : "Zunächst geht es um Obst, das können frische oder gefrorene, getrocknete oder pürierte Früchte sein. Nicht gemeint sind Obstsäfte.\n\nDH1 - Wie oft essen Sie Obst?",
@@ -121,7 +121,7 @@ Questionnaire based on ATHIS 2025 questions DH1–DH4 (STATISTIK AUSTRIA) to sel
       "valueInteger" : 99
     }],
     "linkId" : "DH2",
-    "text" : "DH2: Wie viele Portionen Obst essen Sie pro Tag? Eine Portion entspricht einer Handvoll Obst.\n\nEine Handvoll Obst kann sein:\n- 1 Apfel, 1 Banane, 1 Pfirsich, 2 Zwetschken, 2 Mandarinen, 2 Kiwis, 3 Marillen, 7 Erdbeeren, eine halbe Grapefruit\n- drei große Löffel ungezuckerter Obstsalat\n- bei halben Portionen aufrunden.",
+    "text" : "DH2: Wie viele Portionen Obst essen Sie an einem typischen Tag? Eine Portion entspricht einer Handvoll Obst.\n\nEine Handvoll Obst kann sein:\n- 1 Apfel, 1 Banane, 1 Pfirsich, 2 Zwetschken, 2 Mandarinen, 2 Kiwis, 3 Marillen, 7 Erdbeeren, eine halbe Grapefruit\n- drei große Löffel ungezuckerter Obstsalat\n- bei halben Portionen aufrunden.",
     "type" : "integer",
     "enableWhen" : [{
       "question" : "DH1",
@@ -130,7 +130,32 @@ Questionnaire based on ATHIS 2025 questions DH1–DH4 (STATISTIK AUSTRIA) to sel
         "system" : "https://fhir.hl7.at/prenudge/appdata/r4/CodeSystem/athis-answers",
         "code" : "diet-daily-or-more"
       }
+    },
+    {
+      "question" : "DH1",
+      "operator" : "=",
+      "answerCoding" : {
+        "system" : "https://fhir.hl7.at/prenudge/appdata/r4/CodeSystem/athis-answers",
+        "code" : "diet-4-6-per-week"
+      }
+    },
+    {
+      "question" : "DH1",
+      "operator" : "=",
+      "answerCoding" : {
+        "system" : "https://fhir.hl7.at/prenudge/appdata/r4/CodeSystem/athis-answers",
+        "code" : "diet-1-3-per-week"
+      }
+    },
+    {
+      "question" : "DH1",
+      "operator" : "=",
+      "answerCoding" : {
+        "system" : "https://fhir.hl7.at/prenudge/appdata/r4/CodeSystem/athis-answers",
+        "code" : "diet-less-than-once-per-week"
+      }
     }],
+    "enableBehavior" : "any",
     "required" : true,
     "repeats" : false,
     "item" : [{
@@ -210,7 +235,7 @@ Questionnaire based on ATHIS 2025 questions DH1–DH4 (STATISTIK AUSTRIA) to sel
       "valueInteger" : 99
     }],
     "linkId" : "DH4",
-    "text" : "DH4: Wie viele Portionen Gemüse oder Salat essen Sie pro Tag? Eine Portion entspricht einer Handvoll Gemüse oder Salat.\n\nEine Handvoll Gemüse oder Salat kann sein:\n- 2 Brokkoli-Stämme, 8 Karfiol-Rosen, 4 gehäufte Suppenlöffel Kraut oder Spinat\n- 3 gehäufte Suppenlöffel gedünstetes Gemüse\n- ein mittlerer Paradeiser, ein 5 cm großes Stück Gurke\n- bei halben Portionen aufrunden.",
+    "text" : "DH4: Wie viele Portionen Gemüse oder Salat essen Sie an einem typischen Tag? Eine Portion entspricht einer Handvoll Gemüse oder Salat.\n\nEine Handvoll Gemüse oder Salat kann sein:\n- 2 Brokkoli-Stämme, 8 Karfiol-Rosen, 4 gehäufte Suppenlöffel Kraut oder Spinat\n- 3 gehäufte Suppenlöffel gedünstetes Gemüse\n- ein mittlerer Paradeiser, ein 5 cm großes Stück Gurke\n- bei halben Portionen aufrunden.",
     "type" : "integer",
     "enableWhen" : [{
       "question" : "DH3",
@@ -219,7 +244,32 @@ Questionnaire based on ATHIS 2025 questions DH1–DH4 (STATISTIK AUSTRIA) to sel
         "system" : "https://fhir.hl7.at/prenudge/appdata/r4/CodeSystem/athis-answers",
         "code" : "diet-daily-or-more"
       }
+    },
+    {
+      "question" : "DH3",
+      "operator" : "=",
+      "answerCoding" : {
+        "system" : "https://fhir.hl7.at/prenudge/appdata/r4/CodeSystem/athis-answers",
+        "code" : "diet-4-6-per-week"
+      }
+    },
+    {
+      "question" : "DH3",
+      "operator" : "=",
+      "answerCoding" : {
+        "system" : "https://fhir.hl7.at/prenudge/appdata/r4/CodeSystem/athis-answers",
+        "code" : "diet-1-3-per-week"
+      }
+    },
+    {
+      "question" : "DH3",
+      "operator" : "=",
+      "answerCoding" : {
+        "system" : "https://fhir.hl7.at/prenudge/appdata/r4/CodeSystem/athis-answers",
+        "code" : "diet-less-than-once-per-week"
+      }
     }],
+    "enableBehavior" : "any",
     "required" : true,
     "repeats" : false,
     "item" : [{

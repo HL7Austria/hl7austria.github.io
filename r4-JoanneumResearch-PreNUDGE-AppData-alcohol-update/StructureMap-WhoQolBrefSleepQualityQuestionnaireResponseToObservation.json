@@ -1,0 +1,120 @@
+{
+  "resourceType" : "StructureMap",
+  "id" : "WhoQolBrefSleepQualityQuestionnaireResponseToObservation",
+  "text" : {
+    "status" : "generated",
+    "div" : "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p class=\"res-header-id\"><b>Generated Narrative: StructureMap WhoQolBrefSleepQualityQuestionnaireResponseToObservation</b></p><a name=\"WhoQolBrefSleepQualityQuestionnaireResponseToObservation\"> </a><a name=\"hcWhoQolBrefSleepQualityQuestionnaireResponseToObservation\"> </a><pre class=\"fml\">\r\n<b>map</b><span style=\"color: navy\"> &quot;</span>https://fhir.hl7.at/prenudge/appdata/r4/StructureMap/WhoQolBrefSleepQualityQuestionnaireResponseToObservation<span style=\"color: navy\">&quot; = &quot;</span>WhoQolBrefSleepQualityQuestionnaireResponseToObservation<span style=\"color: navy\">&quot;\r\n\r\n</span><span style=\"color: navy\">// </span><span style=\"color: green\">WHOQOL-BREF Q to Sleep Quality O</span>\r\n\r\n<b>uses</b><span style=\"color: navy\"> &quot;</span><a href=\"http://hl7.org/fhir/R4/questionnaireresponse.html\" title=\"QuestionnaireResponse\">http://hl7.org/fhir/StructureDefinition/QuestionnaireResponse</a><span style=\"color: navy\">&quot; </span><b>alias </b>QR <b>as </b><b>source</b>\r\n<b>uses</b><span style=\"color: navy\"> &quot;</span><a href=\"http://hl7.org/fhir/R4/observation.html\" title=\"Observation\">http://hl7.org/fhir/StructureDefinition/Observation</a><span style=\"color: navy\">&quot; </span><b>alias </b>Obs <b>as </b><b>target</b>\r\n\r\n<b>imports</b><span style=\"color: navy\"> &quot;</span>http://hl7.org/fhir/StructureMap/*<span style=\"color: navy\">&quot;\r\n</span><b>imports</b><span style=\"color: navy\"> &quot;</span><a href=\"StructureMap-QuestionnaireResponseToObservationBase.html\" title=\"Shared base for Q to O\">https://fhir.hl7.at/prenudge/appdata/r4/StructureMap/QuestionnaireResponseToObservationBase</a><span style=\"color: navy\">&quot;\r\n</span><b>imports</b><span style=\"color: navy\"> &quot;</span><a href=\"StructureMap-SleepQualityBase.html\" title=\"Sleep Quality Base (WHOQOL-BREF scale to LOINC)\">https://fhir.hl7.at/prenudge/appdata/r4/StructureMap/SleepQualityBase</a><span style=\"color: navy\">&quot;\r\n</span>\r\n<span style=\"color: navy\">// </span><span style=\"color: green\">TODO: WAECHTER-FUNKTION Obs nur erstellen, wenn Q16 Antwort existiert</span>\r\n<b>group </b>WhoQolBrefSleepQualityQuestionnaireResponseToObservation<span style=\"color: navy\">(</span><b>source</b> <span style=\"color: maroon\">src</span><span style=\"color: navy\"> : </span>QR, <b>target</b> <span style=\"color: maroon\">tgt</span><span style=\"color: navy\"> : </span>Obs<span style=\"color: navy\">)</span><span style=\"color: navy\"> {\r\n</span>  src<b> then </b>SetObservationBase<span style=\"color: navy\">(</span><span style=\"color: maroon\">src</span><span style=\"color: navy\">, </span><span style=\"color: maroon\">tgt</span><span style=\"color: navy\">)</span> <i>&quot;Base&quot;</i><span style=\"color: navy\">;</span>\r\n  src<b> then </b>SetSleepQualityObservation<span style=\"color: navy\">(</span><span style=\"color: maroon\">src</span><span style=\"color: navy\">, </span><span style=\"color: maroon\">tgt</span><span style=\"color: navy\">)</span> <i>&quot;SleepQualityDetails&quot;</i><span style=\"color: navy\">;</span>\r\n  src.item<b> as </b><span style=\"color: maroon\">sec3</span><b> where </b><span style=\"color: navy\">(</span>linkId = 'section-3'<span style=\"color: navy\">)</span><b> then</b><span style=\"color: navy\"> {\r\n</span>    sec3.item<b> as </b><span style=\"color: maroon\">q16Item</span><b> where </b><span style=\"color: navy\">(</span>linkId = 'Q16'<span style=\"color: navy\">)</span><b> then</b><span style=\"color: navy\"> {\r\n</span>      q16Item.answer<b> as </b><span style=\"color: maroon\">answer</span><b> then</b><span style=\"color: navy\"> {\r\n</span>        answer.valueCoding<b> as </b><span style=\"color: maroon\">coding</span><b> then </b>MapWhoQolToLoinc<span style=\"color: navy\">(</span><span style=\"color: maroon\">coding</span><span style=\"color: navy\">, </span><span style=\"color: maroon\">tgt</span><span style=\"color: navy\">)</span> <i>&quot;MapValueCoding&quot;</i><span style=\"color: navy\">;</span>\r\n      <span style=\"color: navy\">}</span> <i>&quot;ProcessAnswer&quot;</i><span style=\"color: navy\">;</span>\r\n    <span style=\"color: navy\">}</span> <i>&quot;ProcessQ16&quot;</i><span style=\"color: navy\">;</span>\r\n  <span style=\"color: navy\">}</span> <i>&quot;ProcessSection3&quot;</i><span style=\"color: navy\">;</span>\r\n<span style=\"color: navy\">}\r\n\r\n</span></pre></div>"
+  },
+  "url" : "https://fhir.hl7.at/prenudge/appdata/r4/StructureMap/WhoQolBrefSleepQualityQuestionnaireResponseToObservation",
+  "version" : "0.1.0",
+  "name" : "WhoQolBrefSleepQualityQuestionnaireResponseToObservation",
+  "title" : "WHOQOL-BREF Q to Sleep Quality O",
+  "status" : "active",
+  "date" : "2026-12-11T18:34:40+00:00",
+  "publisher" : "The PreNUDGE Consortium",
+  "contact" : [{
+    "name" : "The PreNUDGE Consortium",
+    "telecom" : [{
+      "system" : "url",
+      "value" : "https://prenudge.at"
+    }]
+  },
+  {
+    "name" : "The PreNUDGE Consortium",
+    "telecom" : [{
+      "system" : "url",
+      "value" : "https://prenudge.at",
+      "use" : "work"
+    }]
+  }],
+  "description" : "WHOQOL-BREF Q to Sleep Quality O",
+  "structure" : [{
+    "url" : "http://hl7.org/fhir/StructureDefinition/QuestionnaireResponse",
+    "mode" : "source",
+    "alias" : "QR"
+  },
+  {
+    "url" : "http://hl7.org/fhir/StructureDefinition/Observation",
+    "mode" : "target",
+    "alias" : "Obs"
+  }],
+  "import" : ["http://hl7.org/fhir/StructureMap/*",
+  "https://fhir.hl7.at/prenudge/appdata/r4/StructureMap/QuestionnaireResponseToObservationBase",
+  "https://fhir.hl7.at/prenudge/appdata/r4/StructureMap/SleepQualityBase"],
+  "group" : [{
+    "name" : "WhoQolBrefSleepQualityQuestionnaireResponseToObservation",
+    "typeMode" : "none",
+    "documentation" : "TODO: WAECHTER-FUNKTION Obs nur erstellen, wenn Q16 Antwort existiert",
+    "input" : [{
+      "name" : "src",
+      "type" : "QR",
+      "mode" : "source"
+    },
+    {
+      "name" : "tgt",
+      "type" : "Obs",
+      "mode" : "target"
+    }],
+    "rule" : [{
+      "name" : "Base",
+      "source" : [{
+        "context" : "src"
+      }],
+      "dependent" : [{
+        "name" : "SetObservationBase",
+        "variable" : ["src",
+        "tgt"]
+      }]
+    },
+    {
+      "name" : "SleepQualityDetails",
+      "source" : [{
+        "context" : "src"
+      }],
+      "dependent" : [{
+        "name" : "SetSleepQualityObservation",
+        "variable" : ["src",
+        "tgt"]
+      }]
+    },
+    {
+      "name" : "ProcessSection3",
+      "source" : [{
+        "context" : "src",
+        "element" : "item",
+        "variable" : "sec3",
+        "condition" : "linkId = 'section-3'"
+      }],
+      "rule" : [{
+        "name" : "ProcessQ16",
+        "source" : [{
+          "context" : "sec3",
+          "element" : "item",
+          "variable" : "q16Item",
+          "condition" : "linkId = 'Q16'"
+        }],
+        "rule" : [{
+          "name" : "ProcessAnswer",
+          "source" : [{
+            "context" : "q16Item",
+            "element" : "answer",
+            "variable" : "answer"
+          }],
+          "rule" : [{
+            "name" : "MapValueCoding",
+            "source" : [{
+              "context" : "answer",
+              "element" : "valueCoding",
+              "variable" : "coding"
+            }],
+            "dependent" : [{
+              "name" : "MapWhoQolToLoinc",
+              "variable" : ["coding",
+              "tgt"]
+            }]
+          }]
+        }]
+      }]
+    }]
+  }]
+}

@@ -42,8 +42,8 @@
     <script type="text/javascript" src="assets/js/mermaid.js"></script>
     <script type="text/javascript" src="assets/js/mermaid-init.js"></script>
 
-    <style type="text/css">h2{--heading-prefix:"6.64"}
-    h3,h4,h5,h6{--heading-prefix:"6.64"}</style>
+    <style type="text/css">h2{--heading-prefix:"6.63"}
+    h3,h4,h5,h6{--heading-prefix:"6.63"}</style>
     <div id="segment-header" class="segment">  <!-- segment-header -->
       <div class="container">  <!-- container -->
         <!-- at-fhir-ig-template begin -->
@@ -195,7 +195,7 @@
         
           Active
           
-            as of 2026-12-10
+            as of 2026-12-11
           
         
       </td>
@@ -218,12 +218,121 @@
   </table>
 
 <p>
-<p>Consolidated CodeSystem for all answer scales of the WHOQOL-BREF questionnaire.</p>
+<p>Consolidated CodeSystem for all answer scales of the WHOQOL-BREF questionnaire. The correspondence to the LOINC answer lists is documented on this page.</p>
 
 </p>
 
   <!-- insert intro if present -->
   
+
+
+
+<div style="display:inline-block" markdown="1">
+
+<h3 id="relation-to-the-loinc-answer-lists">Relation to the LOINC answer lists</h3>
+
+<p>The WHOQOL-BREF items carry LOINC item codes (98918-6 … 98943-4, see the <a href="Questionnaire-WhoQolBrefQuestionnaire.html">Questionnaire</a>). LOINC also defines WHOQOL-specific answer lists for these items. PreNUDGE keeps its own codes, because the score calculation reads the numeric value from the code (e.g. <code class="language-plaintext highlighter-rouge">S4</code> → 4) and the German display texts follow the official German version of the WHOQOL-BREF (<a href="https://www.who.int/tools/whoqol/whoqol-bref">WHO</a>). The table documents how the codes correspond; no ConceptMap is provided.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>PreNUDGE scale</th>
+      <th>Items</th>
+      <th>LOINC answer list</th>
+      <th>1</th>
+      <th>2</th>
+      <th>3</th>
+      <th>4</th>
+      <th>5</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Q (quality)</td>
+      <td>Q1</td>
+      <td><a href="https://loinc.org/LL6071-6">LL6071-6</a></td>
+      <td>LA9615-1</td>
+      <td>LA8969-3</td>
+      <td>LA32716-5</td>
+      <td>LA8967-7</td>
+      <td>LA13913-1</td>
+    </tr>
+    <tr>
+      <td>Q (quality)</td>
+      <td>Q15</td>
+      <td>see note 2</td>
+      <td> </td>
+      <td> </td>
+      <td> </td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>S (satisfaction)</td>
+      <td>Q2, Q16–Q25</td>
+      <td><a href="https://loinc.org/LL6072-4">LL6072-4</a></td>
+      <td>LA14638-3</td>
+      <td>LA29496-9</td>
+      <td>LA31733-1</td>
+      <td>LA29495-1</td>
+      <td>LA14642-5</td>
+    </tr>
+    <tr>
+      <td>I (intensity)</td>
+      <td>Q3–Q6</td>
+      <td><a href="https://loinc.org/LL6073-2">LL6073-2</a></td>
+      <td>LA6568-5</td>
+      <td>LA13940-4</td>
+      <td>LA14467-7</td>
+      <td>LA13914-9</td>
+      <td>LA32688-6</td>
+    </tr>
+    <tr>
+      <td>I (intensity)</td>
+      <td>Q7–Q9</td>
+      <td><a href="https://loinc.org/LL6074-0">LL6074-0</a></td>
+      <td>LA6568-5</td>
+      <td>LA13940-4</td>
+      <td>LA14467-7</td>
+      <td>LA13914-9</td>
+      <td>LA14868-6</td>
+    </tr>
+    <tr>
+      <td>C (capacity)</td>
+      <td>Q10–Q14</td>
+      <td><a href="https://loinc.org/LL6058-3">LL6058-3</a></td>
+      <td>LA6568-5</td>
+      <td>LA13940-4</td>
+      <td>LA13939-6</td>
+      <td>LA13938-8</td>
+      <td>LA13937-0</td>
+    </tr>
+    <tr>
+      <td>F (frequency)</td>
+      <td>Q26</td>
+      <td><a href="https://loinc.org/LL6077-3">LL6077-3</a></td>
+      <td>LA6270-8</td>
+      <td>LA32689-4</td>
+      <td>LA32690-2</td>
+      <td>LA14985-8</td>
+      <td>LA9933-8</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Column 1–5 is the PreNUDGE code with that number, e.g. <code class="language-plaintext highlighter-rouge">S1</code> "Sehr unzufrieden" = LA14638-3 "Very dissatisfied".</p>
+
+<p>Notes:</p>
+
+<ol>
+  <li><strong>Intensity:</strong> LOINC splits the PreNUDGE scale I into two lists that differ only in answer 5 ("An extreme amount" for Q3–Q6, "Extremely" for Q7–Q9). The LOINC code for <code class="language-plaintext highlighter-rouge">I5</code> therefore depends on the item.</li>
+  <li><strong>Q15</strong> ("Wie gut können Sie sich fortbewegen?"): the WHOQOL-BREF uses the quality scale (very poor … very good), as in the German version and in this IG. LOINC assigns LL6058-3 (not at all … completely) to 98932-7, which does not match the instrument. The quality answers of LL6071-6 would correspond, but LOINC does not assign that list to Q15.</li>
+  <li>Besides the WHOQOL-specific lists above, LOINC assigns a second, generic answer list to each item (e.g. LL5813-2, LL5657-3, LL3193-1, LL6005-4). These do not match the WHOQOL-BREF answer options.</li>
+</ol>
+
+
+</div>
+
 
 
 
@@ -452,7 +561,7 @@
 
 <div class="inner-wrapper">
   <p>
-    IG &#169; 2026+ <a style="color:var(--footer-hyperlink-text-color)" href="https://prenudge.at">The PreNUDGE Consortium</a>.  Package hl7.at.fhir.prenudge.appdata.r4#0.1.0 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR® 4.0.1</a>. Generated <span title="Thu, Dec 10, 2026 08:58+0000">2026-12-10</span>
+    IG &#169; 2026+ <a style="color:var(--footer-hyperlink-text-color)" href="https://prenudge.at">The PreNUDGE Consortium</a>.  Package hl7.at.fhir.prenudge.appdata.r4#0.1.0 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR® 4.0.1</a>. Generated <span title="Fri, Dec 11, 2026 18:34+0000">2026-12-11</span>
     <br/>
     <span style="color: var(--footer-highlight-text-color)"></span>
                 Links: <a style="color: var(--footer-hyperlink-text-color)" href="toc.html">Table of Contents</a> |

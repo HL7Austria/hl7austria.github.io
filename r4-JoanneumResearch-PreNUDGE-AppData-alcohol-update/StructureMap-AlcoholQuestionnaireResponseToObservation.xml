@@ -24,11 +24,15 @@
   <span style="color: navy">// </span><span style="color: green">The open quantity category 16 or more is represented by 16.</span>
   <span style="color: navy">// </span><span style="color: green">Keep eight decimal places on the frequency numerators so the HL7 engine</span>
   <span style="color: navy">// </span><span style="color: green">retains enough precision during division. Round the estimate after multiplication.</span>
-  src<b> as </b><span style="color: maroon">response</span><span style="color: navy"><b> -&gt; </b></span> tgt.code = <b>cc</b><span style="color: navy">(</span><span style="color: blue">'http://loinc.org'</span><span style="color: navy">, </span><span style="color: blue">'74013-4'</span><span style="color: navy">, </span><span style="color: blue">'Alcoholic drinks per day'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">measure</span><span style="color: navy">, </span> <span style="color: navy">(</span>%response.item.where(linkId = 'alcohol-frequency').answer.value.ofType(Coding).where(system = 'http://snomed.info/sct').code.select(iif($this = '69620002', 6.50000000 / 7, iif($this = '307447001', 5.50000000 / 7, iif($this = '396113003', 3.50000000 / 7, iif($this = '229800002', 1.50000000 / 7, iif($this = '307452006', 30.00000000 / 365, iif($this = '307450003', 12.00000000 / 365, iif($this = '445547001', 6.00000000 / 365, iif(($this = '105542008') or ($this = '783261004'), 0.0, {}))))))))).toDecimal()<span style="color: navy">)</span><b> as </b><span style="color: maroon">drinkingDayRate</span><span style="color: navy">, </span> <span style="color: navy">(</span>%response.item.where(linkId = 'alcohol-drinks-per-drinking-day').answer.value.ofType(Coding).where(system = 'https://fhir.hl7.at/prenudge/appdata/r4/CodeSystem/prenudge-alcoholuse-drinks-per-drinking-day').code.select(iif($this = '16-or-more', 16.0, iif($this = '10-15', 12.5, iif($this = '6-9', 7.5, iif($this = '4-5', 4.5, iif($this = '3', 3.0, iif($this = '2', 2.0, iif($this = '1', 1.0, iif($this = '0', 0.0, {}))))))))).toDecimal()<span style="color: navy">)</span><b> as </b><span style="color: maroon">drinksOnDrinkingDay</span><b> then</b><span style="color: navy"> {
+  src<b> as </b><span style="color: maroon">response</span><span style="color: navy"><b> -&gt; </b></span> tgt.code = <b>cc</b><span style="color: navy">(</span><span style="color: blue">'http://loinc.org'</span><span style="color: navy">, </span><span style="color: blue">'74013-4'</span><span style="color: navy">, </span><span style="color: blue">'Alcoholic drinks per day'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">measure</span><span style="color: navy">, </span> <span style="color: navy">(</span>%response.item.where(linkId = 'alcohol-frequency').answer.value.ofType(Coding).where(system = 'http://snomed.info/sct').code.select(iif($this = '69620002', 13 / 14, iif($this = '307447001', 11 / 14, iif($this = '396113003', 7 / 14, iif($this = '229800002', 3 / 14, iif($this = '307452006', 30 / 365, iif($this = '307450003', 12 / 365, iif($this = '445547001', 6 / 365, iif(($this = '105542008') or ($this = '783261004'), 0, {}))))))))).toDecimal()<span style="color: navy">)</span><b> as </b><span style="color: maroon">drinkingDayRate</span><span style="color: navy">, </span> <span style="color: navy">(</span>%response.item.where(linkId = 'alcohol-drinks-per-drinking-day').answer.value.ofType(Coding).where(system = 'https://fhir.hl7.at/prenudge/appdata/r4/CodeSystem/prenudge-alcoholuse-drinks-per-drinking-day').code.select(iif($this = '16-or-more', 16, iif($this = '10-15', 25 / 2, iif($this = '6-9', 15 / 2, iif($this = '4-5', 9 / 2, iif($this = '3', 3, iif($this = '2', 2, iif($this = '1', 1, iif($this = '0', 0, {}))))))))).toDecimal()<span style="color: navy">)</span><b> as </b><span style="color: maroon">drinksOnDrinkingDay</span><b> then</b><span style="color: navy"> {
 </span>    <span style="color: navy">// </span><span style="color: green">The note uses a fixed literal. See MaLaC-HD issue #128 for mapping a FHIR string to Annotation.text.</span>
     <span style="color: navy">// </span><span style="color: green">https://gitlab.com/cdehealth/malac-hd/-/issues/128</span>
-    response<b> as </b><span style="color: maroon">answers</span><b> where </b><span style="color: navy">(</span>((%drinkingDayRate &gt; 0) and (%drinksOnDrinkingDay &gt; 0)) or ((%drinkingDayRate = 0) and (%drinksOnDrinkingDay = 0))<span style="color: navy">)</span><span style="color: navy"><b> -&gt; </b></span> measure.text = <span style="color: blue">'Estimated average alcoholic drinks per calendar day over the previous 12 months'</span><span style="color: navy">, </span> tgt.value = <b>create</b><span style="color: navy">(</span><span style="color: blue">'Quantity'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">qty</span><span style="color: navy">, </span> qty.value = <span style="color: navy">(</span>(%drinkingDayRate * %drinksOnDrinkingDay).round(2)<span style="color: navy">)</span><span style="color: navy">, </span> qty.unit = <span style="color: blue">'drinks/day'</span><span style="color: navy">, </span> qty.system = <span style="color: blue">'http://unitsofmeasure.org'</span><span style="color: navy">, </span> qty.code = <span style="color: blue">'{drinks}/d'</span><span style="color: navy">, </span> tgt.note = <b>create</b><span style="color: navy">(</span><span style="color: blue">'Annotation'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">estimate</span><span style="color: navy">, </span> estimate.text = <span style="color: blue">'Estimated average per calendar day over the 12 months before assessment, based on self-reported frequency and quantity categories.'</span> <i>&quot;SetEstimatedDailyAverage&quot;</i><span style="color: navy">;</span>
-    response<b> as </b><span style="color: maroon">answers</span><b> where </b><span style="color: navy">(</span>%drinkingDayRate.empty() or %drinksOnDrinkingDay.empty() or ((%drinkingDayRate = 0) and (%drinksOnDrinkingDay &gt; 0)) or ((%drinkingDayRate &gt; 0) and (%drinksOnDrinkingDay = 0))<span style="color: navy">)</span><span style="color: navy"><b> -&gt; </b></span>tgt.dataAbsentReason = <b>cc</b><span style="color: navy">(</span><span style="color: blue">'http://terminology.hl7.org/CodeSystem/data-absent-reason'</span><span style="color: navy">, </span><span style="color: blue">'unknown'</span><span style="color: navy">, </span><span style="color: blue">'Unknown'</span><span style="color: navy">)</span> <i>&quot;SetAbsentDailyAverage&quot;</i><span style="color: navy">;</span>
+    <span style="color: navy">// </span><span style="color: green">Drinkers: frequency x quantity.</span>
+    response<b> as </b><span style="color: maroon">answers</span><b> where </b><span style="color: navy">(</span>(%drinkingDayRate &gt; 0) and (%drinksOnDrinkingDay &gt; 0)<span style="color: navy">)</span><span style="color: navy"><b> -&gt; </b></span> measure.text = <span style="color: blue">'Estimated average alcoholic drinks per calendar day over the previous 12 months'</span><span style="color: navy">, </span> tgt.value = <b>create</b><span style="color: navy">(</span><span style="color: blue">'Quantity'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">qty</span><span style="color: navy">, </span> qty.value = <span style="color: navy">(</span>(%drinkingDayRate * %drinksOnDrinkingDay).round(2)<span style="color: navy">)</span><span style="color: navy">, </span> qty.unit = <span style="color: blue">'drinks/day'</span><span style="color: navy">, </span> qty.system = <span style="color: blue">'http://unitsofmeasure.org'</span><span style="color: navy">, </span> qty.code = <span style="color: blue">'{drinks}/d'</span><span style="color: navy">, </span> tgt.note = <b>create</b><span style="color: navy">(</span><span style="color: blue">'Annotation'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">estimate</span><span style="color: navy">, </span> estimate.text = <span style="color: blue">'Estimated average per calendar day over the 12 months before assessment, based on self-reported frequency and quantity categories.'</span> <i>&quot;SetEstimatedDailyAverage&quot;</i><span style="color: navy">;</span>
+    <span style="color: navy">// </span><span style="color: green">Non-drinkers (never, or not in the last 12 months): 0, whether or not the quantity item was answered.</span>
+    <span style="color: navy">// </span><span style="color: green">The quantity item is only enabled for drinkers.</span>
+    response<b> as </b><span style="color: maroon">answers</span><b> where </b><span style="color: navy">(</span>%drinkingDayRate = 0<span style="color: navy">)</span><span style="color: navy"><b> -&gt; </b></span> measure.text = <span style="color: blue">'Estimated average alcoholic drinks per calendar day over the previous 12 months'</span><span style="color: navy">, </span> tgt.value = <b>create</b><span style="color: navy">(</span><span style="color: blue">'Quantity'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">qty</span><span style="color: navy">, </span> qty.value = <span style="color: blue">'0'</span><span style="color: navy">, </span> qty.unit = <span style="color: blue">'drinks/day'</span><span style="color: navy">, </span> qty.system = <span style="color: blue">'http://unitsofmeasure.org'</span><span style="color: navy">, </span> qty.code = <span style="color: blue">'{drinks}/d'</span><span style="color: navy">, </span> tgt.note = <b>create</b><span style="color: navy">(</span><span style="color: blue">'Annotation'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">estimate</span><span style="color: navy">, </span> estimate.text = <span style="color: blue">'Estimated average per calendar day over the 12 months before assessment, based on self-reported frequency and quantity categories.'</span> <i>&quot;SetNonDrinker&quot;</i><span style="color: navy">;</span>
+    response<b> as </b><span style="color: maroon">answers</span><b> where </b><span style="color: navy">(</span>%drinkingDayRate.empty() or ((%drinkingDayRate &gt; 0) and (%drinksOnDrinkingDay.empty() or (%drinksOnDrinkingDay = 0)))<span style="color: navy">)</span><span style="color: navy"><b> -&gt; </b></span>tgt.dataAbsentReason = <b>cc</b><span style="color: navy">(</span><span style="color: blue">'http://terminology.hl7.org/CodeSystem/data-absent-reason'</span><span style="color: navy">, </span><span style="color: blue">'unknown'</span><span style="color: navy">, </span><span style="color: blue">'Unknown'</span><span style="color: navy">)</span> <i>&quot;SetAbsentDailyAverage&quot;</i><span style="color: navy">;</span>
   <span style="color: navy">}</span> <i>&quot;EstimateDailyAverage&quot;</i><span style="color: navy">;</span>
 <span style="color: navy">}
 
@@ -39,7 +43,7 @@
   <name value="AlcoholQuestionnaireResponseToObservation"/>
   <title value="Alcohol Use QuestionnaireResponse to APS-based Observation"/>
   <status value="active"/>
-  <date value="2026-12-10T08:58:15+00:00"/>
+  <date value="2026-12-11T18:34:40+00:00"/>
   <publisher value="The PreNUDGE Consortium"/>
   <contact>
     <name value="The PreNUDGE Consortium"/>
@@ -188,14 +192,14 @@
         <variable value="drinkingDayRate"/>
         <transform value="evaluate"/>
         <parameter>
-          <valueString value="%response.item.where(linkId = 'alcohol-frequency').answer.value.ofType(Coding).where(system = 'http://snomed.info/sct').code.select(iif($this = '69620002', 6.50000000 / 7, iif($this = '307447001', 5.50000000 / 7, iif($this = '396113003', 3.50000000 / 7, iif($this = '229800002', 1.50000000 / 7, iif($this = '307452006', 30.00000000 / 365, iif($this = '307450003', 12.00000000 / 365, iif($this = '445547001', 6.00000000 / 365, iif(($this = '105542008') or ($this = '783261004'), 0.0, {}))))))))).toDecimal()"/>
+          <valueString value="%response.item.where(linkId = 'alcohol-frequency').answer.value.ofType(Coding).where(system = 'http://snomed.info/sct').code.select(iif($this = '69620002', 13 / 14, iif($this = '307447001', 11 / 14, iif($this = '396113003', 7 / 14, iif($this = '229800002', 3 / 14, iif($this = '307452006', 30 / 365, iif($this = '307450003', 12 / 365, iif($this = '445547001', 6 / 365, iif(($this = '105542008') or ($this = '783261004'), 0, {}))))))))).toDecimal()"/>
         </parameter>
       </target>
       <target>
         <variable value="drinksOnDrinkingDay"/>
         <transform value="evaluate"/>
         <parameter>
-          <valueString value="%response.item.where(linkId = 'alcohol-drinks-per-drinking-day').answer.value.ofType(Coding).where(system = 'https://fhir.hl7.at/prenudge/appdata/r4/CodeSystem/prenudge-alcoholuse-drinks-per-drinking-day').code.select(iif($this = '16-or-more', 16.0, iif($this = '10-15', 12.5, iif($this = '6-9', 7.5, iif($this = '4-5', 4.5, iif($this = '3', 3.0, iif($this = '2', 2.0, iif($this = '1', 1.0, iif($this = '0', 0.0, {}))))))))).toDecimal()"/>
+          <valueString value="%response.item.where(linkId = 'alcohol-drinks-per-drinking-day').answer.value.ofType(Coding).where(system = 'https://fhir.hl7.at/prenudge/appdata/r4/CodeSystem/prenudge-alcoholuse-drinks-per-drinking-day').code.select(iif($this = '16-or-more', 16, iif($this = '10-15', 25 / 2, iif($this = '6-9', 15 / 2, iif($this = '4-5', 9 / 2, iif($this = '3', 3, iif($this = '2', 2, iif($this = '1', 1, iif($this = '0', 0, {}))))))))).toDecimal()"/>
         </parameter>
       </target>
       <rule>
@@ -203,7 +207,7 @@
         <source>
           <context value="response"/>
           <variable value="answers"/>
-          <condition value="((%drinkingDayRate &gt; 0) and (%drinksOnDrinkingDay &gt; 0)) or ((%drinkingDayRate = 0) and (%drinksOnDrinkingDay = 0))"/>
+          <condition value="(%drinkingDayRate &gt; 0) and (%drinksOnDrinkingDay &gt; 0)"/>
         </source>
         <target>
           <context value="measure"/>
@@ -279,14 +283,97 @@
             <valueString value="Estimated average per calendar day over the 12 months before assessment, based on self-reported frequency and quantity categories."/>
           </parameter>
         </target>
-        <documentation value="The note uses a fixed literal. See MaLaC-HD issue #128 for mapping a FHIR string to Annotation.text.&#xD;&#xA;https://gitlab.com/cdehealth/malac-hd/-/issues/128"/>
+        <documentation value="The note uses a fixed literal. See MaLaC-HD issue #128 for mapping a FHIR string to Annotation.text.&#xD;&#xA;https://gitlab.com/cdehealth/malac-hd/-/issues/128&#xD;&#xA;Drinkers: frequency x quantity."/>
+      </rule>
+      <rule>
+        <name value="SetNonDrinker"/>
+        <source>
+          <context value="response"/>
+          <variable value="answers"/>
+          <condition value="%drinkingDayRate = 0"/>
+        </source>
+        <target>
+          <context value="measure"/>
+          <contextType value="variable"/>
+          <element value="text"/>
+          <transform value="copy"/>
+          <parameter>
+            <valueString value="Estimated average alcoholic drinks per calendar day over the previous 12 months"/>
+          </parameter>
+        </target>
+        <target>
+          <context value="tgt"/>
+          <contextType value="variable"/>
+          <element value="value"/>
+          <variable value="qty"/>
+          <transform value="create"/>
+          <parameter>
+            <valueString value="Quantity"/>
+          </parameter>
+        </target>
+        <target>
+          <context value="qty"/>
+          <contextType value="variable"/>
+          <element value="value"/>
+          <transform value="copy"/>
+          <parameter>
+            <valueString value="0"/>
+          </parameter>
+        </target>
+        <target>
+          <context value="qty"/>
+          <contextType value="variable"/>
+          <element value="unit"/>
+          <transform value="copy"/>
+          <parameter>
+            <valueString value="drinks/day"/>
+          </parameter>
+        </target>
+        <target>
+          <context value="qty"/>
+          <contextType value="variable"/>
+          <element value="system"/>
+          <transform value="copy"/>
+          <parameter>
+            <valueString value="http://unitsofmeasure.org"/>
+          </parameter>
+        </target>
+        <target>
+          <context value="qty"/>
+          <contextType value="variable"/>
+          <element value="code"/>
+          <transform value="copy"/>
+          <parameter>
+            <valueString value="{drinks}/d"/>
+          </parameter>
+        </target>
+        <target>
+          <context value="tgt"/>
+          <contextType value="variable"/>
+          <element value="note"/>
+          <variable value="estimate"/>
+          <transform value="create"/>
+          <parameter>
+            <valueString value="Annotation"/>
+          </parameter>
+        </target>
+        <target>
+          <context value="estimate"/>
+          <contextType value="variable"/>
+          <element value="text"/>
+          <transform value="copy"/>
+          <parameter>
+            <valueString value="Estimated average per calendar day over the 12 months before assessment, based on self-reported frequency and quantity categories."/>
+          </parameter>
+        </target>
+        <documentation value="Non-drinkers (never, or not in the last 12 months): 0, whether or not the quantity item was answered.&#xD;&#xA;The quantity item is only enabled for drinkers."/>
       </rule>
       <rule>
         <name value="SetAbsentDailyAverage"/>
         <source>
           <context value="response"/>
           <variable value="answers"/>
-          <condition value="%drinkingDayRate.empty() or %drinksOnDrinkingDay.empty() or ((%drinkingDayRate = 0) and (%drinksOnDrinkingDay &gt; 0)) or ((%drinkingDayRate &gt; 0) and (%drinksOnDrinkingDay = 0))"/>
+          <condition value="%drinkingDayRate.empty() or ((%drinkingDayRate &gt; 0) and (%drinksOnDrinkingDay.empty() or (%drinksOnDrinkingDay = 0)))"/>
         </source>
         <target>
           <context value="tgt"/>

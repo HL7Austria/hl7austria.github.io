@@ -24,7 +24,7 @@ Profile: [AT PreNUDGE Observation Nutrition Sugar Salty Frequency](StructureDefi
 
 **method**: Manual
 
-**derivedFrom**: [Response to Questionnaire '->Konsumhäufigkeit fett-, zucker- und salzreicher Lebensmittel' about '->James Pond Male, DoB: 1990-01-01 ( urn:oid:1.2.40.0.10.1.4.3.1#1234567890)'](QuestionnaireResponse-nutrition-sugarsalty-response-not-stated-example.md)
+**derivedFrom**: [Response to Questionnaire '->Konsumhäufigkeit fett-, zucker- und salzreicher Lebensmittel und energiereicher Getränke' about '->James Pond Male, DoB: 1990-01-01 ( urn:oid:1.2.40.0.10.1.4.3.1#1234567890)'](QuestionnaireResponse-nutrition-sugarsalty-response-not-stated-example.md)
 
 
 

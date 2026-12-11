@@ -9,7 +9,7 @@
 | | | |
 | :--- | :--- | :--- |
 | *Official URL*:https://fhir.hl7.at/prenudge/appdata/r4/StructureMap/AlcoholQuestionnaireResponseToObservation | *Version*:0.1.0 | |
-| Active as of 2026-12-10 | *Responsible:*[The PreNUDGE Consortium](https://prenudge.at) | *Computable Name*:AlcoholQuestionnaireResponseToObservation |
+| Active as of 2026-12-11 | *Responsible:*[The PreNUDGE Consortium](https://prenudge.at) | *Computable Name*:AlcoholQuestionnaireResponseToObservation |
 
  
 Alcohol Use QuestionnaireResponse to APS-based Observation 
@@ -27,7 +27,7 @@ Alcohol Use QuestionnaireResponse to APS-based Observation
   "name" : "AlcoholQuestionnaireResponseToObservation",
   "title" : "Alcohol Use QuestionnaireResponse to APS-based Observation",
   "status" : "active",
-  "date" : "2026-12-10T08:58:15+00:00",
+  "date" : "2026-12-11T18:34:40+00:00",
   "publisher" : "The PreNUDGE Consortium",
   "contact" : [{
     "name" : "The PreNUDGE Consortium",
@@ -175,14 +175,14 @@ Alcohol Use QuestionnaireResponse to APS-based Observation
         "variable" : "drinkingDayRate",
         "transform" : "evaluate",
         "parameter" : [{
-          "valueString" : "%response.item.where(linkId = 'alcohol-frequency').answer.value.ofType(Coding).where(system = 'http://snomed.info/sct').code.select(iif($this = '69620002', 6.50000000 / 7, iif($this = '307447001', 5.50000000 / 7, iif($this = '396113003', 3.50000000 / 7, iif($this = '229800002', 1.50000000 / 7, iif($this = '307452006', 30.00000000 / 365, iif($this = '307450003', 12.00000000 / 365, iif($this = '445547001', 6.00000000 / 365, iif(($this = '105542008') or ($this = '783261004'), 0.0, {}))))))))).toDecimal()"
+          "valueString" : "%response.item.where(linkId = 'alcohol-frequency').answer.value.ofType(Coding).where(system = 'http://snomed.info/sct').code.select(iif($this = '69620002', 13 / 14, iif($this = '307447001', 11 / 14, iif($this = '396113003', 7 / 14, iif($this = '229800002', 3 / 14, iif($this = '307452006', 30 / 365, iif($this = '307450003', 12 / 365, iif($this = '445547001', 6 / 365, iif(($this = '105542008') or ($this = '783261004'), 0, {}))))))))).toDecimal()"
         }]
       },
       {
         "variable" : "drinksOnDrinkingDay",
         "transform" : "evaluate",
         "parameter" : [{
-          "valueString" : "%response.item.where(linkId = 'alcohol-drinks-per-drinking-day').answer.value.ofType(Coding).where(system = 'https://fhir.hl7.at/prenudge/appdata/r4/CodeSystem/prenudge-alcoholuse-drinks-per-drinking-day').code.select(iif($this = '16-or-more', 16.0, iif($this = '10-15', 12.5, iif($this = '6-9', 7.5, iif($this = '4-5', 4.5, iif($this = '3', 3.0, iif($this = '2', 2.0, iif($this = '1', 1.0, iif($this = '0', 0.0, {}))))))))).toDecimal()"
+          "valueString" : "%response.item.where(linkId = 'alcohol-drinks-per-drinking-day').answer.value.ofType(Coding).where(system = 'https://fhir.hl7.at/prenudge/appdata/r4/CodeSystem/prenudge-alcoholuse-drinks-per-drinking-day').code.select(iif($this = '16-or-more', 16, iif($this = '10-15', 25 / 2, iif($this = '6-9', 15 / 2, iif($this = '4-5', 9 / 2, iif($this = '3', 3, iif($this = '2', 2, iif($this = '1', 1, iif($this = '0', 0, {}))))))))).toDecimal()"
         }]
       }],
       "rule" : [{
@@ -190,7 +190,7 @@ Alcohol Use QuestionnaireResponse to APS-based Observation
         "source" : [{
           "context" : "response",
           "variable" : "answers",
-          "condition" : "((%drinkingDayRate > 0) and (%drinksOnDrinkingDay > 0)) or ((%drinkingDayRate = 0) and (%drinksOnDrinkingDay = 0))"
+          "condition" : "(%drinkingDayRate > 0) and (%drinksOnDrinkingDay > 0)"
         }],
         "target" : [{
           "context" : "measure",
@@ -266,14 +266,97 @@ Alcohol Use QuestionnaireResponse to APS-based Observation
             "valueString" : "Estimated average per calendar day over the 12 months before assessment, based on self-reported frequency and quantity categories."
           }]
         }],
-        "documentation" : "The note uses a fixed literal. See MaLaC-HD issue #128 for mapping a FHIR string to Annotation.text.\r\nhttps://gitlab.com/cdehealth/malac-hd/-/issues/128"
+        "documentation" : "The note uses a fixed literal. See MaLaC-HD issue #128 for mapping a FHIR string to Annotation.text.\r\nhttps://gitlab.com/cdehealth/malac-hd/-/issues/128\r\nDrinkers: frequency x quantity."
+      },
+      {
+        "name" : "SetNonDrinker",
+        "source" : [{
+          "context" : "response",
+          "variable" : "answers",
+          "condition" : "%drinkingDayRate = 0"
+        }],
+        "target" : [{
+          "context" : "measure",
+          "contextType" : "variable",
+          "element" : "text",
+          "transform" : "copy",
+          "parameter" : [{
+            "valueString" : "Estimated average alcoholic drinks per calendar day over the previous 12 months"
+          }]
+        },
+        {
+          "context" : "tgt",
+          "contextType" : "variable",
+          "element" : "value",
+          "variable" : "qty",
+          "transform" : "create",
+          "parameter" : [{
+            "valueString" : "Quantity"
+          }]
+        },
+        {
+          "context" : "qty",
+          "contextType" : "variable",
+          "element" : "value",
+          "transform" : "copy",
+          "parameter" : [{
+            "valueString" : "0"
+          }]
+        },
+        {
+          "context" : "qty",
+          "contextType" : "variable",
+          "element" : "unit",
+          "transform" : "copy",
+          "parameter" : [{
+            "valueString" : "drinks/day"
+          }]
+        },
+        {
+          "context" : "qty",
+          "contextType" : "variable",
+          "element" : "system",
+          "transform" : "copy",
+          "parameter" : [{
+            "valueString" : "http://unitsofmeasure.org"
+          }]
+        },
+        {
+          "context" : "qty",
+          "contextType" : "variable",
+          "element" : "code",
+          "transform" : "copy",
+          "parameter" : [{
+            "valueString" : "{drinks}/d"
+          }]
+        },
+        {
+          "context" : "tgt",
+          "contextType" : "variable",
+          "element" : "note",
+          "variable" : "estimate",
+          "transform" : "create",
+          "parameter" : [{
+            "valueString" : "Annotation"
+          }]
+        },
+        {
+          "context" : "estimate",
+          "contextType" : "variable",
+          "element" : "text",
+          "transform" : "copy",
+          "parameter" : [{
+            "valueString" : "Estimated average per calendar day over the 12 months before assessment, based on self-reported frequency and quantity categories."
+          }]
+        }],
+        "documentation" : "Non-drinkers (never, or not in the last 12 months): 0, whether or not the quantity item was answered.\r\nThe quantity item is only enabled for drinkers."
       },
       {
         "name" : "SetAbsentDailyAverage",
         "source" : [{
           "context" : "response",
           "variable" : "answers",
-          "condition" : "%drinkingDayRate.empty() or %drinksOnDrinkingDay.empty() or ((%drinkingDayRate = 0) and (%drinksOnDrinkingDay > 0)) or ((%drinkingDayRate > 0) and (%drinksOnDrinkingDay = 0))"
+          "condition" : "%drinkingDayRate.empty() or ((%drinkingDayRate > 0) and (%drinksOnDrinkingDay.empty() or (%drinksOnDrinkingDay = 0)))"
         }],
         "target" : [{
           "context" : "tgt",

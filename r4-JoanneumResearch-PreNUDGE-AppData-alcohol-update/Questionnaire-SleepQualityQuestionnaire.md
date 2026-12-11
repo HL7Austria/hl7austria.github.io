@@ -9,7 +9,7 @@
 | | | |
 | :--- | :--- | :--- |
 | *Official URL*:https://fhir.hl7.at/prenudge/appdata/r4/Questionnaire/SleepQualityQuestionnaire | *Version*:0.1.0 | |
-| Active as of 2026-12-10 | *Responsible:*[The PreNUDGE Consortium](https://prenudge.at) | *Computable Name*:SleepQualityQuestionnaire |
+| Active as of 2026-12-11 | *Responsible:*[The PreNUDGE Consortium](https://prenudge.at) | *Computable Name*:SleepQualityQuestionnaire |
 
  
 Standalone questionnaire for self-assessing sleep quality based on WHOQOL-BREF question Q16 ('Wie zufrieden sind Sie mit Ihrem Schlaf?'). 
@@ -32,7 +32,7 @@ Standalone questionnaire for self-assessing sleep quality based on WHOQOL-BREF q
   "status" : "active",
   "experimental" : false,
   "subjectType" : ["Patient"],
-  "date" : "2026-12-10T08:58:15+00:00",
+  "date" : "2026-12-11T18:34:40+00:00",
   "publisher" : "The PreNUDGE Consortium",
   "contact" : [{
     "name" : "The PreNUDGE Consortium",
@@ -51,7 +51,17 @@ Standalone questionnaire for self-assessing sleep quality based on WHOQOL-BREF q
   }],
   "description" : "Standalone questionnaire for self-assessing sleep quality based on WHOQOL-BREF question Q16 ('Wie zufrieden sind Sie mit Ihrem Schlaf?').",
   "item" : [{
+    "linkId" : "recall-period",
+    "text" : "Bitte denken Sie bei Ihrer Antwort an die vergangenen zwei Wochen.",
+    "type" : "display"
+  },
+  {
     "linkId" : "Q16",
+    "code" : [{
+      "system" : "http://loinc.org",
+      "code" : "98933-5",
+      "display" : "Satisfaction with sleep in last 2 weeks"
+    }],
     "text" : "Wie zufrieden sind Sie mit Ihrem Schlaf?",
     "type" : "choice",
     "required" : true,

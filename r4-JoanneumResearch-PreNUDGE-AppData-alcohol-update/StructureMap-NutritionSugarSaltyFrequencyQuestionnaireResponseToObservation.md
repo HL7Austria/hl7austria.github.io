@@ -9,7 +9,7 @@
 | | | |
 | :--- | :--- | :--- |
 | *Official URL*:https://fhir.hl7.at/prenudge/appdata/r4/StructureMap/NutritionSugarSaltyFrequencyQuestionnaireResponseToObservation | *Version*:0.1.0 | |
-| Active as of 2026-12-10 | *Responsible:*[The PreNUDGE Consortium](https://prenudge.at) | *Computable Name*:NutritionSugarSaltyFrequencyQuestionnaireResponseToObservation |
+| Active as of 2026-12-11 | *Responsible:*[The PreNUDGE Consortium](https://prenudge.at) | *Computable Name*:NutritionSugarSaltyFrequencyQuestionnaireResponseToObservation |
 
  
 Nutrition Sugar Salty Frequency Q to O 
@@ -27,7 +27,7 @@ Nutrition Sugar Salty Frequency Q to O
   "name" : "NutritionSugarSaltyFrequencyQuestionnaireResponseToObservation",
   "title" : "Nutrition Sugar Salty Frequency Q to O",
   "status" : "active",
-  "date" : "2026-12-10T08:58:15+00:00",
+  "date" : "2026-12-11T18:34:40+00:00",
   "publisher" : "The PreNUDGE Consortium",
   "contact" : [{
     "name" : "The PreNUDGE Consortium",
@@ -79,6 +79,24 @@ Nutrition Sugar Salty Frequency Q to O
         "name" : "SetObservationBase",
         "variable" : ["src", "tgt"]
       }]
+    },
+    {
+      "name" : "SetEffectiveDateTime",
+      "source" : [{
+        "context" : "src",
+        "element" : "authored",
+        "variable" : "authored"
+      }],
+      "target" : [{
+        "context" : "tgt",
+        "contextType" : "variable",
+        "element" : "effectiveDateTime",
+        "transform" : "copy",
+        "parameter" : [{
+          "valueId" : "authored"
+        }]
+      }],
+      "documentation" : "The response authoring time is when the dietary answers were gathered."
     },
     {
       "name" : "SetProfile",
@@ -166,7 +184,7 @@ Nutrition Sugar Salty Frequency Q to O
           "context" : "answer",
           "element" : "valueCoding",
           "variable" : "coding",
-          "condition" : "(coding.code != 'meta-unknown') and (coding.code != 'meta-not-stated')"
+          "condition" : "(code != 'meta-unknown') and (code != 'meta-not-stated')"
         }],
         "target" : [{
           "context" : "tgt",
@@ -194,7 +212,7 @@ Nutrition Sugar Salty Frequency Q to O
           "context" : "answer",
           "element" : "valueCoding",
           "variable" : "coding",
-          "condition" : "coding.code = 'meta-unknown'"
+          "condition" : "code = 'meta-unknown'"
         }],
         "target" : [{
           "context" : "tgt",
@@ -218,7 +236,7 @@ Nutrition Sugar Salty Frequency Q to O
           "context" : "answer",
           "element" : "valueCoding",
           "variable" : "coding",
-          "condition" : "coding.code = 'meta-not-stated'"
+          "condition" : "code = 'meta-not-stated'"
         }],
         "target" : [{
           "context" : "tgt",

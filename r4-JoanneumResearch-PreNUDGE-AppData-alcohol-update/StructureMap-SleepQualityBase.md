@@ -9,7 +9,7 @@
 | | | |
 | :--- | :--- | :--- |
 | *Official URL*:https://fhir.hl7.at/prenudge/appdata/r4/StructureMap/SleepQualityBase | *Version*:0.1.0 | |
-| Active as of 2026-12-10 | *Responsible:*[The PreNUDGE Consortium](https://prenudge.at) | *Computable Name*:SleepQualityBase |
+| Active as of 2026-12-11 | *Responsible:*[The PreNUDGE Consortium](https://prenudge.at) | *Computable Name*:SleepQualityBase |
 
  
 Sleep Quality Base (WHOQOL-BREF scale to LOINC) 
@@ -27,7 +27,7 @@ Sleep Quality Base (WHOQOL-BREF scale to LOINC)
   "name" : "SleepQualityBase",
   "title" : "Sleep Quality Base (WHOQOL-BREF scale to LOINC)",
   "status" : "active",
-  "date" : "2026-12-10T08:58:15+00:00",
+  "date" : "2026-12-11T18:34:40+00:00",
   "publisher" : "The PreNUDGE Consortium",
   "contact" : [{
     "name" : "The PreNUDGE Consortium",
@@ -108,10 +108,10 @@ Sleep Quality Base (WHOQOL-BREF scale to LOINC)
           "valueString" : "http://loinc.org"
         },
         {
-          "valueString" : "61987-4"
+          "valueString" : "98933-5"
         },
         {
-          "valueString" : "My sleep quality was...in past 7 days [PROMIS]"
+          "valueString" : "Satisfaction with sleep in last 2 weeks"
         }]
       }]
     },
@@ -146,7 +146,7 @@ Sleep Quality Base (WHOQOL-BREF scale to LOINC)
   {
     "name" : "MapWhoQolToLoinc",
     "typeMode" : "none",
-    "documentation" : "https://loinc.org/61987-4 My sleep quality was...in past 7 days [PROMIS]\r\nhttps://loinc.org/LL1023-2 [PROMIS] Very poor|Poor|Fair|Good|Very good",
+    "documentation" : "WHOQOL-BREF Q16 answer list: https://loinc.org/LL6072-4",
     "input" : [{
       "name" : "coding",
       "type" : "Coding",
@@ -200,7 +200,7 @@ Sleep Quality Base (WHOQOL-BREF scale to LOINC)
         "element" : "code",
         "transform" : "copy",
         "parameter" : [{
-          "valueString" : "LA9615-1"
+          "valueString" : "LA14638-3"
         }]
       },
       {
@@ -209,7 +209,7 @@ Sleep Quality Base (WHOQOL-BREF scale to LOINC)
         "element" : "display",
         "transform" : "copy",
         "parameter" : [{
-          "valueString" : "Very poor"
+          "valueString" : "Very dissatisfied"
         }]
       }]
     },
@@ -256,7 +256,7 @@ Sleep Quality Base (WHOQOL-BREF scale to LOINC)
         "element" : "code",
         "transform" : "copy",
         "parameter" : [{
-          "valueString" : "LA8969-3"
+          "valueString" : "LA29496-9"
         }]
       },
       {
@@ -265,7 +265,7 @@ Sleep Quality Base (WHOQOL-BREF scale to LOINC)
         "element" : "display",
         "transform" : "copy",
         "parameter" : [{
-          "valueString" : "Poor"
+          "valueString" : "Dissatisfied"
         }]
       }]
     },
@@ -312,7 +312,7 @@ Sleep Quality Base (WHOQOL-BREF scale to LOINC)
         "element" : "code",
         "transform" : "copy",
         "parameter" : [{
-          "valueString" : "LA8968-5"
+          "valueString" : "LA31733-1"
         }]
       },
       {
@@ -321,7 +321,7 @@ Sleep Quality Base (WHOQOL-BREF scale to LOINC)
         "element" : "display",
         "transform" : "copy",
         "parameter" : [{
-          "valueString" : "Fair"
+          "valueString" : "Neither satisfied nor dissatisfied"
         }]
       }]
     },
@@ -368,7 +368,7 @@ Sleep Quality Base (WHOQOL-BREF scale to LOINC)
         "element" : "code",
         "transform" : "copy",
         "parameter" : [{
-          "valueString" : "LA8967-7"
+          "valueString" : "LA29495-1"
         }]
       },
       {
@@ -377,7 +377,7 @@ Sleep Quality Base (WHOQOL-BREF scale to LOINC)
         "element" : "display",
         "transform" : "copy",
         "parameter" : [{
-          "valueString" : "Good"
+          "valueString" : "Satisfied"
         }]
       }]
     },
@@ -424,7 +424,7 @@ Sleep Quality Base (WHOQOL-BREF scale to LOINC)
         "element" : "code",
         "transform" : "copy",
         "parameter" : [{
-          "valueString" : "LA13913-1"
+          "valueString" : "LA14642-5"
         }]
       },
       {
@@ -433,7 +433,7 @@ Sleep Quality Base (WHOQOL-BREF scale to LOINC)
         "element" : "display",
         "transform" : "copy",
         "parameter" : [{
-          "valueString" : "Very Good"
+          "valueString" : "Very satisfied"
         }]
       }]
     }]

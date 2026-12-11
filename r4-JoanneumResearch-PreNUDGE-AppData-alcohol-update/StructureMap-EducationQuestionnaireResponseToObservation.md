@@ -9,7 +9,7 @@
 | | | |
 | :--- | :--- | :--- |
 | *Official URL*:https://fhir.hl7.at/prenudge/appdata/r4/StructureMap/EducationQuestionnaireResponseToObservation | *Version*:0.1.0 | |
-| Active as of 2026-12-10 | *Responsible:*[The PreNUDGE Consortium](https://prenudge.at) | *Computable Name*:EducationQuestionnaireResponseToObservation |
+| Active as of 2026-12-11 | *Responsible:*[The PreNUDGE Consortium](https://prenudge.at) | *Computable Name*:EducationQuestionnaireResponseToObservation |
 
  
 Highest Completed Education Q to O 
@@ -27,7 +27,7 @@ Highest Completed Education Q to O
   "name" : "EducationQuestionnaireResponseToObservation",
   "title" : "Highest Completed Education Q to O",
   "status" : "active",
-  "date" : "2026-12-10T08:58:15+00:00",
+  "date" : "2026-12-11T18:34:40+00:00",
   "publisher" : "The PreNUDGE Consortium",
   "contact" : [{
     "name" : "The PreNUDGE Consortium",
@@ -257,7 +257,7 @@ Highest Completed Education Q to O
             "valueString" : "isced-1"
           },
           {
-            "valueString" : "ISCED 1: Volksschule"
+            "valueString" : "ISCED 1: Volksschule, Sonderschule"
           }]
         }]
       },
@@ -281,17 +281,17 @@ Highest Completed Education Q to O
             "valueString" : "isced-2"
           },
           {
-            "valueString" : "ISCED 2: Hauptschule, Mittelschulen, Unterstufen von AHS"
+            "valueString" : "ISCED 2: Hauptschule, Neue Mittelschule, AHS-Unterstufe"
           }]
         }]
       },
       {
-        "name" : "mapIsced3a",
+        "name" : "mapIsced3",
         "source" : [{
           "context" : "educationItem",
           "element" : "answer",
           "variable" : "answer",
-          "condition" : "answer.valueCoding.code = 'isced-3a'"
+          "condition" : "answer.valueCoding.code = 'isced-3'"
         }],
         "target" : [{
           "context" : "tgt",
@@ -302,58 +302,10 @@ Highest Completed Education Q to O
             "valueString" : "https://fhir.hl7.at/prenudge/appdata/r4/CodeSystem/prenudge-isced-2011-education-level"
           },
           {
-            "valueString" : "isced-3a"
+            "valueString" : "isced-3"
           },
           {
-            "valueString" : "ISCED 3a: Polytechnische Schule"
-          }]
-        }]
-      },
-      {
-        "name" : "mapIsced3b",
-        "source" : [{
-          "context" : "educationItem",
-          "element" : "answer",
-          "variable" : "answer",
-          "condition" : "answer.valueCoding.code = 'isced-3b'"
-        }],
-        "target" : [{
-          "context" : "tgt",
-          "contextType" : "variable",
-          "element" : "valueCodeableConcept",
-          "transform" : "cc",
-          "parameter" : [{
-            "valueString" : "https://fhir.hl7.at/prenudge/appdata/r4/CodeSystem/prenudge-isced-2011-education-level"
-          },
-          {
-            "valueString" : "isced-3b"
-          },
-          {
-            "valueString" : "ISCED 3b: Berufsbildende mittlere Schulen (HASCH, Fachschulen)"
-          }]
-        }]
-      },
-      {
-        "name" : "mapIsced3c",
-        "source" : [{
-          "context" : "educationItem",
-          "element" : "answer",
-          "variable" : "answer",
-          "condition" : "answer.valueCoding.code = 'isced-3c'"
-        }],
-        "target" : [{
-          "context" : "tgt",
-          "contextType" : "variable",
-          "element" : "valueCodeableConcept",
-          "transform" : "cc",
-          "parameter" : [{
-            "valueString" : "https://fhir.hl7.at/prenudge/appdata/r4/CodeSystem/prenudge-isced-2011-education-level"
-          },
-          {
-            "valueString" : "isced-3c"
-          },
-          {
-            "valueString" : "ISCED 3c: Berufsbildende höhere Schulen (HAK, HBLA, HTL) und AHS-Oberstufe"
+            "valueString" : "ISCED 3: AHS-Oberstufe (mit Matura), Polytechnische Schulen, Lehre ohne Matura, berufsbildende Pflichtschulen, berufs- und lehrerbildende mittlere Schulen, sonstige berufsbildende Schulen, Schulen für den medizinisch-technischen Fachdienst"
           }]
         }]
       },
@@ -377,7 +329,7 @@ Highest Completed Education Q to O
             "valueString" : "isced-4"
           },
           {
-            "valueString" : "ISCED 4: Lehre mit Matura, Gesundheits- und Krankenpflegeschule (nicht-tertiär), Meister- oder Diplomprüfung"
+            "valueString" : "ISCED 4: Berufsreifeprüfung (Lehre mit Matura), Gesundheits- und Krankenpflegeschule, mittlere und höhere Speziallehrgänge"
           }]
         }]
       },
@@ -401,7 +353,7 @@ Highest Completed Education Q to O
             "valueString" : "isced-5"
           },
           {
-            "valueString" : "ISCED 5: Kolleg, tertiäre Hebammenakademien bzw. medizinisch-technische Ausbildungen im Kurzzyklus"
+            "valueString" : "ISCED 5: BHS-Abschluss (HAK, HLW, HTL), Meister-, Werkmeister- und Bauhandwerkerschule, Aufbaulehrgänge, Kollegs, berufsbildende Akademie, Universitätslehrgang (unter 2 Jahren)"
           }]
         }]
       },
@@ -425,7 +377,7 @@ Highest Completed Education Q to O
             "valueString" : "isced-6-8"
           },
           {
-            "valueString" : "ISCED 6–8: Hochschulabschlüsse (Bachelor, Master, Doktor)"
+            "valueString" : "ISCED 6–8: Bachelor-, Master-, Diplom- und Doktoratstudium"
           }]
         }]
       }]

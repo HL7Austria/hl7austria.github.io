@@ -16,7 +16,7 @@ Profile: [AT PreNUDGE Observation Physical Activity Minutes](StructureDefinition
 
 **subject**: [James Pond Male, DoB: 1990-01-01 ( urn:oid:1.2.40.0.10.1.4.3.1#1234567890)](Patient-example.md)
 
-**effective**: 2026-03-24 08:00:00+0100
+**effective**: 2026-03-16 00:00:00+0100
 
 **issued**: 2026-03-24 08:00:00+0100
 
@@ -55,7 +55,7 @@ Profile: [AT PreNUDGE Observation Physical Activity Minutes](StructureDefinition
   "subject" : {
     "reference" : "Patient/example"
   },
-  "effectiveDateTime" : "2026-03-24T08:00:00+01:00",
+  "effectiveDateTime" : "2026-03-16T00:00:00+01:00",
   "issued" : "2026-03-24T08:00:00+01:00",
   "method" : {
     "coding" : [{

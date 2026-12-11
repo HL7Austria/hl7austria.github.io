@@ -11,7 +11,7 @@
   <name value="PreNUDGE-Appdata-R4"/>
   <title value="PreNUDGE FHIR® IG for Data Provider / Data from Apps (R4)"/>
   <status value="draft"/>
-  <date value="2026-12-10T08:58:15+00:00"/>
+  <date value="2026-12-11T18:34:40+00:00"/>
   <publisher value="The PreNUDGE Consortium"/>
   <contact>
     <name value="The PreNUDGE Consortium"/>
@@ -281,7 +281,7 @@
         <reference value="Observation/alcoholuse-never-example"/>
       </reference>
       <name value="Alcohol Use O mapped from Q - Non-Drinker"/>
-      <description value="Server-generated observation for a non-drinker who reported zero drinks."/>
+      <description value="Server-generated observation for a lifetime non-drinker (0 drinks per day; the quantity question is not shown)."/>
       <exampleCanonical value="https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-alcoholuse-observation"/>
     </resource>
     <resource>
@@ -303,7 +303,7 @@
         <reference value="QuestionnaireResponse/AlcoholResponseNever"/>
       </reference>
       <name value="Alcohol Use Q - Non-Drinker"/>
-      <description value="Example response reporting lifetime non-drinking and the zero drinks answer."/>
+      <description value="Example response reporting lifetime non-drinking; the quantity question is not shown."/>
       <exampleCanonical value="https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-questionnaireresponse"/>
     </resource>
     <resource>
@@ -318,20 +318,6 @@
       </reference>
       <name value="Alkoholkonsum im letzten Jahr"/>
       <description value="PreNUDGE Health Profile questionnaire for drinking frequency in the last 12 months (ATHIS AL1) and the consumption category on a typical drinking day."/>
-      <exampleBoolean value="false"/>
-    </resource>
-    <resource>
-      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
-        <valueString value="Questionnaire"/>
-      </extension>
-      <extension url="http://hl7.org/fhir/5.0/StructureDefinition/extension-ImplementationGuide.definition.resource.profile">
-        <valueCanonical value="https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-questionnaire"/>
-      </extension>
-      <reference>
-        <reference value="Questionnaire/WorkSocQuestionnaire"/>
-      </reference>
-      <name value="Arbeitsbezogenes Kohärenzgefühl (Work-SoC)"/>
-      <description value="Work-related Sense of Coherence (Work-SoC) questionnaire. The raw item responses are collected in the QuestionnaireResponse. Category scores are defined as SDC calculated expressions and may be mapped to a Work-SoC score Observation."/>
       <exampleBoolean value="false"/>
     </resource>
     <resource>
@@ -422,7 +408,7 @@
         <reference value="CodeSystem/prenudge-isced-2011-education-level"/>
       </reference>
       <name value="AT PreNUDGE ISCED-based Education Category Codes"/>
-      <description value="Local representation of the eight ISCED-based answer categories for the highest completed education level used in PreNUDGE."/>
+      <description value="Local representation of the six ISCED-based answer groups for the highest completed education level used in PreNUDGE."/>
       <exampleBoolean value="false"/>
     </resource>
     <resource>
@@ -433,7 +419,7 @@
         <reference value="ValueSet/prenudge-isced-2011-education-level"/>
       </reference>
       <name value="AT PreNUDGE ISCED-based Education Category ValueSet"/>
-      <description value="Permitted ISCED-based answer categories for the highest completed education level."/>
+      <description value="The six current answer groups for highest completed education in PreNUDGE."/>
       <exampleBoolean value="false"/>
     </resource>
     <resource>
@@ -444,7 +430,7 @@
         <reference value="ValueSet/prenudge-nutrition-consumption-frequency-vs"/>
       </reference>
       <name value="AT PreNUDGE Nutrition Consumption Frequency"/>
-      <description value="All frequency options for fruit and vegetable consumption questions DH1 and DH3 from ATHIS 2025, including the two universal ATHIS metadata answers."/>
+      <description value="Frequency options from ATHIS 2025 items DH1 and DH3 for fruit and vegetable consumption, including the shared answers for unknown and not stated."/>
       <exampleBoolean value="false"/>
     </resource>
     <resource>
@@ -455,7 +441,7 @@
         <reference value="ValueSet/prenudge-nutrition-sugarsalty-frequency-vs"/>
       </reference>
       <name value="AT PreNUDGE Nutrition Sugar Salty Consumption Frequency"/>
-      <description value="Analytical frequency values for sugary, fatty, and salty food consumption (ATHIS 2025 question DH6). The questionnaire's universal metadata answers are represented in Observation.dataAbsentReason and are therefore excluded from this ValueSet."/>
+      <description value="Frequency categories from ATHIS 2025 item DH6 used for the combined PreNUDGE question on fatty, sugary, and salty foods and energy-dense drinks. The questionnaire's universal metadata answers are represented in Observation.dataAbsentReason and are therefore excluded from this ValueSet."/>
       <exampleBoolean value="false"/>
     </resource>
     <resource>
@@ -543,7 +529,7 @@
         <reference value="StructureDefinition/at-prenudge-education-observation"/>
       </reference>
       <name value="AT PreNUDGE Observation Highest Completed Education"/>
-      <description value="This FHIR profile defines the person's highest completed education level using the eight ISCED-based PreNUDGE answer categories. It is intended for sociodemographic data collected by a simple questionnaire."/>
+      <description value="This FHIR profile defines the person's highest completed education level using the six ISCED-based PreNUDGE answer groups. It is intended for sociodemographic data collected by a questionnaire."/>
       <exampleBoolean value="false"/>
     </resource>
     <resource>
@@ -576,7 +562,7 @@
         <reference value="StructureDefinition/at-prenudge-nutrition-fruitportions-observation"/>
       </reference>
       <name value="AT PreNUDGE Observation Nutrition Fruit Portions"/>
-      <description value="Records self-reported daily portions of fruit based on ATHIS 2025 question DH2. Applicable only for respondents who eat fruit daily (DH1 = 'Täglich oder mehrmals täglich'). Observation code: LOINC 80457-5 'Fruit servings 24 hour Estimated'."/>
+      <description value="Records self-reported portions of fruit on a typical day, from item DH2 of the PreNUDGE minimal-set questionnaire adapted from ATHIS 2025. The questionnaire records this value for both daily and occasional consumers. Observation code: LOINC 80457-5 'Fruit servings 24 hour Estimated'."/>
       <exampleBoolean value="false"/>
     </resource>
     <resource>
@@ -587,7 +573,7 @@
         <reference value="StructureDefinition/at-prenudge-nutrition-sugarsalty-observation"/>
       </reference>
       <name value="AT PreNUDGE Observation Nutrition Sugar Salty Frequency"/>
-      <description value="Records self-reported consumption frequency of sugary, fatty, and salty foods and energy-dense drinks, based on ATHIS 2025 question DH6. Coded using SNOMED CT 364395008 'Dietary intake (observable entity)' as the observation concept; update if a more specific LOINC code is identified for this measurement."/>
+      <description value="Records the self-reported consumption frequency category for fatty, sugary, and salty foods and energy-dense drinks in a typical week, as reported in the PreNUDGE minimal-set questionnaire. The questionnaire groups foods and drinks in line with the Austrian dietary guidelines and uses frequency categories from ATHIS 2025 item DH6. Coded using SNOMED CT 364395008 'Dietary intake (observable entity)' as the observation concept; update if a more specific LOINC code is identified for this measurement."/>
       <exampleBoolean value="false"/>
     </resource>
     <resource>
@@ -598,7 +584,7 @@
         <reference value="StructureDefinition/at-prenudge-nutrition-vegetableportions-observation"/>
       </reference>
       <name value="AT PreNUDGE Observation Nutrition Vegetable Portions"/>
-      <description value="Records self-reported daily portions of vegetables or salad based on ATHIS 2025 question DH4. Applicable only for respondents who eat vegetables daily (DH3 = 'Täglich oder mehrmals täglich'). Observation code: LOINC 80459-1 'Vegetable servings 24 hour Estimated'."/>
+      <description value="Records self-reported portions of vegetables or salad on a typical day, from item DH4 of the PreNUDGE minimal-set questionnaire adapted from ATHIS 2025. The questionnaire records this value for both daily and occasional consumers. Observation code: LOINC 80459-1 'Vegetable servings 24 hour Estimated'."/>
       <exampleBoolean value="false"/>
     </resource>
     <resource>
@@ -631,7 +617,7 @@
         <reference value="StructureDefinition/at-prenudge-physical-activity-minutes-observation"/>
       </reference>
       <name value="AT PreNUDGE Observation Physical Activity Minutes"/>
-      <description value="Observation profile for recording physical activity duration as a panel&#xA;(moderate, vigorous, and two alternative aggregate components) derived from either a&#xA;wearable device or the EHIS-PAQ/ATHIS questionnaire (Q7/PE7).&#xA;&#xA;Two aggregate flavors may be sent independently of each other:&#xA;  - aggregateActivity          — plain/unweighted total: moderateActivity (or 0) +&#xA;                                  vigorousActivity (or 0). Also used standalone when&#xA;                                  moderate/vigorous cannot be distinguished at all&#xA;                                  (e.g. a single questionnaire total). See pa-agg-02.&#xA;  - aggregateActivityWeighted  — WHO/IPAQ moderate-equivalent total: moderateActivity&#xA;                                  (or 0) + (vigorousActivity × 2, or 0). See pa-agg-01.&#xA;&#xA;Both, either, or neither aggregate MAY be present; pa-panel-01 only requires that at&#xA;least one component (of any kind) exists. Sending only an aggregate (without&#xA;moderateActivity/vigorousActivity) is valid and expected whenever the source cannot&#xA;distinguish intensity levels at all (e.g. a single questionnaire total). However,&#xA;whenever a source CAN distinguish moderate from vigorous activity, it SHOULD send&#xA;moderateActivity and vigorousActivity individually (in addition to any aggregate) —&#xA;sending only a pre-computed aggregate discards information a consumer might need.&#xA;This cannot be enforced by an invariant (an instance cannot express &quot;the source&#xA;could have distinguished this but chose not to&quot;), so it is stated here as&#xA;implementation guidance rather than a machine-checkable rule.&#xA;&#xA;Example component combinations (not exhaustive):&#xA;  (a) aggregateActivity only              — questionnaire source, no intensity split (Q7/PE7)&#xA;  (b) moderate only                       — manual source; vigorous implicitly 0,&#xA;                                             aggregates SHOULD equal moderateActivity&#xA;                                             (pa-agg-01/pa-agg-02 warning if absent)&#xA;  (c) moderate + aggregateActivityWeighted — partial wearable or manual source&#xA;  (d) vigorous + aggregateActivityWeighted — partial wearable source&#xA;  (e) moderate + vigorous + aggregateActivityWeighted            — full wearable source&#xA;  (g) moderate + vigorous + aggregateActivity + aggregateActivityWeighted — full wearable&#xA;      source reporting both aggregate flavors side by side"/>
+      <description value="Observation profile for recording physical activity duration as a panel&#xA;(moderate, vigorous, and two alternative aggregate components) derived from either a&#xA;wearable device or the EHIS-PAQ/ATHIS questionnaire (Q7/PE7).&#xA;&#xA;Weekly durations are recorded in min/wk. For values that refer to a calendar&#xA;week, effectiveDateTime is Monday at 00:00 in the local time of the reporting&#xA;week. EHIS-PAQ/ATHIS Q7/PE7 describes a typical week without a calendar date.&#xA;For this source, effectiveDateTime records when the questionnaire was answered.&#xA;&#xA;Two aggregate flavors may be sent independently of each other:&#xA;  - aggregateActivity          — plain/unweighted total: moderateActivity (or 0) +&#xA;                                  vigorousActivity (or 0). Also used standalone when&#xA;                                  moderate/vigorous cannot be distinguished at all&#xA;                                  (e.g. a single questionnaire total). See pa-agg-02.&#xA;  - aggregateActivityWeighted  — WHO/IPAQ moderate-equivalent total: moderateActivity&#xA;                                  (or 0) + (vigorousActivity × 2, or 0). See pa-agg-01.&#xA;&#xA;Both, either, or neither aggregate MAY be present; pa-panel-01 only requires that at&#xA;least one component (of any kind) exists. Sending only an aggregate (without&#xA;moderateActivity/vigorousActivity) is valid and expected whenever the source cannot&#xA;distinguish intensity levels at all (e.g. a single questionnaire total). However,&#xA;whenever a source CAN distinguish moderate from vigorous activity, it SHOULD send&#xA;moderateActivity and vigorousActivity individually (in addition to any aggregate) —&#xA;sending only a pre-computed aggregate discards information a consumer might need.&#xA;This cannot be enforced by an invariant (an instance cannot express &quot;the source&#xA;could have distinguished this but chose not to&quot;), so it is stated here as&#xA;implementation guidance rather than a machine-checkable rule.&#xA;&#xA;Example component combinations (not exhaustive):&#xA;  (a) aggregateActivity only              — questionnaire source, no intensity split (Q7/PE7)&#xA;  (b) moderate only                       — manual source; vigorous implicitly 0,&#xA;                                             aggregates SHOULD equal moderateActivity&#xA;                                             (pa-agg-01/pa-agg-02 warning if absent)&#xA;  (c) moderate + aggregateActivityWeighted — partial wearable or manual source&#xA;  (d) vigorous + aggregateActivityWeighted — partial wearable source&#xA;  (e) moderate + vigorous + aggregateActivityWeighted            — full wearable source&#xA;  (g) moderate + vigorous + aggregateActivity + aggregateActivityWeighted — full wearable&#xA;      source reporting both aggregate flavors side by side"/>
       <exampleBoolean value="false"/>
     </resource>
     <resource>
@@ -664,7 +650,7 @@
         <reference value="StructureDefinition/at-prenudge-sleep-quality-observation"/>
       </reference>
       <name value="AT PreNUDGE Observation Sleep Quality"/>
-      <description value="Records the self-assessed sleep quality from PROMIS (My sleep quality was...in past 7 days). Also used to map WHOQOL-BREF Q16 from standalone SleepQualityQuestionnaire or the full WhoQolBrefQuestionnaire."/>
+      <description value="Records self-reported satisfaction with sleep over the past two weeks (WHOQOL-BREF Q16), collected via the standalone sleep questionnaire or the full WHOQOL-BREF."/>
       <exampleBoolean value="false"/>
     </resource>
     <resource>
@@ -708,18 +694,7 @@
         <reference value="StructureDefinition/at-prenudge-whoqol-bref-score-observation"/>
       </reference>
       <name value="AT PreNUDGE Observation WHOQOL-BREF Score"/>
-      <description value="Observation profile for recording WHOQOL-BREF domain scores. The overall score is represented in Observation.value, individual domain scores are recorded as components."/>
-      <exampleBoolean value="false"/>
-    </resource>
-    <resource>
-      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
-        <valueString value="StructureDefinition:resource"/>
-      </extension>
-      <reference>
-        <reference value="StructureDefinition/at-prenudge-work-soc-score-observation"/>
-      </reference>
-      <name value="AT PreNUDGE Observation Work-SoC Category Score"/>
-      <description value="This FHIR profile defines the calculated work-related sense of coherence (Work-SoC) category score observation. It contains the category scores for comprehensibility, manageability and meaningfulness as Observation components. The raw Work-SoC item answers are represented in the source QuestionnaireResponse."/>
+      <description value="Observation profile for recording WHOQOL-BREF scores. All scores are recorded as components on a 0–100 scale; Observation.value is not used.&#xA;&#xA;The four domain scores and the single items Q1 and Q2 follow the WHO scoring syntax (WHOQOL-BREF.SPS, variables dom1b–dom4b, f1b and f2b).&#xA;&#xA;**PreNUDGE extension:** the component `generalized` is not part of the WHO 0–100 output. The WHO syntax computes `overall` = mean(Q1, Q2) × 4 on a 4–20 scale only. PreNUDGE transforms it to 0–100 with the same formula used for the domains: (overall − 4) × 100/16, which equals (mean(Q1, Q2) − 1) × 25.&#xA;&#xA;LOINC 98944-2 &quot;Total score [WHOQOL_BREF]&quot; is not used: the WHO scoring defines no total score across all items."/>
       <exampleBoolean value="false"/>
     </resource>
     <resource>
@@ -793,6 +768,17 @@
         <valueString value="ValueSet"/>
       </extension>
       <reference>
+        <reference value="ValueSet/at-prenudge-sleep-satisfaction"/>
+      </reference>
+      <name value="AT PreNUDGE Sleep Satisfaction Answers"/>
+      <description value="The five answers from the WHOQOL-BREF Q16 LOINC answer list LL6072-4."/>
+      <exampleBoolean value="false"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="ValueSet"/>
+      </extension>
+      <reference>
         <reference value="ValueSet/at-prenudge-whooley-screen-result"/>
       </reference>
       <name value="AT PreNUDGE ValueSet Whooley Screen Result"/>
@@ -829,7 +815,7 @@
         <reference value="CodeSystem/whoqol-bref-scale"/>
       </reference>
       <name value="AT PreNUDGE WHOQOL-BREF Answer Scales"/>
-      <description value="Consolidated CodeSystem for all answer scales of the WHOQOL-BREF questionnaire."/>
+      <description value="Consolidated CodeSystem for all answer scales of the WHOQOL-BREF questionnaire. The correspondence to the LOINC answer lists is documented on this page."/>
       <exampleBoolean value="false"/>
     </resource>
     <resource>
@@ -840,7 +826,18 @@
         <reference value="ValueSet/prenudge-whoqol-bref-score-type"/>
       </reference>
       <name value="AT PreNUDGE WHOQOL-BREF Score Type ValueSet"/>
-      <description value="ValueSet containing SNOMED CT codes for differentiating WHOQOL-BREF overall and domain scores."/>
+      <description value="ValueSet for differentiating WHOQOL-BREF overall, single-item and domain scores: SNOMED CT codes for the general and domain scores, PreNUDGE codes q1-score and q2-score for the transformed single items Q1 (LOINC item 98918-6) and Q2 (LOINC item 98919-4)."/>
+      <exampleBoolean value="false"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="CodeSystem"/>
+      </extension>
+      <reference>
+        <reference value="CodeSystem/whoqol-bref-score"/>
+      </reference>
+      <name value="AT PreNUDGE WHOQOL-BREF Scores"/>
+      <description value="PreNUDGE codes for WHOQOL-BREF scores that have no standard code. Q1 and Q2 transformed to 0–100 correspond to the variables f1b and f2b of the WHO scoring syntax (https://www.who.int/tools/whoqol/whoqol-bref). The property loinc-item names the LOINC code of the underlying item. That LOINC code covers the ordinal answer (1–5), not the transformed score, and is therefore not used as the score code."/>
       <exampleBoolean value="false"/>
     </resource>
     <resource>
@@ -851,7 +848,7 @@
         <reference value="CodeSystem/prenudge-workability"/>
       </reference>
       <name value="AT PreNUDGE Workability Codes"/>
-      <description value="Local PreNUDGE codes for workability questionnaires and derived Work-SoC score observations. Work-SoC source DOI: https://doi.org/10.4102/sajip.v39i1.1111"/>
+      <description value="Local PreNUDGE codes for the Work Ability Index questionnaire and its items."/>
       <exampleBoolean value="false"/>
     </resource>
     <resource>
@@ -1035,7 +1032,7 @@
       <reference>
         <reference value="Observation/education-upper-secondary-example"/>
       </reference>
-      <name value="Education O mapped from Q - ISCED 3c Example"/>
+      <name value="Education O mapped from Q - ISCED 3 Example"/>
       <description value="Example of a highest completed education observation mapped from the EducationQuestionnaire."/>
       <exampleCanonical value="https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-education-observation"/>
     </resource>
@@ -1057,8 +1054,8 @@
       <reference>
         <reference value="QuestionnaireResponse/education-response-upper-secondary-example"/>
       </reference>
-      <name value="Education Q - ISCED 3c Example"/>
-      <description value="Example of a highest completed education questionnaire response using the ISCED 3c category."/>
+      <name value="Education Q - ISCED 3 Example"/>
+      <description value="Example of a highest completed education questionnaire response for AHS upper secondary education, in the ISCED 3 group."/>
       <exampleCanonical value="https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-questionnaireresponse"/>
     </resource>
     <resource>
@@ -1099,6 +1096,17 @@
         <valueString value="QuestionnaireResponse"/>
       </extension>
       <reference>
+        <reference value="QuestionnaireResponse/muscle-strengthening-ehis-paq-response-zero-example"/>
+      </reference>
+      <name value="EHIS-PAQ Q8 / ATHIS PE8 Muscle Strengthening Q - Never or Rarely Example"/>
+      <description value="Example QuestionnaireResponse for muscle-strengthening exercise never or less than once a week."/>
+      <exampleCanonical value="https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-questionnaireresponse"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="QuestionnaireResponse"/>
+      </extension>
+      <reference>
         <reference value="QuestionnaireResponse/muscle-strengthening-ehis-paq-response-unknown-example"/>
       </reference>
       <name value="EHIS-PAQ Q8 / ATHIS PE8 Muscle Strengthening Q - Unknown Example"/>
@@ -1116,7 +1124,7 @@
         <reference value="Questionnaire/EhisPaqMuscleStrengtheningQuestionnaire"/>
       </reference>
       <name value="EHIS-PAQ Q8 / ATHIS PE8: Muskelkräftigungsübungen"/>
-      <description value="EHIS-PAQ Q8 / ATHIS PE8: number of&#xA;days per week on which the respondent performs physical activities specifically aimed at&#xA;building or strengthening muscles (e.g. weight training, resistance-band exercises,&#xA;bodyweight exercises, squats, push-ups, sit-ups). Answer options use existing ATHIS&#xA;CodeSystem codes activity-1-day through activity-7-days. Two mapping paths to&#xA;AtPrenudgeObservationMuscleStrengthening are available: (1) directly from this&#xA;questionnaire via MuscleStrengtheningEhisPaqQuestionnaireResponseToObservation&#xA;(translates coded day-count to numeric sessions/wk: 1 day = 1 session/wk, …, 7 days&#xA;= 7 sessions/wk); (2) via MuscleStrengtheningQuantityQuestionnaire and&#xA;MuscleStrengtheningQuestionnaireResponseToObservation when a numeric quantity answer&#xA;is preferred."/>
+      <description value="EHIS-PAQ Q8 / ATHIS PE8: number of&#xA;days per week on which the respondent performs physical activities specifically aimed at&#xA;building or strengthening muscles (e.g. weight training, resistance-band exercises,&#xA;bodyweight exercises, squats, push-ups, sit-ups). Answer options use existing ATHIS&#xA;CodeSystem codes activity-never-or-rarely and activity-1-day through activity-7-days. Two mapping paths to&#xA;AtPrenudgeObservationMuscleStrengthening are available: (1) directly from this&#xA;questionnaire via MuscleStrengtheningEhisPaqQuestionnaireResponseToObservation&#xA;(translates never or less than once a week to 0 sessions/wk and 1–7 days to 1–7&#xA;sessions/wk); (2) via MuscleStrengtheningQuantityQuestionnaire and&#xA;MuscleStrengtheningQuestionnaireResponseToObservation when a numeric quantity answer&#xA;is preferred."/>
       <exampleBoolean value="false"/>
     </resource>
     <resource>
@@ -1183,7 +1191,7 @@
         <reference value="Questionnaire/EducationQuestionnaire"/>
       </reference>
       <name value="Höchster abgeschlossener Bildungsabschluss"/>
-      <description value="A simple questionnaire asking for the person's highest completed education level using eight ISCED-based answer categories."/>
+      <description value="A simple questionnaire asking for the person's highest completed education level using six ISCED-based answer categories."/>
       <exampleBoolean value="false"/>
     </resource>
     <resource>
@@ -1196,8 +1204,8 @@
       <reference>
         <reference value="Questionnaire/NutritionSugarSaltyQuestionnaire"/>
       </reference>
-      <name value="Konsumhäufigkeit fett-, zucker- und salzreicher Lebensmittel"/>
-      <description value="Questionnaire based on ATHIS 2025 question DH6 (STATISTIK AUSTRIA) to self-report the weekly consumption frequency of sugary, fatty, and salty foods and energy-dense drinks."/>
+      <name value="Konsumhäufigkeit fett-, zucker- und salzreicher Lebensmittel und energiereicher Getränke"/>
+      <description value="PreNUDGE minimal-set questionnaire on the consumption frequency of fatty, sugary, and salty foods and energy-dense drinks in a typical week. The question groups foods and drinks in line with the Austrian dietary guidelines. The question reuses the frequency categories and soft-drink guidance from ATHIS 2025 item DH6."/>
       <exampleBoolean value="false"/>
     </resource>
     <resource>
@@ -1313,7 +1321,7 @@
         <reference value="QuestionnaireResponse/nutrition-fruitvegetable-response-nondaily-example"/>
       </reference>
       <name value="Nutrition Fruit &amp; Veg Q - Non-Daily Eater Example"/>
-      <description value="Example response for a non-daily fruit and vegetable eater: fruit 4–6 times per week (DH1, DH2 not enabled), vegetables 1–3 times per week (DH3, DH4 not enabled)."/>
+      <description value="Example response for a non-daily consumer: 2 fruit portions and 3 vegetable portions reported for a typical day."/>
       <exampleCanonical value="https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-questionnaireresponse"/>
     </resource>
     <resource>
@@ -1511,7 +1519,7 @@
         <reference value="Observation/physical-activity-minutes-ehispaq-q7-mapped-example"/>
       </reference>
       <name value="Physical Activity Minutes O - (f) EHIS-PAQ/ATHIS Q7/PE7 Mapped (Aggregate Only)"/>
-      <description value="Scenario (f): Observation produced by applying&#xA;PhysicalActivityMinutesQtoO to&#xA;physical-activity-ehispaq-response-example.&#xA;Q7/PE7 answer: 2 Stunden + 30 Minuten → aggregateActivity (plain) = (2×60)+30 = 150 min/wk.&#xA;No intensity weighting is applied because Q7 does not separate moderate from&#xA;vigorous activity, so the value goes on the plain aggregateActivity component&#xA;rather than aggregateActivityWeighted.  derivedFrom links back to the source&#xA;QuestionnaireResponse.  classificationMethod is absent; pa-manual-comp-01 is&#xA;satisfied by absence."/>
+      <description value="Scenario (f): Observation produced by applying&#xA;PhysicalActivityMinutesQtoO to&#xA;physical-activity-ehispaq-response-example.&#xA;Q7/PE7 answer: 2 Stunden + 30 Minuten → aggregateActivity (plain) = (2×60)+30 = 150 min/wk.&#xA;No intensity weighting is applied because Q7 does not separate moderate from&#xA;vigorous activity, so the value goes on the plain aggregateActivity component&#xA;rather than aggregateActivityWeighted.  derivedFrom links back to the source&#xA;QuestionnaireResponse. The value describes a typical week, so effectiveDateTime&#xA;is the questionnaire answer time.  classificationMethod is absent; pa-manual-comp-01 is&#xA;satisfied by absence."/>
       <exampleCanonical value="https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-physical-activity-minutes-observation"/>
     </resource>
     <resource>
@@ -1536,8 +1544,19 @@
         <reference value="Questionnaire/NutritionFruitVegetableQuestionnaire"/>
       </reference>
       <name value="Portionen Obst und Gemüse pro Tag"/>
-      <description value="Questionnaire based on ATHIS 2025 questions DH1–DH4 (STATISTIK AUSTRIA) to self-report daily portions of fruit and vegetables. DH2 is only enabled when DH1 = 'Täglich oder mehrmals täglich'; DH4 is only enabled when DH3 = 'Täglich oder mehrmals täglich'."/>
+      <description value="PreNUDGE minimal-set questionnaire adapted from ATHIS 2025 items DH1–DH4 (Statistics Austria). It asks how often respondents consume fruit and vegetables. DH2 and DH4 ask about portions on a typical day whenever the corresponding food is consumed at least occasionally. The portion definitions and examples are based on ATHIS."/>
       <exampleBoolean value="false"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="Device"/>
+      </extension>
+      <reference>
+        <reference value="Device/device-glucometer-example"/>
+      </reference>
+      <name value="PreNUDGE Glucometer Device Example"/>
+      <description value="Example of a glucometer that automatically transfers capillary blood glucose measurements."/>
+      <exampleBoolean value="true"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -1677,7 +1696,7 @@
         <reference value="Observation/sleep-quality-dissatisfied-example"/>
       </reference>
       <name value="Sleep Quality O mapped from Q - Dissatisfied Example"/>
-      <description value="Example of a sleep quality observation indicating poor sleep satisfaction (LA8969-3 - Poor), derived from the standalone SleepQualityQuestionnaire (S2 - Unzufrieden mapped to LOINC)."/>
+      <description value="Sleep satisfaction derived from the standalone questionnaire (S2 - Unzufrieden mapped to the WHOQOL-BREF LOINC answer)."/>
       <exampleCanonical value="https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-sleep-quality-observation"/>
     </resource>
     <resource>
@@ -1688,7 +1707,7 @@
         <reference value="Observation/sleep-quality-satisfied-example"/>
       </reference>
       <name value="Sleep Quality O mapped from Q - Satisfied Example"/>
-      <description value="Example of a sleep quality observation indicating good sleep satisfaction (LA8967-7 - Good), derived from the standalone SleepQualityQuestionnaire (S4 - Zufrieden mapped to LOINC)."/>
+      <description value="Sleep satisfaction derived from the standalone questionnaire (S4 - Zufrieden mapped to the WHOQOL-BREF LOINC answer)."/>
       <exampleCanonical value="https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-sleep-quality-observation"/>
     </resource>
     <resource>
@@ -1958,7 +1977,7 @@
         <reference value="Observation/whoqol-bref-score-example"/>
       </reference>
       <name value="WHOQOL-BREF O Score only mapped from Q"/>
-      <description value="Example of a WHOQOL-BREF score observation with a general score and all four domain scores."/>
+      <description value="Example of a WHOQOL-BREF score observation with the general score, the Q1 and Q2 scores and all four domain scores."/>
       <exampleCanonical value="https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-whoqol-bref-score-observation"/>
     </resource>
     <resource>
@@ -1971,28 +1990,6 @@
       <name value="WHOQOL-BREF Q"/>
       <description value="Example of a completed WHOQOL-BREF QuestionnaireResponse including all 26 items and calculated scores."/>
       <exampleCanonical value="https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-questionnaireresponse"/>
-    </resource>
-    <resource>
-      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
-        <valueString value="QuestionnaireResponse"/>
-      </extension>
-      <reference>
-        <reference value="QuestionnaireResponse/work-soc-response-example"/>
-      </reference>
-      <name value="Work-SoC Q - Example"/>
-      <description value="Example of a Work-SoC questionnaire response with nine raw item answers."/>
-      <exampleCanonical value="https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-questionnaireresponse"/>
-    </resource>
-    <resource>
-      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
-        <valueString value="Observation"/>
-      </extension>
-      <reference>
-        <reference value="Observation/work-soc-score-example"/>
-      </reference>
-      <name value="Work-SoC Score O mapped from Q - Example"/>
-      <description value="Example of a calculated Work-SoC category score observation derived from the WorkSocQuestionnaire."/>
-      <exampleCanonical value="https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-work-soc-score-observation"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -2159,6 +2156,16 @@
         <valueString value="StructureMap"/>
       </extension>
       <reference>
+        <reference value="StructureMap/WhoQolBrefSleepQualityQuestionnaireResponseToObservation"/>
+      </reference>
+      <name value="WHOQOL-BREF Q to Sleep Quality O"/>
+      <description value="WHOQOL-BREF Q to Sleep Quality O"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="StructureMap"/>
+      </extension>
+      <reference>
         <reference value="StructureMap/SmokingStatusQuestionnaireResponseToObservation"/>
       </reference>
       <name value="ATHIS-based Smoking Status Q to O"/>
@@ -2183,16 +2190,6 @@
       </reference>
       <name value="Whooley Q to O"/>
       <description value="Whooley Q to O"/>
-    </resource>
-    <resource>
-      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
-        <valueString value="StructureMap"/>
-      </extension>
-      <reference>
-        <reference value="StructureMap/WorkSocQuestionnaireResponseToObservation"/>
-      </reference>
-      <name value="Work-SoC Q score to O score"/>
-      <description value="Work-SoC Q score to O score"/>
     </resource>
     <page>
       <nameUrl value="toc.html"/>

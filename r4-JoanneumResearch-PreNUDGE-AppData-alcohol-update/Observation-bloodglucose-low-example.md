@@ -31,6 +31,8 @@ Patient fühlt sich schwindelig und zittrig.
 
 **method**: Automated
 
+**device**: [Device: identifier = https://www.joanneum.at/devices#dev-glucometer-001; status = active; manufacturer = PreNUDGE Demo Devices GmbH; modelNumber = PND-BG-001](Device-device-glucometer-example.md)
+
 ### Components
 
 | | | |
@@ -81,6 +83,9 @@ Patient fühlt sich schwindelig und zittrig.
       "code" : "8359006",
       "display" : "Automated"
     }]
+  },
+  "device" : {
+    "reference" : "Device/device-glucometer-example"
   },
   "component" : [{
     "code" : {

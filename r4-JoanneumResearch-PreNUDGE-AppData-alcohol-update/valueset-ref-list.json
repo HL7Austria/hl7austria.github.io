@@ -1,5 +1,17 @@
 {
   "codeSystems" : [{
+    "url" : "https://fhir.hl7.at/prenudge/appdata/r4/ValueSet/at-prenudge-sleep-satisfaction",
+    "version" : "0.1.0",
+    "status" : "active",
+    "name" : "AtPrenudgeValueSetSleepSatisfaction",
+    "title" : "AT PreNUDGE Sleep Satisfaction Answers",
+    "description" : "The five answers from the WHOQOL-BREF Q16 LOINC answer list LL6072-4.",
+    "systems" : ["http://loinc.org"],
+    "uses" : {
+    },
+    "StructureDefinition-at-prenudge-sleep-quality-observation.html" : "AT PreNUDGE Observation Sleep Quality"
+  },
+  {
     "url" : "https://fhir.hl7.at/prenudge/appdata/r4/ValueSet/at-prenudge-whooley-screen-result",
     "version" : "0.1.0",
     "status" : "active",
@@ -33,8 +45,8 @@
     "systems" : ["http://snomed.info/sct"],
     "uses" : {
     },
-    "StructureDefinition-at-prenudge-bloodglucose-observation.html" : "AT PreNUDGE Observation Blood Glucose (only in mg/dL)",
-    "Questionnaire-BloodGlucoseQuestionnaire.html" : "Blutzucker bei der letzten Messung"
+    "Questionnaire-BloodGlucoseQuestionnaire.html" : "Blutzucker bei der letzten Messung",
+    "StructureDefinition-at-prenudge-bloodglucose-observation.html" : "AT PreNUDGE Observation Blood Glucose (only in mg/dL)"
   },
   {
     "url" : "https://fhir.hl7.at/prenudge/appdata/r4/ValueSet/prenudge-isced-2011-education-level",
@@ -42,7 +54,7 @@
     "status" : "active",
     "name" : "AtPrenudgeValueSetIsced2011EducationLevel",
     "title" : "AT PreNUDGE ISCED-based Education Category ValueSet",
-    "description" : "Permitted ISCED-based answer categories for the highest completed education level.",
+    "description" : "The six current answer groups for highest completed education in PreNUDGE.",
     "systems" : ["https://fhir.hl7.at/prenudge/appdata/r4/CodeSystem/prenudge-isced-2011-education-level"],
     "uses" : {
     },
@@ -54,7 +66,7 @@
     "status" : "active",
     "name" : "AtPrenudgeValueSetNutritionConsumptionFrequency",
     "title" : "AT PreNUDGE Nutrition Consumption Frequency",
-    "description" : "All frequency options for fruit and vegetable consumption questions DH1 and DH3 from ATHIS 2025, including the two universal ATHIS metadata answers.",
+    "description" : "Frequency options from ATHIS 2025 items DH1 and DH3 for fruit and vegetable consumption, including the shared answers for unknown and not stated.",
     "systems" : ["https://fhir.hl7.at/prenudge/appdata/r4/CodeSystem/athis-answers"]
   },
   {
@@ -63,7 +75,7 @@
     "status" : "active",
     "name" : "AtPrenudgeValueSetNutritionSugarSaltyFrequency",
     "title" : "AT PreNUDGE Nutrition Sugar Salty Consumption Frequency",
-    "description" : "Analytical frequency values for sugary, fatty, and salty food consumption (ATHIS 2025 question DH6). The questionnaire's universal metadata answers are represented in Observation.dataAbsentReason and are therefore excluded from this ValueSet.",
+    "description" : "Frequency categories from ATHIS 2025 item DH6 used for the combined PreNUDGE question on fatty, sugary, and salty foods and energy-dense drinks. The questionnaire's universal metadata answers are represented in Observation.dataAbsentReason and are therefore excluded from this ValueSet.",
     "systems" : ["https://fhir.hl7.at/prenudge/appdata/r4/CodeSystem/athis-answers"],
     "uses" : {
     },
@@ -79,9 +91,9 @@
     "systems" : ["http://snomed.info/sct"],
     "uses" : {
     },
+    "StructureDefinition-at-prenudge-alcoholuse-observation.html" : "AT PreNUDGE Observation Alcohol Use",
     "StructureDefinition-at-prenudge-observation.html" : "AT PreNUDGE Observation",
-    "StructureDefinition-at-prenudge-smokingstatus-observation.html" : "AT PreNUDGE Observation Smoking Status",
-    "StructureDefinition-at-prenudge-alcoholuse-observation.html" : "AT PreNUDGE Observation Alcohol Use"
+    "StructureDefinition-at-prenudge-smokingstatus-observation.html" : "AT PreNUDGE Observation Smoking Status"
   },
   {
     "url" : "https://fhir.hl7.at/prenudge/appdata/r4/ValueSet/prenudge-other-observations-codes",
@@ -93,8 +105,8 @@
     "systems" : ["http://loinc.org", "http://snomed.info/sct"],
     "uses" : {
     },
-    "ConceptMap-AtPrenudgeCodeUnitMap.html" : "AT PreNUDGE Code-to-Unit Mapping",
     "StructureDefinition-at-prenudge-observation-other-quantities.html" : "AT PreNUDGE Observation Other Quantities",
+    "ConceptMap-AtPrenudgeCodeUnitMap.html" : "AT PreNUDGE Code-to-Unit Mapping",
     "StructureDefinition-at-prenudge-observation-other-not-quantities.html" : "AT PreNUDGE Observation Other not Quantities"
   },
   {
@@ -107,8 +119,8 @@
     "systems" : ["http://unitsofmeasure.org"],
     "uses" : {
     },
-    "ConceptMap-AtPrenudgeCodeUnitMap.html" : "AT PreNUDGE Code-to-Unit Mapping",
-    "StructureDefinition-at-prenudge-observation-other-quantities.html" : "AT PreNUDGE Observation Other Quantities"
+    "StructureDefinition-at-prenudge-observation-other-quantities.html" : "AT PreNUDGE Observation Other Quantities",
+    "ConceptMap-AtPrenudgeCodeUnitMap.html" : "AT PreNUDGE Code-to-Unit Mapping"
   },
   {
     "url" : "https://fhir.hl7.at/prenudge/appdata/r4/ValueSet/prenudge-physical-activity-classification-method-vs",
@@ -137,7 +149,8 @@
     "status" : "active",
     "name" : "AtPrenudgeValueSetQolWHOQOLBrefScoreTypeVS",
     "title" : "AT PreNUDGE WHOQOL-BREF Score Type ValueSet",
-    "description" : "ValueSet containing SNOMED CT codes for differentiating WHOQOL-BREF overall and domain scores.",
-    "systems" : ["http://snomed.info/sct"]
+    "description" : "ValueSet for differentiating WHOQOL-BREF overall, single-item and domain scores: SNOMED CT codes for the general and domain scores, PreNUDGE codes q1-score and q2-score for the transformed single items Q1 (LOINC item 98918-6) and Q2 (LOINC item 98919-4).",
+    "systems" : ["https://fhir.hl7.at/prenudge/appdata/r4/CodeSystem/whoqol-bref-score",
+    "http://snomed.info/sct"]
   }]
 }
