@@ -12,7 +12,7 @@
 | Active as of 2026-12-11 | *Responsible:*[The PreNUDGE Consortium](https://prenudge.at) | *Computable Name*:AtPrenudgeCodeSystemWorkability |
 
  
-Local PreNUDGE codes for workability questionnaires and derived Work-SoC score observations. Work-SoC source DOI: https://doi.org/10.4102/sajip.v39i1.1111 
+Local PreNUDGE codes for the Work Ability Index questionnaire and its items. 
 
  This Code system is referenced in the content logical definition of the following value sets: 
 
@@ -32,7 +32,7 @@ Local PreNUDGE codes for workability questionnaires and derived Work-SoC score o
   "title" : "AT PreNUDGE Workability Codes",
   "status" : "active",
   "experimental" : false,
-  "date" : "2026-12-11T07:57:03+00:00",
+  "date" : "2026-12-11T12:39:56+00:00",
   "publisher" : "The PreNUDGE Consortium",
   "contact" : [{
     "name" : "The PreNUDGE Consortium",
@@ -49,70 +49,11 @@ Local PreNUDGE codes for workability questionnaires and derived Work-SoC score o
       "use" : "work"
     }]
   }],
-  "description" : "Local PreNUDGE codes for workability questionnaires and derived Work-SoC score observations. Work-SoC source DOI: https://doi.org/10.4102/sajip.v39i1.1111",
+  "description" : "Local PreNUDGE codes for the Work Ability Index questionnaire and its items.",
   "caseSensitive" : true,
   "content" : "complete",
-  "count" : 17,
+  "count" : 3,
   "concept" : [{
-    "code" : "work-soc-questionnaire",
-    "display" : "Work-SoC Questionnaire"
-  },
-  {
-    "code" : "work-soc-item-1",
-    "display" : "Work-SoC item 1"
-  },
-  {
-    "code" : "work-soc-item-2",
-    "display" : "Work-SoC item 2"
-  },
-  {
-    "code" : "work-soc-item-3",
-    "display" : "Work-SoC item 3"
-  },
-  {
-    "code" : "work-soc-item-4",
-    "display" : "Work-SoC item 4"
-  },
-  {
-    "code" : "work-soc-item-5",
-    "display" : "Work-SoC item 5"
-  },
-  {
-    "code" : "work-soc-item-6",
-    "display" : "Work-SoC item 6"
-  },
-  {
-    "code" : "work-soc-item-7",
-    "display" : "Work-SoC item 7"
-  },
-  {
-    "code" : "work-soc-item-8",
-    "display" : "Work-SoC item 8"
-  },
-  {
-    "code" : "work-soc-item-9",
-    "display" : "Work-SoC item 9"
-  },
-  {
-    "code" : "work-soc-category-score",
-    "display" : "Work-SoC category score"
-  },
-  {
-    "code" : "work-soc-comprehensibility",
-    "display" : "Work-SoC comprehensibility score",
-    "definition" : "Calculated Work-SoC comprehensibility score. Formula: (Item 1 + Item 3 + Item 6 + Item 9) / 4."
-  },
-  {
-    "code" : "work-soc-manageability",
-    "display" : "Work-SoC manageability score",
-    "definition" : "Calculated Work-SoC manageability score. Formula: (Item 4 + Item 7) / 2."
-  },
-  {
-    "code" : "work-soc-meaningfulness",
-    "display" : "Work-SoC meaningfulness score",
-    "definition" : "Calculated Work-SoC meaningfulness score. Formula: (Item 2 + Item 5 + Item 8) / 3."
-  },
-  {
     "code" : "wai-questionnaire",
     "display" : "Work Ability Index short questionnaire"
   },

@@ -11,7 +11,7 @@
   <name value="PreNUDGE-Appdata-R4"/>
   <title value="PreNUDGE FHIR® IG for Data Provider / Data from Apps (R4)"/>
   <status value="draft"/>
-  <date value="2026-12-11T07:57:03+00:00"/>
+  <date value="2026-12-11T12:39:56+00:00"/>
   <publisher value="The PreNUDGE Consortium"/>
   <contact>
     <name value="The PreNUDGE Consortium"/>
@@ -329,20 +329,6 @@
       </reference>
       <name value="Alkoholkonsum im letzten Jahr"/>
       <description value="Categorical variable for the frequency of alcohol consumption in the last year (IPS compatible)."/>
-      <exampleBoolean value="false"/>
-    </resource>
-    <resource>
-      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
-        <valueString value="Questionnaire"/>
-      </extension>
-      <extension url="http://hl7.org/fhir/5.0/StructureDefinition/extension-ImplementationGuide.definition.resource.profile">
-        <valueCanonical value="https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-questionnaire"/>
-      </extension>
-      <reference>
-        <reference value="Questionnaire/WorkSocQuestionnaire"/>
-      </reference>
-      <name value="Arbeitsbezogenes Kohärenzgefühl (Work-SoC)"/>
-      <description value="Work-related Sense of Coherence (Work-SoC) questionnaire. The raw item responses are collected in the QuestionnaireResponse. Category scores are defined as SDC calculated expressions and may be mapped to a Work-SoC score Observation."/>
       <exampleBoolean value="false"/>
     </resource>
     <resource>
@@ -713,17 +699,6 @@
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
-        <valueString value="StructureDefinition:resource"/>
-      </extension>
-      <reference>
-        <reference value="StructureDefinition/at-prenudge-work-soc-score-observation"/>
-      </reference>
-      <name value="AT PreNUDGE Observation Work-SoC Category Score"/>
-      <description value="This FHIR profile defines the calculated work-related sense of coherence (Work-SoC) category score observation. It contains the category scores for comprehensibility, manageability and meaningfulness as Observation components. The raw Work-SoC item answers are represented in the source QuestionnaireResponse."/>
-      <exampleBoolean value="false"/>
-    </resource>
-    <resource>
-      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
         <valueString value="ValueSet"/>
       </extension>
       <reference>
@@ -873,7 +848,7 @@
         <reference value="CodeSystem/prenudge-workability"/>
       </reference>
       <name value="AT PreNUDGE Workability Codes"/>
-      <description value="Local PreNUDGE codes for workability questionnaires and derived Work-SoC score observations. Work-SoC source DOI: https://doi.org/10.4102/sajip.v39i1.1111"/>
+      <description value="Local PreNUDGE codes for the Work Ability Index questionnaire and its items."/>
       <exampleBoolean value="false"/>
     </resource>
     <resource>
@@ -1996,28 +1971,6 @@
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
-        <valueString value="QuestionnaireResponse"/>
-      </extension>
-      <reference>
-        <reference value="QuestionnaireResponse/work-soc-response-example"/>
-      </reference>
-      <name value="Work-SoC Q - Example"/>
-      <description value="Example of a Work-SoC questionnaire response with nine raw item answers."/>
-      <exampleCanonical value="https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-questionnaireresponse"/>
-    </resource>
-    <resource>
-      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
-        <valueString value="Observation"/>
-      </extension>
-      <reference>
-        <reference value="Observation/work-soc-score-example"/>
-      </reference>
-      <name value="Work-SoC Score O mapped from Q - Example"/>
-      <description value="Example of a calculated Work-SoC category score observation derived from the WorkSocQuestionnaire."/>
-      <exampleCanonical value="https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-work-soc-score-observation"/>
-    </resource>
-    <resource>
-      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
         <valueString value="StructureMap"/>
       </extension>
       <reference>
@@ -2215,16 +2168,6 @@
       </reference>
       <name value="Whooley Q to O"/>
       <description value="Whooley Q to O"/>
-    </resource>
-    <resource>
-      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
-        <valueString value="StructureMap"/>
-      </extension>
-      <reference>
-        <reference value="StructureMap/WorkSocQuestionnaireResponseToObservation"/>
-      </reference>
-      <name value="Work-SoC Q score to O score"/>
-      <description value="Work-SoC Q score to O score"/>
     </resource>
     <page>
       <nameUrl value="toc.html"/>

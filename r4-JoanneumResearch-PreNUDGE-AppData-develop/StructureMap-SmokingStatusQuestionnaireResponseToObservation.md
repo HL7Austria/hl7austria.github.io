@@ -27,7 +27,7 @@ ATHIS-based Smoking Status Q to O
   "name" : "SmokingStatusQuestionnaireResponseToObservation",
   "title" : "ATHIS-based Smoking Status Q to O",
   "status" : "active",
-  "date" : "2026-12-11T07:57:03+00:00",
+  "date" : "2026-12-11T12:39:56+00:00",
   "publisher" : "The PreNUDGE Consortium",
   "contact" : [{
     "name" : "The PreNUDGE Consortium",

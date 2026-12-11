@@ -51,7 +51,7 @@ Analytical frequency values for sugary, fatty, and salty food consumption (ATHIS
   "title" : "AT PreNUDGE Nutrition Sugar Salty Consumption Frequency",
   "status" : "active",
   "experimental" : false,
-  "date" : "2026-12-11T07:57:03+00:00",
+  "date" : "2026-12-11T12:39:56+00:00",
   "publisher" : "The PreNUDGE Consortium",
   "contact" : [{
     "name" : "The PreNUDGE Consortium",

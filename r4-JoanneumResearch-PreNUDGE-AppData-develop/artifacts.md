@@ -14,7 +14,6 @@ These define forms used by systems conforming to this implementation guide to ca
 | | |
 | :--- | :--- |
 | [Alkoholkonsum im letzten Jahr](Questionnaire-AlcoholUseQuestionnaire.md) | Categorical variable for the frequency of alcohol consumption in the last year (IPS compatible). |
-| [Arbeitsbezogenes Kohärenzgefühl (Work-SoC)](Questionnaire-WorkSocQuestionnaire.md) | Work-related Sense of Coherence (Work-SoC) questionnaire. The raw item responses are collected in the QuestionnaireResponse. Category scores are defined as SDC calculated expressions and may be mapped to a Work-SoC score Observation. |
 | [Arbeitsfähigkeit (WAI Kurzmodul)](Questionnaire-WorkAbilityIndexQuestionnaire.md) | Short Work Ability Index (WAI) questionnaire module based on Tuomi et al. 1998. The raw answers are collected as QuestionnaireResponse. |
 | [Blutzucker bei der letzten Messung](Questionnaire-BloodGlucoseQuestionnaire.md) | A simple questionnaire for asking how high the blood glucose level is right now. The blood glucose option only allows values between 0 and 999 mg/dL. |
 | [Brief Daily Stressors Screening Tool (BDSST)](Questionnaire-BdsstQuestionnaire.md) | German BDSST for self-reported daily stressors over the past 12 months. PreNUDGE sums all ten items (0–40). |
@@ -72,7 +71,6 @@ Both, either, or neither aggregate MAY be present; pa-panel-01 only requires tha
 | [AT PreNUDGE Observation Step Count](StructureDefinition-at-prenudge-stepcount-observation.md) | This FHIR profile is defining the Step Count Observation. The step count only allows values between 0 and 150,000 steps per 24 hours. |
 | [AT PreNUDGE Observation WHOQOL-BREF Score](StructureDefinition-at-prenudge-whoqol-bref-score-observation.md) | Observation profile for recording WHOQOL-BREF scores. All scores are recorded as components on a 0–100 scale; Observation.value is not used.The four domain scores and the single items Q1 and Q2 follow the WHO scoring syntax (WHOQOL-BREF.SPS, variables dom1b–dom4b, f1b and f2b).**PreNUDGE extension:** the component `generalized` is not part of the WHO 0–100 output. The WHO syntax computes `overall` = mean(Q1, Q2) × 4 on a 4–20 scale only. PreNUDGE transforms it to 0–100 with the same formula used for the domains: (overall − 4) × 100/16, which equals (mean(Q1, Q2) − 1) × 25.LOINC 98944-2 "Total score [WHOQOL_BREF]" is not used: the WHO scoring defines no total score across all items. |
 | [AT PreNUDGE Observation Whooley Depression Screening](StructureDefinition-at-prenudge-whooley-observation.md) | Records the binary result of the Whooley Questions (yes/no) as referenced in the Nationale VersorgungsLeitlinie Depression (AWMF nvl-005, https://register.awmf.org/de/leitlinien/detail/nvl-005). The reference period is the last month (letzter Monat). Interpretation of valueCodeableConcept: SNOMED CT 10828004 (Positive) = both Whooley questions answered 'Ja' (positive depression screen); SNOMED CT 260385009 (Negative) = at least one answer was 'Nein' (negative screen). Werden beide Fragen mit 'Ja' beantwortet, identifiziert der Test das Vorliegen depressiver Störungen mit einer Sensitivität von 96 % und einer Spezifität von 57 % (NVL Depression, AWMF nvl-005). |
-| [AT PreNUDGE Observation Work-SoC Category Score](StructureDefinition-at-prenudge-work-soc-score-observation.md) | This FHIR profile defines the calculated work-related sense of coherence (Work-SoC) category score observation. It contains the category scores for comprehensibility, manageability and meaningfulness as Observation components. The raw Work-SoC item answers are represented in the source QuestionnaireResponse. |
 | [AT PreNUDGE Questionnaire Response](StructureDefinition-at-prenudge-questionnaireresponse.md) | This FHIR profile is defining the overall Questionnaire Response for PreNUDGE. Be aware that if the user enters values from a device into a questionnaire, it is still considered a manual input. Please keep in mind that all questionnaire responses must comply with the qualification matrix on https://prenudge.at/qualificationmatrix/. |
 
 ### Terminology: Value Sets 
@@ -108,7 +106,7 @@ These define new code systems used by systems conforming to this implementation 
 | [AT PreNUDGE WAI Answer Codes](CodeSystem-prenudge-wai-answer.md) | Local answer codes for categorical Work Ability Index answer options. |
 | [AT PreNUDGE WHOQOL-BREF Answer Scales](CodeSystem-whoqol-bref-scale.md) | Consolidated CodeSystem for all answer scales of the WHOQOL-BREF questionnaire. The correspondence to the LOINC answer lists is documented on this page. |
 | [AT PreNUDGE WHOQOL-BREF Scores](CodeSystem-whoqol-bref-score.md) | PreNUDGE codes for WHOQOL-BREF scores that have no standard code. Q1 and Q2 transformed to 0–100 correspond to the variables f1b and f2b of the WHO scoring syntax (https://www.who.int/tools/whoqol/whoqol-bref). The property loinc-item names the LOINC code of the underlying item. That LOINC code covers the ordinal answer (1–5), not the transformed score, and is therefore not used as the score code. |
-| [AT PreNUDGE Workability Codes](CodeSystem-prenudge-workability.md) | Local PreNUDGE codes for workability questionnaires and derived Work-SoC score observations. Work-SoC source DOI: https://doi.org/10.4102/sajip.v39i1.1111 |
+| [AT PreNUDGE Workability Codes](CodeSystem-prenudge-workability.md) | Local PreNUDGE codes for the Work Ability Index questionnaire and its items. |
 
 ### Terminology: Structure Maps 
 
@@ -136,7 +134,6 @@ These define transformations to convert between data structures used by systems 
 | [WHOQOL-BREF Q score to O score](StructureMap-WHOQOLBrefQuestionnaireResponseToObservation.md) | WHOQOL-BREF Q score to O score |
 | [WHOQOL-BREF Q to Sleep Quality O](StructureMap-WhoQolBrefSleepQualityQuestionnaireResponseToObservation.md) | WHOQOL-BREF Q to Sleep Quality O |
 | [Whooley Q to O](StructureMap-WhooleyQuestionnaireResponseToObservation.md) | Whooley Q to O |
-| [Work-SoC Q score to O score](StructureMap-WorkSocQuestionnaireResponseToObservation.md) | Work-SoC Q score to O score |
 
 ### Terminology: Concept Maps 
 
@@ -237,6 +234,4 @@ These are example instances that show what data produced and consumed by systems
 | [Whooley O mapped from Q - Example](Observation-whooley-observation-positive-example.md) | Example of a Whooley depression screening Observation derived from whooley-response-positive-example. Both questions answered 'Ja' → positive screen (SNOMED CT 10828004). |
 | [Whooley Q - Negative Screen Example (q1 Ja, q2 Nein)](QuestionnaireResponse-whooley-response-negative-example.md) | Example of a response to the Whooley Questions where the first question is answered 'Ja' but the second is 'Nein'. The derived Observation records a negative depression screen. |
 | [Whooley Q - Positive Screen Example (both Ja)](QuestionnaireResponse-whooley-response-positive-example.md) | Example of a response to the Whooley Questions where both questions are answered 'Ja'. The derived Observation records a positive depression screen. |
-| [Work-SoC Q - Example](QuestionnaireResponse-work-soc-response-example.md) | Example of a Work-SoC questionnaire response with nine raw item answers. |
-| [Work-SoC Score O mapped from Q - Example](Observation-work-soc-score-example.md) | Example of a calculated Work-SoC category score observation derived from the WorkSocQuestionnaire. |
 

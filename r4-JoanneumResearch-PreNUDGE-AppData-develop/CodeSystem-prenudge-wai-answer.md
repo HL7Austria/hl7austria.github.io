@@ -32,7 +32,7 @@ Local answer codes for categorical Work Ability Index answer options.
   "title" : "AT PreNUDGE WAI Answer Codes",
   "status" : "active",
   "experimental" : false,
-  "date" : "2026-12-11T07:57:03+00:00",
+  "date" : "2026-12-11T12:39:56+00:00",
   "publisher" : "The PreNUDGE Consortium",
   "contact" : [{
     "name" : "The PreNUDGE Consortium",

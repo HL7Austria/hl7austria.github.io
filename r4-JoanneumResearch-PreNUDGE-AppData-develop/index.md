@@ -34,7 +34,6 @@ We focus on narrow standardization of the following **PreNUDGE measurements**:
  
 * Sociodemographic Data: **Highest completed education** (ISCED level) (from a [**questionnaire**](Questionnaire-EducationQuestionnaire.md) and from an [**observation**](StructureDefinition-at-prenudge-education-observation.md))
 * **Workability** 
-* Work-related Sense of Coherence (Work-SoC) - [**questionnaire**](Questionnaire-WorkSocQuestionnaire.md) with a calculated score as an [**observation**](StructureDefinition-at-prenudge-work-soc-score-observation.md)
 * Work Ability Index (WAI) - [**questionnaire**](Questionnaire-WorkAbilityIndexQuestionnaire.md) only
  
 * Anthropometry: **Body Mass Index** (BMI) in kg/m² (calculated by a StructureMap from height and weight in the [**questionnaire**](Questionnaire-BmiQuestionnaire.md) and recorded as an [**observation**](StructureDefinition-at-prenudge-bmi-observation.md))
@@ -84,7 +83,7 @@ An Observation is incomplete and does not conform to the PreNUDGE data quality e
   "name" : "PreNUDGE-Appdata-R4",
   "title" : "PreNUDGE FHIR® IG for Data Provider / Data from Apps (R4)",
   "status" : "draft",
-  "date" : "2026-12-11T07:57:03+00:00",
+  "date" : "2026-12-11T12:39:56+00:00",
   "publisher" : "The PreNUDGE Consortium",
   "contact" : [{
     "name" : "The PreNUDGE Consortium",
@@ -515,26 +514,6 @@ An Observation is incomplete and does not conform to the PreNUDGE data quality e
       },
       "name" : "Alkoholkonsum im letzten Jahr",
       "description" : "Categorical variable for the frequency of alcohol consumption in the last year (IPS compatible).",
-      "exampleBoolean" : false
-    },
-    {
-      "extension" : [{
-        "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
-        "valueString" : "Questionnaire"
-      },
-      {
-        "url" : "http://hl7.org/fhir/StructureDefinition/implementationguide-page",
-        "valueUri" : "Questionnaire-WorkSocQuestionnaire.html"
-      },
-      {
-        "url" : "http://hl7.org/fhir/5.0/StructureDefinition/extension-ImplementationGuide.definition.resource.profile",
-        "valueCanonical" : "https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-questionnaire"
-      }],
-      "reference" : {
-        "reference" : "Questionnaire/WorkSocQuestionnaire"
-      },
-      "name" : "Arbeitsbezogenes Kohärenzgefühl (Work-SoC)",
-      "description" : "Work-related Sense of Coherence (Work-SoC) questionnaire. The raw item responses are collected in the QuestionnaireResponse. Category scores are defined as SDC calculated expressions and may be mapped to a Work-SoC score Observation.",
       "exampleBoolean" : false
     },
     {
@@ -1072,22 +1051,6 @@ An Observation is incomplete and does not conform to the PreNUDGE data quality e
     {
       "extension" : [{
         "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
-        "valueString" : "StructureDefinition:resource"
-      },
-      {
-        "url" : "http://hl7.org/fhir/StructureDefinition/implementationguide-page",
-        "valueUri" : "StructureDefinition-at-prenudge-work-soc-score-observation.html"
-      }],
-      "reference" : {
-        "reference" : "StructureDefinition/at-prenudge-work-soc-score-observation"
-      },
-      "name" : "AT PreNUDGE Observation Work-SoC Category Score",
-      "description" : "This FHIR profile defines the calculated work-related sense of coherence (Work-SoC) category score observation. It contains the category scores for comprehensibility, manageability and meaningfulness as Observation components. The raw Work-SoC item answers are represented in the source QuestionnaireResponse.",
-      "exampleBoolean" : false
-    },
-    {
-      "extension" : [{
-        "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
         "valueString" : "ValueSet"
       },
       {
@@ -1306,7 +1269,7 @@ An Observation is incomplete and does not conform to the PreNUDGE data quality e
         "reference" : "CodeSystem/prenudge-workability"
       },
       "name" : "AT PreNUDGE Workability Codes",
-      "description" : "Local PreNUDGE codes for workability questionnaires and derived Work-SoC score observations. Work-SoC source DOI: https://doi.org/10.4102/sajip.v39i1.1111",
+      "description" : "Local PreNUDGE codes for the Work Ability Index questionnaire and its items.",
       "exampleBoolean" : false
     },
     {
@@ -2932,38 +2895,6 @@ An Observation is incomplete and does not conform to the PreNUDGE data quality e
     {
       "extension" : [{
         "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
-        "valueString" : "QuestionnaireResponse"
-      },
-      {
-        "url" : "http://hl7.org/fhir/StructureDefinition/implementationguide-page",
-        "valueUri" : "QuestionnaireResponse-work-soc-response-example.html"
-      }],
-      "reference" : {
-        "reference" : "QuestionnaireResponse/work-soc-response-example"
-      },
-      "name" : "Work-SoC Q - Example",
-      "description" : "Example of a Work-SoC questionnaire response with nine raw item answers.",
-      "exampleCanonical" : "https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-questionnaireresponse"
-    },
-    {
-      "extension" : [{
-        "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
-        "valueString" : "Observation"
-      },
-      {
-        "url" : "http://hl7.org/fhir/StructureDefinition/implementationguide-page",
-        "valueUri" : "Observation-work-soc-score-example.html"
-      }],
-      "reference" : {
-        "reference" : "Observation/work-soc-score-example"
-      },
-      "name" : "Work-SoC Score O mapped from Q - Example",
-      "description" : "Example of a calculated Work-SoC category score observation derived from the WorkSocQuestionnaire.",
-      "exampleCanonical" : "https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-work-soc-score-observation"
-    },
-    {
-      "extension" : [{
-        "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
         "valueString" : "StructureMap"
       },
       {
@@ -3260,21 +3191,6 @@ An Observation is incomplete and does not conform to the PreNUDGE data quality e
       },
       "name" : "Whooley Q to O",
       "description" : "Whooley Q to O"
-    },
-    {
-      "extension" : [{
-        "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
-        "valueString" : "StructureMap"
-      },
-      {
-        "url" : "http://hl7.org/fhir/StructureDefinition/implementationguide-page",
-        "valueUri" : "StructureMap-WorkSocQuestionnaireResponseToObservation.html"
-      }],
-      "reference" : {
-        "reference" : "StructureMap/WorkSocQuestionnaireResponseToObservation"
-      },
-      "name" : "Work-SoC Q score to O score",
-      "description" : "Work-SoC Q score to O score"
     }],
     "page" : {
       "nameUrl" : "toc.html",
