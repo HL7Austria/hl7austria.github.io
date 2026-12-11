@@ -34,7 +34,7 @@ Other representations of profile: [CSV](../StructureDefinition-at-elga-ediag-ext
   "name" : "AtEdiagExtReactionTime",
   "title" : "AT e-Diagnose Reaktionszeit",
   "status" : "active",
-  "date" : "2026-12-10T16:02:43+00:00",
+  "date" : "2026-12-11T06:57:13+00:00",
   "publisher" : "ELGA GmbH",
   "contact" : [{
     "name" : "ELGA GmbH",

@@ -10,7 +10,7 @@ Die hier dargestellten technischen Anwendungsfälle ergänzen die fachlichen Anw
 
 Im Rahmen der lesenden Anwendungsfälle ist es ratsam, den [Abschnitt über die Verwendung von `_include`](design_choices.md#verwendung-von-_include) zu lesen.
 
-In der folgenden Beschreibung der Anwendungsfälle wird auf die Verwendung von `_include` aus Gründen der einfacheren Lesbarkeit verzichtet.
+In der folgenden Beschreibung der Anwendungsfälle wird zur besseren Lesbarkeit auf die Verwendung von `_include` verzichtet.
 
 ### Interaktionen auf Einzelressourcen
 

@@ -24,7 +24,7 @@ This Code system is referenced in the definition of the following value sets:
   "title" : "AT e-Diagnose OperationOutcome Details CS",
   "status" : "draft",
   "experimental" : false,
-  "date" : "2026-12-10T16:02:43+00:00",
+  "date" : "2026-12-11T06:57:13+00:00",
   "publisher" : "ELGA GmbH",
   "contact" : [{
     "name" : "ELGA GmbH",
