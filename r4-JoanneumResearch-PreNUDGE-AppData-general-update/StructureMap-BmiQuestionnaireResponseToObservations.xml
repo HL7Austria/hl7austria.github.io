@@ -14,15 +14,22 @@
 
 <b>group </b>BmiQuestionnaireResponseToObservations<span style="color: navy">(</span><b>source</b> <span style="color: maroon">src</span><span style="color: navy"> : </span>QR, <b>target</b> <span style="color: maroon">tgt</span><span style="color: navy"> : </span>Bundle<span style="color: navy">)</span><span style="color: navy"> {
 </span>  src<span style="color: navy"><b> -&gt; </b></span>tgt.type = <span style="color: blue">'collection'</span> <i>&quot;SetBundleType&quot;</i><span style="color: navy">;</span>
-  src<span style="color: navy"><b> -&gt; </b></span> tgt.entry<b> as </b><span style="color: maroon">heightEntry</span><span style="color: navy">, </span> heightEntry.resource = <b>create</b><span style="color: navy">(</span><span style="color: blue">'Observation'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">heightObs</span><b> then</b><span style="color: navy"> {
-</span>    src<b> then </b>MapBodyHeightObservation<span style="color: navy">(</span><span style="color: maroon">src</span><span style="color: navy">, </span><span style="color: maroon">heightObs</span><span style="color: navy">)</span> <i>&quot;MapBodyHeightObservation&quot;</i><span style="color: navy">;</span>
-  <span style="color: navy">}</span> <i>&quot;CreateBodyHeightEntry&quot;</i><span style="color: navy">;</span>
-  src<span style="color: navy"><b> -&gt; </b></span> tgt.entry<b> as </b><span style="color: maroon">weightEntry</span><span style="color: navy">, </span> weightEntry.resource = <b>create</b><span style="color: navy">(</span><span style="color: blue">'Observation'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">weightObs</span><b> then</b><span style="color: navy"> {
-</span>    src<b> then </b>MapBodyWeightObservation<span style="color: navy">(</span><span style="color: maroon">src</span><span style="color: navy">, </span><span style="color: maroon">weightObs</span><span style="color: navy">)</span> <i>&quot;MapBodyWeightObservation&quot;</i><span style="color: navy">;</span>
-  <span style="color: navy">}</span> <i>&quot;CreateBodyWeightEntry&quot;</i><span style="color: navy">;</span>
-  src<span style="color: navy"><b> -&gt; </b></span> tgt.entry<b> as </b><span style="color: maroon">bmiEntry</span><span style="color: navy">, </span> bmiEntry.resource = <b>create</b><span style="color: navy">(</span><span style="color: blue">'Observation'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">bmiObs</span><b> then</b><span style="color: navy"> {
-</span>    src<b> then </b>MapBodyMassIndexObservation<span style="color: navy">(</span><span style="color: maroon">src</span><span style="color: navy">, </span><span style="color: maroon">bmiObs</span><span style="color: navy">)</span> <i>&quot;MapBodyMassIndexObservation&quot;</i><span style="color: navy">;</span>
-  <span style="color: navy">}</span> <i>&quot;CreateBmiEntry&quot;</i><span style="color: navy">;</span>
+  src.item<b> as </b><span style="color: maroon">bmiGroup</span><b> where </b><span style="color: navy">(</span>bmiGroup.linkId = 'bmi'<span style="color: navy">)</span><b> then</b><span style="color: navy"> {
+</span>    bmiGroup.item<b> as </b><span style="color: maroon">heightItem</span><b> where </b><span style="color: navy">(</span>(heightItem.linkId = 'height-cm') and (heightItem.answer.value.ofType(decimal).toDecimal() &gt;= 50) and (heightItem.answer.value.ofType(decimal).toDecimal() &lt;= 250)<span style="color: navy">)</span><span style="color: navy"><b> -&gt; </b></span> tgt.entry<b> as </b><span style="color: maroon">heightEntry</span><span style="color: navy">, </span> heightEntry.resource = <b>create</b><span style="color: navy">(</span><span style="color: blue">'Observation'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">heightObs</span><b> then</b><span style="color: navy"> {
+</span>      src<b> then </b>MapBodyHeightObservation<span style="color: navy">(</span><span style="color: maroon">src</span><span style="color: navy">, </span><span style="color: maroon">heightObs</span><span style="color: navy">)</span> <i>&quot;MapBodyHeightObservation&quot;</i><span style="color: navy">;</span>
+    <span style="color: navy">}</span> <i>&quot;CreateBodyHeightEntry&quot;</i><span style="color: navy">;</span>
+    bmiGroup.item<b> as </b><span style="color: maroon">weightItem</span><b> where </b><span style="color: navy">(</span>(weightItem.linkId = 'weight-kg') and (weightItem.answer.value.ofType(decimal).toDecimal() &gt;= 20) and (weightItem.answer.value.ofType(decimal).toDecimal() &lt;= 300)<span style="color: navy">)</span><span style="color: navy"><b> -&gt; </b></span> tgt.entry<b> as </b><span style="color: maroon">weightEntry</span><span style="color: navy">, </span> weightEntry.resource = <b>create</b><span style="color: navy">(</span><span style="color: blue">'Observation'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">weightObs</span><b> then</b><span style="color: navy"> {
+</span>      src<b> then </b>MapBodyWeightObservation<span style="color: navy">(</span><span style="color: maroon">src</span><span style="color: navy">, </span><span style="color: maroon">weightObs</span><span style="color: navy">)</span> <i>&quot;MapBodyWeightObservation&quot;</i><span style="color: navy">;</span>
+      bmiGroup.item<b> as </b><span style="color: maroon">heightItem</span><b> where </b><span style="color: navy">(</span>(heightItem.linkId = 'height-cm') and (heightItem.answer.value.ofType(decimal).toDecimal() &gt;= 50) and (heightItem.answer.value.ofType(decimal).toDecimal() &lt;= 250)<span style="color: navy">)</span><b> then </b>CalculateBodyMassIndex<span style="color: navy">(</span><span style="color: maroon">src</span><span style="color: navy">, </span><span style="color: maroon">heightItem</span><span style="color: navy">, </span><span style="color: maroon">weightItem</span><span style="color: navy">, </span><span style="color: maroon">tgt</span><span style="color: navy">)</span> <i>&quot;CalculateForValidAnswers&quot;</i><span style="color: navy">;</span>
+    <span style="color: navy">}</span> <i>&quot;CreateBodyWeightEntry&quot;</i><span style="color: navy">;</span>
+  <span style="color: navy">}</span> <i>&quot;ProcessBmiGroup&quot;</i><span style="color: navy">;</span>
+<span style="color: navy">}
+
+</span><b>group </b>CalculateBodyMassIndex<span style="color: navy">(</span><b>source</b> <span style="color: maroon">src</span><span style="color: navy"> : </span>QR, <b>source</b> <span style="color: maroon">heightItem</span>, <b>source</b> <span style="color: maroon">weightItem</span>, <b>target</b> <span style="color: maroon">tgt</span><span style="color: navy"> : </span>Bundle<span style="color: navy">)</span><span style="color: navy"> {
+</span>  <span style="color: navy">// </span><span style="color: green">10000 converts the squared height from cm² to m² in the denominator.</span>
+  src<span style="color: navy"><b> -&gt; </b></span><span style="color: navy">(</span>(%weightItem.answer.value.toDecimal() * 10000) / (%heightItem.answer.value.toDecimal() * %heightItem.answer.value.toDecimal())<span style="color: navy">)</span><b> as </b><span style="color: maroon">bmi</span><b> then</b><span style="color: navy"> {
+</span>    src<b> where </b><span style="color: navy">(</span>(%bmi &gt;= 5) and (%bmi &lt;= 100)<span style="color: navy">)</span><span style="color: navy"><b> -&gt; </b></span> tgt.entry<b> as </b><span style="color: maroon">bmiEntry</span><span style="color: navy">, </span> bmiEntry.resource = <b>create</b><span style="color: navy">(</span><span style="color: blue">'Observation'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">bmiObs</span><span style="color: navy">, </span> bmiObs.value = <b>create</b><span style="color: navy">(</span><span style="color: blue">'Quantity'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">qty</span><span style="color: navy">, </span> qty.value = <span style="color: navy">(</span>%bmi.round(1)<span style="color: navy">)</span><span style="color: navy">, </span> qty.unit = <span style="color: blue">'kg/m2'</span><span style="color: navy">, </span> qty.system = <span style="color: blue">'http://unitsofmeasure.org'</span><span style="color: navy">, </span> qty.code = <span style="color: blue">'kg/m2'</span><b> then </b>MapBodyMassIndexObservation<span style="color: navy">(</span><span style="color: maroon">src</span><span style="color: navy">, </span><span style="color: maroon">bmiObs</span><span style="color: navy">)</span> <i>&quot;CreateBmiEntry&quot;</i><span style="color: navy">;</span>
+  <span style="color: navy">}</span> <i>&quot;CalculateBmi&quot;</i><span style="color: navy">;</span>
 <span style="color: navy">}
 
 </span><b>group </b>SetCommonObservationFields<span style="color: navy">(</span><b>source</b> <span style="color: maroon">src</span><span style="color: navy"> : </span>QR, <b>target</b> <span style="color: maroon">tgt</span><span style="color: navy"> : </span>Obs<span style="color: navy">)</span><span style="color: navy"> {
@@ -85,15 +92,6 @@
 </span>    identifier.system<b> as </b><span style="color: maroon">system</span><span style="color: navy"><b> -&gt; </b></span>targetIdentifier.system = <span style="color: maroon">system</span> <i>&quot;SetIdentifierSystem&quot;</i><span style="color: navy">;</span>
     identifier.value<b> as </b><span style="color: maroon">value</span><span style="color: navy"><b> -&gt; </b></span>targetIdentifier.value = <b>append</b><span style="color: navy">(</span><span style="color: maroon">value</span><span style="color: navy">, </span><span style="color: blue">'-bmi'</span><span style="color: navy">)</span> <i>&quot;SetIdentifierValue&quot;</i><span style="color: navy">;</span>
   <span style="color: navy">}</span> <i>&quot;SetIdentifier&quot;</i><span style="color: navy">;</span>
-  src.item<b> as </b><span style="color: maroon">bmiGroup</span><b> where </b><span style="color: navy">(</span>bmiGroup.linkId = 'bmi'<span style="color: navy">)</span><b> then</b><span style="color: navy"> {
-</span>    bmiGroup.item<b> as </b><span style="color: maroon">bmiItem</span><b> where </b><span style="color: navy">(</span>bmiItem.linkId = 'bmi-kg-m2'<span style="color: navy">)</span><b> then</b><span style="color: navy"> {
-</span>      bmiItem.answer<b> as </b><span style="color: maroon">answer</span><b> then</b><span style="color: navy"> {
-</span>        answer.value<b> as </b><span style="color: maroon">val</span><b> then</b><span style="color: navy"> {
-</span>          val.value<b> as </b><span style="color: maroon">numVal</span><span style="color: navy"><b> -&gt; </b></span> tgt.value = <b>create</b><span style="color: navy">(</span><span style="color: blue">'Quantity'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">qty</span><span style="color: navy">, </span> qty.value = <span style="color: maroon">numVal</span><span style="color: navy">, </span> qty.unit = <span style="color: blue">'kg/m2'</span><span style="color: navy">, </span> qty.system = <span style="color: blue">'http://unitsofmeasure.org'</span><span style="color: navy">, </span> qty.code = <span style="color: blue">'kg/m2'</span> <i>&quot;SetValue&quot;</i><span style="color: navy">;</span>
-        <span style="color: navy">}</span> <i>&quot;ExtractPrimitiveValue&quot;</i><span style="color: navy">;</span>
-      <span style="color: navy">}</span> <i>&quot;ProcessAnswer&quot;</i><span style="color: navy">;</span>
-    <span style="color: navy">}</span> <i>&quot;ProcessBmiItem&quot;</i><span style="color: navy">;</span>
-  <span style="color: navy">}</span> <i>&quot;ProcessBmiGroup&quot;</i><span style="color: navy">;</span>
 <span style="color: navy">}
 
 </span></pre></div>
@@ -103,7 +101,7 @@
   <name value="BmiQuestionnaireResponseToObservations"/>
   <title value="BMI Q to Body Height, Body Weight and BMI Observations Bundle"/>
   <status value="active"/>
-  <date value="2026-11-23T12:51:04+00:00"/>
+  <date value="2026-12-11T15:15:22+00:00"/>
   <publisher value="The PreNUDGE Consortium"/>
   <contact>
     <name value="The PreNUDGE Consortium"/>
@@ -165,103 +163,211 @@
       </target>
     </rule>
     <rule>
-      <name value="CreateBodyHeightEntry"/>
+      <name value="ProcessBmiGroup"/>
       <source>
         <context value="src"/>
+        <element value="item"/>
+        <variable value="bmiGroup"/>
+        <condition value="bmiGroup.linkId = 'bmi'"/>
       </source>
-      <target>
-        <context value="tgt"/>
-        <contextType value="variable"/>
-        <element value="entry"/>
-        <variable value="heightEntry"/>
-      </target>
-      <target>
-        <context value="heightEntry"/>
-        <contextType value="variable"/>
-        <element value="resource"/>
-        <variable value="heightObs"/>
-        <transform value="create"/>
-        <parameter>
-          <valueString value="Observation"/>
-        </parameter>
-      </target>
       <rule>
-        <name value="MapBodyHeightObservation"/>
+        <name value="CreateBodyHeightEntry"/>
         <source>
-          <context value="src"/>
+          <context value="bmiGroup"/>
+          <element value="item"/>
+          <variable value="heightItem"/>
+          <condition value="(heightItem.linkId = 'height-cm') and (heightItem.answer.value.ofType(decimal).toDecimal() &gt;= 50) and (heightItem.answer.value.ofType(decimal).toDecimal() &lt;= 250)"/>
         </source>
-        <dependent>
-          <name value="MapBodyHeightObservation"/>
-          <variable value="src"/>
+        <target>
+          <context value="tgt"/>
+          <contextType value="variable"/>
+          <element value="entry"/>
+          <variable value="heightEntry"/>
+        </target>
+        <target>
+          <context value="heightEntry"/>
+          <contextType value="variable"/>
+          <element value="resource"/>
           <variable value="heightObs"/>
-        </dependent>
+          <transform value="create"/>
+          <parameter>
+            <valueString value="Observation"/>
+          </parameter>
+        </target>
+        <rule>
+          <name value="MapBodyHeightObservation"/>
+          <source>
+            <context value="src"/>
+          </source>
+          <dependent>
+            <name value="MapBodyHeightObservation"/>
+            <variable value="src"/>
+            <variable value="heightObs"/>
+          </dependent>
+        </rule>
       </rule>
-    </rule>
-    <rule>
-      <name value="CreateBodyWeightEntry"/>
-      <source>
-        <context value="src"/>
-      </source>
-      <target>
-        <context value="tgt"/>
-        <contextType value="variable"/>
-        <element value="entry"/>
-        <variable value="weightEntry"/>
-      </target>
-      <target>
-        <context value="weightEntry"/>
-        <contextType value="variable"/>
-        <element value="resource"/>
-        <variable value="weightObs"/>
-        <transform value="create"/>
-        <parameter>
-          <valueString value="Observation"/>
-        </parameter>
-      </target>
       <rule>
-        <name value="MapBodyWeightObservation"/>
+        <name value="CreateBodyWeightEntry"/>
         <source>
-          <context value="src"/>
+          <context value="bmiGroup"/>
+          <element value="item"/>
+          <variable value="weightItem"/>
+          <condition value="(weightItem.linkId = 'weight-kg') and (weightItem.answer.value.ofType(decimal).toDecimal() &gt;= 20) and (weightItem.answer.value.ofType(decimal).toDecimal() &lt;= 300)"/>
         </source>
-        <dependent>
-          <name value="MapBodyWeightObservation"/>
-          <variable value="src"/>
+        <target>
+          <context value="tgt"/>
+          <contextType value="variable"/>
+          <element value="entry"/>
+          <variable value="weightEntry"/>
+        </target>
+        <target>
+          <context value="weightEntry"/>
+          <contextType value="variable"/>
+          <element value="resource"/>
           <variable value="weightObs"/>
-        </dependent>
+          <transform value="create"/>
+          <parameter>
+            <valueString value="Observation"/>
+          </parameter>
+        </target>
+        <rule>
+          <name value="MapBodyWeightObservation"/>
+          <source>
+            <context value="src"/>
+          </source>
+          <dependent>
+            <name value="MapBodyWeightObservation"/>
+            <variable value="src"/>
+            <variable value="weightObs"/>
+          </dependent>
+        </rule>
+        <rule>
+          <name value="CalculateForValidAnswers"/>
+          <source>
+            <context value="bmiGroup"/>
+            <element value="item"/>
+            <variable value="heightItem"/>
+            <condition value="(heightItem.linkId = 'height-cm') and (heightItem.answer.value.ofType(decimal).toDecimal() &gt;= 50) and (heightItem.answer.value.ofType(decimal).toDecimal() &lt;= 250)"/>
+          </source>
+          <dependent>
+            <name value="CalculateBodyMassIndex"/>
+            <variable value="src"/>
+            <variable value="heightItem"/>
+            <variable value="weightItem"/>
+            <variable value="tgt"/>
+          </dependent>
+        </rule>
       </rule>
     </rule>
+  </group>
+  <group>
+    <name value="CalculateBodyMassIndex"/>
+    <typeMode value="none"/>
+    <input>
+      <name value="src"/>
+      <type value="QR"/>
+      <mode value="source"/>
+    </input>
+    <input>
+      <name value="heightItem"/>
+      <mode value="source"/>
+    </input>
+    <input>
+      <name value="weightItem"/>
+      <mode value="source"/>
+    </input>
+    <input>
+      <name value="tgt"/>
+      <type value="Bundle"/>
+      <mode value="target"/>
+    </input>
     <rule>
-      <name value="CreateBmiEntry"/>
+      <name value="CalculateBmi"/>
       <source>
         <context value="src"/>
       </source>
       <target>
-        <context value="tgt"/>
-        <contextType value="variable"/>
-        <element value="entry"/>
-        <variable value="bmiEntry"/>
-      </target>
-      <target>
-        <context value="bmiEntry"/>
-        <contextType value="variable"/>
-        <element value="resource"/>
-        <variable value="bmiObs"/>
-        <transform value="create"/>
+        <variable value="bmi"/>
+        <transform value="evaluate"/>
         <parameter>
-          <valueString value="Observation"/>
+          <valueString value="(%weightItem.answer.value.toDecimal() * 10000) / (%heightItem.answer.value.toDecimal() * %heightItem.answer.value.toDecimal())"/>
         </parameter>
       </target>
       <rule>
-        <name value="MapBodyMassIndexObservation"/>
+        <name value="CreateBmiEntry"/>
         <source>
           <context value="src"/>
+          <condition value="(%bmi &gt;= 5) and (%bmi &lt;= 100)"/>
         </source>
+        <target>
+          <context value="tgt"/>
+          <contextType value="variable"/>
+          <element value="entry"/>
+          <variable value="bmiEntry"/>
+        </target>
+        <target>
+          <context value="bmiEntry"/>
+          <contextType value="variable"/>
+          <element value="resource"/>
+          <variable value="bmiObs"/>
+          <transform value="create"/>
+          <parameter>
+            <valueString value="Observation"/>
+          </parameter>
+        </target>
+        <target>
+          <context value="bmiObs"/>
+          <contextType value="variable"/>
+          <element value="value"/>
+          <variable value="qty"/>
+          <transform value="create"/>
+          <parameter>
+            <valueString value="Quantity"/>
+          </parameter>
+        </target>
+        <target>
+          <context value="qty"/>
+          <contextType value="variable"/>
+          <element value="value"/>
+          <transform value="evaluate"/>
+          <parameter>
+            <valueString value="%bmi.round(1)"/>
+          </parameter>
+        </target>
+        <target>
+          <context value="qty"/>
+          <contextType value="variable"/>
+          <element value="unit"/>
+          <transform value="copy"/>
+          <parameter>
+            <valueString value="kg/m2"/>
+          </parameter>
+        </target>
+        <target>
+          <context value="qty"/>
+          <contextType value="variable"/>
+          <element value="system"/>
+          <transform value="copy"/>
+          <parameter>
+            <valueString value="http://unitsofmeasure.org"/>
+          </parameter>
+        </target>
+        <target>
+          <context value="qty"/>
+          <contextType value="variable"/>
+          <element value="code"/>
+          <transform value="copy"/>
+          <parameter>
+            <valueString value="kg/m2"/>
+          </parameter>
+        </target>
         <dependent>
           <name value="MapBodyMassIndexObservation"/>
           <variable value="src"/>
           <variable value="bmiObs"/>
         </dependent>
       </rule>
+      <documentation value="10000 converts the squared height from cm² to m² in the denominator."/>
     </rule>
   </group>
   <group>
@@ -1003,94 +1109,6 @@
             <valueString value="-bmi"/>
           </parameter>
         </target>
-      </rule>
-    </rule>
-    <rule>
-      <name value="ProcessBmiGroup"/>
-      <source>
-        <context value="src"/>
-        <element value="item"/>
-        <variable value="bmiGroup"/>
-        <condition value="bmiGroup.linkId = 'bmi'"/>
-      </source>
-      <rule>
-        <name value="ProcessBmiItem"/>
-        <source>
-          <context value="bmiGroup"/>
-          <element value="item"/>
-          <variable value="bmiItem"/>
-          <condition value="bmiItem.linkId = 'bmi-kg-m2'"/>
-        </source>
-        <rule>
-          <name value="ProcessAnswer"/>
-          <source>
-            <context value="bmiItem"/>
-            <element value="answer"/>
-            <variable value="answer"/>
-          </source>
-          <rule>
-            <name value="ExtractPrimitiveValue"/>
-            <source>
-              <context value="answer"/>
-              <element value="value"/>
-              <variable value="val"/>
-            </source>
-            <rule>
-              <name value="SetValue"/>
-              <source>
-                <context value="val"/>
-                <element value="value"/>
-                <variable value="numVal"/>
-              </source>
-              <target>
-                <context value="tgt"/>
-                <contextType value="variable"/>
-                <element value="value"/>
-                <variable value="qty"/>
-                <transform value="create"/>
-                <parameter>
-                  <valueString value="Quantity"/>
-                </parameter>
-              </target>
-              <target>
-                <context value="qty"/>
-                <contextType value="variable"/>
-                <element value="value"/>
-                <transform value="copy"/>
-                <parameter>
-                  <valueId value="numVal"/>
-                </parameter>
-              </target>
-              <target>
-                <context value="qty"/>
-                <contextType value="variable"/>
-                <element value="unit"/>
-                <transform value="copy"/>
-                <parameter>
-                  <valueString value="kg/m2"/>
-                </parameter>
-              </target>
-              <target>
-                <context value="qty"/>
-                <contextType value="variable"/>
-                <element value="system"/>
-                <transform value="copy"/>
-                <parameter>
-                  <valueString value="http://unitsofmeasure.org"/>
-                </parameter>
-              </target>
-              <target>
-                <context value="qty"/>
-                <contextType value="variable"/>
-                <element value="code"/>
-                <transform value="copy"/>
-                <parameter>
-                  <valueString value="kg/m2"/>
-                </parameter>
-              </target>
-            </rule>
-          </rule>
-        </rule>
       </rule>
     </rule>
   </group>

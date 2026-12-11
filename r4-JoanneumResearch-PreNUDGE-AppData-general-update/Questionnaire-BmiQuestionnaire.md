@@ -9,19 +9,12 @@
 | | | |
 | :--- | :--- | :--- |
 | *Official URL*:https://fhir.hl7.at/prenudge/appdata/r4/Questionnaire/BmiQuestionnaire | *Version*:0.1.0 | |
-| Active as of 2026-11-23 | *Responsible:*[The PreNUDGE Consortium](https://prenudge.at) | *Computable Name*:BmiQuestionnaire |
+| Active as of 2026-12-11 | *Responsible:*[The PreNUDGE Consortium](https://prenudge.at) | *Computable Name*:BmiQuestionnaire |
 
  
-Questionnaire for self-reporting body height and body weight. The Body Mass Index (BMI) is defined as an SDC calculated expression based on height in cm and weight in kg. The QuestionnaireResponse may be mapped to separate body height, body weight and BMI Observations. 
+Questionnaire for self-reporting body height in cm and current body weight in kg. The server-side StructureMap extracts separate height and weight Observations and calculates the BMI Observation from these answers. 
 
-IG © 2026+
-[The PreNUDGE Consortium](https://prenudge.at). Package hl7.at.fhir.prenudge.appdata.r4#0.1.0 based on
-[FHIR® 4.0.1](http://hl7.org/fhir/R4/). Generated
-2026-11-23
 
-Links:
-[Table of Contents](toc.md)|
-[QA Report](qa.md)
 
 ## Resource Content
 
@@ -39,7 +32,7 @@ Links:
   "status" : "active",
   "experimental" : false,
   "subjectType" : ["Patient"],
-  "date" : "2026-11-23T12:51:04+00:00",
+  "date" : "2026-12-11T15:15:22+00:00",
   "publisher" : "The PreNUDGE Consortium",
   "contact" : [{
     "name" : "The PreNUDGE Consortium",
@@ -56,7 +49,7 @@ Links:
       "use" : "work"
     }]
   }],
-  "description" : "Questionnaire for self-reporting body height and body weight. The Body Mass Index (BMI) is defined as an SDC calculated expression based on height in cm and weight in kg. The QuestionnaireResponse may be mapped to separate body height, body weight and BMI Observations.",
+  "description" : "Questionnaire for self-reporting body height in cm and current body weight in kg. The server-side StructureMap extracts separate height and weight Observations and calculates the BMI Observation from these answers.",
   "item" : [{
     "linkId" : "bmi",
     "text" : "Body Mass Index (BMI)",
@@ -69,6 +62,10 @@ Links:
       {
         "url" : "http://hl7.org/fhir/StructureDefinition/maxValue",
         "valueDecimal" : 250
+      },
+      {
+        "url" : "http://hl7.org/fhir/StructureDefinition/maxDecimalPlaces",
+        "valueInteger" : 1
       }],
       "linkId" : "height-cm",
       "code" : [{
@@ -76,7 +73,7 @@ Links:
         "code" : "8302-2",
         "display" : "Body height"
       }],
-      "text" : "Körpergröße in Zentimetern (cm)",
+      "text" : "Wie groß sind Sie in cm?",
       "type" : "decimal",
       "required" : true
     },
@@ -88,6 +85,10 @@ Links:
       {
         "url" : "http://hl7.org/fhir/StructureDefinition/maxValue",
         "valueDecimal" : 300
+      },
+      {
+        "url" : "http://hl7.org/fhir/StructureDefinition/maxDecimalPlaces",
+        "valueInteger" : 1
       }],
       "linkId" : "weight-kg",
       "code" : [{
@@ -95,36 +96,9 @@ Links:
         "code" : "29463-7",
         "display" : "Body weight"
       }],
-      "text" : "Körpergewicht in Kilogramm (kg)",
+      "text" : "Welches Gewicht in kg haben Sie zurzeit?",
       "type" : "decimal",
       "required" : true
-    },
-    {
-      "extension" : [{
-        "url" : "http://hl7.org/fhir/StructureDefinition/minValue",
-        "valueDecimal" : 5
-      },
-      {
-        "url" : "http://hl7.org/fhir/StructureDefinition/maxValue",
-        "valueDecimal" : 100
-      },
-      {
-        "url" : "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-calculatedExpression",
-        "valueExpression" : {
-          "language" : "text/fhirpath",
-          "expression" : "%resource.item.where(linkId = 'bmi').item.where(linkId = 'weight-kg').answer.valueDecimal.first() / ((%resource.item.where(linkId = 'bmi').item.where(linkId = 'height-cm').answer.valueDecimal.first() / 100) * (%resource.item.where(linkId = 'bmi').item.where(linkId = 'height-cm').answer.valueDecimal.first() / 100))"
-        }
-      }],
-      "linkId" : "bmi-kg-m2",
-      "code" : [{
-        "system" : "http://loinc.org",
-        "code" : "39156-5",
-        "display" : "Body mass index (BMI) [Ratio]"
-      }],
-      "text" : "Body Mass Index (BMI) in kg/m²",
-      "type" : "decimal",
-      "required" : false,
-      "readOnly" : true
     },
     {
       "linkId" : "comment",

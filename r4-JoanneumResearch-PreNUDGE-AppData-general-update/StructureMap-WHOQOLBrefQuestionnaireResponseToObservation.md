@@ -9,19 +9,12 @@
 | | | |
 | :--- | :--- | :--- |
 | *Official URL*:https://fhir.hl7.at/prenudge/appdata/r4/StructureMap/WHOQOLBrefQuestionnaireResponseToObservation | *Version*:0.1.0 | |
-| Active as of 2026-11-23 | *Responsible:*[The PreNUDGE Consortium](https://prenudge.at) | *Computable Name*:WHOQOLBrefQuestionnaireResponseToObservation |
+| Active as of 2026-12-11 | *Responsible:*[The PreNUDGE Consortium](https://prenudge.at) | *Computable Name*:WHOQOLBrefQuestionnaireResponseToObservation |
 
  
 WHOQOL-BREF Q score to O score 
 
-IG © 2026+
-[The PreNUDGE Consortium](https://prenudge.at). Package hl7.at.fhir.prenudge.appdata.r4#0.1.0 based on
-[FHIR® 4.0.1](http://hl7.org/fhir/R4/). Generated
-2026-11-23
 
-Links:
-[Table of Contents](toc.md)|
-[QA Report](qa.md)
 
 ## Resource Content
 
@@ -34,7 +27,7 @@ Links:
   "name" : "WHOQOLBrefQuestionnaireResponseToObservation",
   "title" : "WHOQOL-BREF Q score to O score",
   "status" : "active",
-  "date" : "2026-11-23T12:51:04+00:00",
+  "date" : "2026-12-11T15:15:22+00:00",
   "publisher" : "The PreNUDGE Consortium",
   "contact" : [{
     "name" : "The PreNUDGE Consortium",
@@ -117,15 +110,53 @@ Links:
         "context" : "tgt",
         "contextType" : "variable",
         "element" : "code",
+        "variable" : "code",
         "transform" : "cc",
         "parameter" : [{
+          "valueString" : "http://loinc.org"
+        },
+        {
+          "valueString" : "98917-8"
+        },
+        {
+          "valueString" : "WHO Quality of life-BREF [WHOQOL_BREF]"
+        }]
+      },
+      {
+        "context" : "code",
+        "contextType" : "variable",
+        "element" : "coding",
+        "variable" : "sct",
+        "transform" : "create",
+        "parameter" : [{
+          "valueString" : "Coding"
+        }]
+      },
+      {
+        "context" : "sct",
+        "contextType" : "variable",
+        "element" : "system",
+        "transform" : "copy",
+        "parameter" : [{
           "valueString" : "http://snomed.info/sct"
-        },
-        {
+        }]
+      },
+      {
+        "context" : "sct",
+        "contextType" : "variable",
+        "element" : "code",
+        "transform" : "copy",
+        "parameter" : [{
           "valueString" : "405152002"
-        },
-        {
-          "valueString" : "Quality of life"
+        }]
+      },
+      {
+        "context" : "sct",
+        "contextType" : "variable",
+        "element" : "display",
+        "transform" : "copy",
+        "parameter" : [{
+          "valueString" : "Quality of life satisfaction"
         }]
       }]
     },
@@ -158,17 +189,17 @@ Links:
       "documentation" : "EffectiveDateTime from authored"
     },
     {
-      "name" : "ProcessGeneral",
+      "name" : "ProcessScores",
       "source" : [{
         "context" : "src",
         "element" : "item",
-        "variable" : "generalGroup",
-        "condition" : "linkId = 'general'"
+        "variable" : "scoreGroup",
+        "condition" : "linkId = 'section-5'"
       }],
       "rule" : [{
         "name" : "MapGeneralScore",
         "source" : [{
-          "context" : "generalGroup",
+          "context" : "scoreGroup",
           "element" : "item",
           "variable" : "scoreItem",
           "condition" : "linkId = 'general-score'"
@@ -177,20 +208,37 @@ Links:
           "name" : "MapGeneralScore",
           "variable" : ["scoreItem", "tgt"]
         }]
-      }]
-    },
-    {
-      "name" : "ProcessDomain1",
-      "source" : [{
-        "context" : "src",
-        "element" : "item",
-        "variable" : "domain1Group",
-        "condition" : "linkId = 'domain1'"
-      }],
-      "rule" : [{
+      },
+      {
+        "name" : "MapQ1Score",
+        "source" : [{
+          "context" : "scoreGroup",
+          "element" : "item",
+          "variable" : "scoreItem",
+          "condition" : "linkId = 'q1-score'"
+        }],
+        "dependent" : [{
+          "name" : "MapQ1Score",
+          "variable" : ["scoreItem", "tgt"]
+        }]
+      },
+      {
+        "name" : "MapQ2Score",
+        "source" : [{
+          "context" : "scoreGroup",
+          "element" : "item",
+          "variable" : "scoreItem",
+          "condition" : "linkId = 'q2-score'"
+        }],
+        "dependent" : [{
+          "name" : "MapQ2Score",
+          "variable" : ["scoreItem", "tgt"]
+        }]
+      },
+      {
         "name" : "MapDomain1Score",
         "source" : [{
-          "context" : "domain1Group",
+          "context" : "scoreGroup",
           "element" : "item",
           "variable" : "scoreItem",
           "condition" : "linkId = 'domain1-score'"
@@ -199,20 +247,11 @@ Links:
           "name" : "MapPhysicalScore",
           "variable" : ["scoreItem", "tgt"]
         }]
-      }]
-    },
-    {
-      "name" : "ProcessDomain2",
-      "source" : [{
-        "context" : "src",
-        "element" : "item",
-        "variable" : "domain2Group",
-        "condition" : "linkId = 'domain2'"
-      }],
-      "rule" : [{
+      },
+      {
         "name" : "MapDomain2Score",
         "source" : [{
-          "context" : "domain2Group",
+          "context" : "scoreGroup",
           "element" : "item",
           "variable" : "scoreItem",
           "condition" : "linkId = 'domain2-score'"
@@ -221,20 +260,11 @@ Links:
           "name" : "MapPsychologicalScore",
           "variable" : ["scoreItem", "tgt"]
         }]
-      }]
-    },
-    {
-      "name" : "ProcessDomain3",
-      "source" : [{
-        "context" : "src",
-        "element" : "item",
-        "variable" : "domain3Group",
-        "condition" : "linkId = 'domain3'"
-      }],
-      "rule" : [{
+      },
+      {
         "name" : "MapDomain3Score",
         "source" : [{
-          "context" : "domain3Group",
+          "context" : "scoreGroup",
           "element" : "item",
           "variable" : "scoreItem",
           "condition" : "linkId = 'domain3-score'"
@@ -243,20 +273,11 @@ Links:
           "name" : "MapRelationshipsScore",
           "variable" : ["scoreItem", "tgt"]
         }]
-      }]
-    },
-    {
-      "name" : "ProcessDomain4",
-      "source" : [{
-        "context" : "src",
-        "element" : "item",
-        "variable" : "domain4Group",
-        "condition" : "linkId = 'domain4'"
-      }],
-      "rule" : [{
+      },
+      {
         "name" : "MapDomain4Score",
         "source" : [{
-          "context" : "domain4Group",
+          "context" : "scoreGroup",
           "element" : "item",
           "variable" : "scoreItem",
           "condition" : "linkId = 'domain4-score'"
@@ -321,6 +342,216 @@ Links:
             },
             {
               "valueString" : "Generalized"
+            }]
+          },
+          {
+            "context" : "comp",
+            "contextType" : "variable",
+            "element" : "value",
+            "variable" : "qty",
+            "transform" : "create",
+            "parameter" : [{
+              "valueString" : "Quantity"
+            }]
+          },
+          {
+            "context" : "qty",
+            "contextType" : "variable",
+            "element" : "value",
+            "transform" : "copy",
+            "parameter" : [{
+              "valueId" : "numVal"
+            }]
+          },
+          {
+            "context" : "qty",
+            "contextType" : "variable",
+            "element" : "unit",
+            "transform" : "copy",
+            "parameter" : [{
+              "valueString" : "score"
+            }]
+          },
+          {
+            "context" : "qty",
+            "contextType" : "variable",
+            "element" : "system",
+            "transform" : "copy",
+            "parameter" : [{
+              "valueString" : "http://unitsofmeasure.org"
+            }]
+          },
+          {
+            "context" : "qty",
+            "contextType" : "variable",
+            "element" : "code",
+            "transform" : "copy",
+            "parameter" : [{
+              "valueString" : "{score}"
+            }]
+          }]
+        }]
+      }]
+    }]
+  },
+  {
+    "name" : "MapQ1Score",
+    "typeMode" : "none",
+    "input" : [{
+      "name" : "src",
+      "type" : "QR",
+      "mode" : "source"
+    },
+    {
+      "name" : "tgt",
+      "type" : "Obs",
+      "mode" : "target"
+    }],
+    "rule" : [{
+      "name" : "ProcessAnswer",
+      "source" : [{
+        "context" : "src",
+        "element" : "answer",
+        "variable" : "answer"
+      }],
+      "rule" : [{
+        "name" : "ExtractValue",
+        "source" : [{
+          "context" : "answer",
+          "element" : "valueDecimal",
+          "variable" : "val"
+        }],
+        "rule" : [{
+          "name" : "SetComponent",
+          "source" : [{
+            "context" : "val",
+            "element" : "value",
+            "variable" : "numVal"
+          }],
+          "target" : [{
+            "context" : "tgt",
+            "contextType" : "variable",
+            "element" : "component",
+            "variable" : "comp"
+          },
+          {
+            "context" : "comp",
+            "contextType" : "variable",
+            "element" : "code",
+            "transform" : "cc",
+            "parameter" : [{
+              "valueString" : "https://fhir.hl7.at/prenudge/appdata/r4/CodeSystem/whoqol-bref-score"
+            },
+            {
+              "valueString" : "q1-score"
+            },
+            {
+              "valueString" : "Q1 overall quality of life (0–100)"
+            }]
+          },
+          {
+            "context" : "comp",
+            "contextType" : "variable",
+            "element" : "value",
+            "variable" : "qty",
+            "transform" : "create",
+            "parameter" : [{
+              "valueString" : "Quantity"
+            }]
+          },
+          {
+            "context" : "qty",
+            "contextType" : "variable",
+            "element" : "value",
+            "transform" : "copy",
+            "parameter" : [{
+              "valueId" : "numVal"
+            }]
+          },
+          {
+            "context" : "qty",
+            "contextType" : "variable",
+            "element" : "unit",
+            "transform" : "copy",
+            "parameter" : [{
+              "valueString" : "score"
+            }]
+          },
+          {
+            "context" : "qty",
+            "contextType" : "variable",
+            "element" : "system",
+            "transform" : "copy",
+            "parameter" : [{
+              "valueString" : "http://unitsofmeasure.org"
+            }]
+          },
+          {
+            "context" : "qty",
+            "contextType" : "variable",
+            "element" : "code",
+            "transform" : "copy",
+            "parameter" : [{
+              "valueString" : "{score}"
+            }]
+          }]
+        }]
+      }]
+    }]
+  },
+  {
+    "name" : "MapQ2Score",
+    "typeMode" : "none",
+    "input" : [{
+      "name" : "src",
+      "type" : "QR",
+      "mode" : "source"
+    },
+    {
+      "name" : "tgt",
+      "type" : "Obs",
+      "mode" : "target"
+    }],
+    "rule" : [{
+      "name" : "ProcessAnswer",
+      "source" : [{
+        "context" : "src",
+        "element" : "answer",
+        "variable" : "answer"
+      }],
+      "rule" : [{
+        "name" : "ExtractValue",
+        "source" : [{
+          "context" : "answer",
+          "element" : "valueDecimal",
+          "variable" : "val"
+        }],
+        "rule" : [{
+          "name" : "SetComponent",
+          "source" : [{
+            "context" : "val",
+            "element" : "value",
+            "variable" : "numVal"
+          }],
+          "target" : [{
+            "context" : "tgt",
+            "contextType" : "variable",
+            "element" : "component",
+            "variable" : "comp"
+          },
+          {
+            "context" : "comp",
+            "contextType" : "variable",
+            "element" : "code",
+            "transform" : "cc",
+            "parameter" : [{
+              "valueString" : "https://fhir.hl7.at/prenudge/appdata/r4/CodeSystem/whoqol-bref-score"
+            },
+            {
+              "valueString" : "q2-score"
+            },
+            {
+              "valueString" : "Q2 satisfaction with health (0–100)"
             }]
           },
           {

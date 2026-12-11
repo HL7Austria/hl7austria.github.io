@@ -9,7 +9,7 @@
 | | | |
 | :--- | :--- | :--- |
 | *Official URL*:https://fhir.hl7.at/prenudge/appdata/r4/ValueSet/prenudge-nutrition-consumption-frequency-vs | *Version*:0.1.0 | |
-| Active as of 2026-11-23 | *Responsible:*[The PreNUDGE Consortium](https://prenudge.at) | *Computable Name*:AtPrenudgeValueSetNutritionConsumptionFrequency |
+| Active as of 2026-12-11 | *Responsible:*[The PreNUDGE Consortium](https://prenudge.at) | *Computable Name*:AtPrenudgeValueSetNutritionConsumptionFrequency |
 
  
 All frequency options for fruit and vegetable consumption questions DH1 and DH3 from ATHIS 2025, including the two universal ATHIS metadata answers. 
@@ -37,14 +37,7 @@ This value set is not used here; it may be used elsewhere (e.g. specifications a
 | Definition | An explanation of the meaning of the concept |
 | Comments | Additional notes about how to use the code |
 
-IG © 2026+
-[The PreNUDGE Consortium](https://prenudge.at). Package hl7.at.fhir.prenudge.appdata.r4#0.1.0 based on
-[FHIR® 4.0.1](http://hl7.org/fhir/R4/). Generated
-2026-11-23
 
-Links:
-[Table of Contents](toc.md)|
-[QA Report](qa.md)
 
 ## Resource Content
 
@@ -58,7 +51,7 @@ Links:
   "title" : "AT PreNUDGE Nutrition Consumption Frequency",
   "status" : "active",
   "experimental" : false,
-  "date" : "2026-11-23T12:51:04+00:00",
+  "date" : "2026-12-11T15:15:22+00:00",
   "publisher" : "The PreNUDGE Consortium",
   "contact" : [{
     "name" : "The PreNUDGE Consortium",

@@ -9,19 +9,12 @@
 | | | |
 | :--- | :--- | :--- |
 | *Official URL*:https://fhir.hl7.at/prenudge/appdata/r4/StructureMap/MuscleStrengtheningEhisPaqQuestionnaireResponseToObservation | *Version*:0.1.0 | |
-| Active as of 2026-11-23 | *Responsible:*[The PreNUDGE Consortium](https://prenudge.at) | *Computable Name*:MuscleStrengtheningEhisPaqQuestionnaireResponseToObservation |
+| Active as of 2026-12-11 | *Responsible:*[The PreNUDGE Consortium](https://prenudge.at) | *Computable Name*:MuscleStrengtheningEhisPaqQuestionnaireResponseToObservation |
 
  
 Muscle Strengthening EHIS-PAQ Q8 / ATHIS PE8 to O 
 
-IG © 2026+
-[The PreNUDGE Consortium](https://prenudge.at). Package hl7.at.fhir.prenudge.appdata.r4#0.1.0 based on
-[FHIR® 4.0.1](http://hl7.org/fhir/R4/). Generated
-2026-11-23
 
-Links:
-[Table of Contents](toc.md)|
-[QA Report](qa.md)
 
 ## Resource Content
 
@@ -34,7 +27,7 @@ Links:
   "name" : "MuscleStrengtheningEhisPaqQuestionnaireResponseToObservation",
   "title" : "Muscle Strengthening EHIS-PAQ Q8 / ATHIS PE8 to O",
   "status" : "active",
-  "date" : "2026-11-23T12:51:04+00:00",
+  "date" : "2026-12-11T15:15:22+00:00",
   "publisher" : "The PreNUDGE Consortium",
   "contact" : [{
     "name" : "The PreNUDGE Consortium",
@@ -217,6 +210,61 @@ Links:
       "mode" : "target"
     }],
     "rule" : [{
+      "name" : "MapNeverOrRarely",
+      "source" : [{
+        "context" : "coding",
+        "element" : "code",
+        "variable" : "c",
+        "condition" : "$this = 'activity-never-or-rarely'"
+      }],
+      "target" : [{
+        "context" : "tgt",
+        "contextType" : "variable",
+        "element" : "value",
+        "variable" : "qty",
+        "transform" : "create",
+        "parameter" : [{
+          "valueString" : "Quantity"
+        }]
+      },
+      {
+        "context" : "qty",
+        "contextType" : "variable",
+        "element" : "value",
+        "transform" : "copy",
+        "parameter" : [{
+          "valueString" : "0"
+        }]
+      },
+      {
+        "context" : "qty",
+        "contextType" : "variable",
+        "element" : "unit",
+        "transform" : "copy",
+        "parameter" : [{
+          "valueString" : "{sessions}/wk"
+        }]
+      },
+      {
+        "context" : "qty",
+        "contextType" : "variable",
+        "element" : "system",
+        "transform" : "copy",
+        "parameter" : [{
+          "valueString" : "http://unitsofmeasure.org"
+        }]
+      },
+      {
+        "context" : "qty",
+        "contextType" : "variable",
+        "element" : "code",
+        "transform" : "copy",
+        "parameter" : [{
+          "valueString" : "{sessions}/wk"
+        }]
+      }]
+    },
+    {
       "name" : "Map1Day",
       "source" : [{
         "context" : "coding",

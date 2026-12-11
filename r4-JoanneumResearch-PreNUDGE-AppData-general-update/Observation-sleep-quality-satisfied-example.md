@@ -12,7 +12,7 @@ Profile: [AT PreNUDGE Observation Sleep Quality](StructureDefinition-at-prenudge
 
 **status**: Final
 
-**code**: My sleep quality was...in past 7 days [PROMIS]
+**code**: Satisfaction with sleep in last 2 weeks
 
 **subject**: [James Pond Male, DoB: 1990-01-01 ( urn:oid:1.2.40.0.10.1.4.3.1#1234567890)](Patient-example.md)
 
@@ -20,20 +20,13 @@ Profile: [AT PreNUDGE Observation Sleep Quality](StructureDefinition-at-prenudge
 
 **issued**: 2026-03-10 08:00:00+0000
 
-**value**: Good
+**value**: Satisfied
 
 **method**: Manual
 
 **derivedFrom**: [Response to Questionnaire '->Schlafqualität – Selbsteinschätzung (WHOQOL-BREF Q16)' about '->James Pond Male, DoB: 1990-01-01 ( urn:oid:1.2.40.0.10.1.4.3.1#1234567890)'](QuestionnaireResponse-sleep-quality-response-satisfied-example.md)
 
-IG © 2026+
-[The PreNUDGE Consortium](https://prenudge.at). Package hl7.at.fhir.prenudge.appdata.r4#0.1.0 based on
-[FHIR® 4.0.1](http://hl7.org/fhir/R4/). Generated
-2026-11-23
 
-Links:
-[Table of Contents](toc.md)|
-[QA Report](qa.md)
 
 ## Resource Content
 
@@ -52,8 +45,8 @@ Links:
   "code" : {
     "coding" : [{
       "system" : "http://loinc.org",
-      "code" : "61987-4",
-      "display" : "My sleep quality was...in past 7 days [PROMIS]"
+      "code" : "98933-5",
+      "display" : "Satisfaction with sleep in last 2 weeks"
     }]
   },
   "subject" : {
@@ -64,8 +57,8 @@ Links:
   "valueCodeableConcept" : {
     "coding" : [{
       "system" : "http://loinc.org",
-      "code" : "LA8967-7",
-      "display" : "Good"
+      "code" : "LA29495-1",
+      "display" : "Satisfied"
     }]
   },
   "method" : {

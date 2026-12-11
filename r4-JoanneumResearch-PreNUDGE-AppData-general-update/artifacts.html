@@ -193,15 +193,6 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
          </tr>
          <tr>
             <td style="column-width:30%">
-               <a href="Questionnaire-WorkSocQuestionnaire.html"
-                  title="Questionnaire/WorkSocQuestionnaire">Arbeitsbezogenes Kohärenzgefühl (Work-SoC)</a>
-            </td>
-            <td>
-<p>Work-related Sense of Coherence (Work-SoC) questionnaire. The raw item responses are collected in the QuestionnaireResponse. Category scores are defined as SDC calculated expressions and may be mapped to a Work-SoC score Observation.</p>
-</td>
-         </tr>
-         <tr>
-            <td style="column-width:30%">
                <a href="Questionnaire-WorkAbilityIndexQuestionnaire.html"
                   title="Questionnaire/WorkAbilityIndexQuestionnaire">Arbeitsfähigkeit (WAI Kurzmodul)</a>
             </td>
@@ -216,6 +207,15 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
             </td>
             <td>
 <p>A simple questionnaire for asking how high the blood glucose level is right now. The blood glucose option only allows values between 0 and 999 mg/dL.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Questionnaire-BdsstQuestionnaire.html"
+                  title="Questionnaire/BdsstQuestionnaire">Brief Daily Stressors Screening Tool (BDSST)</a>
+            </td>
+            <td>
+<p>German BDSST for self-reported daily stressors over the past 12 months. PreNUDGE sums all ten items (0–40).</p>
 </td>
          </tr>
          <tr>
@@ -237,11 +237,11 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
 days per week on which the respondent performs physical activities specifically aimed at
 building or strengthening muscles (e.g. weight training, resistance-band exercises,
 bodyweight exercises, squats, push-ups, sit-ups). Answer options use existing ATHIS
-CodeSystem codes activity-1-day through activity-7-days. Two mapping paths to
+CodeSystem codes activity-never-or-rarely and activity-1-day through activity-7-days. Two mapping paths to
 AtPrenudgeObservationMuscleStrengthening are available: (1) directly from this
 questionnaire via MuscleStrengtheningEhisPaqQuestionnaireResponseToObservation
-(translates coded day-count to numeric sessions/wk: 1 day = 1 session/wk, …, 7 days
-= 7 sessions/wk); (2) via MuscleStrengtheningQuantityQuestionnaire and
+(translates never or less than once a week to 0 sessions/wk and 1–7 days to 1–7
+sessions/wk); (2) via MuscleStrengtheningQuantityQuestionnaire and
 MuscleStrengtheningQuestionnaireResponseToObservation when a numeric quantity answer
 is preferred.</p>
 </td>
@@ -291,7 +291,7 @@ duration of that walking per day (Q3/PE3, coded using ATHIS group 9 answer set).
                   title="Questionnaire/EducationQuestionnaire">Höchster abgeschlossener Bildungsabschluss</a>
             </td>
             <td>
-<p>A simple questionnaire asking for the person's highest completed education level using eight ISCED-based answer categories.</p>
+<p>A simple questionnaire asking for the person's highest completed education level using six ISCED-based answer categories.</p>
 </td>
          </tr>
          <tr>
@@ -309,7 +309,7 @@ duration of that walking per day (Q3/PE3, coded using ATHIS group 9 answer set).
                   title="Questionnaire/BmiQuestionnaire">Körpergröße, Körpergewicht und Body Mass Index (BMI)</a>
             </td>
             <td>
-<p>Questionnaire for self-reporting body height and body weight. The Body Mass Index (BMI) is defined as an SDC calculated expression based on height in cm and weight in kg. The QuestionnaireResponse may be mapped to separate body height, body weight and BMI Observations.</p>
+<p>Questionnaire for self-reporting body height in cm and current body weight in kg. The server-side StructureMap extracts separate height and weight Observations and calculates the BMI Observation from these answers.</p>
 </td>
          </tr>
          <tr>
@@ -319,33 +319,6 @@ duration of that walking per day (Q3/PE3, coded using ATHIS group 9 answer set).
             </td>
             <td>
 <p>A numeric questionnaire for directly entering the number of muscle-strengthening exercise sessions per week. Designed for direct FML mapping to the AT PreNUDGE Observation Muscle Strengthening Sessions profile via MuscleStrengtheningQuestionnaireResponseToObservation. Use EhisPaqMuscleStrengtheningQuestionnaire for the categorical EHIS-PAQ Q8 / ATHIS PE8 representation.</p>
-</td>
-         </tr>
-         <tr>
-            <td style="column-width:30%">
-               <a href="Questionnaire-WhooleyQuestionnaire.html"
-                  title="Questionnaire/WhooleyQuestionnaire">PHQ-2; "Whooley Questions"</a>
-            </td>
-            <td>
-<p>Short screening for emotional burden and depressive disorders (Whooley Questions / PHQ-2 Yes/No version) as referenced in the Nationale VersorgungsLeitlinie (NVL) Depression (AWMF nvl-005, https://register.awmf.org/de/leitlinien/detail/nvl-005). Reference period: last month (deviating from the standard PHQ-2 period of two weeks). When both questions are answered 'Yes', the instrument identifies depressive disorders with a sensitivity of 96% and a specificity of 57%.</p>
-</td>
-         </tr>
-         <tr>
-            <td style="column-width:30%">
-               <a href="Questionnaire-Pss10Questionnaire.html"
-                  title="Questionnaire/Pss10Questionnaire">Perceived Stress Scale (PSS-10)</a>
-            </td>
-            <td>
-<p>10-item Perceived Stress Scale (PSS-10; LOINC 106875-8) measuring subjective experience of stress over the past four weeks. Scoring: items q4, q5, q7, q8 are positive items reversed (4 – ordinal); items q1, q2, q3, q6, q9, q10 are used as-is. Total score range 0–40; higher scores indicate greater perceived stress.</p>
-</td>
-         </tr>
-         <tr>
-            <td style="column-width:30%">
-               <a href="Questionnaire-Pss4Questionnaire.html"
-                  title="Questionnaire/Pss4Questionnaire">Perceived Stress Scale (PSS-4)</a>
-            </td>
-            <td>
-<p>4-item short version of the Perceived Stress Scale (PSS-4) measuring subjective experience of stress over the past month. Scoring: items pss4-q2 and pss4-q3 are positive items reversed (4 – ordinal); items pss4-q1 and pss4-q4 are used as-is. Total score range 0–16; higher scores indicate greater perceived stress.</p>
 </td>
          </tr>
          <tr>
@@ -393,6 +366,15 @@ duration of that walking per day (Q3/PE3, coded using ATHIS group 9 answer set).
 <p>The WHOQOL-BREF is a 26-item instrument for assessing subjective quality of life in four domains: physical, psychological, social relationships, and environment. Developed by the WHO.</p>
 </td>
          </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Questionnaire-WhooleyQuestionnaire.html"
+                  title="Questionnaire/WhooleyQuestionnaire">Whooley Questions</a>
+            </td>
+            <td>
+<p>Short screening for emotional burden and depressive disorders (Whooley Questions, yes/no) as referenced in the Nationale VersorgungsLeitlinie (NVL) Depression (AWMF nvl-005, https://register.awmf.org/de/leitlinien/detail/nvl-005). Reference period: last month. When both questions are answered 'Yes', the instrument identifies depressive disorders with a sensitivity of 96% and a specificity of 57%.</p>
+</td>
+         </tr>
       </tbody>
    </table>
    <a name="2"> </a>
@@ -438,6 +420,15 @@ duration of that walking per day (Q3/PE3, coded using ATHIS group 9 answer set).
          </tr>
          <tr>
             <td style="column-width:30%">
+               <a href="StructureDefinition-at-prenudge-bdsst-score-observation.html"
+                  title="StructureDefinition/at-prenudge-bdsst-score-observation">AT PreNUDGE Observation BDSST Score</a>
+            </td>
+            <td>
+<p>BDSST score for self-reported daily stressors over the past 12 months. The server maps the sum of all ten items from the submitted QuestionnaireResponse to a score of 0–40. The individual answers are recorded in the source QuestionnaireResponse.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
                <a href="StructureDefinition-at-prenudge-bloodglucose-observation.html"
                   title="StructureDefinition/at-prenudge-bloodglucose-observation">AT PreNUDGE Observation Blood Glucose (only in mg/dL)</a>
             </td>
@@ -460,7 +451,7 @@ duration of that walking per day (Q3/PE3, coded using ATHIS group 9 answer set).
                   title="StructureDefinition/at-prenudge-bmi-observation">AT PreNUDGE Observation Body Mass Index</a>
             </td>
             <td>
-<p>This FHIR profile defines a Body Mass Index (BMI) Observation based on the FHIR R4 Vital Signs BMI concept. BMI is represented using LOINC 39156-5 and UCUM kg/m2.</p>
+<p>Body Mass Index (BMI) calculated from self-reported body height and weight in a QuestionnaireResponse. The profile follows the FHIR R4 Vital Signs BMI concept and uses LOINC 39156-5 and UCUM kg/m2.</p>
 </td>
          </tr>
          <tr>
@@ -478,7 +469,7 @@ duration of that walking per day (Q3/PE3, coded using ATHIS group 9 answer set).
                   title="StructureDefinition/at-prenudge-education-observation">AT PreNUDGE Observation Highest Completed Education</a>
             </td>
             <td>
-<p>This FHIR profile defines the person's highest completed education level using the eight ISCED-based PreNUDGE answer categories. It is intended for sociodemographic data collected by a simple questionnaire.</p>
+<p>This FHIR profile defines the person's highest completed education level using the six ISCED-based PreNUDGE answer groups. It is intended for sociodemographic data collected by a questionnaire.</p>
 </td>
          </tr>
          <tr>
@@ -537,24 +528,6 @@ duration of that walking per day (Q3/PE3, coded using ATHIS group 9 answer set).
          </tr>
          <tr>
             <td style="column-width:30%">
-               <a href="StructureDefinition-at-prenudge-pss10-score-observation.html"
-                  title="StructureDefinition/at-prenudge-pss10-score-observation">AT PreNUDGE Observation PSS-10 Score</a>
-            </td>
-            <td>
-<p>Observation profile for recording the calculated PSS-10 total score (LOINC 106860-0). Observation.value holds the integer total score (0–40). Components hold the raw categorical answers per item (bound to the PSS frequency ValueSet). Derived from a completed PSS-10 QuestionnaireResponse.</p>
-</td>
-         </tr>
-         <tr>
-            <td style="column-width:30%">
-               <a href="StructureDefinition-at-prenudge-pss4-score-observation.html"
-                  title="StructureDefinition/at-prenudge-pss4-score-observation">AT PreNUDGE Observation PSS-4 Score</a>
-            </td>
-            <td>
-<p>Observation profile for recording the calculated PSS-4 total score. Observation.value holds the integer total score (0–16). Components hold the raw categorical answers per item (bound to the PSS frequency ValueSet). Derived from a completed PSS-4 QuestionnaireResponse.</p>
-</td>
-         </tr>
-         <tr>
-            <td style="column-width:30%">
                <a href="StructureDefinition-at-prenudge-physical-activity-minutes-observation.html"
                   title="StructureDefinition/at-prenudge-physical-activity-minutes-observation">AT PreNUDGE Observation Physical Activity Minutes</a>
             </td>
@@ -562,6 +535,11 @@ duration of that walking per day (Q3/PE3, coded using ATHIS group 9 answer set).
 <p>Observation profile for recording physical activity duration as a panel
 (moderate, vigorous, and two alternative aggregate components) derived from either a
 wearable device or the EHIS-PAQ/ATHIS questionnaire (Q7/PE7).</p>
+
+<p>Weekly durations are recorded in min/wk. For values that refer to a calendar
+week, effectiveDateTime is Monday at 00:00 in the local time of the reporting
+week. EHIS-PAQ/ATHIS Q7/PE7 describes a typical week without a calendar date.
+For this source, effectiveDateTime records when the questionnaire was answered.</p>
 
 <p>Two aggregate flavors may be sent independently of each other:</p>
 <ul>
@@ -620,7 +598,7 @@ implementation guidance rather than a machine-checkable rule.</p>
                   title="StructureDefinition/at-prenudge-sleep-quality-observation">AT PreNUDGE Observation Sleep Quality</a>
             </td>
             <td>
-<p>Records the self-assessed sleep quality from PROMIS (My sleep quality was…in past 7 days). Also used to map WHOQOL-BREF Q16 from standalone SleepQualityQuestionnaire or the full WhoQolBrefQuestionnaire.</p>
+<p>Records self-reported satisfaction with sleep over the past two weeks (WHOQOL-BREF Q16), collected via the standalone sleep questionnaire or the full WHOQOL-BREF.</p>
 </td>
          </tr>
          <tr>
@@ -647,7 +625,13 @@ implementation guidance rather than a machine-checkable rule.</p>
                   title="StructureDefinition/at-prenudge-whoqol-bref-score-observation">AT PreNUDGE Observation WHOQOL-BREF Score</a>
             </td>
             <td>
-<p>Observation profile for recording WHOQOL-BREF domain scores. The overall score is represented in Observation.value, individual domain scores are recorded as components.</p>
+<p>Observation profile for recording WHOQOL-BREF scores. All scores are recorded as components on a 0–100 scale; Observation.value is not used.</p>
+
+<p>The four domain scores and the single items Q1 and Q2 follow the WHO scoring syntax (WHOQOL-BREF.SPS, variables dom1b–dom4b, f1b and f2b).</p>
+
+<p><strong>PreNUDGE extension:</strong> the component <code class="language-plaintext highlighter-rouge">generalized</code> is not part of the WHO 0–100 output. The WHO syntax computes <code class="language-plaintext highlighter-rouge">overall</code> = mean(Q1, Q2) × 4 on a 4–20 scale only. PreNUDGE transforms it to 0–100 with the same formula used for the domains: (overall − 4) × 100/16, which equals (mean(Q1, Q2) − 1) × 25.</p>
+
+<p>LOINC 98944-2 "Total score [WHOQOL_BREF]" is not used: the WHO scoring defines no total score across all items.</p>
 </td>
          </tr>
          <tr>
@@ -656,16 +640,7 @@ implementation guidance rather than a machine-checkable rule.</p>
                   title="StructureDefinition/at-prenudge-whooley-observation">AT PreNUDGE Observation Whooley Depression Screening</a>
             </td>
             <td>
-<p>Records the binary result of the PHQ-2/Whooley depression screening (Ja/Nein-Version) as referenced in the Nationale VersorgungsLeitlinie Depression (AWMF nvl-005, https://register.awmf.org/de/leitlinien/detail/nvl-005). The reference period is the last month (letzter Monat), not the standard PHQ-2 period of two weeks. Interpretation of valueCodeableConcept: SNOMED CT 10828004 (Positive) = both Whooley questions answered 'Ja' (positive depression screen); SNOMED CT 260385009 (Negative) = at least one answer was 'Nein' (negative screen). Werden beide Fragen mit 'Ja' beantwortet, identifiziert der Test das Vorliegen depressiver Störungen mit einer Sensitivität von 96 % und einer Spezifität von 57 % (NVL Depression, AWMF nvl-005).</p>
-</td>
-         </tr>
-         <tr>
-            <td style="column-width:30%">
-               <a href="StructureDefinition-at-prenudge-work-soc-score-observation.html"
-                  title="StructureDefinition/at-prenudge-work-soc-score-observation">AT PreNUDGE Observation Work-SoC Category Score</a>
-            </td>
-            <td>
-<p>This FHIR profile defines the calculated work-related sense of coherence (Work-SoC) category score observation. It contains the category scores for comprehensibility, manageability and meaningfulness as Observation components. The raw Work-SoC item answers are represented in the source QuestionnaireResponse.</p>
+<p>Records the binary result of the Whooley Questions (yes/no) as referenced in the Nationale VersorgungsLeitlinie Depression (AWMF nvl-005, https://register.awmf.org/de/leitlinien/detail/nvl-005). The reference period is the last month (letzter Monat). Interpretation of valueCodeableConcept: SNOMED CT 10828004 (Positive) = both Whooley questions answered 'Ja' (positive depression screen); SNOMED CT 260385009 (Negative) = at least one answer was 'Nein' (negative screen). Werden beide Fragen mit 'Ja' beantwortet, identifiziert der Test das Vorliegen depressiver Störungen mit einer Sensitivität von 96 % und einer Spezifität von 57 % (NVL Depression, AWMF nvl-005).</p>
 </td>
          </tr>
          <tr>
@@ -709,7 +684,7 @@ implementation guidance rather than a machine-checkable rule.</p>
                   title="ValueSet/prenudge-isced-2011-education-level">AT PreNUDGE ISCED-based Education Category ValueSet</a>
             </td>
             <td>
-<p>Permitted ISCED-based answer categories for the highest completed education level.</p>
+<p>The six current answer groups for highest completed education in PreNUDGE.</p>
 </td>
          </tr>
          <tr>
@@ -768,11 +743,11 @@ implementation guidance rather than a machine-checkable rule.</p>
          </tr>
          <tr>
             <td style="column-width:30%">
-               <a href="ValueSet-at-prenudge-pss-frequency-valueset.html"
-                  title="ValueSet/at-prenudge-pss-frequency-valueset">AT PreNUDGE ValueSet PSS Frequency Answer Scale</a>
+               <a href="ValueSet-at-prenudge-sleep-satisfaction.html"
+                  title="ValueSet/at-prenudge-sleep-satisfaction">AT PreNUDGE Sleep Satisfaction Answers</a>
             </td>
             <td>
-<p>All five PSS frequency answer options (Nie–Sehr oft) used in PSS-4 and PSS-10 questionnaire items.</p>
+<p>The five answers from the WHOQOL-BREF Q16 LOINC answer list LL6072-4.</p>
 </td>
          </tr>
          <tr>
@@ -781,7 +756,7 @@ implementation guidance rather than a machine-checkable rule.</p>
                   title="ValueSet/at-prenudge-whooley-screen-result">AT PreNUDGE ValueSet Whooley Screen Result</a>
             </td>
             <td>
-<p>Binary result of the PHQ-2; "Whooley" Questions (Ja/Nein-Version). Positive = both questions answered 'Ja'; Negative = at least one question answered 'Nein'.</p>
+<p>Binary result of the Whooley Questions (yes/no). Positive = both questions answered 'Ja'; Negative = at least one question answered 'Nein'.</p>
 </td>
          </tr>
          <tr>
@@ -799,7 +774,7 @@ implementation guidance rather than a machine-checkable rule.</p>
                   title="ValueSet/prenudge-whoqol-bref-score-type">AT PreNUDGE WHOQOL-BREF Score Type ValueSet</a>
             </td>
             <td>
-<p>ValueSet containing SNOMED CT codes for differentiating WHOQOL-BREF overall and domain scores.</p>
+<p>ValueSet for differentiating WHOQOL-BREF overall, single-item and domain scores: SNOMED CT codes for the general and domain scores, PreNUDGE codes q1-score and q2-score for the transformed single items Q1 (LOINC item 98918-6) and Q2 (LOINC item 98919-4).</p>
 </td>
          </tr>
       </tbody>
@@ -820,29 +795,20 @@ implementation guidance rather than a machine-checkable rule.</p>
          </tr>
          <tr>
             <td style="column-width:30%">
+               <a href="CodeSystem-at-prenudge-bdsst-codes.html"
+                  title="CodeSystem/at-prenudge-bdsst-codes">AT PreNUDGE BDSST Codes</a>
+            </td>
+            <td>
+<p>Local codes for the BDSST questionnaire, its total score and its five response options.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
                <a href="CodeSystem-prenudge-isced-2011-education-level.html"
                   title="CodeSystem/prenudge-isced-2011-education-level">AT PreNUDGE ISCED-based Education Category Codes</a>
             </td>
             <td>
-<p>Local representation of the eight ISCED-based answer categories for the highest completed education level used in PreNUDGE.</p>
-</td>
-         </tr>
-         <tr>
-            <td style="column-width:30%">
-               <a href="CodeSystem-at-prenudge-pss-frequency-codesystem.html"
-                  title="CodeSystem/at-prenudge-pss-frequency-codesystem">AT PreNUDGE PSS Frequency Answer Scale</a>
-            </td>
-            <td>
-<p>5-point frequency answer scale (0–4) used by the Perceived Stress Scale (PSS-4 and PSS-10) instruments. Based on Cohen, S., Kamarck, T., &amp; Mermelstein, R. (1983). A global measure of perceived stress. Journal of Health and Social Behavior, 24(4), 385–396.</p>
-</td>
-         </tr>
-         <tr>
-            <td style="column-width:30%">
-               <a href="CodeSystem-at-prenudge-pss-codes-codesystem.html"
-                  title="CodeSystem/at-prenudge-pss-codes-codesystem">AT PreNUDGE PSS Instrument Codes</a>
-            </td>
-            <td>
-<p>IG-internal codes for PSS-4 instrument identification and per-item Observation component codes for PSS-4 and PSS-10.</p>
+<p>Local representation of the six ISCED-based answer groups for the highest completed education level used in PreNUDGE.</p>
 </td>
          </tr>
          <tr>
@@ -869,7 +835,16 @@ implementation guidance rather than a machine-checkable rule.</p>
                   title="CodeSystem/whoqol-bref-scale">AT PreNUDGE WHOQOL-BREF Answer Scales</a>
             </td>
             <td>
-<p>Consolidated CodeSystem for all answer scales of the WHOQOL-BREF questionnaire.</p>
+<p>Consolidated CodeSystem for all answer scales of the WHOQOL-BREF questionnaire. The correspondence to the LOINC answer lists is documented on this page.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="CodeSystem-whoqol-bref-score.html"
+                  title="CodeSystem/whoqol-bref-score">AT PreNUDGE WHOQOL-BREF Scores</a>
+            </td>
+            <td>
+<p>PreNUDGE codes for WHOQOL-BREF scores that have no standard code. Q1 and Q2 transformed to 0–100 correspond to the variables f1b and f2b of the WHO scoring syntax (https://www.who.int/tools/whoqol/whoqol-bref). The property loinc-item names the LOINC code of the underlying item. That LOINC code covers the ordinal answer (1–5), not the transformed score, and is therefore not used as the score code.</p>
 </td>
          </tr>
          <tr>
@@ -878,7 +853,7 @@ implementation guidance rather than a machine-checkable rule.</p>
                   title="CodeSystem/prenudge-workability">AT PreNUDGE Workability Codes</a>
             </td>
             <td>
-<p>Local PreNUDGE codes for workability questionnaires and derived Work-SoC score observations. Work-SoC source DOI: https://doi.org/10.4102/sajip.v39i1.1111</p>
+<p>Local PreNUDGE codes for the Work Ability Index questionnaire and its items.</p>
 </td>
          </tr>
       </tbody>
@@ -905,6 +880,15 @@ implementation guidance rather than a machine-checkable rule.</p>
             </td>
             <td>
 <p>Alcohol Use Q mapping frequency to O drinks per day</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureMap-BdsstQuestionnaireResponseToObservation.html"
+                  title="StructureMap/BdsstQuestionnaireResponseToObservation">BDSST QuestionnaireResponse to score Observation</a>
+            </td>
+            <td>
+<p>BDSST QuestionnaireResponse to score Observation</p>
 </td>
          </tr>
          <tr>
@@ -981,33 +965,6 @@ implementation guidance rather than a machine-checkable rule.</p>
          </tr>
          <tr>
             <td style="column-width:30%">
-               <a href="StructureMap-WhooleyQuestionnaireResponseToObservation.html"
-                  title="StructureMap/WhooleyQuestionnaireResponseToObservation">PHQ-2/Whooley Q to O</a>
-            </td>
-            <td>
-<p>PHQ-2/Whooley Q to O</p>
-</td>
-         </tr>
-         <tr>
-            <td style="column-width:30%">
-               <a href="StructureMap-Pss10QuestionnaireResponseToObservation.html"
-                  title="StructureMap/Pss10QuestionnaireResponseToObservation">PSS-10 Q score to O score</a>
-            </td>
-            <td>
-<p>PSS-10 Q score to O score</p>
-</td>
-         </tr>
-         <tr>
-            <td style="column-width:30%">
-               <a href="StructureMap-Pss4QuestionnaireResponseToObservation.html"
-                  title="StructureMap/Pss4QuestionnaireResponseToObservation">PSS-4 Q score to O score</a>
-            </td>
-            <td>
-<p>PSS-4 Q score to O score</p>
-</td>
-         </tr>
-         <tr>
-            <td style="column-width:30%">
                <a href="StructureMap-PhysicalActivityMinutesQtoO.html"
                   title="StructureMap/PhysicalActivityMinutesQtoO">Physical Activity Minutes Q to O</a>
             </td>
@@ -1071,11 +1028,20 @@ implementation guidance rather than a machine-checkable rule.</p>
          </tr>
          <tr>
             <td style="column-width:30%">
-               <a href="StructureMap-WorkSocQuestionnaireResponseToObservation.html"
-                  title="StructureMap/WorkSocQuestionnaireResponseToObservation">Work-SoC Q score to O score</a>
+               <a href="StructureMap-WhoQolBrefSleepQualityQuestionnaireResponseToObservation.html"
+                  title="StructureMap/WhoQolBrefSleepQualityQuestionnaireResponseToObservation">WHOQOL-BREF Q to Sleep Quality O</a>
             </td>
             <td>
-<p>Work-SoC Q score to O score</p>
+<p>WHOQOL-BREF Q to Sleep Quality O</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureMap-WhooleyQuestionnaireResponseToObservation.html"
+                  title="StructureMap/WhooleyQuestionnaireResponseToObservation">Whooley Q to O</a>
+            </td>
+            <td>
+<p>Whooley Q to O</p>
 </td>
          </tr>
       </tbody>
@@ -1158,11 +1124,29 @@ implementation guidance rather than a machine-checkable rule.</p>
          </tr>
          <tr>
             <td style="column-width:30%">
+               <a href="QuestionnaireResponse-bdsst-response-example.html"
+                  title="QuestionnaireResponse/bdsst-response-example">BDSST QuestionnaireResponse Example</a>
+            </td>
+            <td>
+<p>Completed BDSST response. All ten items sum to 20.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Observation-bdsst-score-example.html"
+                  title="Observation/bdsst-score-example">BDSST Score Observation Example</a>
+            </td>
+            <td>
+<p>Server-generated BDSST score of 20 derived from bdsst-response-example.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
                <a href="QuestionnaireResponse-bmi-questionnaire-response-example.html"
                   title="QuestionnaireResponse/bmi-questionnaire-response-example">BMI Questionnaire Response Example</a>
             </td>
             <td>
-<p>Example of a BMI questionnaire response with body height, body weight and a calculated BMI value.</p>
+<p>Example of self-reported body height and weight used to calculate BMI.</p>
 </td>
          </tr>
          <tr>
@@ -1261,6 +1245,15 @@ Q7 maps to physical-activity-questionnaire-example via the StructureMap.</p>
          </tr>
          <tr>
             <td style="column-width:30%">
+               <a href="QuestionnaireResponse-muscle-strengthening-ehis-paq-response-zero-example.html"
+                  title="QuestionnaireResponse/muscle-strengthening-ehis-paq-response-zero-example">EHIS-PAQ Q8 / ATHIS PE8 Muscle Strengthening Q - Never or Rarely Example</a>
+            </td>
+            <td>
+<p>Example QuestionnaireResponse for muscle-strengthening exercise never or less than once a week.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
                <a href="QuestionnaireResponse-muscle-strengthening-ehis-paq-response-unknown-example.html"
                   title="QuestionnaireResponse/muscle-strengthening-ehis-paq-response-unknown-example">EHIS-PAQ Q8 / ATHIS PE8 Muscle Strengthening Q - Unknown Example</a>
             </td>
@@ -1280,7 +1273,7 @@ Q7 maps to physical-activity-questionnaire-example via the StructureMap.</p>
          <tr>
             <td style="column-width:30%">
                <a href="Observation-education-upper-secondary-example.html"
-                  title="Observation/education-upper-secondary-example">Education O mapped from Q - ISCED 3c Example</a>
+                  title="Observation/education-upper-secondary-example">Education O mapped from Q - ISCED 3 Example</a>
             </td>
             <td>
 <p>Example of a highest completed education observation mapped from the EducationQuestionnaire.</p>
@@ -1298,10 +1291,10 @@ Q7 maps to physical-activity-questionnaire-example via the StructureMap.</p>
          <tr>
             <td style="column-width:30%">
                <a href="QuestionnaireResponse-education-response-upper-secondary-example.html"
-                  title="QuestionnaireResponse/education-response-upper-secondary-example">Education Q - ISCED 3c Example</a>
+                  title="QuestionnaireResponse/education-response-upper-secondary-example">Education Q - ISCED 3 Example</a>
             </td>
             <td>
-<p>Example of a highest completed education questionnaire response using the ISCED 3c category.</p>
+<p>Example of a highest completed education questionnaire response for AHS upper secondary education, in the ISCED 3 group.</p>
 </td>
          </tr>
          <tr>
@@ -1495,42 +1488,6 @@ Q7 maps to physical-activity-questionnaire-example via the StructureMap.</p>
          </tr>
          <tr>
             <td style="column-width:30%">
-               <a href="QuestionnaireResponse-pss10-response-example.html"
-                  title="QuestionnaireResponse/pss10-response-example">PSS-10 Q - Example</a>
-            </td>
-            <td>
-<p>Example of a completed PSS-10 QuestionnaireResponse with all ten items answered and the pre-computed total score. Derived Observation: score = 19 (see pss10-score-example).</p>
-</td>
-         </tr>
-         <tr>
-            <td style="column-width:30%">
-               <a href="Observation-pss10-score-example.html"
-                  title="Observation/pss10-score-example">PSS-10 Score O mapped from Q - Example</a>
-            </td>
-            <td>
-<p>Example of a PSS-10 score Observation derived from pss10-response-example. Total score = 19.</p>
-</td>
-         </tr>
-         <tr>
-            <td style="column-width:30%">
-               <a href="QuestionnaireResponse-pss4-response-example.html"
-                  title="QuestionnaireResponse/pss4-response-example">PSS-4 Q - Example</a>
-            </td>
-            <td>
-<p>Example of a completed PSS-4 QuestionnaireResponse with all four items answered and the pre-computed total score. Derived Observation: score = 8 (see pss4-score-example).</p>
-</td>
-         </tr>
-         <tr>
-            <td style="column-width:30%">
-               <a href="Observation-pss4-score-example.html"
-                  title="Observation/pss4-score-example">PSS-4 Score O mapped from Q - Example</a>
-            </td>
-            <td>
-<p>Example of a PSS-4 score Observation derived from pss4-response-example. Total score = 8.</p>
-</td>
-         </tr>
-         <tr>
-            <td style="column-width:30%">
                <a href="Observation-physical-activity-minutes-aggregate-only-example.html"
                   title="Observation/physical-activity-minutes-aggregate-only-example">Physical Activity Minutes O - (a) Aggregate Only (Manual)</a>
             </td>
@@ -1617,7 +1574,8 @@ Q7/PE7 answer: 2 Stunden + 30 Minuten → aggregateActivity (plain) = (2×60)+30
 No intensity weighting is applied because Q7 does not separate moderate from
 vigorous activity, so the value goes on the plain aggregateActivity component
 rather than aggregateActivityWeighted.  derivedFrom links back to the source
-QuestionnaireResponse.  classificationMethod is absent; pa-manual-comp-01 is
+QuestionnaireResponse. The value describes a typical week, so effectiveDateTime
+is the questionnaire answer time.  classificationMethod is absent; pa-manual-comp-01 is
 satisfied by absence.</p>
 </td>
          </tr>
@@ -1724,7 +1682,7 @@ need either figure.</p>
                   title="Observation/sleep-quality-dissatisfied-example">Sleep Quality O mapped from Q - Dissatisfied Example</a>
             </td>
             <td>
-<p>Example of a sleep quality observation indicating poor sleep satisfaction (LA8969-3 - Poor), derived from the standalone SleepQualityQuestionnaire (S2 - Unzufrieden mapped to LOINC).</p>
+<p>Sleep satisfaction derived from the standalone questionnaire (S2 - Unzufrieden mapped to the WHOQOL-BREF LOINC answer).</p>
 </td>
          </tr>
          <tr>
@@ -1733,7 +1691,7 @@ need either figure.</p>
                   title="Observation/sleep-quality-satisfied-example">Sleep Quality O mapped from Q - Satisfied Example</a>
             </td>
             <td>
-<p>Example of a sleep quality observation indicating good sleep satisfaction (LA8967-7 - Good), derived from the standalone SleepQualityQuestionnaire (S4 - Zufrieden mapped to LOINC).</p>
+<p>Sleep satisfaction derived from the standalone questionnaire (S4 - Zufrieden mapped to the WHOQOL-BREF LOINC answer).</p>
 </td>
          </tr>
          <tr>
@@ -1904,7 +1862,7 @@ need either figure.</p>
                   title="Observation/whoqol-bref-score-example">WHOQOL-BREF O Score only mapped from Q</a>
             </td>
             <td>
-<p>Example of a WHOQOL-BREF score observation with a general score and all four domain scores.</p>
+<p>Example of a WHOQOL-BREF score observation with the general score, the Q1 and Q2 scores and all four domain scores.</p>
 </td>
          </tr>
          <tr>
@@ -1931,7 +1889,7 @@ need either figure.</p>
                   title="QuestionnaireResponse/whooley-response-negative-example">Whooley Q - Negative Screen Example (q1 Ja, q2 Nein)</a>
             </td>
             <td>
-<p>Example of a Whooley (PHQ-2 Ja/Nein-Version) questionnaire response where the first question is answered 'Ja' but the second is 'Nein'. The derived Observation maps to valueBoolean = false (negative depression screen).</p>
+<p>Example of a response to the Whooley Questions where the first question is answered 'Ja' but the second is 'Nein'. The derived Observation records a negative depression screen.</p>
 </td>
          </tr>
          <tr>
@@ -1940,25 +1898,7 @@ need either figure.</p>
                   title="QuestionnaireResponse/whooley-response-positive-example">Whooley Q - Positive Screen Example (both Ja)</a>
             </td>
             <td>
-<p>Example of a Whooley (PHQ-2 Ja/Nein-Version) questionnaire response where both questions are answered 'Ja'. The derived Observation maps to valueBoolean = true (positive depression screen).</p>
-</td>
-         </tr>
-         <tr>
-            <td style="column-width:30%">
-               <a href="QuestionnaireResponse-work-soc-response-example.html"
-                  title="QuestionnaireResponse/work-soc-response-example">Work-SoC Q - Example</a>
-            </td>
-            <td>
-<p>Example of a Work-SoC questionnaire response with nine raw item answers.</p>
-</td>
-         </tr>
-         <tr>
-            <td style="column-width:30%">
-               <a href="Observation-work-soc-score-example.html"
-                  title="Observation/work-soc-score-example">Work-SoC Score O mapped from Q - Example</a>
-            </td>
-            <td>
-<p>Example of a calculated Work-SoC category score observation derived from the WorkSocQuestionnaire.</p>
+<p>Example of a response to the Whooley Questions where both questions are answered 'Ja'. The derived Observation records a positive depression screen.</p>
 </td>
          </tr>
       </tbody>
@@ -1981,7 +1921,7 @@ need either figure.</p>
 
 <div class="inner-wrapper">
   <p>
-    IG &#169; 2026+ <a style="color:var(--footer-hyperlink-text-color)" href="https://prenudge.at">The PreNUDGE Consortium</a>.  Package hl7.at.fhir.prenudge.appdata.r4#0.1.0 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR® 4.0.1</a>. Generated <span title="Mon, Nov 23, 2026 12:51+0000">2026-11-23</span>
+    IG &#169; 2026+ <a style="color:var(--footer-hyperlink-text-color)" href="https://prenudge.at">The PreNUDGE Consortium</a>.  Package hl7.at.fhir.prenudge.appdata.r4#0.1.0 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR® 4.0.1</a>. Generated <span title="Fri, Dec 11, 2026 15:15+0000">2026-12-11</span>
     <br/>
     <span style="color: var(--footer-highlight-text-color)"></span>
                 Links: <a style="color: var(--footer-hyperlink-text-color)" href="toc.html">Table of Contents</a> |

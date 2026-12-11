@@ -10,14 +10,14 @@
   fhir:Resource.id [ fhir:value "WHOQOLBrefQuestionnaireResponseToObservation"] ;
   fhir:DomainResource.text [
      fhir:Narrative.status [ fhir:value "generated" ] ;
-     fhir:Narrative.div "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p class=\"res-header-id\"><b>Generated Narrative: StructureMap WHOQOLBrefQuestionnaireResponseToObservation</b></p><a name=\"WHOQOLBrefQuestionnaireResponseToObservation\"> </a><a name=\"hcWHOQOLBrefQuestionnaireResponseToObservation\"> </a><pre class=\"fml\">#xD;\n<b>map</b><span style=\"color: navy\"> \"</span>https://fhir.hl7.at/prenudge/appdata/r4/StructureMap/WHOQOLBrefQuestionnaireResponseToObservation<span style=\"color: navy\">\" = \"</span>WHOQOLBrefQuestionnaireResponseToObservation<span style=\"color: navy\">\"#xD;\n#xD;\n</span><span style=\"color: navy\">// </span><span style=\"color: green\">WHOQOL-BREF Q score to O score</span>#xD;\n#xD;\n<b>uses</b><span style=\"color: navy\"> \"</span><a href=\"http://hl7.org/fhir/R4/questionnaireresponse.html\" title=\"QuestionnaireResponse\">http://hl7.org/fhir/StructureDefinition/QuestionnaireResponse</a><span style=\"color: navy\">\" </span><b>alias </b>QR <b>as </b><b>source</b>#xD;\n<b>uses</b><span style=\"color: navy\"> \"</span><a href=\"http://hl7.org/fhir/R4/observation.html\" title=\"Observation\">http://hl7.org/fhir/StructureDefinition/Observation</a><span style=\"color: navy\">\" </span><b>alias </b>Obs <b>as </b><b>target</b>#xD;\n#xD;\n<b>imports</b><span style=\"color: navy\"> \"</span>http://hl7.org/fhir/StructureMap/*<span style=\"color: navy\">\"#xD;\n</span><b>imports</b><span style=\"color: navy\"> \"</span><a href=\"StructureMap-QuestionnaireResponseToObservationBase.html\" title=\"Shared base for Q to O\">https://fhir.hl7.at/prenudge/appdata/r4/StructureMap/QuestionnaireResponseToObservationBase</a><span style=\"color: navy\">\"#xD;\n</span>#xD;\n<b>group </b>WHOQOLBrefQuestionnaireResponseToObservation<span style=\"color: navy\">(</span><b>source</b> <span style=\"color: maroon\">src</span><span style=\"color: navy\"> : </span>QR, <b>target</b> <span style=\"color: maroon\">tgt</span><span style=\"color: navy\"> : </span>Obs<span style=\"color: navy\">)</span><span style=\"color: navy\"> {#xD;\n</span>  src<b> then </b>SetObservationBase<span style=\"color: navy\">(</span><span style=\"color: maroon\">src</span><span style=\"color: navy\">, </span><span style=\"color: maroon\">tgt</span><span style=\"color: navy\">)</span> <i>\"Base\"</i><span style=\"color: navy\">;</span>#xD;\n  src<span style=\"color: navy\"><b> -&gt; </b></span> tgt.meta<b> as </b><span style=\"color: maroon\">meta</span><span style=\"color: navy\">, </span> meta.profile = <span style=\"color: blue\">'https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-whoqol-bref-score-observation'</span> <i>\"SetProfile\"</i><span style=\"color: navy\">;</span>#xD;\n  src<span style=\"color: navy\"><b> -&gt; </b></span>tgt.code = <b>cc</b><span style=\"color: navy\">(</span><span style=\"color: blue\">'http://snomed.info/sct'</span><span style=\"color: navy\">, </span><span style=\"color: blue\">'405152002'</span><span style=\"color: navy\">, </span><span style=\"color: blue\">'Quality of life'</span><span style=\"color: navy\">)</span> <i>\"SetCode\"</i><span style=\"color: navy\">;</span>#xD;\n  <span style=\"color: navy\">// </span><span style=\"color: green\">EffectiveDateTime from authored</span>#xD;\n  src.authored<b> as </b><span style=\"color: maroon\">authored</span><span style=\"color: navy\"><b> -&gt; </b></span> tgt.effectiveDateTime = <b>create</b><span style=\"color: navy\">(</span><span style=\"color: blue\">'dateTime'</span><span style=\"color: navy\">)</span><b> as </b><span style=\"color: maroon\">dt</span><span style=\"color: navy\">, </span> dt.value = <span style=\"color: maroon\">authored</span> <i>\"SetEffective\"</i><span style=\"color: navy\">;</span>#xD;\n  src.item<b> as </b><span style=\"color: maroon\">generalGroup</span><b> where </b><span style=\"color: navy\">(</span>linkId = 'general'<span style=\"color: navy\">)</span><b> then</b><span style=\"color: navy\"> {#xD;\n</span>    generalGroup.item<b> as </b><span style=\"color: maroon\">scoreItem</span><b> where </b><span style=\"color: navy\">(</span>linkId = 'general-score'<span style=\"color: navy\">)</span><b> then </b>MapGeneralScore<span style=\"color: navy\">(</span><span style=\"color: maroon\">scoreItem</span><span style=\"color: navy\">, </span><span style=\"color: maroon\">tgt</span><span style=\"color: navy\">)</span> <i>\"MapGeneralScore\"</i><span style=\"color: navy\">;</span>#xD;\n  <span style=\"color: navy\">}</span> <i>\"ProcessGeneral\"</i><span style=\"color: navy\">;</span>#xD;\n  src.item<b> as </b><span style=\"color: maroon\">domain1Group</span><b> where </b><span style=\"color: navy\">(</span>linkId = 'domain1'<span style=\"color: navy\">)</span><b> then</b><span style=\"color: navy\"> {#xD;\n</span>    domain1Group.item<b> as </b><span style=\"color: maroon\">scoreItem</span><b> where </b><span style=\"color: navy\">(</span>linkId = 'domain1-score'<span style=\"color: navy\">)</span><b> then </b>MapPhysicalScore<span style=\"color: navy\">(</span><span style=\"color: maroon\">scoreItem</span><span style=\"color: navy\">, </span><span style=\"color: maroon\">tgt</span><span style=\"color: navy\">)</span> <i>\"MapDomain1Score\"</i><span style=\"color: navy\">;</span>#xD;\n  <span style=\"color: navy\">}</span> <i>\"ProcessDomain1\"</i><span style=\"color: navy\">;</span>#xD;\n  src.item<b> as </b><span style=\"color: maroon\">domain2Group</span><b> where </b><span style=\"color: navy\">(</span>linkId = 'domain2'<span style=\"color: navy\">)</span><b> then</b><span style=\"color: navy\"> {#xD;\n</span>    domain2Group.item<b> as </b><span style=\"color: maroon\">scoreItem</span><b> where </b><span style=\"color: navy\">(</span>linkId = 'domain2-score'<span style=\"color: navy\">)</span><b> then </b>MapPsychologicalScore<span style=\"color: navy\">(</span><span style=\"color: maroon\">scoreItem</span><span style=\"color: navy\">, </span><span style=\"color: maroon\">tgt</span><span style=\"color: navy\">)</span> <i>\"MapDomain2Score\"</i><span style=\"color: navy\">;</span>#xD;\n  <span style=\"color: navy\">}</span> <i>\"ProcessDomain2\"</i><span style=\"color: navy\">;</span>#xD;\n  src.item<b> as </b><span style=\"color: maroon\">domain3Group</span><b> where </b><span style=\"color: navy\">(</span>linkId = 'domain3'<span style=\"color: navy\">)</span><b> then</b><span style=\"color: navy\"> {#xD;\n</span>    domain3Group.item<b> as </b><span style=\"color: maroon\">scoreItem</span><b> where </b><span style=\"color: navy\">(</span>linkId = 'domain3-score'<span style=\"color: navy\">)</span><b> then </b>MapRelationshipsScore<span style=\"color: navy\">(</span><span style=\"color: maroon\">scoreItem</span><span style=\"color: navy\">, </span><span style=\"color: maroon\">tgt</span><span style=\"color: navy\">)</span> <i>\"MapDomain3Score\"</i><span style=\"color: navy\">;</span>#xD;\n  <span style=\"color: navy\">}</span> <i>\"ProcessDomain3\"</i><span style=\"color: navy\">;</span>#xD;\n  src.item<b> as </b><span style=\"color: maroon\">domain4Group</span><b> where </b><span style=\"color: navy\">(</span>linkId = 'domain4'<span style=\"color: navy\">)</span><b> then</b><span style=\"color: navy\"> {#xD;\n</span>    domain4Group.item<b> as </b><span style=\"color: maroon\">scoreItem</span><b> where </b><span style=\"color: navy\">(</span>linkId = 'domain4-score'<span style=\"color: navy\">)</span><b> then </b>MapEnvironmentScore<span style=\"color: navy\">(</span><span style=\"color: maroon\">scoreItem</span><span style=\"color: navy\">, </span><span style=\"color: maroon\">tgt</span><span style=\"color: navy\">)</span> <i>\"MapDomain4Score\"</i><span style=\"color: navy\">;</span>#xD;\n  <span style=\"color: navy\">}</span> <i>\"ProcessDomain4\"</i><span style=\"color: navy\">;</span>#xD;\n<span style=\"color: navy\">// </span><span style=\"color: green\">TODO: Comment/Note mapping disabled due to MaLaC-HD limitation</span>#xD;\n<span style=\"color: navy\">// </span><span style=\"color: green\">See: https://gitlab.com/cdehealth/malac-hd/-/issues/128</span>#xD;\n<span style=\"color: navy\">}#xD;\n#xD;\n</span><b>group </b>MapGeneralScore<span style=\"color: navy\">(</span><b>source</b> <span style=\"color: maroon\">src</span><span style=\"color: navy\"> : </span>QR, <b>target</b> <span style=\"color: maroon\">tgt</span><span style=\"color: navy\"> : </span>Obs<span style=\"color: navy\">)</span><span style=\"color: navy\"> {#xD;\n</span>  src.answer<b> as </b><span style=\"color: maroon\">answer</span><b> then</b><span style=\"color: navy\"> {#xD;\n</span>    answer.valueDecimal<b> as </b><span style=\"color: maroon\">val</span><b> then</b><span style=\"color: navy\"> {#xD;\n</span>      val.value<b> as </b><span style=\"color: maroon\">numVal</span><span style=\"color: navy\"><b> -&gt; </b></span> tgt.component<b> as </b><span style=\"color: maroon\">comp</span><span style=\"color: navy\">, </span> comp.code = <b>cc</b><span style=\"color: navy\">(</span><span style=\"color: blue\">'http://snomed.info/sct'</span><span style=\"color: navy\">, </span><span style=\"color: blue\">'60132005'</span><span style=\"color: navy\">, </span><span style=\"color: blue\">'Generalized'</span><span style=\"color: navy\">)</span><span style=\"color: navy\">, </span> comp.value = <b>create</b><span style=\"color: navy\">(</span><span style=\"color: blue\">'Quantity'</span><span style=\"color: navy\">)</span><b> as </b><span style=\"color: maroon\">qty</span><span style=\"color: navy\">, </span> qty.value = <span style=\"color: maroon\">numVal</span><span style=\"color: navy\">, </span> qty.unit = <span style=\"color: blue\">'score'</span><span style=\"color: navy\">, </span> qty.system = <span style=\"color: blue\">'http://unitsofmeasure.org'</span><span style=\"color: navy\">, </span> qty.code = <span style=\"color: blue\">'{score}'</span> <i>\"SetComponent\"</i><span style=\"color: navy\">;</span>#xD;\n    <span style=\"color: navy\">}</span> <i>\"ExtractValue\"</i><span style=\"color: navy\">;</span>#xD;\n  <span style=\"color: navy\">}</span> <i>\"ProcessAnswer\"</i><span style=\"color: navy\">;</span>#xD;\n<span style=\"color: navy\">}#xD;\n#xD;\n</span><b>group </b>MapPhysicalScore<span style=\"color: navy\">(</span><b>source</b> <span style=\"color: maroon\">src</span><span style=\"color: navy\"> : </span>QR, <b>target</b> <span style=\"color: maroon\">tgt</span><span style=\"color: navy\"> : </span>Obs<span style=\"color: navy\">)</span><span style=\"color: navy\"> {#xD;\n</span>  src.answer<b> as </b><span style=\"color: maroon\">answer</span><b> then</b><span style=\"color: navy\"> {#xD;\n</span>    answer.valueDecimal<b> as </b><span style=\"color: maroon\">val</span><b> then</b><span style=\"color: navy\"> {#xD;\n</span>      val.value<b> as </b><span style=\"color: maroon\">numVal</span><span style=\"color: navy\"><b> -&gt; </b></span> tgt.component<b> as </b><span style=\"color: maroon\">comp</span><span style=\"color: navy\">, </span> comp.code = <b>cc</b><span style=\"color: navy\">(</span><span style=\"color: blue\">'http://snomed.info/sct'</span><span style=\"color: navy\">, </span><span style=\"color: blue\">'19388002'</span><span style=\"color: navy\">, </span><span style=\"color: blue\">'Physical'</span><span style=\"color: navy\">)</span><span style=\"color: navy\">, </span> comp.value = <b>create</b><span style=\"color: navy\">(</span><span style=\"color: blue\">'Quantity'</span><span style=\"color: navy\">)</span><b> as </b><span style=\"color: maroon\">qty</span><span style=\"color: navy\">, </span> qty.value = <span style=\"color: maroon\">numVal</span><span style=\"color: navy\">, </span> qty.unit = <span style=\"color: blue\">'score'</span><span style=\"color: navy\">, </span> qty.system = <span style=\"color: blue\">'http://unitsofmeasure.org'</span><span style=\"color: navy\">, </span> qty.code = <span style=\"color: blue\">'{score}'</span> <i>\"SetComponent\"</i><span style=\"color: navy\">;</span>#xD;\n    <span style=\"color: navy\">}</span> <i>\"ExtractValue\"</i><span style=\"color: navy\">;</span>#xD;\n  <span style=\"color: navy\">}</span> <i>\"ProcessAnswer\"</i><span style=\"color: navy\">;</span>#xD;\n<span style=\"color: navy\">}#xD;\n#xD;\n</span><b>group </b>MapPsychologicalScore<span style=\"color: navy\">(</span><b>source</b> <span style=\"color: maroon\">src</span><span style=\"color: navy\"> : </span>QR, <b>target</b> <span style=\"color: maroon\">tgt</span><span style=\"color: navy\"> : </span>Obs<span style=\"color: navy\">)</span><span style=\"color: navy\"> {#xD;\n</span>  src.answer<b> as </b><span style=\"color: maroon\">answer</span><b> then</b><span style=\"color: navy\"> {#xD;\n</span>    answer.valueDecimal<b> as </b><span style=\"color: maroon\">val</span><b> then</b><span style=\"color: navy\"> {#xD;\n</span>      val.value<b> as </b><span style=\"color: maroon\">numVal</span><span style=\"color: navy\"><b> -&gt; </b></span> tgt.component<b> as </b><span style=\"color: maroon\">comp</span><span style=\"color: navy\">, </span> comp.code = <b>cc</b><span style=\"color: navy\">(</span><span style=\"color: blue\">'http://snomed.info/sct'</span><span style=\"color: navy\">, </span><span style=\"color: blue\">'60224009'</span><span style=\"color: navy\">, </span><span style=\"color: blue\">'Psychologic'</span><span style=\"color: navy\">)</span><span style=\"color: navy\">, </span> comp.value = <b>create</b><span style=\"color: navy\">(</span><span style=\"color: blue\">'Quantity'</span><span style=\"color: navy\">)</span><b> as </b><span style=\"color: maroon\">qty</span><span style=\"color: navy\">, </span> qty.value = <span style=\"color: maroon\">numVal</span><span style=\"color: navy\">, </span> qty.unit = <span style=\"color: blue\">'score'</span><span style=\"color: navy\">, </span> qty.system = <span style=\"color: blue\">'http://unitsofmeasure.org'</span><span style=\"color: navy\">, </span> qty.code = <span style=\"color: blue\">'{score}'</span> <i>\"SetComponent\"</i><span style=\"color: navy\">;</span>#xD;\n    <span style=\"color: navy\">}</span> <i>\"ExtractValue\"</i><span style=\"color: navy\">;</span>#xD;\n  <span style=\"color: navy\">}</span> <i>\"ProcessAnswer\"</i><span style=\"color: navy\">;</span>#xD;\n<span style=\"color: navy\">}#xD;\n#xD;\n</span><b>group </b>MapRelationshipsScore<span style=\"color: navy\">(</span><b>source</b> <span style=\"color: maroon\">src</span><span style=\"color: navy\"> : </span>QR, <b>target</b> <span style=\"color: maroon\">tgt</span><span style=\"color: navy\"> : </span>Obs<span style=\"color: navy\">)</span><span style=\"color: navy\"> {#xD;\n</span>  src.answer<b> as </b><span style=\"color: maroon\">answer</span><b> then</b><span style=\"color: navy\"> {#xD;\n</span>    answer.valueDecimal<b> as </b><span style=\"color: maroon\">val</span><b> then</b><span style=\"color: navy\"> {#xD;\n</span>      val.value<b> as </b><span style=\"color: maroon\">numVal</span><span style=\"color: navy\"><b> -&gt; </b></span> tgt.component<b> as </b><span style=\"color: maroon\">comp</span><span style=\"color: navy\">, </span> comp.code = <b>cc</b><span style=\"color: navy\">(</span><span style=\"color: blue\">'http://snomed.info/sct'</span><span style=\"color: navy\">, </span><span style=\"color: blue\">'272151006'</span><span style=\"color: navy\">, </span><span style=\"color: blue\">'Relationships'</span><span style=\"color: navy\">)</span><span style=\"color: navy\">, </span> comp.value = <b>create</b><span style=\"color: navy\">(</span><span style=\"color: blue\">'Quantity'</span><span style=\"color: navy\">)</span><b> as </b><span style=\"color: maroon\">qty</span><span style=\"color: navy\">, </span> qty.value = <span style=\"color: maroon\">numVal</span><span style=\"color: navy\">, </span> qty.unit = <span style=\"color: blue\">'score'</span><span style=\"color: navy\">, </span> qty.system = <span style=\"color: blue\">'http://unitsofmeasure.org'</span><span style=\"color: navy\">, </span> qty.code = <span style=\"color: blue\">'{score}'</span> <i>\"SetComponent\"</i><span style=\"color: navy\">;</span>#xD;\n    <span style=\"color: navy\">}</span> <i>\"ExtractValue\"</i><span style=\"color: navy\">;</span>#xD;\n  <span style=\"color: navy\">}</span> <i>\"ProcessAnswer\"</i><span style=\"color: navy\">;</span>#xD;\n<span style=\"color: navy\">}#xD;\n#xD;\n</span><b>group </b>MapEnvironmentScore<span style=\"color: navy\">(</span><b>source</b> <span style=\"color: maroon\">src</span><span style=\"color: navy\"> : </span>QR, <b>target</b> <span style=\"color: maroon\">tgt</span><span style=\"color: navy\"> : </span>Obs<span style=\"color: navy\">)</span><span style=\"color: navy\"> {#xD;\n</span>  src.answer<b> as </b><span style=\"color: maroon\">answer</span><b> then</b><span style=\"color: navy\"> {#xD;\n</span>    answer.valueDecimal<b> as </b><span style=\"color: maroon\">val</span><b> then</b><span style=\"color: navy\"> {#xD;\n</span>      val.value<b> as </b><span style=\"color: maroon\">numVal</span><span style=\"color: navy\"><b> -&gt; </b></span> tgt.component<b> as </b><span style=\"color: maroon\">comp</span><span style=\"color: navy\">, </span> comp.code = <b>cc</b><span style=\"color: navy\">(</span><span style=\"color: blue\">'http://snomed.info/sct'</span><span style=\"color: navy\">, </span><span style=\"color: blue\">'276339004'</span><span style=\"color: navy\">, </span><span style=\"color: blue\">'Environment'</span><span style=\"color: navy\">)</span><span style=\"color: navy\">, </span> comp.value = <b>create</b><span style=\"color: navy\">(</span><span style=\"color: blue\">'Quantity'</span><span style=\"color: navy\">)</span><b> as </b><span style=\"color: maroon\">qty</span><span style=\"color: navy\">, </span> qty.value = <span style=\"color: maroon\">numVal</span><span style=\"color: navy\">, </span> qty.unit = <span style=\"color: blue\">'score'</span><span style=\"color: navy\">, </span> qty.system = <span style=\"color: blue\">'http://unitsofmeasure.org'</span><span style=\"color: navy\">, </span> qty.code = <span style=\"color: blue\">'{score}'</span> <i>\"SetComponent\"</i><span style=\"color: navy\">;</span>#xD;\n    <span style=\"color: navy\">}</span> <i>\"ExtractValue\"</i><span style=\"color: navy\">;</span>#xD;\n  <span style=\"color: navy\">}</span> <i>\"ProcessAnswer\"</i><span style=\"color: navy\">;</span>#xD;\n<span style=\"color: navy\">}#xD;\n#xD;\n</span></pre></div>"
+     fhir:Narrative.div "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p class=\"res-header-id\"><b>Generated Narrative: StructureMap WHOQOLBrefQuestionnaireResponseToObservation</b></p><a name=\"WHOQOLBrefQuestionnaireResponseToObservation\"> </a><a name=\"hcWHOQOLBrefQuestionnaireResponseToObservation\"> </a><pre class=\"fml\">&#xD;\n<b>map</b><span style=\"color: navy\"> \"</span>https://fhir.hl7.at/prenudge/appdata/r4/StructureMap/WHOQOLBrefQuestionnaireResponseToObservation<span style=\"color: navy\">\" = \"</span>WHOQOLBrefQuestionnaireResponseToObservation<span style=\"color: navy\">\"&#xD;\n&#xD;\n</span><span style=\"color: navy\">// </span><span style=\"color: green\">WHOQOL-BREF Q score to O score</span>&#xD;\n&#xD;\n<b>uses</b><span style=\"color: navy\"> \"</span><a href=\"http://hl7.org/fhir/R4/questionnaireresponse.html\" title=\"QuestionnaireResponse\">http://hl7.org/fhir/StructureDefinition/QuestionnaireResponse</a><span style=\"color: navy\">\" </span><b>alias </b>QR <b>as </b><b>source</b>&#xD;\n<b>uses</b><span style=\"color: navy\"> \"</span><a href=\"http://hl7.org/fhir/R4/observation.html\" title=\"Observation\">http://hl7.org/fhir/StructureDefinition/Observation</a><span style=\"color: navy\">\" </span><b>alias </b>Obs <b>as </b><b>target</b>&#xD;\n&#xD;\n<b>imports</b><span style=\"color: navy\"> \"</span>http://hl7.org/fhir/StructureMap/*<span style=\"color: navy\">\"&#xD;\n</span><b>imports</b><span style=\"color: navy\"> \"</span><a href=\"StructureMap-QuestionnaireResponseToObservationBase.html\" title=\"Shared base for Q to O\">https://fhir.hl7.at/prenudge/appdata/r4/StructureMap/QuestionnaireResponseToObservationBase</a><span style=\"color: navy\">\"&#xD;\n</span>&#xD;\n<b>group </b>WHOQOLBrefQuestionnaireResponseToObservation<span style=\"color: navy\">(</span><b>source</b> <span style=\"color: maroon\">src</span><span style=\"color: navy\"> : </span>QR, <b>target</b> <span style=\"color: maroon\">tgt</span><span style=\"color: navy\"> : </span>Obs<span style=\"color: navy\">)</span><span style=\"color: navy\"> {&#xD;\n</span>  src<b> then </b>SetObservationBase<span style=\"color: navy\">(</span><span style=\"color: maroon\">src</span><span style=\"color: navy\">, </span><span style=\"color: maroon\">tgt</span><span style=\"color: navy\">)</span> <i>\"Base\"</i><span style=\"color: navy\">;</span>&#xD;\n  src<span style=\"color: navy\"><b> -&gt; </b></span> tgt.meta<b> as </b><span style=\"color: maroon\">meta</span><span style=\"color: navy\">, </span> meta.profile = <span style=\"color: blue\">'https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-whoqol-bref-score-observation'</span> <i>\"SetProfile\"</i><span style=\"color: navy\">;</span>&#xD;\n  src<span style=\"color: navy\"><b> -&gt; </b></span> tgt.code = <b>cc</b><span style=\"color: navy\">(</span><span style=\"color: blue\">'http://loinc.org'</span><span style=\"color: navy\">, </span><span style=\"color: blue\">'98917-8'</span><span style=\"color: navy\">, </span><span style=\"color: blue\">'WHO Quality of life-BREF [WHOQOL_BREF]'</span><span style=\"color: navy\">)</span><b> as </b><span style=\"color: maroon\">code</span><span style=\"color: navy\">, </span> code.coding = <b>create</b><span style=\"color: navy\">(</span><span style=\"color: blue\">'Coding'</span><span style=\"color: navy\">)</span><b> as </b><span style=\"color: maroon\">sct</span><span style=\"color: navy\">, </span> sct.system = <span style=\"color: blue\">'http://snomed.info/sct'</span><span style=\"color: navy\">, </span> sct.code = <span style=\"color: blue\">'405152002'</span><span style=\"color: navy\">, </span> sct.display = <span style=\"color: blue\">'Quality of life satisfaction'</span> <i>\"SetCode\"</i><span style=\"color: navy\">;</span>&#xD;\n  <span style=\"color: navy\">// </span><span style=\"color: green\">EffectiveDateTime from authored</span>&#xD;\n  src.authored<b> as </b><span style=\"color: maroon\">authored</span><span style=\"color: navy\"><b> -&gt; </b></span> tgt.effectiveDateTime = <b>create</b><span style=\"color: navy\">(</span><span style=\"color: blue\">'dateTime'</span><span style=\"color: navy\">)</span><b> as </b><span style=\"color: maroon\">dt</span><span style=\"color: navy\">, </span> dt.value = <span style=\"color: maroon\">authored</span> <i>\"SetEffective\"</i><span style=\"color: navy\">;</span>&#xD;\n  src.item<b> as </b><span style=\"color: maroon\">scoreGroup</span><b> where </b><span style=\"color: navy\">(</span>linkId = 'section-5'<span style=\"color: navy\">)</span><b> then</b><span style=\"color: navy\"> {&#xD;\n</span>    scoreGroup.item<b> as </b><span style=\"color: maroon\">scoreItem</span><b> where </b><span style=\"color: navy\">(</span>linkId = 'general-score'<span style=\"color: navy\">)</span><b> then </b>MapGeneralScore<span style=\"color: navy\">(</span><span style=\"color: maroon\">scoreItem</span><span style=\"color: navy\">, </span><span style=\"color: maroon\">tgt</span><span style=\"color: navy\">)</span> <i>\"MapGeneralScore\"</i><span style=\"color: navy\">;</span>&#xD;\n    scoreGroup.item<b> as </b><span style=\"color: maroon\">scoreItem</span><b> where </b><span style=\"color: navy\">(</span>linkId = 'q1-score'<span style=\"color: navy\">)</span><b> then </b>MapQ1Score<span style=\"color: navy\">(</span><span style=\"color: maroon\">scoreItem</span><span style=\"color: navy\">, </span><span style=\"color: maroon\">tgt</span><span style=\"color: navy\">)</span> <i>\"MapQ1Score\"</i><span style=\"color: navy\">;</span>&#xD;\n    scoreGroup.item<b> as </b><span style=\"color: maroon\">scoreItem</span><b> where </b><span style=\"color: navy\">(</span>linkId = 'q2-score'<span style=\"color: navy\">)</span><b> then </b>MapQ2Score<span style=\"color: navy\">(</span><span style=\"color: maroon\">scoreItem</span><span style=\"color: navy\">, </span><span style=\"color: maroon\">tgt</span><span style=\"color: navy\">)</span> <i>\"MapQ2Score\"</i><span style=\"color: navy\">;</span>&#xD;\n    scoreGroup.item<b> as </b><span style=\"color: maroon\">scoreItem</span><b> where </b><span style=\"color: navy\">(</span>linkId = 'domain1-score'<span style=\"color: navy\">)</span><b> then </b>MapPhysicalScore<span style=\"color: navy\">(</span><span style=\"color: maroon\">scoreItem</span><span style=\"color: navy\">, </span><span style=\"color: maroon\">tgt</span><span style=\"color: navy\">)</span> <i>\"MapDomain1Score\"</i><span style=\"color: navy\">;</span>&#xD;\n    scoreGroup.item<b> as </b><span style=\"color: maroon\">scoreItem</span><b> where </b><span style=\"color: navy\">(</span>linkId = 'domain2-score'<span style=\"color: navy\">)</span><b> then </b>MapPsychologicalScore<span style=\"color: navy\">(</span><span style=\"color: maroon\">scoreItem</span><span style=\"color: navy\">, </span><span style=\"color: maroon\">tgt</span><span style=\"color: navy\">)</span> <i>\"MapDomain2Score\"</i><span style=\"color: navy\">;</span>&#xD;\n    scoreGroup.item<b> as </b><span style=\"color: maroon\">scoreItem</span><b> where </b><span style=\"color: navy\">(</span>linkId = 'domain3-score'<span style=\"color: navy\">)</span><b> then </b>MapRelationshipsScore<span style=\"color: navy\">(</span><span style=\"color: maroon\">scoreItem</span><span style=\"color: navy\">, </span><span style=\"color: maroon\">tgt</span><span style=\"color: navy\">)</span> <i>\"MapDomain3Score\"</i><span style=\"color: navy\">;</span>&#xD;\n    scoreGroup.item<b> as </b><span style=\"color: maroon\">scoreItem</span><b> where </b><span style=\"color: navy\">(</span>linkId = 'domain4-score'<span style=\"color: navy\">)</span><b> then </b>MapEnvironmentScore<span style=\"color: navy\">(</span><span style=\"color: maroon\">scoreItem</span><span style=\"color: navy\">, </span><span style=\"color: maroon\">tgt</span><span style=\"color: navy\">)</span> <i>\"MapDomain4Score\"</i><span style=\"color: navy\">;</span>&#xD;\n  <span style=\"color: navy\">}</span> <i>\"ProcessScores\"</i><span style=\"color: navy\">;</span>&#xD;\n<span style=\"color: navy\">// </span><span style=\"color: green\">TODO: Comment/Note mapping disabled due to MaLaC-HD limitation</span>&#xD;\n<span style=\"color: navy\">// </span><span style=\"color: green\">See: https://gitlab.com/cdehealth/malac-hd/-/issues/128</span>&#xD;\n<span style=\"color: navy\">}&#xD;\n&#xD;\n</span><b>group </b>MapGeneralScore<span style=\"color: navy\">(</span><b>source</b> <span style=\"color: maroon\">src</span><span style=\"color: navy\"> : </span>QR, <b>target</b> <span style=\"color: maroon\">tgt</span><span style=\"color: navy\"> : </span>Obs<span style=\"color: navy\">)</span><span style=\"color: navy\"> {&#xD;\n</span>  src.answer<b> as </b><span style=\"color: maroon\">answer</span><b> then</b><span style=\"color: navy\"> {&#xD;\n</span>    answer.valueDecimal<b> as </b><span style=\"color: maroon\">val</span><b> then</b><span style=\"color: navy\"> {&#xD;\n</span>      val.value<b> as </b><span style=\"color: maroon\">numVal</span><span style=\"color: navy\"><b> -&gt; </b></span> tgt.component<b> as </b><span style=\"color: maroon\">comp</span><span style=\"color: navy\">, </span> comp.code = <b>cc</b><span style=\"color: navy\">(</span><span style=\"color: blue\">'http://snomed.info/sct'</span><span style=\"color: navy\">, </span><span style=\"color: blue\">'60132005'</span><span style=\"color: navy\">, </span><span style=\"color: blue\">'Generalized'</span><span style=\"color: navy\">)</span><span style=\"color: navy\">, </span> comp.value = <b>create</b><span style=\"color: navy\">(</span><span style=\"color: blue\">'Quantity'</span><span style=\"color: navy\">)</span><b> as </b><span style=\"color: maroon\">qty</span><span style=\"color: navy\">, </span> qty.value = <span style=\"color: maroon\">numVal</span><span style=\"color: navy\">, </span> qty.unit = <span style=\"color: blue\">'score'</span><span style=\"color: navy\">, </span> qty.system = <span style=\"color: blue\">'http://unitsofmeasure.org'</span><span style=\"color: navy\">, </span> qty.code = <span style=\"color: blue\">'{score}'</span> <i>\"SetComponent\"</i><span style=\"color: navy\">;</span>&#xD;\n    <span style=\"color: navy\">}</span> <i>\"ExtractValue\"</i><span style=\"color: navy\">;</span>&#xD;\n  <span style=\"color: navy\">}</span> <i>\"ProcessAnswer\"</i><span style=\"color: navy\">;</span>&#xD;\n<span style=\"color: navy\">}&#xD;\n&#xD;\n</span><b>group </b>MapQ1Score<span style=\"color: navy\">(</span><b>source</b> <span style=\"color: maroon\">src</span><span style=\"color: navy\"> : </span>QR, <b>target</b> <span style=\"color: maroon\">tgt</span><span style=\"color: navy\"> : </span>Obs<span style=\"color: navy\">)</span><span style=\"color: navy\"> {&#xD;\n</span>  src.answer<b> as </b><span style=\"color: maroon\">answer</span><b> then</b><span style=\"color: navy\"> {&#xD;\n</span>    answer.valueDecimal<b> as </b><span style=\"color: maroon\">val</span><b> then</b><span style=\"color: navy\"> {&#xD;\n</span>      val.value<b> as </b><span style=\"color: maroon\">numVal</span><span style=\"color: navy\"><b> -&gt; </b></span> tgt.component<b> as </b><span style=\"color: maroon\">comp</span><span style=\"color: navy\">, </span> comp.code = <b>cc</b><span style=\"color: navy\">(</span><span style=\"color: blue\">'https://fhir.hl7.at/prenudge/appdata/r4/CodeSystem/whoqol-bref-score'</span><span style=\"color: navy\">, </span><span style=\"color: blue\">'q1-score'</span><span style=\"color: navy\">, </span><span style=\"color: blue\">'Q1 overall quality of life (0–100)'</span><span style=\"color: navy\">)</span><span style=\"color: navy\">, </span> comp.value = <b>create</b><span style=\"color: navy\">(</span><span style=\"color: blue\">'Quantity'</span><span style=\"color: navy\">)</span><b> as </b><span style=\"color: maroon\">qty</span><span style=\"color: navy\">, </span> qty.value = <span style=\"color: maroon\">numVal</span><span style=\"color: navy\">, </span> qty.unit = <span style=\"color: blue\">'score'</span><span style=\"color: navy\">, </span> qty.system = <span style=\"color: blue\">'http://unitsofmeasure.org'</span><span style=\"color: navy\">, </span> qty.code = <span style=\"color: blue\">'{score}'</span> <i>\"SetComponent\"</i><span style=\"color: navy\">;</span>&#xD;\n    <span style=\"color: navy\">}</span> <i>\"ExtractValue\"</i><span style=\"color: navy\">;</span>&#xD;\n  <span style=\"color: navy\">}</span> <i>\"ProcessAnswer\"</i><span style=\"color: navy\">;</span>&#xD;\n<span style=\"color: navy\">}&#xD;\n&#xD;\n</span><b>group </b>MapQ2Score<span style=\"color: navy\">(</span><b>source</b> <span style=\"color: maroon\">src</span><span style=\"color: navy\"> : </span>QR, <b>target</b> <span style=\"color: maroon\">tgt</span><span style=\"color: navy\"> : </span>Obs<span style=\"color: navy\">)</span><span style=\"color: navy\"> {&#xD;\n</span>  src.answer<b> as </b><span style=\"color: maroon\">answer</span><b> then</b><span style=\"color: navy\"> {&#xD;\n</span>    answer.valueDecimal<b> as </b><span style=\"color: maroon\">val</span><b> then</b><span style=\"color: navy\"> {&#xD;\n</span>      val.value<b> as </b><span style=\"color: maroon\">numVal</span><span style=\"color: navy\"><b> -&gt; </b></span> tgt.component<b> as </b><span style=\"color: maroon\">comp</span><span style=\"color: navy\">, </span> comp.code = <b>cc</b><span style=\"color: navy\">(</span><span style=\"color: blue\">'https://fhir.hl7.at/prenudge/appdata/r4/CodeSystem/whoqol-bref-score'</span><span style=\"color: navy\">, </span><span style=\"color: blue\">'q2-score'</span><span style=\"color: navy\">, </span><span style=\"color: blue\">'Q2 satisfaction with health (0–100)'</span><span style=\"color: navy\">)</span><span style=\"color: navy\">, </span> comp.value = <b>create</b><span style=\"color: navy\">(</span><span style=\"color: blue\">'Quantity'</span><span style=\"color: navy\">)</span><b> as </b><span style=\"color: maroon\">qty</span><span style=\"color: navy\">, </span> qty.value = <span style=\"color: maroon\">numVal</span><span style=\"color: navy\">, </span> qty.unit = <span style=\"color: blue\">'score'</span><span style=\"color: navy\">, </span> qty.system = <span style=\"color: blue\">'http://unitsofmeasure.org'</span><span style=\"color: navy\">, </span> qty.code = <span style=\"color: blue\">'{score}'</span> <i>\"SetComponent\"</i><span style=\"color: navy\">;</span>&#xD;\n    <span style=\"color: navy\">}</span> <i>\"ExtractValue\"</i><span style=\"color: navy\">;</span>&#xD;\n  <span style=\"color: navy\">}</span> <i>\"ProcessAnswer\"</i><span style=\"color: navy\">;</span>&#xD;\n<span style=\"color: navy\">}&#xD;\n&#xD;\n</span><b>group </b>MapPhysicalScore<span style=\"color: navy\">(</span><b>source</b> <span style=\"color: maroon\">src</span><span style=\"color: navy\"> : </span>QR, <b>target</b> <span style=\"color: maroon\">tgt</span><span style=\"color: navy\"> : </span>Obs<span style=\"color: navy\">)</span><span style=\"color: navy\"> {&#xD;\n</span>  src.answer<b> as </b><span style=\"color: maroon\">answer</span><b> then</b><span style=\"color: navy\"> {&#xD;\n</span>    answer.valueDecimal<b> as </b><span style=\"color: maroon\">val</span><b> then</b><span style=\"color: navy\"> {&#xD;\n</span>      val.value<b> as </b><span style=\"color: maroon\">numVal</span><span style=\"color: navy\"><b> -&gt; </b></span> tgt.component<b> as </b><span style=\"color: maroon\">comp</span><span style=\"color: navy\">, </span> comp.code = <b>cc</b><span style=\"color: navy\">(</span><span style=\"color: blue\">'http://snomed.info/sct'</span><span style=\"color: navy\">, </span><span style=\"color: blue\">'19388002'</span><span style=\"color: navy\">, </span><span style=\"color: blue\">'Physical'</span><span style=\"color: navy\">)</span><span style=\"color: navy\">, </span> comp.value = <b>create</b><span style=\"color: navy\">(</span><span style=\"color: blue\">'Quantity'</span><span style=\"color: navy\">)</span><b> as </b><span style=\"color: maroon\">qty</span><span style=\"color: navy\">, </span> qty.value = <span style=\"color: maroon\">numVal</span><span style=\"color: navy\">, </span> qty.unit = <span style=\"color: blue\">'score'</span><span style=\"color: navy\">, </span> qty.system = <span style=\"color: blue\">'http://unitsofmeasure.org'</span><span style=\"color: navy\">, </span> qty.code = <span style=\"color: blue\">'{score}'</span> <i>\"SetComponent\"</i><span style=\"color: navy\">;</span>&#xD;\n    <span style=\"color: navy\">}</span> <i>\"ExtractValue\"</i><span style=\"color: navy\">;</span>&#xD;\n  <span style=\"color: navy\">}</span> <i>\"ProcessAnswer\"</i><span style=\"color: navy\">;</span>&#xD;\n<span style=\"color: navy\">}&#xD;\n&#xD;\n</span><b>group </b>MapPsychologicalScore<span style=\"color: navy\">(</span><b>source</b> <span style=\"color: maroon\">src</span><span style=\"color: navy\"> : </span>QR, <b>target</b> <span style=\"color: maroon\">tgt</span><span style=\"color: navy\"> : </span>Obs<span style=\"color: navy\">)</span><span style=\"color: navy\"> {&#xD;\n</span>  src.answer<b> as </b><span style=\"color: maroon\">answer</span><b> then</b><span style=\"color: navy\"> {&#xD;\n</span>    answer.valueDecimal<b> as </b><span style=\"color: maroon\">val</span><b> then</b><span style=\"color: navy\"> {&#xD;\n</span>      val.value<b> as </b><span style=\"color: maroon\">numVal</span><span style=\"color: navy\"><b> -&gt; </b></span> tgt.component<b> as </b><span style=\"color: maroon\">comp</span><span style=\"color: navy\">, </span> comp.code = <b>cc</b><span style=\"color: navy\">(</span><span style=\"color: blue\">'http://snomed.info/sct'</span><span style=\"color: navy\">, </span><span style=\"color: blue\">'60224009'</span><span style=\"color: navy\">, </span><span style=\"color: blue\">'Psychologic'</span><span style=\"color: navy\">)</span><span style=\"color: navy\">, </span> comp.value = <b>create</b><span style=\"color: navy\">(</span><span style=\"color: blue\">'Quantity'</span><span style=\"color: navy\">)</span><b> as </b><span style=\"color: maroon\">qty</span><span style=\"color: navy\">, </span> qty.value = <span style=\"color: maroon\">numVal</span><span style=\"color: navy\">, </span> qty.unit = <span style=\"color: blue\">'score'</span><span style=\"color: navy\">, </span> qty.system = <span style=\"color: blue\">'http://unitsofmeasure.org'</span><span style=\"color: navy\">, </span> qty.code = <span style=\"color: blue\">'{score}'</span> <i>\"SetComponent\"</i><span style=\"color: navy\">;</span>&#xD;\n    <span style=\"color: navy\">}</span> <i>\"ExtractValue\"</i><span style=\"color: navy\">;</span>&#xD;\n  <span style=\"color: navy\">}</span> <i>\"ProcessAnswer\"</i><span style=\"color: navy\">;</span>&#xD;\n<span style=\"color: navy\">}&#xD;\n&#xD;\n</span><b>group </b>MapRelationshipsScore<span style=\"color: navy\">(</span><b>source</b> <span style=\"color: maroon\">src</span><span style=\"color: navy\"> : </span>QR, <b>target</b> <span style=\"color: maroon\">tgt</span><span style=\"color: navy\"> : </span>Obs<span style=\"color: navy\">)</span><span style=\"color: navy\"> {&#xD;\n</span>  src.answer<b> as </b><span style=\"color: maroon\">answer</span><b> then</b><span style=\"color: navy\"> {&#xD;\n</span>    answer.valueDecimal<b> as </b><span style=\"color: maroon\">val</span><b> then</b><span style=\"color: navy\"> {&#xD;\n</span>      val.value<b> as </b><span style=\"color: maroon\">numVal</span><span style=\"color: navy\"><b> -&gt; </b></span> tgt.component<b> as </b><span style=\"color: maroon\">comp</span><span style=\"color: navy\">, </span> comp.code = <b>cc</b><span style=\"color: navy\">(</span><span style=\"color: blue\">'http://snomed.info/sct'</span><span style=\"color: navy\">, </span><span style=\"color: blue\">'272151006'</span><span style=\"color: navy\">, </span><span style=\"color: blue\">'Relationships'</span><span style=\"color: navy\">)</span><span style=\"color: navy\">, </span> comp.value = <b>create</b><span style=\"color: navy\">(</span><span style=\"color: blue\">'Quantity'</span><span style=\"color: navy\">)</span><b> as </b><span style=\"color: maroon\">qty</span><span style=\"color: navy\">, </span> qty.value = <span style=\"color: maroon\">numVal</span><span style=\"color: navy\">, </span> qty.unit = <span style=\"color: blue\">'score'</span><span style=\"color: navy\">, </span> qty.system = <span style=\"color: blue\">'http://unitsofmeasure.org'</span><span style=\"color: navy\">, </span> qty.code = <span style=\"color: blue\">'{score}'</span> <i>\"SetComponent\"</i><span style=\"color: navy\">;</span>&#xD;\n    <span style=\"color: navy\">}</span> <i>\"ExtractValue\"</i><span style=\"color: navy\">;</span>&#xD;\n  <span style=\"color: navy\">}</span> <i>\"ProcessAnswer\"</i><span style=\"color: navy\">;</span>&#xD;\n<span style=\"color: navy\">}&#xD;\n&#xD;\n</span><b>group </b>MapEnvironmentScore<span style=\"color: navy\">(</span><b>source</b> <span style=\"color: maroon\">src</span><span style=\"color: navy\"> : </span>QR, <b>target</b> <span style=\"color: maroon\">tgt</span><span style=\"color: navy\"> : </span>Obs<span style=\"color: navy\">)</span><span style=\"color: navy\"> {&#xD;\n</span>  src.answer<b> as </b><span style=\"color: maroon\">answer</span><b> then</b><span style=\"color: navy\"> {&#xD;\n</span>    answer.valueDecimal<b> as </b><span style=\"color: maroon\">val</span><b> then</b><span style=\"color: navy\"> {&#xD;\n</span>      val.value<b> as </b><span style=\"color: maroon\">numVal</span><span style=\"color: navy\"><b> -&gt; </b></span> tgt.component<b> as </b><span style=\"color: maroon\">comp</span><span style=\"color: navy\">, </span> comp.code = <b>cc</b><span style=\"color: navy\">(</span><span style=\"color: blue\">'http://snomed.info/sct'</span><span style=\"color: navy\">, </span><span style=\"color: blue\">'276339004'</span><span style=\"color: navy\">, </span><span style=\"color: blue\">'Environment'</span><span style=\"color: navy\">)</span><span style=\"color: navy\">, </span> comp.value = <b>create</b><span style=\"color: navy\">(</span><span style=\"color: blue\">'Quantity'</span><span style=\"color: navy\">)</span><b> as </b><span style=\"color: maroon\">qty</span><span style=\"color: navy\">, </span> qty.value = <span style=\"color: maroon\">numVal</span><span style=\"color: navy\">, </span> qty.unit = <span style=\"color: blue\">'score'</span><span style=\"color: navy\">, </span> qty.system = <span style=\"color: blue\">'http://unitsofmeasure.org'</span><span style=\"color: navy\">, </span> qty.code = <span style=\"color: blue\">'{score}'</span> <i>\"SetComponent\"</i><span style=\"color: navy\">;</span>&#xD;\n    <span style=\"color: navy\">}</span> <i>\"ExtractValue\"</i><span style=\"color: navy\">;</span>&#xD;\n  <span style=\"color: navy\">}</span> <i>\"ProcessAnswer\"</i><span style=\"color: navy\">;</span>&#xD;\n<span style=\"color: navy\">}&#xD;\n&#xD;\n</span></pre></div>"
   ] ;
   fhir:StructureMap.url [ fhir:value "https://fhir.hl7.at/prenudge/appdata/r4/StructureMap/WHOQOLBrefQuestionnaireResponseToObservation"] ;
   fhir:StructureMap.version [ fhir:value "0.1.0"] ;
   fhir:StructureMap.name [ fhir:value "WHOQOLBrefQuestionnaireResponseToObservation"] ;
   fhir:StructureMap.title [ fhir:value "WHOQOL-BREF Q score to O score"] ;
   fhir:StructureMap.status [ fhir:value "active"] ;
-  fhir:StructureMap.date [ fhir:value "2026-11-23T12:51:04+00:00"^^xsd:dateTime] ;
+  fhir:StructureMap.date [ fhir:value "2026-12-11T15:15:22+00:00"^^xsd:dateTime] ;
   fhir:StructureMap.publisher [ fhir:value "The PreNUDGE Consortium"] ;
   fhir:StructureMap.contact [
      fhir:index 0 ;
@@ -133,16 +133,58 @@
          fhir:StructureMap.group.rule.target.context [ fhir:value "tgt" ] ;
          fhir:StructureMap.group.rule.target.contextType [ fhir:value "variable" ] ;
          fhir:StructureMap.group.rule.target.element [ fhir:value "code" ] ;
+         fhir:StructureMap.group.rule.target.variable [ fhir:value "code" ] ;
          fhir:StructureMap.group.rule.target.transform [ fhir:value "cc" ] ;
          fhir:StructureMap.group.rule.target.parameter [
            fhir:index 0 ;
-           fhir:StructureMap.group.rule.target.parameter.valueString [ fhir:value "http://snomed.info/sct" ]
+           fhir:StructureMap.group.rule.target.parameter.valueString [ fhir:value "http://loinc.org" ]
          ], [
            fhir:index 1 ;
-           fhir:StructureMap.group.rule.target.parameter.valueString [ fhir:value "405152002" ]
+           fhir:StructureMap.group.rule.target.parameter.valueString [ fhir:value "98917-8" ]
          ], [
            fhir:index 2 ;
-           fhir:StructureMap.group.rule.target.parameter.valueString [ fhir:value "Quality of life" ]
+           fhir:StructureMap.group.rule.target.parameter.valueString [ fhir:value "WHO Quality of life-BREF [WHOQOL_BREF]" ]
+         ]
+       ], [
+         fhir:index 1 ;
+         fhir:StructureMap.group.rule.target.context [ fhir:value "code" ] ;
+         fhir:StructureMap.group.rule.target.contextType [ fhir:value "variable" ] ;
+         fhir:StructureMap.group.rule.target.element [ fhir:value "coding" ] ;
+         fhir:StructureMap.group.rule.target.variable [ fhir:value "sct" ] ;
+         fhir:StructureMap.group.rule.target.transform [ fhir:value "create" ] ;
+         fhir:StructureMap.group.rule.target.parameter [
+           fhir:index 0 ;
+           fhir:StructureMap.group.rule.target.parameter.valueString [ fhir:value "Coding" ]
+         ]
+       ], [
+         fhir:index 2 ;
+         fhir:StructureMap.group.rule.target.context [ fhir:value "sct" ] ;
+         fhir:StructureMap.group.rule.target.contextType [ fhir:value "variable" ] ;
+         fhir:StructureMap.group.rule.target.element [ fhir:value "system" ] ;
+         fhir:StructureMap.group.rule.target.transform [ fhir:value "copy" ] ;
+         fhir:StructureMap.group.rule.target.parameter [
+           fhir:index 0 ;
+           fhir:StructureMap.group.rule.target.parameter.valueString [ fhir:value "http://snomed.info/sct" ]
+         ]
+       ], [
+         fhir:index 3 ;
+         fhir:StructureMap.group.rule.target.context [ fhir:value "sct" ] ;
+         fhir:StructureMap.group.rule.target.contextType [ fhir:value "variable" ] ;
+         fhir:StructureMap.group.rule.target.element [ fhir:value "code" ] ;
+         fhir:StructureMap.group.rule.target.transform [ fhir:value "copy" ] ;
+         fhir:StructureMap.group.rule.target.parameter [
+           fhir:index 0 ;
+           fhir:StructureMap.group.rule.target.parameter.valueString [ fhir:value "405152002" ]
+         ]
+       ], [
+         fhir:index 4 ;
+         fhir:StructureMap.group.rule.target.context [ fhir:value "sct" ] ;
+         fhir:StructureMap.group.rule.target.contextType [ fhir:value "variable" ] ;
+         fhir:StructureMap.group.rule.target.element [ fhir:value "display" ] ;
+         fhir:StructureMap.group.rule.target.transform [ fhir:value "copy" ] ;
+         fhir:StructureMap.group.rule.target.parameter [
+           fhir:index 0 ;
+           fhir:StructureMap.group.rule.target.parameter.valueString [ fhir:value "Quality of life satisfaction" ]
          ]
        ]
      ], [
@@ -179,20 +221,20 @@
        fhir:StructureMap.group.rule.documentation [ fhir:value "EffectiveDateTime from authored" ]
      ], [
        fhir:index 4 ;
-       fhir:StructureMap.group.rule.name [ fhir:value "ProcessGeneral" ] ;
+       fhir:StructureMap.group.rule.name [ fhir:value "ProcessScores" ] ;
        fhir:StructureMap.group.rule.source [
          fhir:index 0 ;
          fhir:StructureMap.group.rule.source.context [ fhir:value "src" ] ;
          fhir:StructureMap.group.rule.source.element [ fhir:value "item" ] ;
-         fhir:StructureMap.group.rule.source.variable [ fhir:value "generalGroup" ] ;
-         fhir:StructureMap.group.rule.source.condition [ fhir:value "linkId = 'general'" ]
+         fhir:StructureMap.group.rule.source.variable [ fhir:value "scoreGroup" ] ;
+         fhir:StructureMap.group.rule.source.condition [ fhir:value "linkId = 'section-5'" ]
        ] ;
        fhir:StructureMap.group.rule.rule [
          fhir:index 0 ;
          fhir:StructureMap.group.rule.name [ fhir:value "MapGeneralScore" ] ;
          fhir:StructureMap.group.rule.source [
            fhir:index 0 ;
-           fhir:StructureMap.group.rule.source.context [ fhir:value "generalGroup" ] ;
+           fhir:StructureMap.group.rule.source.context [ fhir:value "scoreGroup" ] ;
            fhir:StructureMap.group.rule.source.element [ fhir:value "item" ] ;
            fhir:StructureMap.group.rule.source.variable [ fhir:value "scoreItem" ] ;
            fhir:StructureMap.group.rule.source.condition [ fhir:value "linkId = 'general-score'" ]
@@ -208,23 +250,54 @@
              fhir:index 1
            ]
          ]
-       ]
-     ], [
-       fhir:index 5 ;
-       fhir:StructureMap.group.rule.name [ fhir:value "ProcessDomain1" ] ;
-       fhir:StructureMap.group.rule.source [
-         fhir:index 0 ;
-         fhir:StructureMap.group.rule.source.context [ fhir:value "src" ] ;
-         fhir:StructureMap.group.rule.source.element [ fhir:value "item" ] ;
-         fhir:StructureMap.group.rule.source.variable [ fhir:value "domain1Group" ] ;
-         fhir:StructureMap.group.rule.source.condition [ fhir:value "linkId = 'domain1'" ]
-       ] ;
-       fhir:StructureMap.group.rule.rule [
-         fhir:index 0 ;
+       ], [
+         fhir:index 1 ;
+         fhir:StructureMap.group.rule.name [ fhir:value "MapQ1Score" ] ;
+         fhir:StructureMap.group.rule.source [
+           fhir:index 0 ;
+           fhir:StructureMap.group.rule.source.context [ fhir:value "scoreGroup" ] ;
+           fhir:StructureMap.group.rule.source.element [ fhir:value "item" ] ;
+           fhir:StructureMap.group.rule.source.variable [ fhir:value "scoreItem" ] ;
+           fhir:StructureMap.group.rule.source.condition [ fhir:value "linkId = 'q1-score'" ]
+         ] ;
+         fhir:StructureMap.group.rule.dependent [
+           fhir:index 0 ;
+           fhir:StructureMap.group.rule.dependent.name [ fhir:value "MapQ1Score" ] ;
+           fhir:StructureMap.group.rule.dependent.variable [
+             fhir:value "scoreItem" ;
+             fhir:index 0
+           ], [
+             fhir:value "tgt" ;
+             fhir:index 1
+           ]
+         ]
+       ], [
+         fhir:index 2 ;
+         fhir:StructureMap.group.rule.name [ fhir:value "MapQ2Score" ] ;
+         fhir:StructureMap.group.rule.source [
+           fhir:index 0 ;
+           fhir:StructureMap.group.rule.source.context [ fhir:value "scoreGroup" ] ;
+           fhir:StructureMap.group.rule.source.element [ fhir:value "item" ] ;
+           fhir:StructureMap.group.rule.source.variable [ fhir:value "scoreItem" ] ;
+           fhir:StructureMap.group.rule.source.condition [ fhir:value "linkId = 'q2-score'" ]
+         ] ;
+         fhir:StructureMap.group.rule.dependent [
+           fhir:index 0 ;
+           fhir:StructureMap.group.rule.dependent.name [ fhir:value "MapQ2Score" ] ;
+           fhir:StructureMap.group.rule.dependent.variable [
+             fhir:value "scoreItem" ;
+             fhir:index 0
+           ], [
+             fhir:value "tgt" ;
+             fhir:index 1
+           ]
+         ]
+       ], [
+         fhir:index 3 ;
          fhir:StructureMap.group.rule.name [ fhir:value "MapDomain1Score" ] ;
          fhir:StructureMap.group.rule.source [
            fhir:index 0 ;
-           fhir:StructureMap.group.rule.source.context [ fhir:value "domain1Group" ] ;
+           fhir:StructureMap.group.rule.source.context [ fhir:value "scoreGroup" ] ;
            fhir:StructureMap.group.rule.source.element [ fhir:value "item" ] ;
            fhir:StructureMap.group.rule.source.variable [ fhir:value "scoreItem" ] ;
            fhir:StructureMap.group.rule.source.condition [ fhir:value "linkId = 'domain1-score'" ]
@@ -240,23 +313,12 @@
              fhir:index 1
            ]
          ]
-       ]
-     ], [
-       fhir:index 6 ;
-       fhir:StructureMap.group.rule.name [ fhir:value "ProcessDomain2" ] ;
-       fhir:StructureMap.group.rule.source [
-         fhir:index 0 ;
-         fhir:StructureMap.group.rule.source.context [ fhir:value "src" ] ;
-         fhir:StructureMap.group.rule.source.element [ fhir:value "item" ] ;
-         fhir:StructureMap.group.rule.source.variable [ fhir:value "domain2Group" ] ;
-         fhir:StructureMap.group.rule.source.condition [ fhir:value "linkId = 'domain2'" ]
-       ] ;
-       fhir:StructureMap.group.rule.rule [
-         fhir:index 0 ;
+       ], [
+         fhir:index 4 ;
          fhir:StructureMap.group.rule.name [ fhir:value "MapDomain2Score" ] ;
          fhir:StructureMap.group.rule.source [
            fhir:index 0 ;
-           fhir:StructureMap.group.rule.source.context [ fhir:value "domain2Group" ] ;
+           fhir:StructureMap.group.rule.source.context [ fhir:value "scoreGroup" ] ;
            fhir:StructureMap.group.rule.source.element [ fhir:value "item" ] ;
            fhir:StructureMap.group.rule.source.variable [ fhir:value "scoreItem" ] ;
            fhir:StructureMap.group.rule.source.condition [ fhir:value "linkId = 'domain2-score'" ]
@@ -272,23 +334,12 @@
              fhir:index 1
            ]
          ]
-       ]
-     ], [
-       fhir:index 7 ;
-       fhir:StructureMap.group.rule.name [ fhir:value "ProcessDomain3" ] ;
-       fhir:StructureMap.group.rule.source [
-         fhir:index 0 ;
-         fhir:StructureMap.group.rule.source.context [ fhir:value "src" ] ;
-         fhir:StructureMap.group.rule.source.element [ fhir:value "item" ] ;
-         fhir:StructureMap.group.rule.source.variable [ fhir:value "domain3Group" ] ;
-         fhir:StructureMap.group.rule.source.condition [ fhir:value "linkId = 'domain3'" ]
-       ] ;
-       fhir:StructureMap.group.rule.rule [
-         fhir:index 0 ;
+       ], [
+         fhir:index 5 ;
          fhir:StructureMap.group.rule.name [ fhir:value "MapDomain3Score" ] ;
          fhir:StructureMap.group.rule.source [
            fhir:index 0 ;
-           fhir:StructureMap.group.rule.source.context [ fhir:value "domain3Group" ] ;
+           fhir:StructureMap.group.rule.source.context [ fhir:value "scoreGroup" ] ;
            fhir:StructureMap.group.rule.source.element [ fhir:value "item" ] ;
            fhir:StructureMap.group.rule.source.variable [ fhir:value "scoreItem" ] ;
            fhir:StructureMap.group.rule.source.condition [ fhir:value "linkId = 'domain3-score'" ]
@@ -304,23 +355,12 @@
              fhir:index 1
            ]
          ]
-       ]
-     ], [
-       fhir:index 8 ;
-       fhir:StructureMap.group.rule.name [ fhir:value "ProcessDomain4" ] ;
-       fhir:StructureMap.group.rule.source [
-         fhir:index 0 ;
-         fhir:StructureMap.group.rule.source.context [ fhir:value "src" ] ;
-         fhir:StructureMap.group.rule.source.element [ fhir:value "item" ] ;
-         fhir:StructureMap.group.rule.source.variable [ fhir:value "domain4Group" ] ;
-         fhir:StructureMap.group.rule.source.condition [ fhir:value "linkId = 'domain4'" ]
-       ] ;
-       fhir:StructureMap.group.rule.rule [
-         fhir:index 0 ;
+       ], [
+         fhir:index 6 ;
          fhir:StructureMap.group.rule.name [ fhir:value "MapDomain4Score" ] ;
          fhir:StructureMap.group.rule.source [
            fhir:index 0 ;
-           fhir:StructureMap.group.rule.source.context [ fhir:value "domain4Group" ] ;
+           fhir:StructureMap.group.rule.source.context [ fhir:value "scoreGroup" ] ;
            fhir:StructureMap.group.rule.source.element [ fhir:value "item" ] ;
            fhir:StructureMap.group.rule.source.variable [ fhir:value "scoreItem" ] ;
            fhir:StructureMap.group.rule.source.condition [ fhir:value "linkId = 'domain4-score'" ]
@@ -459,6 +499,244 @@
      ]
   ], [
      fhir:index 2 ;
+     fhir:StructureMap.group.name [ fhir:value "MapQ1Score" ] ;
+     fhir:StructureMap.group.typeMode [ fhir:value "none" ] ;
+     fhir:StructureMap.group.input [
+       fhir:index 0 ;
+       fhir:StructureMap.group.input.name [ fhir:value "src" ] ;
+       fhir:StructureMap.group.input.type [ fhir:value "QR" ] ;
+       fhir:StructureMap.group.input.mode [ fhir:value "source" ]
+     ], [
+       fhir:index 1 ;
+       fhir:StructureMap.group.input.name [ fhir:value "tgt" ] ;
+       fhir:StructureMap.group.input.type [ fhir:value "Obs" ] ;
+       fhir:StructureMap.group.input.mode [ fhir:value "target" ]
+     ] ;
+     fhir:StructureMap.group.rule [
+       fhir:index 0 ;
+       fhir:StructureMap.group.rule.name [ fhir:value "ProcessAnswer" ] ;
+       fhir:StructureMap.group.rule.source [
+         fhir:index 0 ;
+         fhir:StructureMap.group.rule.source.context [ fhir:value "src" ] ;
+         fhir:StructureMap.group.rule.source.element [ fhir:value "answer" ] ;
+         fhir:StructureMap.group.rule.source.variable [ fhir:value "answer" ]
+       ] ;
+       fhir:StructureMap.group.rule.rule [
+         fhir:index 0 ;
+         fhir:StructureMap.group.rule.name [ fhir:value "ExtractValue" ] ;
+         fhir:StructureMap.group.rule.source [
+           fhir:index 0 ;
+           fhir:StructureMap.group.rule.source.context [ fhir:value "answer" ] ;
+           fhir:StructureMap.group.rule.source.element [ fhir:value "valueDecimal" ] ;
+           fhir:StructureMap.group.rule.source.variable [ fhir:value "val" ]
+         ] ;
+         fhir:StructureMap.group.rule.rule [
+           fhir:index 0 ;
+           fhir:StructureMap.group.rule.name [ fhir:value "SetComponent" ] ;
+           fhir:StructureMap.group.rule.source [
+             fhir:index 0 ;
+             fhir:StructureMap.group.rule.source.context [ fhir:value "val" ] ;
+             fhir:StructureMap.group.rule.source.element [ fhir:value "value" ] ;
+             fhir:StructureMap.group.rule.source.variable [ fhir:value "numVal" ]
+           ] ;
+           fhir:StructureMap.group.rule.target [
+             fhir:index 0 ;
+             fhir:StructureMap.group.rule.target.context [ fhir:value "tgt" ] ;
+             fhir:StructureMap.group.rule.target.contextType [ fhir:value "variable" ] ;
+             fhir:StructureMap.group.rule.target.element [ fhir:value "component" ] ;
+             fhir:StructureMap.group.rule.target.variable [ fhir:value "comp" ]
+           ], [
+             fhir:index 1 ;
+             fhir:StructureMap.group.rule.target.context [ fhir:value "comp" ] ;
+             fhir:StructureMap.group.rule.target.contextType [ fhir:value "variable" ] ;
+             fhir:StructureMap.group.rule.target.element [ fhir:value "code" ] ;
+             fhir:StructureMap.group.rule.target.transform [ fhir:value "cc" ] ;
+             fhir:StructureMap.group.rule.target.parameter [
+               fhir:index 0 ;
+               fhir:StructureMap.group.rule.target.parameter.valueString [ fhir:value "https://fhir.hl7.at/prenudge/appdata/r4/CodeSystem/whoqol-bref-score" ]
+             ], [
+               fhir:index 1 ;
+               fhir:StructureMap.group.rule.target.parameter.valueString [ fhir:value "q1-score" ]
+             ], [
+               fhir:index 2 ;
+               fhir:StructureMap.group.rule.target.parameter.valueString [ fhir:value "Q1 overall quality of life (0–100)" ]
+             ]
+           ], [
+             fhir:index 2 ;
+             fhir:StructureMap.group.rule.target.context [ fhir:value "comp" ] ;
+             fhir:StructureMap.group.rule.target.contextType [ fhir:value "variable" ] ;
+             fhir:StructureMap.group.rule.target.element [ fhir:value "value" ] ;
+             fhir:StructureMap.group.rule.target.variable [ fhir:value "qty" ] ;
+             fhir:StructureMap.group.rule.target.transform [ fhir:value "create" ] ;
+             fhir:StructureMap.group.rule.target.parameter [
+               fhir:index 0 ;
+               fhir:StructureMap.group.rule.target.parameter.valueString [ fhir:value "Quantity" ]
+             ]
+           ], [
+             fhir:index 3 ;
+             fhir:StructureMap.group.rule.target.context [ fhir:value "qty" ] ;
+             fhir:StructureMap.group.rule.target.contextType [ fhir:value "variable" ] ;
+             fhir:StructureMap.group.rule.target.element [ fhir:value "value" ] ;
+             fhir:StructureMap.group.rule.target.transform [ fhir:value "copy" ] ;
+             fhir:StructureMap.group.rule.target.parameter [
+               fhir:index 0 ;
+               fhir:StructureMap.group.rule.target.parameter.valueId [ fhir:value "numVal" ]
+             ]
+           ], [
+             fhir:index 4 ;
+             fhir:StructureMap.group.rule.target.context [ fhir:value "qty" ] ;
+             fhir:StructureMap.group.rule.target.contextType [ fhir:value "variable" ] ;
+             fhir:StructureMap.group.rule.target.element [ fhir:value "unit" ] ;
+             fhir:StructureMap.group.rule.target.transform [ fhir:value "copy" ] ;
+             fhir:StructureMap.group.rule.target.parameter [
+               fhir:index 0 ;
+               fhir:StructureMap.group.rule.target.parameter.valueString [ fhir:value "score" ]
+             ]
+           ], [
+             fhir:index 5 ;
+             fhir:StructureMap.group.rule.target.context [ fhir:value "qty" ] ;
+             fhir:StructureMap.group.rule.target.contextType [ fhir:value "variable" ] ;
+             fhir:StructureMap.group.rule.target.element [ fhir:value "system" ] ;
+             fhir:StructureMap.group.rule.target.transform [ fhir:value "copy" ] ;
+             fhir:StructureMap.group.rule.target.parameter [
+               fhir:index 0 ;
+               fhir:StructureMap.group.rule.target.parameter.valueString [ fhir:value "http://unitsofmeasure.org" ]
+             ]
+           ], [
+             fhir:index 6 ;
+             fhir:StructureMap.group.rule.target.context [ fhir:value "qty" ] ;
+             fhir:StructureMap.group.rule.target.contextType [ fhir:value "variable" ] ;
+             fhir:StructureMap.group.rule.target.element [ fhir:value "code" ] ;
+             fhir:StructureMap.group.rule.target.transform [ fhir:value "copy" ] ;
+             fhir:StructureMap.group.rule.target.parameter [
+               fhir:index 0 ;
+               fhir:StructureMap.group.rule.target.parameter.valueString [ fhir:value "{score}" ]
+             ]
+           ]
+         ]
+       ]
+     ]
+  ], [
+     fhir:index 3 ;
+     fhir:StructureMap.group.name [ fhir:value "MapQ2Score" ] ;
+     fhir:StructureMap.group.typeMode [ fhir:value "none" ] ;
+     fhir:StructureMap.group.input [
+       fhir:index 0 ;
+       fhir:StructureMap.group.input.name [ fhir:value "src" ] ;
+       fhir:StructureMap.group.input.type [ fhir:value "QR" ] ;
+       fhir:StructureMap.group.input.mode [ fhir:value "source" ]
+     ], [
+       fhir:index 1 ;
+       fhir:StructureMap.group.input.name [ fhir:value "tgt" ] ;
+       fhir:StructureMap.group.input.type [ fhir:value "Obs" ] ;
+       fhir:StructureMap.group.input.mode [ fhir:value "target" ]
+     ] ;
+     fhir:StructureMap.group.rule [
+       fhir:index 0 ;
+       fhir:StructureMap.group.rule.name [ fhir:value "ProcessAnswer" ] ;
+       fhir:StructureMap.group.rule.source [
+         fhir:index 0 ;
+         fhir:StructureMap.group.rule.source.context [ fhir:value "src" ] ;
+         fhir:StructureMap.group.rule.source.element [ fhir:value "answer" ] ;
+         fhir:StructureMap.group.rule.source.variable [ fhir:value "answer" ]
+       ] ;
+       fhir:StructureMap.group.rule.rule [
+         fhir:index 0 ;
+         fhir:StructureMap.group.rule.name [ fhir:value "ExtractValue" ] ;
+         fhir:StructureMap.group.rule.source [
+           fhir:index 0 ;
+           fhir:StructureMap.group.rule.source.context [ fhir:value "answer" ] ;
+           fhir:StructureMap.group.rule.source.element [ fhir:value "valueDecimal" ] ;
+           fhir:StructureMap.group.rule.source.variable [ fhir:value "val" ]
+         ] ;
+         fhir:StructureMap.group.rule.rule [
+           fhir:index 0 ;
+           fhir:StructureMap.group.rule.name [ fhir:value "SetComponent" ] ;
+           fhir:StructureMap.group.rule.source [
+             fhir:index 0 ;
+             fhir:StructureMap.group.rule.source.context [ fhir:value "val" ] ;
+             fhir:StructureMap.group.rule.source.element [ fhir:value "value" ] ;
+             fhir:StructureMap.group.rule.source.variable [ fhir:value "numVal" ]
+           ] ;
+           fhir:StructureMap.group.rule.target [
+             fhir:index 0 ;
+             fhir:StructureMap.group.rule.target.context [ fhir:value "tgt" ] ;
+             fhir:StructureMap.group.rule.target.contextType [ fhir:value "variable" ] ;
+             fhir:StructureMap.group.rule.target.element [ fhir:value "component" ] ;
+             fhir:StructureMap.group.rule.target.variable [ fhir:value "comp" ]
+           ], [
+             fhir:index 1 ;
+             fhir:StructureMap.group.rule.target.context [ fhir:value "comp" ] ;
+             fhir:StructureMap.group.rule.target.contextType [ fhir:value "variable" ] ;
+             fhir:StructureMap.group.rule.target.element [ fhir:value "code" ] ;
+             fhir:StructureMap.group.rule.target.transform [ fhir:value "cc" ] ;
+             fhir:StructureMap.group.rule.target.parameter [
+               fhir:index 0 ;
+               fhir:StructureMap.group.rule.target.parameter.valueString [ fhir:value "https://fhir.hl7.at/prenudge/appdata/r4/CodeSystem/whoqol-bref-score" ]
+             ], [
+               fhir:index 1 ;
+               fhir:StructureMap.group.rule.target.parameter.valueString [ fhir:value "q2-score" ]
+             ], [
+               fhir:index 2 ;
+               fhir:StructureMap.group.rule.target.parameter.valueString [ fhir:value "Q2 satisfaction with health (0–100)" ]
+             ]
+           ], [
+             fhir:index 2 ;
+             fhir:StructureMap.group.rule.target.context [ fhir:value "comp" ] ;
+             fhir:StructureMap.group.rule.target.contextType [ fhir:value "variable" ] ;
+             fhir:StructureMap.group.rule.target.element [ fhir:value "value" ] ;
+             fhir:StructureMap.group.rule.target.variable [ fhir:value "qty" ] ;
+             fhir:StructureMap.group.rule.target.transform [ fhir:value "create" ] ;
+             fhir:StructureMap.group.rule.target.parameter [
+               fhir:index 0 ;
+               fhir:StructureMap.group.rule.target.parameter.valueString [ fhir:value "Quantity" ]
+             ]
+           ], [
+             fhir:index 3 ;
+             fhir:StructureMap.group.rule.target.context [ fhir:value "qty" ] ;
+             fhir:StructureMap.group.rule.target.contextType [ fhir:value "variable" ] ;
+             fhir:StructureMap.group.rule.target.element [ fhir:value "value" ] ;
+             fhir:StructureMap.group.rule.target.transform [ fhir:value "copy" ] ;
+             fhir:StructureMap.group.rule.target.parameter [
+               fhir:index 0 ;
+               fhir:StructureMap.group.rule.target.parameter.valueId [ fhir:value "numVal" ]
+             ]
+           ], [
+             fhir:index 4 ;
+             fhir:StructureMap.group.rule.target.context [ fhir:value "qty" ] ;
+             fhir:StructureMap.group.rule.target.contextType [ fhir:value "variable" ] ;
+             fhir:StructureMap.group.rule.target.element [ fhir:value "unit" ] ;
+             fhir:StructureMap.group.rule.target.transform [ fhir:value "copy" ] ;
+             fhir:StructureMap.group.rule.target.parameter [
+               fhir:index 0 ;
+               fhir:StructureMap.group.rule.target.parameter.valueString [ fhir:value "score" ]
+             ]
+           ], [
+             fhir:index 5 ;
+             fhir:StructureMap.group.rule.target.context [ fhir:value "qty" ] ;
+             fhir:StructureMap.group.rule.target.contextType [ fhir:value "variable" ] ;
+             fhir:StructureMap.group.rule.target.element [ fhir:value "system" ] ;
+             fhir:StructureMap.group.rule.target.transform [ fhir:value "copy" ] ;
+             fhir:StructureMap.group.rule.target.parameter [
+               fhir:index 0 ;
+               fhir:StructureMap.group.rule.target.parameter.valueString [ fhir:value "http://unitsofmeasure.org" ]
+             ]
+           ], [
+             fhir:index 6 ;
+             fhir:StructureMap.group.rule.target.context [ fhir:value "qty" ] ;
+             fhir:StructureMap.group.rule.target.contextType [ fhir:value "variable" ] ;
+             fhir:StructureMap.group.rule.target.element [ fhir:value "code" ] ;
+             fhir:StructureMap.group.rule.target.transform [ fhir:value "copy" ] ;
+             fhir:StructureMap.group.rule.target.parameter [
+               fhir:index 0 ;
+               fhir:StructureMap.group.rule.target.parameter.valueString [ fhir:value "{score}" ]
+             ]
+           ]
+         ]
+       ]
+     ]
+  ], [
+     fhir:index 4 ;
      fhir:StructureMap.group.name [ fhir:value "MapPhysicalScore" ] ;
      fhir:StructureMap.group.typeMode [ fhir:value "none" ] ;
      fhir:StructureMap.group.input [
@@ -577,7 +855,7 @@
        ]
      ]
   ], [
-     fhir:index 3 ;
+     fhir:index 5 ;
      fhir:StructureMap.group.name [ fhir:value "MapPsychologicalScore" ] ;
      fhir:StructureMap.group.typeMode [ fhir:value "none" ] ;
      fhir:StructureMap.group.input [
@@ -696,7 +974,7 @@
        ]
      ]
   ], [
-     fhir:index 4 ;
+     fhir:index 6 ;
      fhir:StructureMap.group.name [ fhir:value "MapRelationshipsScore" ] ;
      fhir:StructureMap.group.typeMode [ fhir:value "none" ] ;
      fhir:StructureMap.group.input [
@@ -815,7 +1093,7 @@
        ]
      ]
   ], [
-     fhir:index 5 ;
+     fhir:index 7 ;
      fhir:StructureMap.group.name [ fhir:value "MapEnvironmentScore" ] ;
      fhir:StructureMap.group.typeMode [ fhir:value "none" ] ;
      fhir:StructureMap.group.input [

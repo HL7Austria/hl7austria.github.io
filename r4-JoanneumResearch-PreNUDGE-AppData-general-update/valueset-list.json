@@ -1,12 +1,12 @@
 {
   "codeSystems" : [{
-    "url" : "https://fhir.hl7.at/prenudge/appdata/r4/ValueSet/at-prenudge-pss-frequency-valueset",
+    "url" : "https://fhir.hl7.at/prenudge/appdata/r4/ValueSet/at-prenudge-sleep-satisfaction",
     "version" : "0.1.0",
     "status" : "active",
-    "name" : "AtPrenudgeValueSetPSSFrequency",
-    "title" : "AT PreNUDGE ValueSet PSS Frequency Answer Scale",
-    "description" : "All five PSS frequency answer options (Nie–Sehr oft) used in PSS-4 and PSS-10 questionnaire items.",
-    "systems" : ["https://fhir.hl7.at/prenudge/appdata/r4/CodeSystem/at-prenudge-pss-frequency-codesystem"]
+    "name" : "AtPrenudgeValueSetSleepSatisfaction",
+    "title" : "AT PreNUDGE Sleep Satisfaction Answers",
+    "description" : "The five answers from the WHOQOL-BREF Q16 LOINC answer list LL6072-4.",
+    "systems" : ["http://loinc.org"]
   },
   {
     "url" : "https://fhir.hl7.at/prenudge/appdata/r4/ValueSet/at-prenudge-whooley-screen-result",
@@ -14,7 +14,7 @@
     "status" : "active",
     "name" : "AtPrenudgeValueSetWhooleyScreenResult",
     "title" : "AT PreNUDGE ValueSet Whooley Screen Result",
-    "description" : "Binary result of the PHQ-2; \"Whooley\" Questions (Ja/Nein-Version). Positive = both questions answered 'Ja'; Negative = at least one question answered 'Nein'.",
+    "description" : "Binary result of the Whooley Questions (yes/no). Positive = both questions answered 'Ja'; Negative = at least one question answered 'Nein'.",
     "systems" : ["http://snomed.info/sct"]
   },
   {
@@ -41,7 +41,7 @@
     "status" : "active",
     "name" : "AtPrenudgeValueSetIsced2011EducationLevel",
     "title" : "AT PreNUDGE ISCED-based Education Category ValueSet",
-    "description" : "Permitted ISCED-based answer categories for the highest completed education level.",
+    "description" : "The six current answer groups for highest completed education in PreNUDGE.",
     "systems" : ["https://fhir.hl7.at/prenudge/appdata/r4/CodeSystem/prenudge-isced-2011-education-level"]
   },
   {
@@ -113,7 +113,8 @@
     "status" : "active",
     "name" : "AtPrenudgeValueSetQolWHOQOLBrefScoreTypeVS",
     "title" : "AT PreNUDGE WHOQOL-BREF Score Type ValueSet",
-    "description" : "ValueSet containing SNOMED CT codes for differentiating WHOQOL-BREF overall and domain scores.",
-    "systems" : ["http://snomed.info/sct"]
+    "description" : "ValueSet for differentiating WHOQOL-BREF overall, single-item and domain scores: SNOMED CT codes for the general and domain scores, PreNUDGE codes q1-score and q2-score for the transformed single items Q1 (LOINC item 98918-6) and Q2 (LOINC item 98919-4).",
+    "systems" : ["https://fhir.hl7.at/prenudge/appdata/r4/CodeSystem/whoqol-bref-score",
+    "http://snomed.info/sct"]
   }]
 }

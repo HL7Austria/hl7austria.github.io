@@ -42,8 +42,8 @@
     <script type="text/javascript" src="assets/js/mermaid.js"></script>
     <script type="text/javascript" src="assets/js/mermaid-init.js"></script>
 
-    <style type="text/css">h2{--heading-prefix:"6.78"}
-    h3,h4,h5,h6{--heading-prefix:"6.78"}</style>
+    <style type="text/css">h2{--heading-prefix:"6.75"}
+    h3,h4,h5,h6{--heading-prefix:"6.75"}</style>
     <div id="segment-header" class="segment">  <!-- segment-header -->
       <div class="container">  <!-- container -->
         <!-- at-fhir-ig-template begin -->
@@ -196,7 +196,7 @@
         
           Draft
           
-            as of 2026-11-23
+            as of 2026-12-11
           
         
       </td>
@@ -262,7 +262,7 @@
   src<span style="color: navy"><b> -&gt; </b></span> tgt.meta = <b>create</b><span style="color: navy">(</span><span style="color: blue">'Meta'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">meta</span><span style="color: navy">, </span> meta.profile = <span style="color: blue">'https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-physical-activity-minutes-observation'</span> <i>&quot;SetProfile&quot;</i><span style="color: navy">;</span>
   <span style="color: navy">// </span><span style="color: green">Panel code</span>
   src<span style="color: navy"><b> -&gt; </b></span>tgt.code = <b>cc</b><span style="color: navy">(</span><span style="color: blue">'http://loinc.org'</span><span style="color: navy">, </span><span style="color: blue">'101691-4'</span><span style="color: navy">, </span><span style="color: blue">'Duration of physical activity'</span><span style="color: navy">)</span> <i>&quot;SetCode&quot;</i><span style="color: navy">;</span>
-  <span style="color: navy">// </span><span style="color: green">effectiveDateTime from authored (EHIS-PAQ Q7 has no embedded date item)</span>
+  <span style="color: navy">// </span><span style="color: green">Q7 describes a typical week, so use the answer time rather than a calendar-week start.</span>
   src.authored<b> as </b><span style="color: maroon">authored</span><span style="color: navy"><b> -&gt; </b></span>tgt.effectiveDateTime = <span style="color: maroon">authored</span> <i>&quot;SetEffectiveDateTime&quot;</i><span style="color: navy">;</span>
   <span style="color: navy">// </span><span style="color: green">Map Q7 group to component[aggregateActivity] (plain, LOINC 101691-4)</span>
   src.item<b> as </b><span style="color: maroon">q7</span><b> where </b><span style="color: navy">(</span>linkId = 'Q7'<span style="color: navy">)</span><b> then </b>MapQ7ToAggregate<span style="color: navy">(</span><span style="color: maroon">q7</span><span style="color: navy">, </span><span style="color: maroon">tgt</span><span style="color: navy">)</span> <i>&quot;ProcessQ7&quot;</i><span style="color: navy">;</span>
@@ -332,7 +332,7 @@
 
 <div class="inner-wrapper">
   <p>
-    IG &#169; 2026+ <a style="color:var(--footer-hyperlink-text-color)" href="https://prenudge.at">The PreNUDGE Consortium</a>.  Package hl7.at.fhir.prenudge.appdata.r4#0.1.0 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR® 4.0.1</a>. Generated <span title="Mon, Nov 23, 2026 12:51+0000">2026-11-23</span>
+    IG &#169; 2026+ <a style="color:var(--footer-hyperlink-text-color)" href="https://prenudge.at">The PreNUDGE Consortium</a>.  Package hl7.at.fhir.prenudge.appdata.r4#0.1.0 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR® 4.0.1</a>. Generated <span title="Fri, Dec 11, 2026 15:15+0000">2026-12-11</span>
     <br/>
     <span style="color: var(--footer-highlight-text-color)"></span>
                 Links: <a style="color: var(--footer-hyperlink-text-color)" href="toc.html">Table of Contents</a> |

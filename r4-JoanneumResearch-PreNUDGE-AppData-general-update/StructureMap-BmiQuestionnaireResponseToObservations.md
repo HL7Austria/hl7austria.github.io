@@ -9,19 +9,12 @@
 | | | |
 | :--- | :--- | :--- |
 | *Official URL*:https://fhir.hl7.at/prenudge/appdata/r4/StructureMap/BmiQuestionnaireResponseToObservations | *Version*:0.1.0 | |
-| Active as of 2026-11-23 | *Responsible:*[The PreNUDGE Consortium](https://prenudge.at) | *Computable Name*:BmiQuestionnaireResponseToObservations |
+| Active as of 2026-12-11 | *Responsible:*[The PreNUDGE Consortium](https://prenudge.at) | *Computable Name*:BmiQuestionnaireResponseToObservations |
 
  
 BMI Q to Body Height, Body Weight and BMI Observations Bundle 
 
-IG © 2026+
-[The PreNUDGE Consortium](https://prenudge.at). Package hl7.at.fhir.prenudge.appdata.r4#0.1.0 based on
-[FHIR® 4.0.1](http://hl7.org/fhir/R4/). Generated
-2026-11-23
 
-Links:
-[Table of Contents](toc.md)|
-[QA Report](qa.md)
 
 ## Resource Content
 
@@ -34,7 +27,7 @@ Links:
   "name" : "BmiQuestionnaireResponseToObservations",
   "title" : "BMI Q to Body Height, Body Weight and BMI Observations Bundle",
   "status" : "active",
-  "date" : "2026-11-23T12:51:04+00:00",
+  "date" : "2026-12-11T15:15:22+00:00",
   "publisher" : "The PreNUDGE Consortium",
   "contact" : [{
     "name" : "The PreNUDGE Consortium",
@@ -96,100 +89,205 @@ Links:
       }]
     },
     {
-      "name" : "CreateBodyHeightEntry",
+      "name" : "ProcessBmiGroup",
       "source" : [{
-        "context" : "src"
-      }],
-      "target" : [{
-        "context" : "tgt",
-        "contextType" : "variable",
-        "element" : "entry",
-        "variable" : "heightEntry"
-      },
-      {
-        "context" : "heightEntry",
-        "contextType" : "variable",
-        "element" : "resource",
-        "variable" : "heightObs",
-        "transform" : "create",
-        "parameter" : [{
-          "valueString" : "Observation"
-        }]
+        "context" : "src",
+        "element" : "item",
+        "variable" : "bmiGroup",
+        "condition" : "bmiGroup.linkId = 'bmi'"
       }],
       "rule" : [{
-        "name" : "MapBodyHeightObservation",
+        "name" : "CreateBodyHeightEntry",
         "source" : [{
-          "context" : "src"
+          "context" : "bmiGroup",
+          "element" : "item",
+          "variable" : "heightItem",
+          "condition" : "(heightItem.linkId = 'height-cm') and (heightItem.answer.value.ofType(decimal).toDecimal() >= 50) and (heightItem.answer.value.ofType(decimal).toDecimal() <= 250)"
         }],
-        "dependent" : [{
+        "target" : [{
+          "context" : "tgt",
+          "contextType" : "variable",
+          "element" : "entry",
+          "variable" : "heightEntry"
+        },
+        {
+          "context" : "heightEntry",
+          "contextType" : "variable",
+          "element" : "resource",
+          "variable" : "heightObs",
+          "transform" : "create",
+          "parameter" : [{
+            "valueString" : "Observation"
+          }]
+        }],
+        "rule" : [{
           "name" : "MapBodyHeightObservation",
-          "variable" : ["src", "heightObs"]
+          "source" : [{
+            "context" : "src"
+          }],
+          "dependent" : [{
+            "name" : "MapBodyHeightObservation",
+            "variable" : ["src", "heightObs"]
+          }]
         }]
-      }]
-    },
-    {
-      "name" : "CreateBodyWeightEntry",
-      "source" : [{
-        "context" : "src"
-      }],
-      "target" : [{
-        "context" : "tgt",
-        "contextType" : "variable",
-        "element" : "entry",
-        "variable" : "weightEntry"
       },
       {
-        "context" : "weightEntry",
-        "contextType" : "variable",
-        "element" : "resource",
-        "variable" : "weightObs",
-        "transform" : "create",
-        "parameter" : [{
-          "valueString" : "Observation"
-        }]
-      }],
-      "rule" : [{
-        "name" : "MapBodyWeightObservation",
+        "name" : "CreateBodyWeightEntry",
         "source" : [{
-          "context" : "src"
+          "context" : "bmiGroup",
+          "element" : "item",
+          "variable" : "weightItem",
+          "condition" : "(weightItem.linkId = 'weight-kg') and (weightItem.answer.value.ofType(decimal).toDecimal() >= 20) and (weightItem.answer.value.ofType(decimal).toDecimal() <= 300)"
         }],
-        "dependent" : [{
+        "target" : [{
+          "context" : "tgt",
+          "contextType" : "variable",
+          "element" : "entry",
+          "variable" : "weightEntry"
+        },
+        {
+          "context" : "weightEntry",
+          "contextType" : "variable",
+          "element" : "resource",
+          "variable" : "weightObs",
+          "transform" : "create",
+          "parameter" : [{
+            "valueString" : "Observation"
+          }]
+        }],
+        "rule" : [{
           "name" : "MapBodyWeightObservation",
-          "variable" : ["src", "weightObs"]
+          "source" : [{
+            "context" : "src"
+          }],
+          "dependent" : [{
+            "name" : "MapBodyWeightObservation",
+            "variable" : ["src", "weightObs"]
+          }]
+        },
+        {
+          "name" : "CalculateForValidAnswers",
+          "source" : [{
+            "context" : "bmiGroup",
+            "element" : "item",
+            "variable" : "heightItem",
+            "condition" : "(heightItem.linkId = 'height-cm') and (heightItem.answer.value.ofType(decimal).toDecimal() >= 50) and (heightItem.answer.value.ofType(decimal).toDecimal() <= 250)"
+          }],
+          "dependent" : [{
+            "name" : "CalculateBodyMassIndex",
+            "variable" : ["src", "heightItem", "weightItem", "tgt"]
+          }]
         }]
       }]
+    }]
+  },
+  {
+    "name" : "CalculateBodyMassIndex",
+    "typeMode" : "none",
+    "input" : [{
+      "name" : "src",
+      "type" : "QR",
+      "mode" : "source"
     },
     {
-      "name" : "CreateBmiEntry",
+      "name" : "heightItem",
+      "mode" : "source"
+    },
+    {
+      "name" : "weightItem",
+      "mode" : "source"
+    },
+    {
+      "name" : "tgt",
+      "type" : "Bundle",
+      "mode" : "target"
+    }],
+    "rule" : [{
+      "name" : "CalculateBmi",
       "source" : [{
         "context" : "src"
       }],
       "target" : [{
-        "context" : "tgt",
-        "contextType" : "variable",
-        "element" : "entry",
-        "variable" : "bmiEntry"
-      },
-      {
-        "context" : "bmiEntry",
-        "contextType" : "variable",
-        "element" : "resource",
-        "variable" : "bmiObs",
-        "transform" : "create",
+        "variable" : "bmi",
+        "transform" : "evaluate",
         "parameter" : [{
-          "valueString" : "Observation"
+          "valueString" : "(%weightItem.answer.value.toDecimal() * 10000) / (%heightItem.answer.value.toDecimal() * %heightItem.answer.value.toDecimal())"
         }]
       }],
       "rule" : [{
-        "name" : "MapBodyMassIndexObservation",
+        "name" : "CreateBmiEntry",
         "source" : [{
-          "context" : "src"
+          "context" : "src",
+          "condition" : "(%bmi >= 5) and (%bmi <= 100)"
+        }],
+        "target" : [{
+          "context" : "tgt",
+          "contextType" : "variable",
+          "element" : "entry",
+          "variable" : "bmiEntry"
+        },
+        {
+          "context" : "bmiEntry",
+          "contextType" : "variable",
+          "element" : "resource",
+          "variable" : "bmiObs",
+          "transform" : "create",
+          "parameter" : [{
+            "valueString" : "Observation"
+          }]
+        },
+        {
+          "context" : "bmiObs",
+          "contextType" : "variable",
+          "element" : "value",
+          "variable" : "qty",
+          "transform" : "create",
+          "parameter" : [{
+            "valueString" : "Quantity"
+          }]
+        },
+        {
+          "context" : "qty",
+          "contextType" : "variable",
+          "element" : "value",
+          "transform" : "evaluate",
+          "parameter" : [{
+            "valueString" : "%bmi.round(1)"
+          }]
+        },
+        {
+          "context" : "qty",
+          "contextType" : "variable",
+          "element" : "unit",
+          "transform" : "copy",
+          "parameter" : [{
+            "valueString" : "kg/m2"
+          }]
+        },
+        {
+          "context" : "qty",
+          "contextType" : "variable",
+          "element" : "system",
+          "transform" : "copy",
+          "parameter" : [{
+            "valueString" : "http://unitsofmeasure.org"
+          }]
+        },
+        {
+          "context" : "qty",
+          "contextType" : "variable",
+          "element" : "code",
+          "transform" : "copy",
+          "parameter" : [{
+            "valueString" : "kg/m2"
+          }]
         }],
         "dependent" : [{
           "name" : "MapBodyMassIndexObservation",
           "variable" : ["src", "bmiObs"]
         }]
-      }]
+      }],
+      "documentation" : "10000 converts the squared height from cm² to m² in the denominator."
     }]
   },
   {
@@ -926,94 +1024,6 @@ Links:
           },
           {
             "valueString" : "-bmi"
-          }]
-        }]
-      }]
-    },
-    {
-      "name" : "ProcessBmiGroup",
-      "source" : [{
-        "context" : "src",
-        "element" : "item",
-        "variable" : "bmiGroup",
-        "condition" : "bmiGroup.linkId = 'bmi'"
-      }],
-      "rule" : [{
-        "name" : "ProcessBmiItem",
-        "source" : [{
-          "context" : "bmiGroup",
-          "element" : "item",
-          "variable" : "bmiItem",
-          "condition" : "bmiItem.linkId = 'bmi-kg-m2'"
-        }],
-        "rule" : [{
-          "name" : "ProcessAnswer",
-          "source" : [{
-            "context" : "bmiItem",
-            "element" : "answer",
-            "variable" : "answer"
-          }],
-          "rule" : [{
-            "name" : "ExtractPrimitiveValue",
-            "source" : [{
-              "context" : "answer",
-              "element" : "value",
-              "variable" : "val"
-            }],
-            "rule" : [{
-              "name" : "SetValue",
-              "source" : [{
-                "context" : "val",
-                "element" : "value",
-                "variable" : "numVal"
-              }],
-              "target" : [{
-                "context" : "tgt",
-                "contextType" : "variable",
-                "element" : "value",
-                "variable" : "qty",
-                "transform" : "create",
-                "parameter" : [{
-                  "valueString" : "Quantity"
-                }]
-              },
-              {
-                "context" : "qty",
-                "contextType" : "variable",
-                "element" : "value",
-                "transform" : "copy",
-                "parameter" : [{
-                  "valueId" : "numVal"
-                }]
-              },
-              {
-                "context" : "qty",
-                "contextType" : "variable",
-                "element" : "unit",
-                "transform" : "copy",
-                "parameter" : [{
-                  "valueString" : "kg/m2"
-                }]
-              },
-              {
-                "context" : "qty",
-                "contextType" : "variable",
-                "element" : "system",
-                "transform" : "copy",
-                "parameter" : [{
-                  "valueString" : "http://unitsofmeasure.org"
-                }]
-              },
-              {
-                "context" : "qty",
-                "contextType" : "variable",
-                "element" : "code",
-                "transform" : "copy",
-                "parameter" : [{
-                  "valueString" : "kg/m2"
-                }]
-              }]
-            }]
           }]
         }]
       }]
