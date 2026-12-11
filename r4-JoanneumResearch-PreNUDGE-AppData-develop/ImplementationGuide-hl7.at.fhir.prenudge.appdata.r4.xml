@@ -11,7 +11,7 @@
   <name value="PreNUDGE-Appdata-R4"/>
   <title value="PreNUDGE FHIR® IG for Data Provider / Data from Apps (R4)"/>
   <status value="draft"/>
-  <date value="2026-12-11T12:39:56+00:00"/>
+  <date value="2026-12-11T13:11:32+00:00"/>
   <publisher value="The PreNUDGE Consortium"/>
   <contact>
     <name value="The PreNUDGE Consortium"/>
@@ -617,7 +617,7 @@
         <reference value="StructureDefinition/at-prenudge-physical-activity-minutes-observation"/>
       </reference>
       <name value="AT PreNUDGE Observation Physical Activity Minutes"/>
-      <description value="Observation profile for recording physical activity duration as a panel&#xA;(moderate, vigorous, and two alternative aggregate components) derived from either a&#xA;wearable device or the EHIS-PAQ/ATHIS questionnaire (Q7/PE7).&#xA;&#xA;Two aggregate flavors may be sent independently of each other:&#xA;  - aggregateActivity          — plain/unweighted total: moderateActivity (or 0) +&#xA;                                  vigorousActivity (or 0). Also used standalone when&#xA;                                  moderate/vigorous cannot be distinguished at all&#xA;                                  (e.g. a single questionnaire total). See pa-agg-02.&#xA;  - aggregateActivityWeighted  — WHO/IPAQ moderate-equivalent total: moderateActivity&#xA;                                  (or 0) + (vigorousActivity × 2, or 0). See pa-agg-01.&#xA;&#xA;Both, either, or neither aggregate MAY be present; pa-panel-01 only requires that at&#xA;least one component (of any kind) exists. Sending only an aggregate (without&#xA;moderateActivity/vigorousActivity) is valid and expected whenever the source cannot&#xA;distinguish intensity levels at all (e.g. a single questionnaire total). However,&#xA;whenever a source CAN distinguish moderate from vigorous activity, it SHOULD send&#xA;moderateActivity and vigorousActivity individually (in addition to any aggregate) —&#xA;sending only a pre-computed aggregate discards information a consumer might need.&#xA;This cannot be enforced by an invariant (an instance cannot express &quot;the source&#xA;could have distinguished this but chose not to&quot;), so it is stated here as&#xA;implementation guidance rather than a machine-checkable rule.&#xA;&#xA;Example component combinations (not exhaustive):&#xA;  (a) aggregateActivity only              — questionnaire source, no intensity split (Q7/PE7)&#xA;  (b) moderate only                       — manual source; vigorous implicitly 0,&#xA;                                             aggregates SHOULD equal moderateActivity&#xA;                                             (pa-agg-01/pa-agg-02 warning if absent)&#xA;  (c) moderate + aggregateActivityWeighted — partial wearable or manual source&#xA;  (d) vigorous + aggregateActivityWeighted — partial wearable source&#xA;  (e) moderate + vigorous + aggregateActivityWeighted            — full wearable source&#xA;  (g) moderate + vigorous + aggregateActivity + aggregateActivityWeighted — full wearable&#xA;      source reporting both aggregate flavors side by side"/>
+      <description value="Observation profile for recording physical activity duration as a panel&#xA;(moderate, vigorous, and two alternative aggregate components) derived from either a&#xA;wearable device or the EHIS-PAQ/ATHIS questionnaire (Q7/PE7).&#xA;&#xA;Weekly durations are recorded in min/wk. For values that refer to a calendar&#xA;week, effectiveDateTime is Monday at 00:00 in the local time of the reporting&#xA;week. EHIS-PAQ/ATHIS Q7/PE7 describes a typical week without a calendar date.&#xA;For this source, effectiveDateTime records when the questionnaire was answered.&#xA;&#xA;Two aggregate flavors may be sent independently of each other:&#xA;  - aggregateActivity          — plain/unweighted total: moderateActivity (or 0) +&#xA;                                  vigorousActivity (or 0). Also used standalone when&#xA;                                  moderate/vigorous cannot be distinguished at all&#xA;                                  (e.g. a single questionnaire total). See pa-agg-02.&#xA;  - aggregateActivityWeighted  — WHO/IPAQ moderate-equivalent total: moderateActivity&#xA;                                  (or 0) + (vigorousActivity × 2, or 0). See pa-agg-01.&#xA;&#xA;Both, either, or neither aggregate MAY be present; pa-panel-01 only requires that at&#xA;least one component (of any kind) exists. Sending only an aggregate (without&#xA;moderateActivity/vigorousActivity) is valid and expected whenever the source cannot&#xA;distinguish intensity levels at all (e.g. a single questionnaire total). However,&#xA;whenever a source CAN distinguish moderate from vigorous activity, it SHOULD send&#xA;moderateActivity and vigorousActivity individually (in addition to any aggregate) —&#xA;sending only a pre-computed aggregate discards information a consumer might need.&#xA;This cannot be enforced by an invariant (an instance cannot express &quot;the source&#xA;could have distinguished this but chose not to&quot;), so it is stated here as&#xA;implementation guidance rather than a machine-checkable rule.&#xA;&#xA;Example component combinations (not exhaustive):&#xA;  (a) aggregateActivity only              — questionnaire source, no intensity split (Q7/PE7)&#xA;  (b) moderate only                       — manual source; vigorous implicitly 0,&#xA;                                             aggregates SHOULD equal moderateActivity&#xA;                                             (pa-agg-01/pa-agg-02 warning if absent)&#xA;  (c) moderate + aggregateActivityWeighted — partial wearable or manual source&#xA;  (d) vigorous + aggregateActivityWeighted — partial wearable source&#xA;  (e) moderate + vigorous + aggregateActivityWeighted            — full wearable source&#xA;  (g) moderate + vigorous + aggregateActivity + aggregateActivityWeighted — full wearable&#xA;      source reporting both aggregate flavors side by side"/>
       <exampleBoolean value="false"/>
     </resource>
     <resource>
@@ -1096,6 +1096,17 @@
         <valueString value="QuestionnaireResponse"/>
       </extension>
       <reference>
+        <reference value="QuestionnaireResponse/muscle-strengthening-ehis-paq-response-zero-example"/>
+      </reference>
+      <name value="EHIS-PAQ Q8 / ATHIS PE8 Muscle Strengthening Q - Never or Rarely Example"/>
+      <description value="Example QuestionnaireResponse for muscle-strengthening exercise never or less than once a week."/>
+      <exampleCanonical value="https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-questionnaireresponse"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="QuestionnaireResponse"/>
+      </extension>
+      <reference>
         <reference value="QuestionnaireResponse/muscle-strengthening-ehis-paq-response-unknown-example"/>
       </reference>
       <name value="EHIS-PAQ Q8 / ATHIS PE8 Muscle Strengthening Q - Unknown Example"/>
@@ -1113,7 +1124,7 @@
         <reference value="Questionnaire/EhisPaqMuscleStrengtheningQuestionnaire"/>
       </reference>
       <name value="EHIS-PAQ Q8 / ATHIS PE8: Muskelkräftigungsübungen"/>
-      <description value="EHIS-PAQ Q8 / ATHIS PE8: number of&#xA;days per week on which the respondent performs physical activities specifically aimed at&#xA;building or strengthening muscles (e.g. weight training, resistance-band exercises,&#xA;bodyweight exercises, squats, push-ups, sit-ups). Answer options use existing ATHIS&#xA;CodeSystem codes activity-1-day through activity-7-days. Two mapping paths to&#xA;AtPrenudgeObservationMuscleStrengthening are available: (1) directly from this&#xA;questionnaire via MuscleStrengtheningEhisPaqQuestionnaireResponseToObservation&#xA;(translates coded day-count to numeric sessions/wk: 1 day = 1 session/wk, …, 7 days&#xA;= 7 sessions/wk); (2) via MuscleStrengtheningQuantityQuestionnaire and&#xA;MuscleStrengtheningQuestionnaireResponseToObservation when a numeric quantity answer&#xA;is preferred."/>
+      <description value="EHIS-PAQ Q8 / ATHIS PE8: number of&#xA;days per week on which the respondent performs physical activities specifically aimed at&#xA;building or strengthening muscles (e.g. weight training, resistance-band exercises,&#xA;bodyweight exercises, squats, push-ups, sit-ups). Answer options use existing ATHIS&#xA;CodeSystem codes activity-never-or-rarely and activity-1-day through activity-7-days. Two mapping paths to&#xA;AtPrenudgeObservationMuscleStrengthening are available: (1) directly from this&#xA;questionnaire via MuscleStrengtheningEhisPaqQuestionnaireResponseToObservation&#xA;(translates never or less than once a week to 0 sessions/wk and 1–7 days to 1–7&#xA;sessions/wk); (2) via MuscleStrengtheningQuantityQuestionnaire and&#xA;MuscleStrengtheningQuestionnaireResponseToObservation when a numeric quantity answer&#xA;is preferred."/>
       <exampleBoolean value="false"/>
     </resource>
     <resource>
@@ -1508,7 +1519,7 @@
         <reference value="Observation/physical-activity-minutes-ehispaq-q7-mapped-example"/>
       </reference>
       <name value="Physical Activity Minutes O - (f) EHIS-PAQ/ATHIS Q7/PE7 Mapped (Aggregate Only)"/>
-      <description value="Scenario (f): Observation produced by applying&#xA;PhysicalActivityMinutesQtoO to&#xA;physical-activity-ehispaq-response-example.&#xA;Q7/PE7 answer: 2 Stunden + 30 Minuten → aggregateActivity (plain) = (2×60)+30 = 150 min/wk.&#xA;No intensity weighting is applied because Q7 does not separate moderate from&#xA;vigorous activity, so the value goes on the plain aggregateActivity component&#xA;rather than aggregateActivityWeighted.  derivedFrom links back to the source&#xA;QuestionnaireResponse.  classificationMethod is absent; pa-manual-comp-01 is&#xA;satisfied by absence."/>
+      <description value="Scenario (f): Observation produced by applying&#xA;PhysicalActivityMinutesQtoO to&#xA;physical-activity-ehispaq-response-example.&#xA;Q7/PE7 answer: 2 Stunden + 30 Minuten → aggregateActivity (plain) = (2×60)+30 = 150 min/wk.&#xA;No intensity weighting is applied because Q7 does not separate moderate from&#xA;vigorous activity, so the value goes on the plain aggregateActivity component&#xA;rather than aggregateActivityWeighted.  derivedFrom links back to the source&#xA;QuestionnaireResponse. The value describes a typical week, so effectiveDateTime&#xA;is the questionnaire answer time.  classificationMethod is absent; pa-manual-comp-01 is&#xA;satisfied by absence."/>
       <exampleCanonical value="https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-physical-activity-minutes-observation"/>
     </resource>
     <resource>

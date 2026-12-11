@@ -33,7 +33,8 @@
 <span style="color: navy">}
 
 </span><b>group </b>MapQ8CodingToQuantity<span style="color: navy">(</span><b>source</b> <span style="color: maroon">coding</span><span style="color: navy"> : </span>Coding, <b>target</b> <span style="color: maroon">tgt</span><span style="color: navy"> : </span>Obs<span style="color: navy">)</span><span style="color: navy"> {
-</span>  coding.code<b> as </b><span style="color: maroon">c</span><b> where </b><span style="color: navy">(</span>$this = 'activity-1-day'<span style="color: navy">)</span><span style="color: navy"><b> -&gt; </b></span> tgt.value = <b>create</b><span style="color: navy">(</span><span style="color: blue">'Quantity'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">qty</span><span style="color: navy">, </span> qty.value = <span style="color: blue">'1'</span><span style="color: navy">, </span> qty.unit = <span style="color: blue">'{sessions}/wk'</span><span style="color: navy">, </span> qty.system = <span style="color: blue">'http://unitsofmeasure.org'</span><span style="color: navy">, </span> qty.code = <span style="color: blue">'{sessions}/wk'</span> <i>&quot;Map1Day&quot;</i><span style="color: navy">;</span>
+</span>  coding.code<b> as </b><span style="color: maroon">c</span><b> where </b><span style="color: navy">(</span>$this = 'activity-never-or-rarely'<span style="color: navy">)</span><span style="color: navy"><b> -&gt; </b></span> tgt.value = <b>create</b><span style="color: navy">(</span><span style="color: blue">'Quantity'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">qty</span><span style="color: navy">, </span> qty.value = <span style="color: blue">'0'</span><span style="color: navy">, </span> qty.unit = <span style="color: blue">'{sessions}/wk'</span><span style="color: navy">, </span> qty.system = <span style="color: blue">'http://unitsofmeasure.org'</span><span style="color: navy">, </span> qty.code = <span style="color: blue">'{sessions}/wk'</span> <i>&quot;MapNeverOrRarely&quot;</i><span style="color: navy">;</span>
+  coding.code<b> as </b><span style="color: maroon">c</span><b> where </b><span style="color: navy">(</span>$this = 'activity-1-day'<span style="color: navy">)</span><span style="color: navy"><b> -&gt; </b></span> tgt.value = <b>create</b><span style="color: navy">(</span><span style="color: blue">'Quantity'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">qty</span><span style="color: navy">, </span> qty.value = <span style="color: blue">'1'</span><span style="color: navy">, </span> qty.unit = <span style="color: blue">'{sessions}/wk'</span><span style="color: navy">, </span> qty.system = <span style="color: blue">'http://unitsofmeasure.org'</span><span style="color: navy">, </span> qty.code = <span style="color: blue">'{sessions}/wk'</span> <i>&quot;Map1Day&quot;</i><span style="color: navy">;</span>
   coding.code<b> as </b><span style="color: maroon">c</span><b> where </b><span style="color: navy">(</span>$this = 'activity-2-days'<span style="color: navy">)</span><span style="color: navy"><b> -&gt; </b></span> tgt.value = <b>create</b><span style="color: navy">(</span><span style="color: blue">'Quantity'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">qty</span><span style="color: navy">, </span> qty.value = <span style="color: blue">'2'</span><span style="color: navy">, </span> qty.unit = <span style="color: blue">'{sessions}/wk'</span><span style="color: navy">, </span> qty.system = <span style="color: blue">'http://unitsofmeasure.org'</span><span style="color: navy">, </span> qty.code = <span style="color: blue">'{sessions}/wk'</span> <i>&quot;Map2Days&quot;</i><span style="color: navy">;</span>
   coding.code<b> as </b><span style="color: maroon">c</span><b> where </b><span style="color: navy">(</span>$this = 'activity-3-days'<span style="color: navy">)</span><span style="color: navy"><b> -&gt; </b></span> tgt.value = <b>create</b><span style="color: navy">(</span><span style="color: blue">'Quantity'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">qty</span><span style="color: navy">, </span> qty.value = <span style="color: blue">'3'</span><span style="color: navy">, </span> qty.unit = <span style="color: blue">'{sessions}/wk'</span><span style="color: navy">, </span> qty.system = <span style="color: blue">'http://unitsofmeasure.org'</span><span style="color: navy">, </span> qty.code = <span style="color: blue">'{sessions}/wk'</span> <i>&quot;Map3Days&quot;</i><span style="color: navy">;</span>
   coding.code<b> as </b><span style="color: maroon">c</span><b> where </b><span style="color: navy">(</span>$this = 'activity-4-days'<span style="color: navy">)</span><span style="color: navy"><b> -&gt; </b></span> tgt.value = <b>create</b><span style="color: navy">(</span><span style="color: blue">'Quantity'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">qty</span><span style="color: navy">, </span> qty.value = <span style="color: blue">'4'</span><span style="color: navy">, </span> qty.unit = <span style="color: blue">'{sessions}/wk'</span><span style="color: navy">, </span> qty.system = <span style="color: blue">'http://unitsofmeasure.org'</span><span style="color: navy">, </span> qty.code = <span style="color: blue">'{sessions}/wk'</span> <i>&quot;Map4Days&quot;</i><span style="color: navy">;</span>
@@ -51,7 +52,7 @@
   <name value="MuscleStrengtheningEhisPaqQuestionnaireResponseToObservation"/>
   <title value="Muscle Strengthening EHIS-PAQ Q8 / ATHIS PE8 to O"/>
   <status value="active"/>
-  <date value="2026-12-11T12:39:56+00:00"/>
+  <date value="2026-12-11T13:11:32+00:00"/>
   <publisher value="The PreNUDGE Consortium"/>
   <contact>
     <name value="The PreNUDGE Consortium"/>
@@ -236,6 +237,61 @@
       <type value="Obs"/>
       <mode value="target"/>
     </input>
+    <rule>
+      <name value="MapNeverOrRarely"/>
+      <source>
+        <context value="coding"/>
+        <element value="code"/>
+        <variable value="c"/>
+        <condition value="$this = 'activity-never-or-rarely'"/>
+      </source>
+      <target>
+        <context value="tgt"/>
+        <contextType value="variable"/>
+        <element value="value"/>
+        <variable value="qty"/>
+        <transform value="create"/>
+        <parameter>
+          <valueString value="Quantity"/>
+        </parameter>
+      </target>
+      <target>
+        <context value="qty"/>
+        <contextType value="variable"/>
+        <element value="value"/>
+        <transform value="copy"/>
+        <parameter>
+          <valueString value="0"/>
+        </parameter>
+      </target>
+      <target>
+        <context value="qty"/>
+        <contextType value="variable"/>
+        <element value="unit"/>
+        <transform value="copy"/>
+        <parameter>
+          <valueString value="{sessions}/wk"/>
+        </parameter>
+      </target>
+      <target>
+        <context value="qty"/>
+        <contextType value="variable"/>
+        <element value="system"/>
+        <transform value="copy"/>
+        <parameter>
+          <valueString value="http://unitsofmeasure.org"/>
+        </parameter>
+      </target>
+      <target>
+        <context value="qty"/>
+        <contextType value="variable"/>
+        <element value="code"/>
+        <transform value="copy"/>
+        <parameter>
+          <valueString value="{sessions}/wk"/>
+        </parameter>
+      </target>
+    </rule>
     <rule>
       <name value="Map1Day"/>
       <source>

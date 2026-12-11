@@ -30,7 +30,7 @@ EHIS-PAQ Q9 / ATHIS PE9: total time spent sitting or resting on a typical day (e
   "name" : "EhisPaqSittingHoursQuestionnaire",
   "title" : "EHIS-PAQ Q9 / ATHIS PE9: Sitzen und Ruhen",
   "status" : "active",
-  "date" : "2026-12-11T12:39:56+00:00",
+  "date" : "2026-12-11T13:11:32+00:00",
   "publisher" : "The PreNUDGE Consortium",
   "contact" : [{
     "name" : "The PreNUDGE Consortium",

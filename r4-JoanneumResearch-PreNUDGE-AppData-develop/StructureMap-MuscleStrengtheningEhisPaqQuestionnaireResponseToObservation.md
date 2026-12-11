@@ -27,7 +27,7 @@ Muscle Strengthening EHIS-PAQ Q8 / ATHIS PE8 to O
   "name" : "MuscleStrengtheningEhisPaqQuestionnaireResponseToObservation",
   "title" : "Muscle Strengthening EHIS-PAQ Q8 / ATHIS PE8 to O",
   "status" : "active",
-  "date" : "2026-12-11T12:39:56+00:00",
+  "date" : "2026-12-11T13:11:32+00:00",
   "publisher" : "The PreNUDGE Consortium",
   "contact" : [{
     "name" : "The PreNUDGE Consortium",
@@ -210,6 +210,61 @@ Muscle Strengthening EHIS-PAQ Q8 / ATHIS PE8 to O
       "mode" : "target"
     }],
     "rule" : [{
+      "name" : "MapNeverOrRarely",
+      "source" : [{
+        "context" : "coding",
+        "element" : "code",
+        "variable" : "c",
+        "condition" : "$this = 'activity-never-or-rarely'"
+      }],
+      "target" : [{
+        "context" : "tgt",
+        "contextType" : "variable",
+        "element" : "value",
+        "variable" : "qty",
+        "transform" : "create",
+        "parameter" : [{
+          "valueString" : "Quantity"
+        }]
+      },
+      {
+        "context" : "qty",
+        "contextType" : "variable",
+        "element" : "value",
+        "transform" : "copy",
+        "parameter" : [{
+          "valueString" : "0"
+        }]
+      },
+      {
+        "context" : "qty",
+        "contextType" : "variable",
+        "element" : "unit",
+        "transform" : "copy",
+        "parameter" : [{
+          "valueString" : "{sessions}/wk"
+        }]
+      },
+      {
+        "context" : "qty",
+        "contextType" : "variable",
+        "element" : "system",
+        "transform" : "copy",
+        "parameter" : [{
+          "valueString" : "http://unitsofmeasure.org"
+        }]
+      },
+      {
+        "context" : "qty",
+        "contextType" : "variable",
+        "element" : "code",
+        "transform" : "copy",
+        "parameter" : [{
+          "valueString" : "{sessions}/wk"
+        }]
+      }]
+    },
+    {
       "name" : "Map1Day",
       "source" : [{
         "context" : "coding",

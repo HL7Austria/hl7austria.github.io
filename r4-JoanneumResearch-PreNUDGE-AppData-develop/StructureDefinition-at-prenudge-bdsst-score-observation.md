@@ -41,7 +41,7 @@ Other representations of profile: [CSV](StructureDefinition-at-prenudge-bdsst-sc
   "name" : "AtPrenudgeObservationBdsstScore",
   "title" : "AT PreNUDGE Observation BDSST Score",
   "status" : "draft",
-  "date" : "2026-12-11T12:39:56+00:00",
+  "date" : "2026-12-11T13:11:32+00:00",
   "publisher" : "The PreNUDGE Consortium",
   "contact" : [{
     "name" : "The PreNUDGE Consortium",

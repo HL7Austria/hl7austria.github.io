@@ -237,11 +237,11 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
 days per week on which the respondent performs physical activities specifically aimed at
 building or strengthening muscles (e.g. weight training, resistance-band exercises,
 bodyweight exercises, squats, push-ups, sit-ups). Answer options use existing ATHIS
-CodeSystem codes activity-1-day through activity-7-days. Two mapping paths to
+CodeSystem codes activity-never-or-rarely and activity-1-day through activity-7-days. Two mapping paths to
 AtPrenudgeObservationMuscleStrengthening are available: (1) directly from this
 questionnaire via MuscleStrengtheningEhisPaqQuestionnaireResponseToObservation
-(translates coded day-count to numeric sessions/wk: 1 day = 1 session/wk, …, 7 days
-= 7 sessions/wk); (2) via MuscleStrengtheningQuantityQuestionnaire and
+(translates never or less than once a week to 0 sessions/wk and 1–7 days to 1–7
+sessions/wk); (2) via MuscleStrengtheningQuantityQuestionnaire and
 MuscleStrengtheningQuestionnaireResponseToObservation when a numeric quantity answer
 is preferred.</p>
 </td>
@@ -535,6 +535,11 @@ duration of that walking per day (Q3/PE3, coded using ATHIS group 9 answer set).
 <p>Observation profile for recording physical activity duration as a panel
 (moderate, vigorous, and two alternative aggregate components) derived from either a
 wearable device or the EHIS-PAQ/ATHIS questionnaire (Q7/PE7).</p>
+
+<p>Weekly durations are recorded in min/wk. For values that refer to a calendar
+week, effectiveDateTime is Monday at 00:00 in the local time of the reporting
+week. EHIS-PAQ/ATHIS Q7/PE7 describes a typical week without a calendar date.
+For this source, effectiveDateTime records when the questionnaire was answered.</p>
 
 <p>Two aggregate flavors may be sent independently of each other:</p>
 <ul>
@@ -1240,6 +1245,15 @@ Q7 maps to physical-activity-questionnaire-example via the StructureMap.</p>
          </tr>
          <tr>
             <td style="column-width:30%">
+               <a href="QuestionnaireResponse-muscle-strengthening-ehis-paq-response-zero-example.html"
+                  title="QuestionnaireResponse/muscle-strengthening-ehis-paq-response-zero-example">EHIS-PAQ Q8 / ATHIS PE8 Muscle Strengthening Q - Never or Rarely Example</a>
+            </td>
+            <td>
+<p>Example QuestionnaireResponse for muscle-strengthening exercise never or less than once a week.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
                <a href="QuestionnaireResponse-muscle-strengthening-ehis-paq-response-unknown-example.html"
                   title="QuestionnaireResponse/muscle-strengthening-ehis-paq-response-unknown-example">EHIS-PAQ Q8 / ATHIS PE8 Muscle Strengthening Q - Unknown Example</a>
             </td>
@@ -1560,7 +1574,8 @@ Q7/PE7 answer: 2 Stunden + 30 Minuten → aggregateActivity (plain) = (2×60)+30
 No intensity weighting is applied because Q7 does not separate moderate from
 vigorous activity, so the value goes on the plain aggregateActivity component
 rather than aggregateActivityWeighted.  derivedFrom links back to the source
-QuestionnaireResponse.  classificationMethod is absent; pa-manual-comp-01 is
+QuestionnaireResponse. The value describes a typical week, so effectiveDateTime
+is the questionnaire answer time.  classificationMethod is absent; pa-manual-comp-01 is
 satisfied by absence.</p>
 </td>
          </tr>
@@ -1897,7 +1912,7 @@ need either figure.</p>
 
 <div class="inner-wrapper">
   <p>
-    IG &#169; 2026+ <a style="color:var(--footer-hyperlink-text-color)" href="https://prenudge.at">The PreNUDGE Consortium</a>.  Package hl7.at.fhir.prenudge.appdata.r4#0.1.0 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR® 4.0.1</a>. Generated <span title="Fri, Dec 11, 2026 12:39+0000">2026-12-11</span>
+    IG &#169; 2026+ <a style="color:var(--footer-hyperlink-text-color)" href="https://prenudge.at">The PreNUDGE Consortium</a>.  Package hl7.at.fhir.prenudge.appdata.r4#0.1.0 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR® 4.0.1</a>. Generated <span title="Fri, Dec 11, 2026 13:11+0000">2026-12-11</span>
     <br/>
     <span style="color: var(--footer-highlight-text-color)"></span>
                 Links: <a style="color: var(--footer-hyperlink-text-color)" href="toc.html">Table of Contents</a> |

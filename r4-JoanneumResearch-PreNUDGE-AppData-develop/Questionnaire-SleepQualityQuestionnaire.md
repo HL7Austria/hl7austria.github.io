@@ -32,7 +32,7 @@ Standalone questionnaire for self-assessing sleep quality based on WHOQOL-BREF q
   "status" : "active",
   "experimental" : false,
   "subjectType" : ["Patient"],
-  "date" : "2026-12-11T12:39:56+00:00",
+  "date" : "2026-12-11T13:11:32+00:00",
   "publisher" : "The PreNUDGE Consortium",
   "contact" : [{
     "name" : "The PreNUDGE Consortium",

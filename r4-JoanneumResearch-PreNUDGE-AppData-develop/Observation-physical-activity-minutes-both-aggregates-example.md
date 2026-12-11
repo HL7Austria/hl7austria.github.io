@@ -16,7 +16,7 @@ Profile: [AT PreNUDGE Observation Physical Activity Minutes](StructureDefinition
 
 **subject**: [James Pond Male, DoB: 1990-01-01 ( urn:oid:1.2.40.0.10.1.4.3.1#1234567890)](Patient-example.md)
 
-**effective**: 2026-03-24 08:00:00+0100
+**effective**: 2026-03-16 00:00:00+0100
 
 **issued**: 2026-03-24 08:00:00+0100
 
@@ -24,9 +24,9 @@ Profile: [AT PreNUDGE Observation Physical Activity Minutes](StructureDefinition
 
 **device**: [Device: identifier = https://www.joanneum.at/devices#dev-wearable-001; status = active; manufacturer = PreNUDGE Demo Devices GmbH; modelNumber = PND-FT-001](Device-device-wearable-example.md)
 
-> **component****code**: Moderate physical activity [IPAQ]**value**: 120 min/wk (Details: UCUM codemin/wk = 'min/wk')
+> **component****code**: Duration of moderate activity**value**: 120 min/wk (Details: UCUM codemin/wk = 'min/wk')
 
-> **component****code**: Vigorous physical activity [IPAQ]**value**: 60 min/wk (Details: UCUM codemin/wk = 'min/wk')
+> **component****code**: Duration of vigorous activity**value**: 60 min/wk (Details: UCUM codemin/wk = 'min/wk')
 
 > **component****code**: Duration of physical activity**value**: 180 min/wk (Details: UCUM codemin/wk = 'min/wk')
 
@@ -60,7 +60,7 @@ Profile: [AT PreNUDGE Observation Physical Activity Minutes](StructureDefinition
   "subject" : {
     "reference" : "Patient/example"
   },
-  "effectiveDateTime" : "2026-03-24T08:00:00+01:00",
+  "effectiveDateTime" : "2026-03-16T00:00:00+01:00",
   "issued" : "2026-03-24T08:00:00+01:00",
   "method" : {
     "coding" : [{
@@ -76,8 +76,8 @@ Profile: [AT PreNUDGE Observation Physical Activity Minutes](StructureDefinition
     "code" : {
       "coding" : [{
         "system" : "http://loinc.org",
-        "code" : "77592-4",
-        "display" : "Moderate physical activity [IPAQ]"
+        "code" : "101689-8",
+        "display" : "Duration of moderate activity"
       }]
     },
     "valueQuantity" : {
@@ -91,8 +91,8 @@ Profile: [AT PreNUDGE Observation Physical Activity Minutes](StructureDefinition
     "code" : {
       "coding" : [{
         "system" : "http://loinc.org",
-        "code" : "77593-2",
-        "display" : "Vigorous physical activity [IPAQ]"
+        "code" : "101690-6",
+        "display" : "Duration of vigorous activity"
       }]
     },
     "valueQuantity" : {

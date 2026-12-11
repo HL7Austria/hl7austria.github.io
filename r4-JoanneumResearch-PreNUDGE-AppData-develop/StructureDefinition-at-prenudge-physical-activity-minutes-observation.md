@@ -13,6 +13,7 @@
 
  
 Observation profile for recording physical activity duration as a panel (moderate, vigorous, and two alternative aggregate components) derived from either a wearable device or the EHIS-PAQ/ATHIS questionnaire (Q7/PE7). 
+Weekly durations are recorded in min/wk. For values that refer to a calendar week, effectiveDateTime is Monday at 00:00 in the local time of the reporting week. EHIS-PAQ/ATHIS Q7/PE7 describes a typical week without a calendar date. For this source, effectiveDateTime records when the questionnaire was answered. 
 Two aggregate flavors may be sent independently of each other: 
 * aggregateActivity — plain/unweighted total: moderateActivity (or 0) + vigorousActivity (or 0). Also used standalone when moderate/vigorous cannot be distinguished at all (e.g. a single questionnaire total). See pa-agg-02.
 * aggregateActivityWeighted — WHO/IPAQ moderate-equivalent total: moderateActivity (or 0) + (vigorousActivity × 2, or 0). See pa-agg-01.
@@ -47,7 +48,7 @@ Other representations of profile: [CSV](StructureDefinition-at-prenudge-physical
   "name" : "AtPrenudgeObservationPhysicalActivity",
   "title" : "AT PreNUDGE Observation Physical Activity Minutes",
   "status" : "draft",
-  "date" : "2026-12-11T12:39:56+00:00",
+  "date" : "2026-12-11T13:11:32+00:00",
   "publisher" : "The PreNUDGE Consortium",
   "contact" : [{
     "name" : "The PreNUDGE Consortium",
@@ -64,7 +65,7 @@ Other representations of profile: [CSV](StructureDefinition-at-prenudge-physical
       "use" : "work"
     }]
   }],
-  "description" : "Observation profile for recording physical activity duration as a panel\n(moderate, vigorous, and two alternative aggregate components) derived from either a\nwearable device or the EHIS-PAQ/ATHIS questionnaire (Q7/PE7).\n\nTwo aggregate flavors may be sent independently of each other:\n  - aggregateActivity          — plain/unweighted total: moderateActivity (or 0) +\n                                  vigorousActivity (or 0). Also used standalone when\n                                  moderate/vigorous cannot be distinguished at all\n                                  (e.g. a single questionnaire total). See pa-agg-02.\n  - aggregateActivityWeighted  — WHO/IPAQ moderate-equivalent total: moderateActivity\n                                  (or 0) + (vigorousActivity × 2, or 0). See pa-agg-01.\n\nBoth, either, or neither aggregate MAY be present; pa-panel-01 only requires that at\nleast one component (of any kind) exists. Sending only an aggregate (without\nmoderateActivity/vigorousActivity) is valid and expected whenever the source cannot\ndistinguish intensity levels at all (e.g. a single questionnaire total). However,\nwhenever a source CAN distinguish moderate from vigorous activity, it SHOULD send\nmoderateActivity and vigorousActivity individually (in addition to any aggregate) —\nsending only a pre-computed aggregate discards information a consumer might need.\nThis cannot be enforced by an invariant (an instance cannot express \"the source\ncould have distinguished this but chose not to\"), so it is stated here as\nimplementation guidance rather than a machine-checkable rule.\n\nExample component combinations (not exhaustive):\n  (a) aggregateActivity only              — questionnaire source, no intensity split (Q7/PE7)\n  (b) moderate only                       — manual source; vigorous implicitly 0,\n                                             aggregates SHOULD equal moderateActivity\n                                             (pa-agg-01/pa-agg-02 warning if absent)\n  (c) moderate + aggregateActivityWeighted — partial wearable or manual source\n  (d) vigorous + aggregateActivityWeighted — partial wearable source\n  (e) moderate + vigorous + aggregateActivityWeighted            — full wearable source\n  (g) moderate + vigorous + aggregateActivity + aggregateActivityWeighted — full wearable\n      source reporting both aggregate flavors side by side",
+  "description" : "Observation profile for recording physical activity duration as a panel\n(moderate, vigorous, and two alternative aggregate components) derived from either a\nwearable device or the EHIS-PAQ/ATHIS questionnaire (Q7/PE7).\n\nWeekly durations are recorded in min/wk. For values that refer to a calendar\nweek, effectiveDateTime is Monday at 00:00 in the local time of the reporting\nweek. EHIS-PAQ/ATHIS Q7/PE7 describes a typical week without a calendar date.\nFor this source, effectiveDateTime records when the questionnaire was answered.\n\nTwo aggregate flavors may be sent independently of each other:\n  - aggregateActivity          — plain/unweighted total: moderateActivity (or 0) +\n                                  vigorousActivity (or 0). Also used standalone when\n                                  moderate/vigorous cannot be distinguished at all\n                                  (e.g. a single questionnaire total). See pa-agg-02.\n  - aggregateActivityWeighted  — WHO/IPAQ moderate-equivalent total: moderateActivity\n                                  (or 0) + (vigorousActivity × 2, or 0). See pa-agg-01.\n\nBoth, either, or neither aggregate MAY be present; pa-panel-01 only requires that at\nleast one component (of any kind) exists. Sending only an aggregate (without\nmoderateActivity/vigorousActivity) is valid and expected whenever the source cannot\ndistinguish intensity levels at all (e.g. a single questionnaire total). However,\nwhenever a source CAN distinguish moderate from vigorous activity, it SHOULD send\nmoderateActivity and vigorousActivity individually (in addition to any aggregate) —\nsending only a pre-computed aggregate discards information a consumer might need.\nThis cannot be enforced by an invariant (an instance cannot express \"the source\ncould have distinguished this but chose not to\"), so it is stated here as\nimplementation guidance rather than a machine-checkable rule.\n\nExample component combinations (not exhaustive):\n  (a) aggregateActivity only              — questionnaire source, no intensity split (Q7/PE7)\n  (b) moderate only                       — manual source; vigorous implicitly 0,\n                                             aggregates SHOULD equal moderateActivity\n                                             (pa-agg-01/pa-agg-02 warning if absent)\n  (c) moderate + aggregateActivityWeighted — partial wearable or manual source\n  (d) vigorous + aggregateActivityWeighted — partial wearable source\n  (e) moderate + vigorous + aggregateActivityWeighted            — full wearable source\n  (g) moderate + vigorous + aggregateActivity + aggregateActivityWeighted — full wearable\n      source reporting both aggregate flavors side by side",
   "fhirVersion" : "4.0.1",
   "mapping" : [{
     "identity" : "workflow",
@@ -116,14 +117,14 @@ Other representations of profile: [CSV](StructureDefinition-at-prenudge-physical
         "key" : "pa-agg-01",
         "severity" : "warning",
         "human" : "When moderateActivity or vigorousActivity are present, aggregateActivityWeighted SHOULD equal moderateActivity (or 0) + (vigorousActivity × 2, or 0)",
-        "expression" : "(component.where(code.coding.where(code = '77592-4').exists()).exists()\n or component.where(code.coding.where(code = '77593-2').exists()).exists())\nimplies\ncomponent.where(code.coding.where(code = '68130003').exists()).value.ofType(Quantity).value =\n  iif(component.where(code.coding.where(code = '77592-4').exists()).exists(),\n      component.where(code.coding.where(code = '77592-4').exists()).value.ofType(Quantity).value,\n      0)\n  + (iif(component.where(code.coding.where(code = '77593-2').exists()).exists(),\n         component.where(code.coding.where(code = '77593-2').exists()).value.ofType(Quantity).value,\n         0) * 2)",
+        "expression" : "(component.where(code.coding.where(code = '101689-8').exists()).exists()\n or component.where(code.coding.where(code = '101690-6').exists()).exists())\nimplies\ncomponent.where(code.coding.where(code = '68130003').exists()).value.ofType(Quantity).value =\n  iif(component.where(code.coding.where(code = '101689-8').exists()).exists(),\n      component.where(code.coding.where(code = '101689-8').exists()).value.ofType(Quantity).value,\n      0)\n  + (iif(component.where(code.coding.where(code = '101690-6').exists()).exists(),\n         component.where(code.coding.where(code = '101690-6').exists()).value.ofType(Quantity).value,\n         0) * 2)",
         "source" : "https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-physical-activity-minutes-observation"
       },
       {
         "key" : "pa-agg-02",
         "severity" : "warning",
         "human" : "When moderateActivity or vigorousActivity are present, aggregateActivity SHOULD equal moderateActivity (or 0) + vigorousActivity (or 0), with no intensity weighting",
-        "expression" : "(component.where(code.coding.where(code = '77592-4').exists()).exists()\n or component.where(code.coding.where(code = '77593-2').exists()).exists())\nimplies\ncomponent.where(code.coding.where(code = '101691-4').exists()).value.ofType(Quantity).value =\n  iif(component.where(code.coding.where(code = '77592-4').exists()).exists(),\n      component.where(code.coding.where(code = '77592-4').exists()).value.ofType(Quantity).value,\n      0)\n  + iif(component.where(code.coding.where(code = '77593-2').exists()).exists(),\n        component.where(code.coding.where(code = '77593-2').exists()).value.ofType(Quantity).value,\n        0)",
+        "expression" : "(component.where(code.coding.where(code = '101689-8').exists()).exists()\n or component.where(code.coding.where(code = '101690-6').exists()).exists())\nimplies\ncomponent.where(code.coding.where(code = '101691-4').exists()).value.ofType(Quantity).value =\n  iif(component.where(code.coding.where(code = '101689-8').exists()).exists(),\n      component.where(code.coding.where(code = '101689-8').exists()).value.ofType(Quantity).value,\n      0)\n  + iif(component.where(code.coding.where(code = '101690-6').exists()).exists(),\n        component.where(code.coding.where(code = '101690-6').exists()).value.ofType(Quantity).value,\n        0)",
         "source" : "https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-physical-activity-minutes-observation"
       },
       {
@@ -151,6 +152,15 @@ Other representations of profile: [CSV](StructureDefinition-at-prenudge-physical
           "display" : "Duration of physical activity"
         }]
       }
+    },
+    {
+      "id" : "Observation.effective[x]:effectiveDateTime",
+      "path" : "Observation.effective[x]",
+      "sliceName" : "effectiveDateTime",
+      "comment" : "For a value referring to a calendar week, use Monday at 00:00 in the local time of that week. For an EHIS-PAQ/ATHIS Q7/PE7 typical-week value, use QuestionnaireResponse.authored.",
+      "type" : [{
+        "code" : "dateTime"
+      }]
     },
     {
       "id" : "Observation.method",
@@ -184,8 +194,8 @@ Other representations of profile: [CSV](StructureDefinition-at-prenudge-physical
       "patternCodeableConcept" : {
         "coding" : [{
           "system" : "http://loinc.org",
-          "code" : "77592-4",
-          "display" : "Moderate physical activity [IPAQ]"
+          "code" : "101689-8",
+          "display" : "Duration of moderate activity"
         }]
       }
     },
@@ -224,8 +234,8 @@ Other representations of profile: [CSV](StructureDefinition-at-prenudge-physical
       "patternCodeableConcept" : {
         "coding" : [{
           "system" : "http://loinc.org",
-          "code" : "77593-2",
-          "display" : "Vigorous physical activity [IPAQ]"
+          "code" : "101690-6",
+          "display" : "Duration of vigorous activity"
         }]
       }
     },
