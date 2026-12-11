@@ -9,7 +9,7 @@
 | | | |
 | :--- | :--- | :--- |
 | *Official URL*:https://fhir.hl7.at/prenudge/appdata/r4/StructureMap/NutritionFruitPortionsQuestionnaireResponseToObservation | *Version*:0.1.0 | |
-| Active as of 2026-12-10 | *Responsible:*[The PreNUDGE Consortium](https://prenudge.at) | *Computable Name*:NutritionFruitPortionsQuestionnaireResponseToObservation |
+| Active as of 2026-12-11 | *Responsible:*[The PreNUDGE Consortium](https://prenudge.at) | *Computable Name*:NutritionFruitPortionsQuestionnaireResponseToObservation |
 
  
 Nutrition Fruit Portions Q to O 
@@ -27,7 +27,7 @@ Nutrition Fruit Portions Q to O
   "name" : "NutritionFruitPortionsQuestionnaireResponseToObservation",
   "title" : "Nutrition Fruit Portions Q to O",
   "status" : "active",
-  "date" : "2026-12-10T11:55:58+00:00",
+  "date" : "2026-12-11T07:57:03+00:00",
   "publisher" : "The PreNUDGE Consortium",
   "contact" : [{
     "name" : "The PreNUDGE Consortium",

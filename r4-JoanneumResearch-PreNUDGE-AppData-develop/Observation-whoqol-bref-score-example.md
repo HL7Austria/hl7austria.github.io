@@ -63,7 +63,7 @@ Profile: [AT PreNUDGE Observation WHOQOL-BREF Score](StructureDefinition-at-pren
     {
       "system" : "http://snomed.info/sct",
       "code" : "405152002",
-      "display" : "Quality of life"
+      "display" : "Quality of life satisfaction"
     }]
   },
   "subject" : {

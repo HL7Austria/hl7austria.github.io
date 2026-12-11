@@ -9,7 +9,7 @@
 | | | |
 | :--- | :--- | :--- |
 | *Official URL*:https://fhir.hl7.at/prenudge/appdata/r4/Questionnaire/EhisPaqPhysicalActivityQuestionnaire | *Version*:0.1.0 | |
-| Active as of 2026-12-10 | *Responsible:*[The PreNUDGE Consortium](https://prenudge.at) | *Computable Name*:EhisPaqPhysicalActivityQuestionnaire |
+| Active as of 2026-12-11 | *Responsible:*[The PreNUDGE Consortium](https://prenudge.at) | *Computable Name*:EhisPaqPhysicalActivityQuestionnaire |
 
  
 EHIS-PAQ Q4–Q7 (equivalent to ATHIS PE4–PE7). Q7 only is mapped to the AT PreNUDGE Observation Physical Activity profile. 
@@ -30,7 +30,7 @@ EHIS-PAQ Q4–Q7 (equivalent to ATHIS PE4–PE7). Q7 only is mapped to the AT Pr
   "name" : "EhisPaqPhysicalActivityQuestionnaire",
   "title" : "EHIS-PAQ/ATHIS: Körperliche Aktivität",
   "status" : "active",
-  "date" : "2026-12-10T11:55:58+00:00",
+  "date" : "2026-12-11T07:57:03+00:00",
   "publisher" : "The PreNUDGE Consortium",
   "contact" : [{
     "name" : "The PreNUDGE Consortium",

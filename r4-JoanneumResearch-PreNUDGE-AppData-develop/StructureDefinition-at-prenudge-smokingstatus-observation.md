@@ -9,7 +9,7 @@
 | | | |
 | :--- | :--- | :--- |
 | *Official URL*:https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-smokingstatus-observation | *Version*:0.1.0 | |
-| Draft as of 2026-12-10 | *Responsible:*[The PreNUDGE Consortium](https://prenudge.at) | *Computable Name*:AtPrenudgeObservationSmokingStatus |
+| Draft as of 2026-12-11 | *Responsible:*[The PreNUDGE Consortium](https://prenudge.at) | *Computable Name*:AtPrenudgeObservationSmokingStatus |
 
  
 This FHIR profile is defining the current smoking status observation for PreNUDGE. It is derived from the APS Observation Tobacco Use profile, which imposes the IPS Observation Social History - Tobacco Use profile. The value is derived from the ATHIS-based SmokingStatusQuestionnaire, primarily from SK1 and, if SK1 is negative, from the past tobacco smoking question. Additional fields from the PreNUDGE Observation profile are added. 
@@ -45,7 +45,7 @@ Other representations of profile: [CSV](StructureDefinition-at-prenudge-smokings
   "name" : "AtPrenudgeObservationSmokingStatus",
   "title" : "AT PreNUDGE Observation Smoking Status",
   "status" : "draft",
-  "date" : "2026-12-10T11:55:58+00:00",
+  "date" : "2026-12-11T07:57:03+00:00",
   "publisher" : "The PreNUDGE Consortium",
   "contact" : [{
     "name" : "The PreNUDGE Consortium",

@@ -9,7 +9,7 @@
 | | | |
 | :--- | :--- | :--- |
 | *Official URL*:https://fhir.hl7.at/prenudge/appdata/r4/ValueSet/prenudge-physical-activity-classification-method-vs | *Version*:0.1.0 | |
-| Active as of 2026-12-10 | *Responsible:*[The PreNUDGE Consortium](https://prenudge.at) | *Computable Name*:PrenudgePhysicalActivityClassificationMethodVS |
+| Active as of 2026-12-11 | *Responsible:*[The PreNUDGE Consortium](https://prenudge.at) | *Computable Name*:PrenudgePhysicalActivityClassificationMethodVS |
 
  
 ValueSet containing all codes from the AT PreNUDGE Physical Activity Classification Method CodeSystem. Used as the required binding for component[classificationMethod].value[x] in the AT PreNUDGE Observation Physical Activity Minutes profile. 
@@ -51,7 +51,7 @@ ValueSet containing all codes from the AT PreNUDGE Physical Activity Classificat
   "title" : "AT PreNUDGE Physical Activity Classification Method ValueSet",
   "status" : "active",
   "experimental" : false,
-  "date" : "2026-12-10T11:55:58+00:00",
+  "date" : "2026-12-11T07:57:03+00:00",
   "publisher" : "The PreNUDGE Consortium",
   "contact" : [{
     "name" : "The PreNUDGE Consortium",

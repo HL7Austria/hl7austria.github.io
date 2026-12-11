@@ -11,7 +11,7 @@
   <name value="PreNUDGE-Appdata-R4"/>
   <title value="PreNUDGE FHIR® IG for Data Provider / Data from Apps (R4)"/>
   <status value="draft"/>
-  <date value="2026-12-10T11:55:58+00:00"/>
+  <date value="2026-12-11T07:57:03+00:00"/>
   <publisher value="The PreNUDGE Consortium"/>
   <contact>
     <name value="The PreNUDGE Consortium"/>
@@ -664,7 +664,7 @@
         <reference value="StructureDefinition/at-prenudge-sleep-quality-observation"/>
       </reference>
       <name value="AT PreNUDGE Observation Sleep Quality"/>
-      <description value="Records the self-assessed sleep quality from PROMIS (My sleep quality was...in past 7 days). Also used to map WHOQOL-BREF Q16 from standalone SleepQualityQuestionnaire or the full WhoQolBrefQuestionnaire."/>
+      <description value="Records self-reported satisfaction with sleep over the past two weeks (WHOQOL-BREF Q16), collected via the standalone sleep questionnaire or the full WHOQOL-BREF."/>
       <exampleBoolean value="false"/>
     </resource>
     <resource>
@@ -793,6 +793,17 @@
         <valueString value="ValueSet"/>
       </extension>
       <reference>
+        <reference value="ValueSet/at-prenudge-sleep-satisfaction"/>
+      </reference>
+      <name value="AT PreNUDGE Sleep Satisfaction Answers"/>
+      <description value="The five answers from the WHOQOL-BREF Q16 LOINC answer list LL6072-4."/>
+      <exampleBoolean value="false"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="ValueSet"/>
+      </extension>
+      <reference>
         <reference value="ValueSet/at-prenudge-whooley-screen-result"/>
       </reference>
       <name value="AT PreNUDGE ValueSet Whooley Screen Result"/>
@@ -829,7 +840,7 @@
         <reference value="CodeSystem/whoqol-bref-scale"/>
       </reference>
       <name value="AT PreNUDGE WHOQOL-BREF Answer Scales"/>
-      <description value="Consolidated CodeSystem for all answer scales of the WHOQOL-BREF questionnaire."/>
+      <description value="Consolidated CodeSystem for all answer scales of the WHOQOL-BREF questionnaire. The correspondence to the LOINC answer lists is documented on this page."/>
       <exampleBoolean value="false"/>
     </resource>
     <resource>
@@ -1688,7 +1699,7 @@
         <reference value="Observation/sleep-quality-dissatisfied-example"/>
       </reference>
       <name value="Sleep Quality O mapped from Q - Dissatisfied Example"/>
-      <description value="Example of a sleep quality observation indicating poor sleep satisfaction (LA8969-3 - Poor), derived from the standalone SleepQualityQuestionnaire (S2 - Unzufrieden mapped to LOINC)."/>
+      <description value="Sleep satisfaction derived from the standalone questionnaire (S2 - Unzufrieden mapped to the WHOQOL-BREF LOINC answer)."/>
       <exampleCanonical value="https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-sleep-quality-observation"/>
     </resource>
     <resource>
@@ -1699,7 +1710,7 @@
         <reference value="Observation/sleep-quality-satisfied-example"/>
       </reference>
       <name value="Sleep Quality O mapped from Q - Satisfied Example"/>
-      <description value="Example of a sleep quality observation indicating good sleep satisfaction (LA8967-7 - Good), derived from the standalone SleepQualityQuestionnaire (S4 - Zufrieden mapped to LOINC)."/>
+      <description value="Sleep satisfaction derived from the standalone questionnaire (S4 - Zufrieden mapped to the WHOQOL-BREF LOINC answer)."/>
       <exampleCanonical value="https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-sleep-quality-observation"/>
     </resource>
     <resource>
@@ -2164,6 +2175,16 @@
       </reference>
       <name value="Sleep Quality Base (WHOQOL-BREF scale to LOINC)"/>
       <description value="Sleep Quality Base (WHOQOL-BREF scale to LOINC)"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="StructureMap"/>
+      </extension>
+      <reference>
+        <reference value="StructureMap/WhoQolBrefSleepQualityQuestionnaireResponseToObservation"/>
+      </reference>
+      <name value="WHOQOL-BREF Q to Sleep Quality O"/>
+      <description value="WHOQOL-BREF Q to Sleep Quality O"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">

@@ -9,7 +9,7 @@
 | | | |
 | :--- | :--- | :--- |
 | *Official URL*:https://fhir.hl7.at/prenudge/appdata/r4/Questionnaire/BdsstQuestionnaire | *Version*:0.1.0 | |
-| Active as of 2026-12-10 | *Responsible:*[The PreNUDGE Consortium](https://prenudge.at) | *Computable Name*:BdsstQuestionnaire |
+| Active as of 2026-12-11 | *Responsible:*[The PreNUDGE Consortium](https://prenudge.at) | *Computable Name*:BdsstQuestionnaire |
 | **Copyright/Legal**: Scholten, S., Lavallee, K., Velten, J., Zhang, X.-C., & Margraf, J. (2020). The brief daily stressors screening tool: An introduction and evaluation. Stress and Health, 36(5), 686–692. https://doi.org/10.1002/smi.2965. German instrument: https://fbz-bochum.de/bdsst-brief-daily-stressors-screening-tool. The authors' permission for use in commercial apps is conditional on attribution and free use. See https://github.com/jr-health/prenudge-health-profile/issues/14#issuecomment-7280840404. | | |
 
  
@@ -34,7 +34,7 @@ German BDSST for self-reported daily stressors over the past 12 months. PreNUDGE
   "status" : "active",
   "experimental" : false,
   "subjectType" : ["Patient"],
-  "date" : "2026-12-10T11:55:58+00:00",
+  "date" : "2026-12-11T07:57:03+00:00",
   "publisher" : "The PreNUDGE Consortium",
   "contact" : [{
     "name" : "The PreNUDGE Consortium",

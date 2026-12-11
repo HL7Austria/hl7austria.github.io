@@ -10,7 +10,7 @@
   "name" : "PreNUDGE-Appdata-R4",
   "title" : "PreNUDGE FHIR® IG for Data Provider / Data from Apps (R4)",
   "status" : "draft",
-  "date" : "2026-12-10T11:55:58+00:00",
+  "date" : "2026-12-11T07:57:03+00:00",
   "publisher" : "The PreNUDGE Consortium",
   "contact" : [{
     "name" : "The PreNUDGE Consortium",
@@ -784,7 +784,7 @@
         "reference" : "StructureDefinition/at-prenudge-sleep-quality-observation"
       },
       "name" : "AT PreNUDGE Observation Sleep Quality",
-      "description" : "Records the self-assessed sleep quality from PROMIS (My sleep quality was...in past 7 days). Also used to map WHOQOL-BREF Q16 from standalone SleepQualityQuestionnaire or the full WhoQolBrefQuestionnaire.",
+      "description" : "Records self-reported satisfaction with sleep over the past two weeks (WHOQOL-BREF Q16), collected via the standalone sleep questionnaire or the full WHOQOL-BREF.",
       "exampleBoolean" : false
     },
     {
@@ -925,6 +925,18 @@
         "valueString" : "ValueSet"
       }],
       "reference" : {
+        "reference" : "ValueSet/at-prenudge-sleep-satisfaction"
+      },
+      "name" : "AT PreNUDGE Sleep Satisfaction Answers",
+      "description" : "The five answers from the WHOQOL-BREF Q16 LOINC answer list LL6072-4.",
+      "exampleBoolean" : false
+    },
+    {
+      "extension" : [{
+        "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
+        "valueString" : "ValueSet"
+      }],
+      "reference" : {
         "reference" : "ValueSet/at-prenudge-whooley-screen-result"
       },
       "name" : "AT PreNUDGE ValueSet Whooley Screen Result",
@@ -964,7 +976,7 @@
         "reference" : "CodeSystem/whoqol-bref-scale"
       },
       "name" : "AT PreNUDGE WHOQOL-BREF Answer Scales",
-      "description" : "Consolidated CodeSystem for all answer scales of the WHOQOL-BREF questionnaire.",
+      "description" : "Consolidated CodeSystem for all answer scales of the WHOQOL-BREF questionnaire. The correspondence to the LOINC answer lists is documented on this page.",
       "exampleBoolean" : false
     },
     {
@@ -1912,7 +1924,7 @@
         "reference" : "Observation/sleep-quality-dissatisfied-example"
       },
       "name" : "Sleep Quality O mapped from Q - Dissatisfied Example",
-      "description" : "Example of a sleep quality observation indicating poor sleep satisfaction (LA8969-3 - Poor), derived from the standalone SleepQualityQuestionnaire (S2 - Unzufrieden mapped to LOINC).",
+      "description" : "Sleep satisfaction derived from the standalone questionnaire (S2 - Unzufrieden mapped to the WHOQOL-BREF LOINC answer).",
       "exampleCanonical" : "https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-sleep-quality-observation"
     },
     {
@@ -1924,7 +1936,7 @@
         "reference" : "Observation/sleep-quality-satisfied-example"
       },
       "name" : "Sleep Quality O mapped from Q - Satisfied Example",
-      "description" : "Example of a sleep quality observation indicating good sleep satisfaction (LA8967-7 - Good), derived from the standalone SleepQualityQuestionnaire (S4 - Zufrieden mapped to LOINC).",
+      "description" : "Sleep satisfaction derived from the standalone questionnaire (S4 - Zufrieden mapped to the WHOQOL-BREF LOINC answer).",
       "exampleCanonical" : "https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-sleep-quality-observation"
     },
     {
@@ -2434,6 +2446,17 @@
       },
       "name" : "Sleep Quality Base (WHOQOL-BREF scale to LOINC)",
       "description" : "Sleep Quality Base (WHOQOL-BREF scale to LOINC)"
+    },
+    {
+      "extension" : [{
+        "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
+        "valueString" : "StructureMap"
+      }],
+      "reference" : {
+        "reference" : "StructureMap/WhoQolBrefSleepQualityQuestionnaireResponseToObservation"
+      },
+      "name" : "WHOQOL-BREF Q to Sleep Quality O",
+      "description" : "WHOQOL-BREF Q to Sleep Quality O"
     },
     {
       "extension" : [{

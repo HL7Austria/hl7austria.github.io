@@ -30,7 +30,7 @@ We focus on narrow standardization of the following **PreNUDGE measurements**:
 * **Smoking**: Current smoking/tobacco use status (from a [**questionnaire**](Questionnaire-SmokingStatusQuestionnaire.md) and from an [**observation IPS style**](StructureDefinition-at-prenudge-smokingstatus-observation.md))
 * **Sleep** duration and quality 
 * Duration - from [**questionnaire**](Questionnaire-SleepDurationQuestionnaire.md) or as an [**observation**](StructureDefinition-at-prenudge-sleep-duration-observation.md)
-* Quality - question 16 from the [**WHOQOL-BRE questionnaire**](Questionnaire-WhoQolBrefQuestionnaire.md) or same question 16 from a [**single quesion questionnaire**](Questionnaire-SleepQualityQuestionnaire.md) or as an [**observation**](StructureDefinition-at-prenudge-sleep-quality-observation.md)
+* Self-assessment of sleep quality – satisfaction with sleep in the past two weeks, collected via question 16 of the [**WHOQOL-BREF questionnaire**](Questionnaire-WhoQolBrefQuestionnaire.md) or the [**standalone sleep questionnaire**](Questionnaire-SleepQualityQuestionnaire.md) and reported as an [**observation**](StructureDefinition-at-prenudge-sleep-quality-observation.md).
  
 * Sociodemographic Data: **Highest completed education** (ISCED level) (from a [**questionnaire**](Questionnaire-EducationQuestionnaire.md) and from an [**observation**](StructureDefinition-at-prenudge-education-observation.md))
 * **Workability** 
@@ -84,7 +84,7 @@ An Observation is incomplete and does not conform to the PreNUDGE data quality e
   "name" : "PreNUDGE-Appdata-R4",
   "title" : "PreNUDGE FHIR® IG for Data Provider / Data from Apps (R4)",
   "status" : "draft",
-  "date" : "2026-12-10T11:55:58+00:00",
+  "date" : "2026-12-11T07:57:03+00:00",
   "publisher" : "The PreNUDGE Consortium",
   "contact" : [{
     "name" : "The PreNUDGE Consortium",
@@ -1002,7 +1002,7 @@ An Observation is incomplete and does not conform to the PreNUDGE data quality e
         "reference" : "StructureDefinition/at-prenudge-sleep-quality-observation"
       },
       "name" : "AT PreNUDGE Observation Sleep Quality",
-      "description" : "Records the self-assessed sleep quality from PROMIS (My sleep quality was...in past 7 days). Also used to map WHOQOL-BREF Q16 from standalone SleepQualityQuestionnaire or the full WhoQolBrefQuestionnaire.",
+      "description" : "Records self-reported satisfaction with sleep over the past two weeks (WHOQOL-BREF Q16), collected via the standalone sleep questionnaire or the full WHOQOL-BREF.",
       "exampleBoolean" : false
     },
     {
@@ -1188,6 +1188,22 @@ An Observation is incomplete and does not conform to the PreNUDGE data quality e
       },
       {
         "url" : "http://hl7.org/fhir/StructureDefinition/implementationguide-page",
+        "valueUri" : "ValueSet-at-prenudge-sleep-satisfaction.html"
+      }],
+      "reference" : {
+        "reference" : "ValueSet/at-prenudge-sleep-satisfaction"
+      },
+      "name" : "AT PreNUDGE Sleep Satisfaction Answers",
+      "description" : "The five answers from the WHOQOL-BREF Q16 LOINC answer list LL6072-4.",
+      "exampleBoolean" : false
+    },
+    {
+      "extension" : [{
+        "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
+        "valueString" : "ValueSet"
+      },
+      {
+        "url" : "http://hl7.org/fhir/StructureDefinition/implementationguide-page",
         "valueUri" : "ValueSet-at-prenudge-whooley-screen-result.html"
       }],
       "reference" : {
@@ -1242,7 +1258,7 @@ An Observation is incomplete and does not conform to the PreNUDGE data quality e
         "reference" : "CodeSystem/whoqol-bref-scale"
       },
       "name" : "AT PreNUDGE WHOQOL-BREF Answer Scales",
-      "description" : "Consolidated CodeSystem for all answer scales of the WHOQOL-BREF questionnaire.",
+      "description" : "Consolidated CodeSystem for all answer scales of the WHOQOL-BREF questionnaire. The correspondence to the LOINC answer lists is documented on this page.",
       "exampleBoolean" : false
     },
     {
@@ -2486,7 +2502,7 @@ An Observation is incomplete and does not conform to the PreNUDGE data quality e
         "reference" : "Observation/sleep-quality-dissatisfied-example"
       },
       "name" : "Sleep Quality O mapped from Q - Dissatisfied Example",
-      "description" : "Example of a sleep quality observation indicating poor sleep satisfaction (LA8969-3 - Poor), derived from the standalone SleepQualityQuestionnaire (S2 - Unzufrieden mapped to LOINC).",
+      "description" : "Sleep satisfaction derived from the standalone questionnaire (S2 - Unzufrieden mapped to the WHOQOL-BREF LOINC answer).",
       "exampleCanonical" : "https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-sleep-quality-observation"
     },
     {
@@ -2502,7 +2518,7 @@ An Observation is incomplete and does not conform to the PreNUDGE data quality e
         "reference" : "Observation/sleep-quality-satisfied-example"
       },
       "name" : "Sleep Quality O mapped from Q - Satisfied Example",
-      "description" : "Example of a sleep quality observation indicating good sleep satisfaction (LA8967-7 - Good), derived from the standalone SleepQualityQuestionnaire (S4 - Zufrieden mapped to LOINC).",
+      "description" : "Sleep satisfaction derived from the standalone questionnaire (S4 - Zufrieden mapped to the WHOQOL-BREF LOINC answer).",
       "exampleCanonical" : "https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-sleep-quality-observation"
     },
     {
@@ -3184,6 +3200,21 @@ An Observation is incomplete and does not conform to the PreNUDGE data quality e
       },
       "name" : "Sleep Quality Base (WHOQOL-BREF scale to LOINC)",
       "description" : "Sleep Quality Base (WHOQOL-BREF scale to LOINC)"
+    },
+    {
+      "extension" : [{
+        "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
+        "valueString" : "StructureMap"
+      },
+      {
+        "url" : "http://hl7.org/fhir/StructureDefinition/implementationguide-page",
+        "valueUri" : "StructureMap-WhoQolBrefSleepQualityQuestionnaireResponseToObservation.html"
+      }],
+      "reference" : {
+        "reference" : "StructureMap/WhoQolBrefSleepQualityQuestionnaireResponseToObservation"
+      },
+      "name" : "WHOQOL-BREF Q to Sleep Quality O",
+      "description" : "WHOQOL-BREF Q to Sleep Quality O"
     },
     {
       "extension" : [{
