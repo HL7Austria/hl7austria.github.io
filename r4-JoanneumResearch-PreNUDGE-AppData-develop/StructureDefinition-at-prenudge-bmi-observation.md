@@ -41,7 +41,7 @@ Other representations of profile: [CSV](StructureDefinition-at-prenudge-bmi-obse
   "name" : "AtPrenudgeObservationBodyMassIndex",
   "title" : "AT PreNUDGE Observation Body Mass Index",
   "status" : "draft",
-  "date" : "2026-12-11T13:11:32+00:00",
+  "date" : "2026-12-11T17:04:32+00:00",
   "publisher" : "The PreNUDGE Consortium",
   "contact" : [{
     "name" : "The PreNUDGE Consortium",

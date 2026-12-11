@@ -45,8 +45,8 @@ We focus on narrow standardization of the following **PreNUDGE measurements**:
 * **Self-reported stress** (Brief Daily Stressors Screening Tool, BDSST) - daily stressors in the past 12 months, recorded in a [**questionnaire**](Questionnaire-BdsstQuestionnaire.md) and mapped to a [**score observation**](StructureDefinition-at-prenudge-bdsst-score-observation.md).
  
 * **Nutrition**: 
-* Portions of fruit and vegetables (per day) from a [**questionnaire**](Questionnaire-NutritionFruitVegetableQuestionnaire.md) and as a [**fruit portions observation**](StructureDefinition-at-prenudge-nutrition-fruitportions-observation.md) and a [**vegetable portions observation**](StructureDefinition-at-prenudge-nutrition-vegetableportions-observation.md)
-* Consumption frequency of sugary and salty foods (per week) from a [**questionnaire**](Questionnaire-NutritionSugarSaltyQuestionnaire.md) and as an [**observation**](StructureDefinition-at-prenudge-nutrition-sugarsalty-observation.md)
+* Portions of fruit and vegetables on a typical day from a [**questionnaire**](Questionnaire-NutritionFruitVegetableQuestionnaire.md) and as a [**fruit portions observation**](StructureDefinition-at-prenudge-nutrition-fruitportions-observation.md) and a [**vegetable portions observation**](StructureDefinition-at-prenudge-nutrition-vegetableportions-observation.md)
+* Consumption frequency of fatty, sugary and salty foods and energy-dense drinks in a typical week, collected with a [**questionnaire**](Questionnaire-NutritionSugarSaltyQuestionnaire.md) and reported as a categorical [**observation**](StructureDefinition-at-prenudge-nutrition-sugarsalty-observation.md).
  
 * **For Demo Purposes: **Blood glucose** in mg/dL (from a [**questionnaire**](Questionnaire-BloodGlucoseQuestionnaire.md) and from a [**device as an observation**](StructureDefinition-at-prenudge-bloodglucose-observation.md))**
 
@@ -86,7 +86,7 @@ An Observation is incomplete and does not conform to the PreNUDGE data quality e
   "name" : "PreNUDGE-Appdata-R4",
   "title" : "PreNUDGE FHIR® IG for Data Provider / Data from Apps (R4)",
   "status" : "draft",
-  "date" : "2026-12-11T13:11:32+00:00",
+  "date" : "2026-12-11T17:04:32+00:00",
   "publisher" : "The PreNUDGE Consortium",
   "contact" : [{
     "name" : "The PreNUDGE Consortium",
@@ -632,7 +632,7 @@ An Observation is incomplete and does not conform to the PreNUDGE data quality e
         "reference" : "CodeSystem/prenudge-isced-2011-education-level"
       },
       "name" : "AT PreNUDGE ISCED-based Education Category Codes",
-      "description" : "Local representation of the eight ISCED-based answer categories for the highest completed education level used in PreNUDGE.",
+      "description" : "Local representation of the six ISCED-based answer groups for the highest completed education level used in PreNUDGE.",
       "exampleBoolean" : false
     },
     {
@@ -648,7 +648,7 @@ An Observation is incomplete and does not conform to the PreNUDGE data quality e
         "reference" : "ValueSet/prenudge-isced-2011-education-level"
       },
       "name" : "AT PreNUDGE ISCED-based Education Category ValueSet",
-      "description" : "Permitted ISCED-based answer categories for the highest completed education level.",
+      "description" : "The six current answer groups for highest completed education in PreNUDGE.",
       "exampleBoolean" : false
     },
     {
@@ -664,7 +664,7 @@ An Observation is incomplete and does not conform to the PreNUDGE data quality e
         "reference" : "ValueSet/prenudge-nutrition-consumption-frequency-vs"
       },
       "name" : "AT PreNUDGE Nutrition Consumption Frequency",
-      "description" : "All frequency options for fruit and vegetable consumption questions DH1 and DH3 from ATHIS 2025, including the two universal ATHIS metadata answers.",
+      "description" : "Frequency options from ATHIS 2025 items DH1 and DH3 for fruit and vegetable consumption, including the shared answers for unknown and not stated.",
       "exampleBoolean" : false
     },
     {
@@ -680,7 +680,7 @@ An Observation is incomplete and does not conform to the PreNUDGE data quality e
         "reference" : "ValueSet/prenudge-nutrition-sugarsalty-frequency-vs"
       },
       "name" : "AT PreNUDGE Nutrition Sugar Salty Consumption Frequency",
-      "description" : "Analytical frequency values for sugary, fatty, and salty food consumption (ATHIS 2025 question DH6). The questionnaire's universal metadata answers are represented in Observation.dataAbsentReason and are therefore excluded from this ValueSet.",
+      "description" : "Frequency categories from ATHIS 2025 item DH6 used for the combined PreNUDGE question on fatty, sugary, and salty foods and energy-dense drinks. The questionnaire's universal metadata answers are represented in Observation.dataAbsentReason and are therefore excluded from this ValueSet.",
       "exampleBoolean" : false
     },
     {
@@ -808,7 +808,7 @@ An Observation is incomplete and does not conform to the PreNUDGE data quality e
         "reference" : "StructureDefinition/at-prenudge-education-observation"
       },
       "name" : "AT PreNUDGE Observation Highest Completed Education",
-      "description" : "This FHIR profile defines the person's highest completed education level using the eight ISCED-based PreNUDGE answer categories. It is intended for sociodemographic data collected by a simple questionnaire.",
+      "description" : "This FHIR profile defines the person's highest completed education level using the six ISCED-based PreNUDGE answer groups. It is intended for sociodemographic data collected by a questionnaire.",
       "exampleBoolean" : false
     },
     {
@@ -856,7 +856,7 @@ An Observation is incomplete and does not conform to the PreNUDGE data quality e
         "reference" : "StructureDefinition/at-prenudge-nutrition-fruitportions-observation"
       },
       "name" : "AT PreNUDGE Observation Nutrition Fruit Portions",
-      "description" : "Records self-reported daily portions of fruit based on ATHIS 2025 question DH2. Applicable only for respondents who eat fruit daily (DH1 = 'Täglich oder mehrmals täglich'). Observation code: LOINC 80457-5 'Fruit servings 24 hour Estimated'.",
+      "description" : "Records self-reported portions of fruit on a typical day, from item DH2 of the PreNUDGE minimal-set questionnaire adapted from ATHIS 2025. The questionnaire records this value for both daily and occasional consumers. Observation code: LOINC 80457-5 'Fruit servings 24 hour Estimated'.",
       "exampleBoolean" : false
     },
     {
@@ -872,7 +872,7 @@ An Observation is incomplete and does not conform to the PreNUDGE data quality e
         "reference" : "StructureDefinition/at-prenudge-nutrition-sugarsalty-observation"
       },
       "name" : "AT PreNUDGE Observation Nutrition Sugar Salty Frequency",
-      "description" : "Records self-reported consumption frequency of sugary, fatty, and salty foods and energy-dense drinks, based on ATHIS 2025 question DH6. Coded using SNOMED CT 364395008 'Dietary intake (observable entity)' as the observation concept; update if a more specific LOINC code is identified for this measurement.",
+      "description" : "Records the self-reported consumption frequency category for fatty, sugary, and salty foods and energy-dense drinks in a typical week, as reported in the PreNUDGE minimal-set questionnaire. The questionnaire groups foods and drinks in line with the Austrian dietary guidelines and uses frequency categories from ATHIS 2025 item DH6. Coded using SNOMED CT 364395008 'Dietary intake (observable entity)' as the observation concept; update if a more specific LOINC code is identified for this measurement.",
       "exampleBoolean" : false
     },
     {
@@ -888,7 +888,7 @@ An Observation is incomplete and does not conform to the PreNUDGE data quality e
         "reference" : "StructureDefinition/at-prenudge-nutrition-vegetableportions-observation"
       },
       "name" : "AT PreNUDGE Observation Nutrition Vegetable Portions",
-      "description" : "Records self-reported daily portions of vegetables or salad based on ATHIS 2025 question DH4. Applicable only for respondents who eat vegetables daily (DH3 = 'Täglich oder mehrmals täglich'). Observation code: LOINC 80459-1 'Vegetable servings 24 hour Estimated'.",
+      "description" : "Records self-reported portions of vegetables or salad on a typical day, from item DH4 of the PreNUDGE minimal-set questionnaire adapted from ATHIS 2025. The questionnaire records this value for both daily and occasional consumers. Observation code: LOINC 80459-1 'Vegetable servings 24 hour Estimated'.",
       "exampleBoolean" : false
     },
     {
@@ -1539,7 +1539,7 @@ An Observation is incomplete and does not conform to the PreNUDGE data quality e
       "reference" : {
         "reference" : "Observation/education-upper-secondary-example"
       },
-      "name" : "Education O mapped from Q - ISCED 3c Example",
+      "name" : "Education O mapped from Q - ISCED 3 Example",
       "description" : "Example of a highest completed education observation mapped from the EducationQuestionnaire.",
       "exampleCanonical" : "https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-education-observation"
     },
@@ -1571,8 +1571,8 @@ An Observation is incomplete and does not conform to the PreNUDGE data quality e
       "reference" : {
         "reference" : "QuestionnaireResponse/education-response-upper-secondary-example"
       },
-      "name" : "Education Q - ISCED 3c Example",
-      "description" : "Example of a highest completed education questionnaire response using the ISCED 3c category.",
+      "name" : "Education Q - ISCED 3 Example",
+      "description" : "Example of a highest completed education questionnaire response for AHS upper secondary education, in the ISCED 3 group.",
       "exampleCanonical" : "https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-questionnaireresponse"
     },
     {
@@ -1768,7 +1768,7 @@ An Observation is incomplete and does not conform to the PreNUDGE data quality e
         "reference" : "Questionnaire/EducationQuestionnaire"
       },
       "name" : "Höchster abgeschlossener Bildungsabschluss",
-      "description" : "A simple questionnaire asking for the person's highest completed education level using eight ISCED-based answer categories.",
+      "description" : "A simple questionnaire asking for the person's highest completed education level using six ISCED-based answer categories.",
       "exampleBoolean" : false
     },
     {
@@ -1787,8 +1787,8 @@ An Observation is incomplete and does not conform to the PreNUDGE data quality e
       "reference" : {
         "reference" : "Questionnaire/NutritionSugarSaltyQuestionnaire"
       },
-      "name" : "Konsumhäufigkeit fett-, zucker- und salzreicher Lebensmittel",
-      "description" : "Questionnaire based on ATHIS 2025 question DH6 (STATISTIK AUSTRIA) to self-report the weekly consumption frequency of sugary, fatty, and salty foods and energy-dense drinks.",
+      "name" : "Konsumhäufigkeit fett-, zucker- und salzreicher Lebensmittel und energiereicher Getränke",
+      "description" : "PreNUDGE minimal-set questionnaire on the consumption frequency of fatty, sugary, and salty foods and energy-dense drinks in a typical week. The question groups foods and drinks in line with the Austrian dietary guidelines. The question reuses the frequency categories and soft-drink guidance from ATHIS 2025 item DH6.",
       "exampleBoolean" : false
     },
     {
@@ -1956,7 +1956,7 @@ An Observation is incomplete and does not conform to the PreNUDGE data quality e
         "reference" : "QuestionnaireResponse/nutrition-fruitvegetable-response-nondaily-example"
       },
       "name" : "Nutrition Fruit & Veg Q - Non-Daily Eater Example",
-      "description" : "Example response for a non-daily fruit and vegetable eater: fruit 4–6 times per week (DH1, DH2 not enabled), vegetables 1–3 times per week (DH3, DH4 not enabled).",
+      "description" : "Example response for a non-daily consumer: 2 fruit portions and 3 vegetable portions reported for a typical day.",
       "exampleCanonical" : "https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-questionnaireresponse"
     },
     {
@@ -2280,8 +2280,24 @@ An Observation is incomplete and does not conform to the PreNUDGE data quality e
         "reference" : "Questionnaire/NutritionFruitVegetableQuestionnaire"
       },
       "name" : "Portionen Obst und Gemüse pro Tag",
-      "description" : "Questionnaire based on ATHIS 2025 questions DH1–DH4 (STATISTIK AUSTRIA) to self-report daily portions of fruit and vegetables. DH2 is only enabled when DH1 = 'Täglich oder mehrmals täglich'; DH4 is only enabled when DH3 = 'Täglich oder mehrmals täglich'.",
+      "description" : "PreNUDGE minimal-set questionnaire adapted from ATHIS 2025 items DH1–DH4 (Statistics Austria). It asks how often respondents consume fruit and vegetables. DH2 and DH4 ask about portions on a typical day whenever the corresponding food is consumed at least occasionally. The portion definitions and examples are based on ATHIS.",
       "exampleBoolean" : false
+    },
+    {
+      "extension" : [{
+        "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
+        "valueString" : "Device"
+      },
+      {
+        "url" : "http://hl7.org/fhir/StructureDefinition/implementationguide-page",
+        "valueUri" : "Device-device-glucometer-example.html"
+      }],
+      "reference" : {
+        "reference" : "Device/device-glucometer-example"
+      },
+      "name" : "PreNUDGE Glucometer Device Example",
+      "description" : "Example of a glucometer that automatically transfers capillary blood glucose measurements.",
+      "exampleBoolean" : true
     },
     {
       "extension" : [{

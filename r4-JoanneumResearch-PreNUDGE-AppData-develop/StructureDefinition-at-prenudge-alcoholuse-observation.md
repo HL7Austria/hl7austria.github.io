@@ -45,7 +45,7 @@ Other representations of profile: [CSV](StructureDefinition-at-prenudge-alcoholu
   "name" : "AtPrenudgeObservationAlcoholUse",
   "title" : "AT PreNUDGE Observation Alcohol Use",
   "status" : "draft",
-  "date" : "2026-12-11T13:11:32+00:00",
+  "date" : "2026-12-11T17:04:32+00:00",
   "publisher" : "The PreNUDGE Consortium",
   "contact" : [{
     "name" : "The PreNUDGE Consortium",
@@ -181,7 +181,7 @@ Other representations of profile: [CSV](StructureDefinition-at-prenudge-alcoholu
     {
       "id" : "Observation.method",
       "path" : "Observation.method",
-      "short" : "Manual if derived from a QuestionnaireResponse; Automated only if a plausible automated source is documented",
+      "short" : "Manual for self-reported values; Automated only if transferred from a device or health platform without manual entry and the device is documented",
       "min" : 1,
       "binding" : {
         "strength" : "required",

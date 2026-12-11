@@ -17,7 +17,7 @@
   fhir:ImplementationGuide.name [ fhir:value "PreNUDGE-Appdata-R4"] ;
   fhir:ImplementationGuide.title [ fhir:value "PreNUDGE FHIR® IG for Data Provider / Data from Apps (R4)"] ;
   fhir:ImplementationGuide.status [ fhir:value "draft"] ;
-  fhir:ImplementationGuide.date [ fhir:value "2026-12-11T13:11:32+00:00"^^xsd:dateTime] ;
+  fhir:ImplementationGuide.date [ fhir:value "2026-12-11T17:04:32+00:00"^^xsd:dateTime] ;
   fhir:ImplementationGuide.publisher [ fhir:value "The PreNUDGE Consortium"] ;
   fhir:ImplementationGuide.contact [
      fhir:index 0 ;
@@ -606,7 +606,7 @@
          fhir:Reference.reference [ fhir:value "CodeSystem/prenudge-isced-2011-education-level" ]
        ] ;
        fhir:ImplementationGuide.definition.resource.name [ fhir:value "AT PreNUDGE ISCED-based Education Category Codes" ] ;
-       fhir:ImplementationGuide.definition.resource.description [ fhir:value "Local representation of the eight ISCED-based answer categories for the highest completed education level used in PreNUDGE." ] ;
+       fhir:ImplementationGuide.definition.resource.description [ fhir:value "Local representation of the six ISCED-based answer groups for the highest completed education level used in PreNUDGE." ] ;
        fhir:ImplementationGuide.definition.resource.exampleBoolean [ fhir:value "false"^^xsd:boolean ]
      ], [
        fhir:index 13 ;
@@ -620,7 +620,7 @@
          fhir:Reference.reference [ fhir:value "ValueSet/prenudge-isced-2011-education-level" ]
        ] ;
        fhir:ImplementationGuide.definition.resource.name [ fhir:value "AT PreNUDGE ISCED-based Education Category ValueSet" ] ;
-       fhir:ImplementationGuide.definition.resource.description [ fhir:value "Permitted ISCED-based answer categories for the highest completed education level." ] ;
+       fhir:ImplementationGuide.definition.resource.description [ fhir:value "The six current answer groups for highest completed education in PreNUDGE." ] ;
        fhir:ImplementationGuide.definition.resource.exampleBoolean [ fhir:value "false"^^xsd:boolean ]
      ], [
        fhir:index 14 ;
@@ -634,7 +634,7 @@
          fhir:Reference.reference [ fhir:value "ValueSet/prenudge-nutrition-consumption-frequency-vs" ]
        ] ;
        fhir:ImplementationGuide.definition.resource.name [ fhir:value "AT PreNUDGE Nutrition Consumption Frequency" ] ;
-       fhir:ImplementationGuide.definition.resource.description [ fhir:value "All frequency options for fruit and vegetable consumption questions DH1 and DH3 from ATHIS 2025, including the two universal ATHIS metadata answers." ] ;
+       fhir:ImplementationGuide.definition.resource.description [ fhir:value "Frequency options from ATHIS 2025 items DH1 and DH3 for fruit and vegetable consumption, including the shared answers for unknown and not stated." ] ;
        fhir:ImplementationGuide.definition.resource.exampleBoolean [ fhir:value "false"^^xsd:boolean ]
      ], [
        fhir:index 15 ;
@@ -648,7 +648,7 @@
          fhir:Reference.reference [ fhir:value "ValueSet/prenudge-nutrition-sugarsalty-frequency-vs" ]
        ] ;
        fhir:ImplementationGuide.definition.resource.name [ fhir:value "AT PreNUDGE Nutrition Sugar Salty Consumption Frequency" ] ;
-       fhir:ImplementationGuide.definition.resource.description [ fhir:value "Analytical frequency values for sugary, fatty, and salty food consumption (ATHIS 2025 question DH6). The questionnaire's universal metadata answers are represented in Observation.dataAbsentReason and are therefore excluded from this ValueSet." ] ;
+       fhir:ImplementationGuide.definition.resource.description [ fhir:value "Frequency categories from ATHIS 2025 item DH6 used for the combined PreNUDGE question on fatty, sugary, and salty foods and energy-dense drinks. The questionnaire's universal metadata answers are represented in Observation.dataAbsentReason and are therefore excluded from this ValueSet." ] ;
        fhir:ImplementationGuide.definition.resource.exampleBoolean [ fhir:value "false"^^xsd:boolean ]
      ], [
        fhir:index 16 ;
@@ -760,7 +760,7 @@
          fhir:Reference.reference [ fhir:value "StructureDefinition/at-prenudge-education-observation" ]
        ] ;
        fhir:ImplementationGuide.definition.resource.name [ fhir:value "AT PreNUDGE Observation Highest Completed Education" ] ;
-       fhir:ImplementationGuide.definition.resource.description [ fhir:value "This FHIR profile defines the person's highest completed education level using the eight ISCED-based PreNUDGE answer categories. It is intended for sociodemographic data collected by a simple questionnaire." ] ;
+       fhir:ImplementationGuide.definition.resource.description [ fhir:value "This FHIR profile defines the person's highest completed education level using the six ISCED-based PreNUDGE answer groups. It is intended for sociodemographic data collected by a questionnaire." ] ;
        fhir:ImplementationGuide.definition.resource.exampleBoolean [ fhir:value "false"^^xsd:boolean ]
      ], [
        fhir:index 24 ;
@@ -802,7 +802,7 @@
          fhir:Reference.reference [ fhir:value "StructureDefinition/at-prenudge-nutrition-fruitportions-observation" ]
        ] ;
        fhir:ImplementationGuide.definition.resource.name [ fhir:value "AT PreNUDGE Observation Nutrition Fruit Portions" ] ;
-       fhir:ImplementationGuide.definition.resource.description [ fhir:value "Records self-reported daily portions of fruit based on ATHIS 2025 question DH2. Applicable only for respondents who eat fruit daily (DH1 = 'Täglich oder mehrmals täglich'). Observation code: LOINC 80457-5 'Fruit servings 24 hour Estimated'." ] ;
+       fhir:ImplementationGuide.definition.resource.description [ fhir:value "Records self-reported portions of fruit on a typical day, from item DH2 of the PreNUDGE minimal-set questionnaire adapted from ATHIS 2025. The questionnaire records this value for both daily and occasional consumers. Observation code: LOINC 80457-5 'Fruit servings 24 hour Estimated'." ] ;
        fhir:ImplementationGuide.definition.resource.exampleBoolean [ fhir:value "false"^^xsd:boolean ]
      ], [
        fhir:index 27 ;
@@ -816,7 +816,7 @@
          fhir:Reference.reference [ fhir:value "StructureDefinition/at-prenudge-nutrition-sugarsalty-observation" ]
        ] ;
        fhir:ImplementationGuide.definition.resource.name [ fhir:value "AT PreNUDGE Observation Nutrition Sugar Salty Frequency" ] ;
-       fhir:ImplementationGuide.definition.resource.description [ fhir:value "Records self-reported consumption frequency of sugary, fatty, and salty foods and energy-dense drinks, based on ATHIS 2025 question DH6. Coded using SNOMED CT 364395008 'Dietary intake (observable entity)' as the observation concept; update if a more specific LOINC code is identified for this measurement." ] ;
+       fhir:ImplementationGuide.definition.resource.description [ fhir:value "Records the self-reported consumption frequency category for fatty, sugary, and salty foods and energy-dense drinks in a typical week, as reported in the PreNUDGE minimal-set questionnaire. The questionnaire groups foods and drinks in line with the Austrian dietary guidelines and uses frequency categories from ATHIS 2025 item DH6. Coded using SNOMED CT 364395008 'Dietary intake (observable entity)' as the observation concept; update if a more specific LOINC code is identified for this measurement." ] ;
        fhir:ImplementationGuide.definition.resource.exampleBoolean [ fhir:value "false"^^xsd:boolean ]
      ], [
        fhir:index 28 ;
@@ -830,7 +830,7 @@
          fhir:Reference.reference [ fhir:value "StructureDefinition/at-prenudge-nutrition-vegetableportions-observation" ]
        ] ;
        fhir:ImplementationGuide.definition.resource.name [ fhir:value "AT PreNUDGE Observation Nutrition Vegetable Portions" ] ;
-       fhir:ImplementationGuide.definition.resource.description [ fhir:value "Records self-reported daily portions of vegetables or salad based on ATHIS 2025 question DH4. Applicable only for respondents who eat vegetables daily (DH3 = 'Täglich oder mehrmals täglich'). Observation code: LOINC 80459-1 'Vegetable servings 24 hour Estimated'." ] ;
+       fhir:ImplementationGuide.definition.resource.description [ fhir:value "Records self-reported portions of vegetables or salad on a typical day, from item DH4 of the PreNUDGE minimal-set questionnaire adapted from ATHIS 2025. The questionnaire records this value for both daily and occasional consumers. Observation code: LOINC 80459-1 'Vegetable servings 24 hour Estimated'." ] ;
        fhir:ImplementationGuide.definition.resource.exampleBoolean [ fhir:value "false"^^xsd:boolean ]
      ], [
        fhir:index 29 ;
@@ -1443,7 +1443,7 @@
          fhir:link <https://fhir.hl7.at/prenudge/appdata/r4/Observation/education-upper-secondary-example> ;
          fhir:Reference.reference [ fhir:value "Observation/education-upper-secondary-example" ]
        ] ;
-       fhir:ImplementationGuide.definition.resource.name [ fhir:value "Education O mapped from Q - ISCED 3c Example" ] ;
+       fhir:ImplementationGuide.definition.resource.name [ fhir:value "Education O mapped from Q - ISCED 3 Example" ] ;
        fhir:ImplementationGuide.definition.resource.description [ fhir:value "Example of a highest completed education observation mapped from the EducationQuestionnaire." ] ;
        fhir:ImplementationGuide.definition.resource.exampleCanonical [
          fhir:value "https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-education-observation" ;
@@ -1477,8 +1477,8 @@
          fhir:link <https://fhir.hl7.at/prenudge/appdata/r4/QuestionnaireResponse/education-response-upper-secondary-example> ;
          fhir:Reference.reference [ fhir:value "QuestionnaireResponse/education-response-upper-secondary-example" ]
        ] ;
-       fhir:ImplementationGuide.definition.resource.name [ fhir:value "Education Q - ISCED 3c Example" ] ;
-       fhir:ImplementationGuide.definition.resource.description [ fhir:value "Example of a highest completed education questionnaire response using the ISCED 3c category." ] ;
+       fhir:ImplementationGuide.definition.resource.name [ fhir:value "Education Q - ISCED 3 Example" ] ;
+       fhir:ImplementationGuide.definition.resource.description [ fhir:value "Example of a highest completed education questionnaire response for AHS upper secondary education, in the ISCED 3 group." ] ;
        fhir:ImplementationGuide.definition.resource.exampleCanonical [
          fhir:value "https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-questionnaireresponse" ;
          fhir:link <https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-questionnaireresponse>
@@ -1688,7 +1688,7 @@
          fhir:Reference.reference [ fhir:value "Questionnaire/EducationQuestionnaire" ]
        ] ;
        fhir:ImplementationGuide.definition.resource.name [ fhir:value "Höchster abgeschlossener Bildungsabschluss" ] ;
-       fhir:ImplementationGuide.definition.resource.description [ fhir:value "A simple questionnaire asking for the person's highest completed education level using eight ISCED-based answer categories." ] ;
+       fhir:ImplementationGuide.definition.resource.description [ fhir:value "A simple questionnaire asking for the person's highest completed education level using six ISCED-based answer categories." ] ;
        fhir:ImplementationGuide.definition.resource.exampleBoolean [ fhir:value "false"^^xsd:boolean ]
      ], [
        fhir:index 82 ;
@@ -1708,8 +1708,8 @@
          fhir:link <https://fhir.hl7.at/prenudge/appdata/r4/Questionnaire/NutritionSugarSaltyQuestionnaire> ;
          fhir:Reference.reference [ fhir:value "Questionnaire/NutritionSugarSaltyQuestionnaire" ]
        ] ;
-       fhir:ImplementationGuide.definition.resource.name [ fhir:value "Konsumhäufigkeit fett-, zucker- und salzreicher Lebensmittel" ] ;
-       fhir:ImplementationGuide.definition.resource.description [ fhir:value "Questionnaire based on ATHIS 2025 question DH6 (STATISTIK AUSTRIA) to self-report the weekly consumption frequency of sugary, fatty, and salty foods and energy-dense drinks." ] ;
+       fhir:ImplementationGuide.definition.resource.name [ fhir:value "Konsumhäufigkeit fett-, zucker- und salzreicher Lebensmittel und energiereicher Getränke" ] ;
+       fhir:ImplementationGuide.definition.resource.description [ fhir:value "PreNUDGE minimal-set questionnaire on the consumption frequency of fatty, sugary, and salty foods and energy-dense drinks in a typical week. The question groups foods and drinks in line with the Austrian dietary guidelines. The question reuses the frequency categories and soft-drink guidance from ATHIS 2025 item DH6." ] ;
        fhir:ImplementationGuide.definition.resource.exampleBoolean [ fhir:value "false"^^xsd:boolean ]
      ], [
        fhir:index 83 ;
@@ -1884,7 +1884,7 @@
          fhir:Reference.reference [ fhir:value "QuestionnaireResponse/nutrition-fruitvegetable-response-nondaily-example" ]
        ] ;
        fhir:ImplementationGuide.definition.resource.name [ fhir:value "Nutrition Fruit & Veg Q - Non-Daily Eater Example" ] ;
-       fhir:ImplementationGuide.definition.resource.description [ fhir:value "Example response for a non-daily fruit and vegetable eater: fruit 4–6 times per week (DH1, DH2 not enabled), vegetables 1–3 times per week (DH3, DH4 not enabled)." ] ;
+       fhir:ImplementationGuide.definition.resource.description [ fhir:value "Example response for a non-daily consumer: 2 fruit portions and 3 vegetable portions reported for a typical day." ] ;
        fhir:ImplementationGuide.definition.resource.exampleCanonical [
          fhir:value "https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-questionnaireresponse" ;
          fhir:link <https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-questionnaireresponse>
@@ -2231,10 +2231,24 @@
          fhir:Reference.reference [ fhir:value "Questionnaire/NutritionFruitVegetableQuestionnaire" ]
        ] ;
        fhir:ImplementationGuide.definition.resource.name [ fhir:value "Portionen Obst und Gemüse pro Tag" ] ;
-       fhir:ImplementationGuide.definition.resource.description [ fhir:value "Questionnaire based on ATHIS 2025 questions DH1–DH4 (STATISTIK AUSTRIA) to self-report daily portions of fruit and vegetables. DH2 is only enabled when DH1 = 'Täglich oder mehrmals täglich'; DH4 is only enabled when DH3 = 'Täglich oder mehrmals täglich'." ] ;
+       fhir:ImplementationGuide.definition.resource.description [ fhir:value "PreNUDGE minimal-set questionnaire adapted from ATHIS 2025 items DH1–DH4 (Statistics Austria). It asks how often respondents consume fruit and vegetables. DH2 and DH4 ask about portions on a typical day whenever the corresponding food is consumed at least occasionally. The portion definitions and examples are based on ATHIS." ] ;
        fhir:ImplementationGuide.definition.resource.exampleBoolean [ fhir:value "false"^^xsd:boolean ]
      ], [
        fhir:index 113 ;
+       fhir:Element.extension [
+         fhir:index 0 ;
+         fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
+         fhir:Extension.valueString [ fhir:value "Device" ]
+       ] ;
+       fhir:ImplementationGuide.definition.resource.reference [
+         fhir:link <https://fhir.hl7.at/prenudge/appdata/r4/Device/device-glucometer-example> ;
+         fhir:Reference.reference [ fhir:value "Device/device-glucometer-example" ]
+       ] ;
+       fhir:ImplementationGuide.definition.resource.name [ fhir:value "PreNUDGE Glucometer Device Example" ] ;
+       fhir:ImplementationGuide.definition.resource.description [ fhir:value "Example of a glucometer that automatically transfers capillary blood glucose measurements." ] ;
+       fhir:ImplementationGuide.definition.resource.exampleBoolean [ fhir:value "true"^^xsd:boolean ]
+     ], [
+       fhir:index 114 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
@@ -2248,7 +2262,7 @@
        fhir:ImplementationGuide.definition.resource.description [ fhir:value "Example of a wearable fitness tracker referenced from the physical activity wearable observation example." ] ;
        fhir:ImplementationGuide.definition.resource.exampleBoolean [ fhir:value "true"^^xsd:boolean ]
      ], [
-       fhir:index 114 ;
+       fhir:index 115 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
@@ -2269,7 +2283,7 @@
        fhir:ImplementationGuide.definition.resource.description [ fhir:value "ATHIS 2025-based questionnaire module for smoking status, cigarette consumption, duration of daily smoking, tobacco heaters, electronic cigarettes or similar electronic products, and nicotine pouches. A derived IPS-compatible Observation can be created from SK1 and the past tobacco smoking question." ] ;
        fhir:ImplementationGuide.definition.resource.exampleBoolean [ fhir:value "false"^^xsd:boolean ]
      ], [
-       fhir:index 115 ;
+       fhir:index 116 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
@@ -2290,7 +2304,7 @@
        fhir:ImplementationGuide.definition.resource.description [ fhir:value "Standalone questionnaire for self-assessing sleep quality based on WHOQOL-BREF question Q16 ('Wie zufrieden sind Sie mit Ihrem Schlaf?')." ] ;
        fhir:ImplementationGuide.definition.resource.exampleBoolean [ fhir:value "false"^^xsd:boolean ]
      ], [
-       fhir:index 116 ;
+       fhir:index 117 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
@@ -2311,7 +2325,7 @@
        fhir:ImplementationGuide.definition.resource.description [ fhir:value "A simple questionnaire for asking how many steps the patient has taken today. Only allows values between 0 and 150,000." ] ;
        fhir:ImplementationGuide.definition.resource.exampleBoolean [ fhir:value "false"^^xsd:boolean ]
      ], [
-       fhir:index 117 ;
+       fhir:index 118 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
@@ -2328,7 +2342,7 @@
          fhir:link <https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-sitting-hours-observation>
        ]
      ], [
-       fhir:index 118 ;
+       fhir:index 119 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
@@ -2345,7 +2359,7 @@
          fhir:link <https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-sitting-hours-observation>
        ]
      ], [
-       fhir:index 119 ;
+       fhir:index 120 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
@@ -2362,7 +2376,7 @@
          fhir:link <https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-sleep-duration-observation>
        ]
      ], [
-       fhir:index 120 ;
+       fhir:index 121 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
@@ -2379,7 +2393,7 @@
          fhir:link <https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-sleep-duration-observation>
        ]
      ], [
-       fhir:index 121 ;
+       fhir:index 122 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
@@ -2396,7 +2410,7 @@
          fhir:link <https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-sleep-duration-observation>
        ]
      ], [
-       fhir:index 122 ;
+       fhir:index 123 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
@@ -2413,7 +2427,7 @@
          fhir:link <https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-questionnaireresponse>
        ]
      ], [
-       fhir:index 123 ;
+       fhir:index 124 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
@@ -2430,7 +2444,7 @@
          fhir:link <https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-questionnaireresponse>
        ]
      ], [
-       fhir:index 124 ;
+       fhir:index 125 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
@@ -2447,7 +2461,7 @@
          fhir:link <https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-sleep-quality-observation>
        ]
      ], [
-       fhir:index 125 ;
+       fhir:index 126 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
@@ -2464,7 +2478,7 @@
          fhir:link <https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-sleep-quality-observation>
        ]
      ], [
-       fhir:index 126 ;
+       fhir:index 127 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
@@ -2481,7 +2495,7 @@
          fhir:link <https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-questionnaireresponse>
        ]
      ], [
-       fhir:index 127 ;
+       fhir:index 128 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
@@ -2498,7 +2512,7 @@
          fhir:link <https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-questionnaireresponse>
        ]
      ], [
-       fhir:index 128 ;
+       fhir:index 129 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
@@ -2515,7 +2529,7 @@
          fhir:link <https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-smokingstatus-observation>
        ]
      ], [
-       fhir:index 129 ;
+       fhir:index 130 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
@@ -2532,7 +2546,7 @@
          fhir:link <https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-smokingstatus-observation>
        ]
      ], [
-       fhir:index 130 ;
+       fhir:index 131 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
@@ -2549,7 +2563,7 @@
          fhir:link <https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-smokingstatus-observation>
        ]
      ], [
-       fhir:index 131 ;
+       fhir:index 132 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
@@ -2566,7 +2580,7 @@
          fhir:link <https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-smokingstatus-observation>
        ]
      ], [
-       fhir:index 132 ;
+       fhir:index 133 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
@@ -2583,7 +2597,7 @@
          fhir:link <https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-questionnaireresponse>
        ]
      ], [
-       fhir:index 133 ;
+       fhir:index 134 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
@@ -2600,7 +2614,7 @@
          fhir:link <https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-questionnaireresponse>
        ]
      ], [
-       fhir:index 134 ;
+       fhir:index 135 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
@@ -2617,7 +2631,7 @@
          fhir:link <https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-questionnaireresponse>
        ]
      ], [
-       fhir:index 135 ;
+       fhir:index 136 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
@@ -2634,7 +2648,7 @@
          fhir:link <https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-questionnaireresponse>
        ]
      ], [
-       fhir:index 136 ;
+       fhir:index 137 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
@@ -2651,7 +2665,7 @@
          fhir:link <https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-questionnaireresponse>
        ]
      ], [
-       fhir:index 137 ;
+       fhir:index 138 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
@@ -2668,7 +2682,7 @@
          fhir:link <https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-questionnaireresponse>
        ]
      ], [
-       fhir:index 138 ;
+       fhir:index 139 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
@@ -2685,7 +2699,7 @@
          fhir:link <https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-stepcount-observation>
        ]
      ], [
-       fhir:index 139 ;
+       fhir:index 140 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
@@ -2702,7 +2716,7 @@
          fhir:link <https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-stepcount-observation>
        ]
      ], [
-       fhir:index 140 ;
+       fhir:index 141 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
@@ -2719,7 +2733,7 @@
          fhir:link <https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-stepcount-observation>
        ]
      ], [
-       fhir:index 141 ;
+       fhir:index 142 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
@@ -2736,7 +2750,7 @@
          fhir:link <https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-questionnaireresponse>
        ]
      ], [
-       fhir:index 142 ;
+       fhir:index 143 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
@@ -2753,7 +2767,7 @@
          fhir:link <https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-questionnaireresponse>
        ]
      ], [
-       fhir:index 143 ;
+       fhir:index 144 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
@@ -2770,7 +2784,7 @@
          fhir:link <https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-questionnaireresponse>
        ]
      ], [
-       fhir:index 144 ;
+       fhir:index 145 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
@@ -2787,7 +2801,7 @@
          fhir:link <https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-whooley-observation>
        ]
      ], [
-       fhir:index 145 ;
+       fhir:index 146 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
@@ -2804,7 +2818,7 @@
          fhir:link <https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-questionnaireresponse>
        ]
      ], [
-       fhir:index 146 ;
+       fhir:index 147 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
@@ -2821,7 +2835,7 @@
          fhir:link <https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-questionnaireresponse>
        ]
      ], [
-       fhir:index 147 ;
+       fhir:index 148 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
@@ -2842,7 +2856,7 @@
        fhir:ImplementationGuide.definition.resource.description [ fhir:value "Short screening for emotional burden and depressive disorders (Whooley Questions, yes/no) as referenced in the Nationale VersorgungsLeitlinie (NVL) Depression (AWMF nvl-005, https://register.awmf.org/de/leitlinien/detail/nvl-005). Reference period: last month. When both questions are answered 'Yes', the instrument identifies depressive disorders with a sensitivity of 96% and a specificity of 57%." ] ;
        fhir:ImplementationGuide.definition.resource.exampleBoolean [ fhir:value "false"^^xsd:boolean ]
      ], [
-       fhir:index 148 ;
+       fhir:index 149 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
@@ -2863,7 +2877,7 @@
        fhir:ImplementationGuide.definition.resource.description [ fhir:value "The WHOQOL-BREF is a 26-item instrument for assessing subjective quality of life in four domains: physical, psychological, social relationships, and environment. Developed by the WHO." ] ;
        fhir:ImplementationGuide.definition.resource.exampleBoolean [ fhir:value "false"^^xsd:boolean ]
      ], [
-       fhir:index 149 ;
+       fhir:index 150 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
@@ -2880,7 +2894,7 @@
          fhir:link <https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-whoqol-bref-score-observation>
        ]
      ], [
-       fhir:index 150 ;
+       fhir:index 151 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
@@ -2897,7 +2911,7 @@
          fhir:link <https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-questionnaireresponse>
        ]
      ], [
-       fhir:index 151 ;
+       fhir:index 152 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
@@ -2910,7 +2924,7 @@
        fhir:ImplementationGuide.definition.resource.name [ fhir:value "Alcohol Use Q mapping frequency to O drinks per day" ] ;
        fhir:ImplementationGuide.definition.resource.description [ fhir:value "Alcohol Use Q mapping frequency to O drinks per day" ]
      ], [
-       fhir:index 152 ;
+       fhir:index 153 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
@@ -2923,7 +2937,7 @@
        fhir:ImplementationGuide.definition.resource.name [ fhir:value "BDSST QuestionnaireResponse to score Observation" ] ;
        fhir:ImplementationGuide.definition.resource.description [ fhir:value "BDSST QuestionnaireResponse to score Observation" ]
      ], [
-       fhir:index 153 ;
+       fhir:index 154 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
@@ -2936,7 +2950,7 @@
        fhir:ImplementationGuide.definition.resource.name [ fhir:value "Blood Glucose Q to O" ] ;
        fhir:ImplementationGuide.definition.resource.description [ fhir:value "Blood Glucose Q to O" ]
      ], [
-       fhir:index 154 ;
+       fhir:index 155 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
@@ -2949,7 +2963,7 @@
        fhir:ImplementationGuide.definition.resource.name [ fhir:value "BMI Q to Body Height, Body Weight and BMI Observations Bundle" ] ;
        fhir:ImplementationGuide.definition.resource.description [ fhir:value "BMI Q to Body Height, Body Weight and BMI Observations Bundle" ]
      ], [
-       fhir:index 155 ;
+       fhir:index 156 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
@@ -2962,7 +2976,7 @@
        fhir:ImplementationGuide.definition.resource.name [ fhir:value "Highest Completed Education Q to O" ] ;
        fhir:ImplementationGuide.definition.resource.description [ fhir:value "Highest Completed Education Q to O" ]
      ], [
-       fhir:index 156 ;
+       fhir:index 157 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
@@ -2975,7 +2989,7 @@
        fhir:ImplementationGuide.definition.resource.name [ fhir:value "Muscle Strengthening EHIS-PAQ Q8 / ATHIS PE8 to O" ] ;
        fhir:ImplementationGuide.definition.resource.description [ fhir:value "Muscle Strengthening EHIS-PAQ Q8 / ATHIS PE8 to O" ]
      ], [
-       fhir:index 157 ;
+       fhir:index 158 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
@@ -2988,7 +3002,7 @@
        fhir:ImplementationGuide.definition.resource.name [ fhir:value "Muscle Strengthening Sessions Q to O" ] ;
        fhir:ImplementationGuide.definition.resource.description [ fhir:value "Muscle Strengthening Sessions Q to O" ]
      ], [
-       fhir:index 158 ;
+       fhir:index 159 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
@@ -3001,7 +3015,7 @@
        fhir:ImplementationGuide.definition.resource.name [ fhir:value "Nutrition Fruit Portions Q to O" ] ;
        fhir:ImplementationGuide.definition.resource.description [ fhir:value "Nutrition Fruit Portions Q to O" ]
      ], [
-       fhir:index 159 ;
+       fhir:index 160 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
@@ -3014,7 +3028,7 @@
        fhir:ImplementationGuide.definition.resource.name [ fhir:value "Nutrition Sugar Salty Frequency Q to O" ] ;
        fhir:ImplementationGuide.definition.resource.description [ fhir:value "Nutrition Sugar Salty Frequency Q to O" ]
      ], [
-       fhir:index 160 ;
+       fhir:index 161 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
@@ -3027,7 +3041,7 @@
        fhir:ImplementationGuide.definition.resource.name [ fhir:value "Nutrition Vegetable Portions Q to O" ] ;
        fhir:ImplementationGuide.definition.resource.description [ fhir:value "Nutrition Vegetable Portions Q to O" ]
      ], [
-       fhir:index 161 ;
+       fhir:index 162 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
@@ -3040,7 +3054,7 @@
        fhir:ImplementationGuide.definition.resource.name [ fhir:value "Physical Activity Minutes Q to O" ] ;
        fhir:ImplementationGuide.definition.resource.description [ fhir:value "Physical Activity EHIS-PAQ Q7 / ATHIS PE7 to O (aggregate-only variant)" ]
      ], [
-       fhir:index 162 ;
+       fhir:index 163 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
@@ -3053,7 +3067,7 @@
        fhir:ImplementationGuide.definition.resource.name [ fhir:value "Shared base for Q to O" ] ;
        fhir:ImplementationGuide.definition.resource.description [ fhir:value "Shared base for Q to O" ]
      ], [
-       fhir:index 163 ;
+       fhir:index 164 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
@@ -3066,7 +3080,7 @@
        fhir:ImplementationGuide.definition.resource.name [ fhir:value "WHOQOL-BREF Q score to O score" ] ;
        fhir:ImplementationGuide.definition.resource.description [ fhir:value "WHOQOL-BREF Q score to O score" ]
      ], [
-       fhir:index 164 ;
+       fhir:index 165 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
@@ -3079,7 +3093,7 @@
        fhir:ImplementationGuide.definition.resource.name [ fhir:value "Sitting Hours Q to O" ] ;
        fhir:ImplementationGuide.definition.resource.description [ fhir:value "Sitting Hours EHIS-PAQ Q9 / ATHIS PE9 to O" ]
      ], [
-       fhir:index 165 ;
+       fhir:index 166 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
@@ -3092,7 +3106,7 @@
        fhir:ImplementationGuide.definition.resource.name [ fhir:value "Sleep Duration Q to O" ] ;
        fhir:ImplementationGuide.definition.resource.description [ fhir:value "Sleep Duration Q to O" ]
      ], [
-       fhir:index 166 ;
+       fhir:index 167 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
@@ -3105,7 +3119,7 @@
        fhir:ImplementationGuide.definition.resource.name [ fhir:value "Sleep Quality Base (WHOQOL-BREF scale to LOINC)" ] ;
        fhir:ImplementationGuide.definition.resource.description [ fhir:value "Sleep Quality Base (WHOQOL-BREF scale to LOINC)" ]
      ], [
-       fhir:index 167 ;
+       fhir:index 168 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
@@ -3118,7 +3132,7 @@
        fhir:ImplementationGuide.definition.resource.name [ fhir:value "WHOQOL-BREF Q to Sleep Quality O" ] ;
        fhir:ImplementationGuide.definition.resource.description [ fhir:value "WHOQOL-BREF Q to Sleep Quality O" ]
      ], [
-       fhir:index 168 ;
+       fhir:index 169 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
@@ -3131,7 +3145,7 @@
        fhir:ImplementationGuide.definition.resource.name [ fhir:value "ATHIS-based Smoking Status Q to O" ] ;
        fhir:ImplementationGuide.definition.resource.description [ fhir:value "ATHIS-based Smoking Status Q to O" ]
      ], [
-       fhir:index 169 ;
+       fhir:index 170 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
@@ -3144,7 +3158,7 @@
        fhir:ImplementationGuide.definition.resource.name [ fhir:value "Step Count Q to O" ] ;
        fhir:ImplementationGuide.definition.resource.description [ fhir:value "Step Count Q to O" ]
      ], [
-       fhir:index 170 ;
+       fhir:index 171 ;
        fhir:Element.extension [
          fhir:index 0 ;
          fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;

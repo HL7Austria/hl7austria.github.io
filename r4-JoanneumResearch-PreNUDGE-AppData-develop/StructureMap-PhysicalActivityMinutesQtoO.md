@@ -26,7 +26,7 @@ Physical Activity EHIS-PAQ Q7 / ATHIS PE7 to O (aggregate-only variant)
   "version" : "0.1.0",
   "name" : "Physical Activity Minutes Q to O",
   "status" : "draft",
-  "date" : "2026-12-11T13:11:32+00:00",
+  "date" : "2026-12-11T17:04:32+00:00",
   "publisher" : "The PreNUDGE Consortium",
   "contact" : [{
     "name" : "The PreNUDGE Consortium",

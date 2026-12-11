@@ -22,7 +22,7 @@ Profile: [AT PreNUDGE Observation Alcohol Use](StructureDefinition-at-prenudge-a
 
 **value**: 0.5 drinks/day (Details: UCUM code{drinks}/d = '{drinks}/d')
 
-**method**: Automated
+**method**: Manual
 
 
 
@@ -61,8 +61,8 @@ Profile: [AT PreNUDGE Observation Alcohol Use](StructureDefinition-at-prenudge-a
   "method" : {
     "coding" : [{
       "system" : "http://snomed.info/sct",
-      "code" : "8359006",
-      "display" : "Automated"
+      "code" : "87982008",
+      "display" : "Manual"
     }]
   }
 }

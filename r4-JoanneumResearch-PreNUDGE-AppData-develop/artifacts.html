@@ -291,16 +291,16 @@ duration of that walking per day (Q3/PE3, coded using ATHIS group 9 answer set).
                   title="Questionnaire/EducationQuestionnaire">Höchster abgeschlossener Bildungsabschluss</a>
             </td>
             <td>
-<p>A simple questionnaire asking for the person's highest completed education level using eight ISCED-based answer categories.</p>
+<p>A simple questionnaire asking for the person's highest completed education level using six ISCED-based answer categories.</p>
 </td>
          </tr>
          <tr>
             <td style="column-width:30%">
                <a href="Questionnaire-NutritionSugarSaltyQuestionnaire.html"
-                  title="Questionnaire/NutritionSugarSaltyQuestionnaire">Konsumhäufigkeit fett-, zucker- und salzreicher Lebensmittel</a>
+                  title="Questionnaire/NutritionSugarSaltyQuestionnaire">Konsumhäufigkeit fett-, zucker- und salzreicher Lebensmittel und energiereicher Getränke</a>
             </td>
             <td>
-<p>Questionnaire based on ATHIS 2025 question DH6 (STATISTIK AUSTRIA) to self-report the weekly consumption frequency of sugary, fatty, and salty foods and energy-dense drinks.</p>
+<p>PreNUDGE minimal-set questionnaire on the consumption frequency of fatty, sugary, and salty foods and energy-dense drinks in a typical week. The question groups foods and drinks in line with the Austrian dietary guidelines. The question reuses the frequency categories and soft-drink guidance from ATHIS 2025 item DH6.</p>
 </td>
          </tr>
          <tr>
@@ -327,7 +327,7 @@ duration of that walking per day (Q3/PE3, coded using ATHIS group 9 answer set).
                   title="Questionnaire/NutritionFruitVegetableQuestionnaire">Portionen Obst und Gemüse pro Tag</a>
             </td>
             <td>
-<p>Questionnaire based on ATHIS 2025 questions DH1–DH4 (STATISTIK AUSTRIA) to self-report daily portions of fruit and vegetables. DH2 is only enabled when DH1 = 'Täglich oder mehrmals täglich'; DH4 is only enabled when DH3 = 'Täglich oder mehrmals täglich'.</p>
+<p>PreNUDGE minimal-set questionnaire adapted from ATHIS 2025 items DH1–DH4 (Statistics Austria). It asks how often respondents consume fruit and vegetables. DH2 and DH4 ask about portions on a typical day whenever the corresponding food is consumed at least occasionally. The portion definitions and examples are based on ATHIS.</p>
 </td>
          </tr>
          <tr>
@@ -469,7 +469,7 @@ duration of that walking per day (Q3/PE3, coded using ATHIS group 9 answer set).
                   title="StructureDefinition/at-prenudge-education-observation">AT PreNUDGE Observation Highest Completed Education</a>
             </td>
             <td>
-<p>This FHIR profile defines the person's highest completed education level using the eight ISCED-based PreNUDGE answer categories. It is intended for sociodemographic data collected by a simple questionnaire.</p>
+<p>This FHIR profile defines the person's highest completed education level using the six ISCED-based PreNUDGE answer groups. It is intended for sociodemographic data collected by a questionnaire.</p>
 </td>
          </tr>
          <tr>
@@ -487,7 +487,7 @@ duration of that walking per day (Q3/PE3, coded using ATHIS group 9 answer set).
                   title="StructureDefinition/at-prenudge-nutrition-fruitportions-observation">AT PreNUDGE Observation Nutrition Fruit Portions</a>
             </td>
             <td>
-<p>Records self-reported daily portions of fruit based on ATHIS 2025 question DH2. Applicable only for respondents who eat fruit daily (DH1 = 'Täglich oder mehrmals täglich'). Observation code: LOINC 80457-5 'Fruit servings 24 hour Estimated'.</p>
+<p>Records self-reported portions of fruit on a typical day, from item DH2 of the PreNUDGE minimal-set questionnaire adapted from ATHIS 2025. The questionnaire records this value for both daily and occasional consumers. Observation code: LOINC 80457-5 'Fruit servings 24 hour Estimated'.</p>
 </td>
          </tr>
          <tr>
@@ -496,7 +496,7 @@ duration of that walking per day (Q3/PE3, coded using ATHIS group 9 answer set).
                   title="StructureDefinition/at-prenudge-nutrition-sugarsalty-observation">AT PreNUDGE Observation Nutrition Sugar Salty Frequency</a>
             </td>
             <td>
-<p>Records self-reported consumption frequency of sugary, fatty, and salty foods and energy-dense drinks, based on ATHIS 2025 question DH6. Coded using SNOMED CT 364395008 'Dietary intake (observable entity)' as the observation concept; update if a more specific LOINC code is identified for this measurement.</p>
+<p>Records the self-reported consumption frequency category for fatty, sugary, and salty foods and energy-dense drinks in a typical week, as reported in the PreNUDGE minimal-set questionnaire. The questionnaire groups foods and drinks in line with the Austrian dietary guidelines and uses frequency categories from ATHIS 2025 item DH6. Coded using SNOMED CT 364395008 'Dietary intake (observable entity)' as the observation concept; update if a more specific LOINC code is identified for this measurement.</p>
 </td>
          </tr>
          <tr>
@@ -505,7 +505,7 @@ duration of that walking per day (Q3/PE3, coded using ATHIS group 9 answer set).
                   title="StructureDefinition/at-prenudge-nutrition-vegetableportions-observation">AT PreNUDGE Observation Nutrition Vegetable Portions</a>
             </td>
             <td>
-<p>Records self-reported daily portions of vegetables or salad based on ATHIS 2025 question DH4. Applicable only for respondents who eat vegetables daily (DH3 = 'Täglich oder mehrmals täglich'). Observation code: LOINC 80459-1 'Vegetable servings 24 hour Estimated'.</p>
+<p>Records self-reported portions of vegetables or salad on a typical day, from item DH4 of the PreNUDGE minimal-set questionnaire adapted from ATHIS 2025. The questionnaire records this value for both daily and occasional consumers. Observation code: LOINC 80459-1 'Vegetable servings 24 hour Estimated'.</p>
 </td>
          </tr>
          <tr>
@@ -684,7 +684,7 @@ implementation guidance rather than a machine-checkable rule.</p>
                   title="ValueSet/prenudge-isced-2011-education-level">AT PreNUDGE ISCED-based Education Category ValueSet</a>
             </td>
             <td>
-<p>Permitted ISCED-based answer categories for the highest completed education level.</p>
+<p>The six current answer groups for highest completed education in PreNUDGE.</p>
 </td>
          </tr>
          <tr>
@@ -693,7 +693,7 @@ implementation guidance rather than a machine-checkable rule.</p>
                   title="ValueSet/prenudge-nutrition-consumption-frequency-vs">AT PreNUDGE Nutrition Consumption Frequency</a>
             </td>
             <td>
-<p>All frequency options for fruit and vegetable consumption questions DH1 and DH3 from ATHIS 2025, including the two universal ATHIS metadata answers.</p>
+<p>Frequency options from ATHIS 2025 items DH1 and DH3 for fruit and vegetable consumption, including the shared answers for unknown and not stated.</p>
 </td>
          </tr>
          <tr>
@@ -702,7 +702,7 @@ implementation guidance rather than a machine-checkable rule.</p>
                   title="ValueSet/prenudge-nutrition-sugarsalty-frequency-vs">AT PreNUDGE Nutrition Sugar Salty Consumption Frequency</a>
             </td>
             <td>
-<p>Analytical frequency values for sugary, fatty, and salty food consumption (ATHIS 2025 question DH6). The questionnaire's universal metadata answers are represented in Observation.dataAbsentReason and are therefore excluded from this ValueSet.</p>
+<p>Frequency categories from ATHIS 2025 item DH6 used for the combined PreNUDGE question on fatty, sugary, and salty foods and energy-dense drinks. The questionnaire's universal metadata answers are represented in Observation.dataAbsentReason and are therefore excluded from this ValueSet.</p>
 </td>
          </tr>
          <tr>
@@ -808,7 +808,7 @@ implementation guidance rather than a machine-checkable rule.</p>
                   title="CodeSystem/prenudge-isced-2011-education-level">AT PreNUDGE ISCED-based Education Category Codes</a>
             </td>
             <td>
-<p>Local representation of the eight ISCED-based answer categories for the highest completed education level used in PreNUDGE.</p>
+<p>Local representation of the six ISCED-based answer groups for the highest completed education level used in PreNUDGE.</p>
 </td>
          </tr>
          <tr>
@@ -1273,7 +1273,7 @@ Q7 maps to physical-activity-questionnaire-example via the StructureMap.</p>
          <tr>
             <td style="column-width:30%">
                <a href="Observation-education-upper-secondary-example.html"
-                  title="Observation/education-upper-secondary-example">Education O mapped from Q - ISCED 3c Example</a>
+                  title="Observation/education-upper-secondary-example">Education O mapped from Q - ISCED 3 Example</a>
             </td>
             <td>
 <p>Example of a highest completed education observation mapped from the EducationQuestionnaire.</p>
@@ -1291,10 +1291,10 @@ Q7 maps to physical-activity-questionnaire-example via the StructureMap.</p>
          <tr>
             <td style="column-width:30%">
                <a href="QuestionnaireResponse-education-response-upper-secondary-example.html"
-                  title="QuestionnaireResponse/education-response-upper-secondary-example">Education Q - ISCED 3c Example</a>
+                  title="QuestionnaireResponse/education-response-upper-secondary-example">Education Q - ISCED 3 Example</a>
             </td>
             <td>
-<p>Example of a highest completed education questionnaire response using the ISCED 3c category.</p>
+<p>Example of a highest completed education questionnaire response for AHS upper secondary education, in the ISCED 3 group.</p>
 </td>
          </tr>
          <tr>
@@ -1375,7 +1375,7 @@ Q7 maps to physical-activity-questionnaire-example via the StructureMap.</p>
                   title="QuestionnaireResponse/nutrition-fruitvegetable-response-nondaily-example">Nutrition Fruit &amp; Veg Q - Non-Daily Eater Example</a>
             </td>
             <td>
-<p>Example response for a non-daily fruit and vegetable eater: fruit 4–6 times per week (DH1, DH2 not enabled), vegetables 1–3 times per week (DH3, DH4 not enabled).</p>
+<p>Example response for a non-daily consumer: 2 fruit portions and 3 vegetable portions reported for a typical day.</p>
 </td>
          </tr>
          <tr>
@@ -1593,6 +1593,15 @@ accelerometer / VO2 proxy). pa-agg-01 and pa-agg-02 are both satisfied — the r
 Observation variant, produced by a wearable pipeline that reports the raw combined
 minutes alongside the WHO/IPAQ moderate-equivalent aggregate for consumers that
 need either figure.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="Device-device-glucometer-example.html"
+                  title="Device/device-glucometer-example">PreNUDGE Glucometer Device Example</a>
+            </td>
+            <td>
+<p>Example of a glucometer that automatically transfers capillary blood glucose measurements.</p>
 </td>
          </tr>
          <tr>
@@ -1912,7 +1921,7 @@ need either figure.</p>
 
 <div class="inner-wrapper">
   <p>
-    IG &#169; 2026+ <a style="color:var(--footer-hyperlink-text-color)" href="https://prenudge.at">The PreNUDGE Consortium</a>.  Package hl7.at.fhir.prenudge.appdata.r4#0.1.0 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR® 4.0.1</a>. Generated <span title="Fri, Dec 11, 2026 13:11+0000">2026-12-11</span>
+    IG &#169; 2026+ <a style="color:var(--footer-hyperlink-text-color)" href="https://prenudge.at">The PreNUDGE Consortium</a>.  Package hl7.at.fhir.prenudge.appdata.r4#0.1.0 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR® 4.0.1</a>. Generated <span title="Fri, Dec 11, 2026 17:04+0000">2026-12-11</span>
     <br/>
     <span style="color: var(--footer-highlight-text-color)"></span>
                 Links: <a style="color: var(--footer-hyperlink-text-color)" href="toc.html">Table of Contents</a> |

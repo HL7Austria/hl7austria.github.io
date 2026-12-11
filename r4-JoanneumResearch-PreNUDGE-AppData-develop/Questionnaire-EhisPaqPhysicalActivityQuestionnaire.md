@@ -30,7 +30,7 @@ EHIS-PAQ Q4–Q7 (equivalent to ATHIS PE4–PE7). Q7 only is mapped to the AT Pr
   "name" : "EhisPaqPhysicalActivityQuestionnaire",
   "title" : "EHIS-PAQ/ATHIS: Körperliche Aktivität",
   "status" : "active",
-  "date" : "2026-12-11T13:11:32+00:00",
+  "date" : "2026-12-11T17:04:32+00:00",
   "publisher" : "The PreNUDGE Consortium",
   "contact" : [{
     "name" : "The PreNUDGE Consortium",
@@ -277,7 +277,6 @@ EHIS-PAQ Q4–Q7 (equivalent to ATHIS PE4–PE7). Q7 only is mapped to the AT Pr
     "linkId" : "Q7",
     "text" : "Wie viel Zeit verbringen Sie insgesamt in einer typischen Woche mit Sport, Fitness oder körperlicher Aktivität in der Freizeit?",
     "type" : "group",
-    "required" : true,
     "item" : [{
       "extension" : [{
         "url" : "http://hl7.org/fhir/StructureDefinition/minValue",

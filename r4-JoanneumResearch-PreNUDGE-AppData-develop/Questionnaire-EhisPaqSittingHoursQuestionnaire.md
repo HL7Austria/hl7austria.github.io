@@ -30,7 +30,7 @@ EHIS-PAQ Q9 / ATHIS PE9: total time spent sitting or resting on a typical day (e
   "name" : "EhisPaqSittingHoursQuestionnaire",
   "title" : "EHIS-PAQ Q9 / ATHIS PE9: Sitzen und Ruhen",
   "status" : "active",
-  "date" : "2026-12-11T13:11:32+00:00",
+  "date" : "2026-12-11T17:04:32+00:00",
   "publisher" : "The PreNUDGE Consortium",
   "contact" : [{
     "name" : "The PreNUDGE Consortium",
@@ -62,7 +62,6 @@ EHIS-PAQ Q9 / ATHIS PE9: total time spent sitting or resting on a typical day (e
     }],
     "text" : "Wie viel Zeit verbringen Sie insgesamt an einem typischen Tag mit Sitzen oder Ruhen? Die Zeit, die Sie mit Schlafen verbringen, soll ausgeschlossen werden.",
     "type" : "group",
-    "required" : true,
     "item" : [{
       "linkId" : "Q9-help",
       "text" : "Angabe von Stunden und Minuten pro Tag",

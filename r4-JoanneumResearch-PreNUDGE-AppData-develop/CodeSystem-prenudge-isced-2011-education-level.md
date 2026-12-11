@@ -12,7 +12,7 @@
 | Active as of 2026-12-11 | *Responsible:*[The PreNUDGE Consortium](https://prenudge.at) | *Computable Name*:AtPrenudgeCodeSystemIsced2011EducationLevel |
 
  
-Local representation of the eight ISCED-based answer categories for the highest completed education level used in PreNUDGE. 
+Local representation of the six ISCED-based answer groups for the highest completed education level used in PreNUDGE. 
 
  This Code system is referenced in the content logical definition of the following value sets: 
 
@@ -32,7 +32,7 @@ Local representation of the eight ISCED-based answer categories for the highest 
   "title" : "AT PreNUDGE ISCED-based Education Category Codes",
   "status" : "active",
   "experimental" : false,
-  "date" : "2026-12-11T13:11:32+00:00",
+  "date" : "2026-12-11T17:04:32+00:00",
   "publisher" : "The PreNUDGE Consortium",
   "contact" : [{
     "name" : "The PreNUDGE Consortium",
@@ -49,41 +49,33 @@ Local representation of the eight ISCED-based answer categories for the highest 
       "use" : "work"
     }]
   }],
-  "description" : "Local representation of the eight ISCED-based answer categories for the highest completed education level used in PreNUDGE.",
+  "description" : "Local representation of the six ISCED-based answer groups for the highest completed education level used in PreNUDGE.",
   "caseSensitive" : true,
   "content" : "complete",
-  "count" : 8,
+  "count" : 6,
   "concept" : [{
     "code" : "isced-1",
-    "display" : "ISCED 1: Volksschule"
+    "display" : "ISCED 1: Volksschule, Sonderschule"
   },
   {
     "code" : "isced-2",
-    "display" : "ISCED 2: Hauptschule, Mittelschulen, Unterstufen von AHS"
+    "display" : "ISCED 2: Hauptschule, Neue Mittelschule, AHS-Unterstufe"
   },
   {
-    "code" : "isced-3a",
-    "display" : "ISCED 3a: Polytechnische Schule"
-  },
-  {
-    "code" : "isced-3b",
-    "display" : "ISCED 3b: Berufsbildende mittlere Schulen (HASCH, Fachschulen)"
-  },
-  {
-    "code" : "isced-3c",
-    "display" : "ISCED 3c: Berufsbildende höhere Schulen (HAK, HBLA, HTL) und AHS-Oberstufe"
+    "code" : "isced-3",
+    "display" : "ISCED 3: AHS-Oberstufe (mit Matura), Polytechnische Schulen, Lehre ohne Matura, berufsbildende Pflichtschulen, berufs- und lehrerbildende mittlere Schulen, sonstige berufsbildende Schulen, Schulen für den medizinisch-technischen Fachdienst"
   },
   {
     "code" : "isced-4",
-    "display" : "ISCED 4: Lehre mit Matura, Gesundheits- und Krankenpflegeschule (nicht-tertiär), Meister- oder Diplomprüfung"
+    "display" : "ISCED 4: Berufsreifeprüfung (Lehre mit Matura), Gesundheits- und Krankenpflegeschule, mittlere und höhere Speziallehrgänge"
   },
   {
     "code" : "isced-5",
-    "display" : "ISCED 5: Kolleg, tertiäre Hebammenakademien bzw. medizinisch-technische Ausbildungen im Kurzzyklus"
+    "display" : "ISCED 5: BHS-Abschluss (HAK, HLW, HTL), Meister-, Werkmeister- und Bauhandwerkerschule, Aufbaulehrgänge, Kollegs, berufsbildende Akademie, Universitätslehrgang (unter 2 Jahren)"
   },
   {
     "code" : "isced-6-8",
-    "display" : "ISCED 6–8: Hochschulabschlüsse (Bachelor, Master, Doktor)"
+    "display" : "ISCED 6–8: Bachelor-, Master-, Diplom- und Doktoratstudium"
   }]
 }
 

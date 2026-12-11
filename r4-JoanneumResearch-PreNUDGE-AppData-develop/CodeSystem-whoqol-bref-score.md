@@ -32,7 +32,7 @@ PreNUDGE codes for WHOQOL-BREF scores that have no standard code. Q1 and Q2 tran
   "title" : "AT PreNUDGE WHOQOL-BREF Scores",
   "status" : "active",
   "experimental" : false,
-  "date" : "2026-12-11T13:11:32+00:00",
+  "date" : "2026-12-11T17:04:32+00:00",
   "publisher" : "The PreNUDGE Consortium",
   "contact" : [{
     "name" : "The PreNUDGE Consortium",
