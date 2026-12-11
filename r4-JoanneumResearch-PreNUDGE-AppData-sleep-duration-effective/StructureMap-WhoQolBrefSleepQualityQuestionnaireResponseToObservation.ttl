@@ -1,0 +1,184 @@
+@prefix fhir: <http://hl7.org/fhir/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# - resource -------------------------------------------------------------------
+
+<https://fhir.hl7.at/prenudge/appdata/r4/StructureMap/WhoQolBrefSleepQualityQuestionnaireResponseToObservation> a fhir:StructureMap ;
+  fhir:nodeRole fhir:treeRoot ;
+  fhir:Resource.id [ fhir:value "WhoQolBrefSleepQualityQuestionnaireResponseToObservation"] ;
+  fhir:DomainResource.text [
+     fhir:Narrative.status [ fhir:value "generated" ] ;
+     fhir:Narrative.div "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p class=\"res-header-id\"><b>Generated Narrative: StructureMap WhoQolBrefSleepQualityQuestionnaireResponseToObservation</b></p><a name=\"WhoQolBrefSleepQualityQuestionnaireResponseToObservation\"> </a><a name=\"hcWhoQolBrefSleepQualityQuestionnaireResponseToObservation\"> </a><pre class=\"fml\">&#xD;\n<b>map</b><span style=\"color: navy\"> \"</span>https://fhir.hl7.at/prenudge/appdata/r4/StructureMap/WhoQolBrefSleepQualityQuestionnaireResponseToObservation<span style=\"color: navy\">\" = \"</span>WhoQolBrefSleepQualityQuestionnaireResponseToObservation<span style=\"color: navy\">\"&#xD;\n&#xD;\n</span><span style=\"color: navy\">// </span><span style=\"color: green\">WHOQOL-BREF Q to Sleep Quality O</span>&#xD;\n&#xD;\n<b>uses</b><span style=\"color: navy\"> \"</span><a href=\"http://hl7.org/fhir/R4/questionnaireresponse.html\" title=\"QuestionnaireResponse\">http://hl7.org/fhir/StructureDefinition/QuestionnaireResponse</a><span style=\"color: navy\">\" </span><b>alias </b>QR <b>as </b><b>source</b>&#xD;\n<b>uses</b><span style=\"color: navy\"> \"</span><a href=\"http://hl7.org/fhir/R4/observation.html\" title=\"Observation\">http://hl7.org/fhir/StructureDefinition/Observation</a><span style=\"color: navy\">\" </span><b>alias </b>Obs <b>as </b><b>target</b>&#xD;\n&#xD;\n<b>imports</b><span style=\"color: navy\"> \"</span>http://hl7.org/fhir/StructureMap/*<span style=\"color: navy\">\"&#xD;\n</span><b>imports</b><span style=\"color: navy\"> \"</span><a href=\"StructureMap-QuestionnaireResponseToObservationBase.html\" title=\"Shared base for Q to O\">https://fhir.hl7.at/prenudge/appdata/r4/StructureMap/QuestionnaireResponseToObservationBase</a><span style=\"color: navy\">\"&#xD;\n</span><b>imports</b><span style=\"color: navy\"> \"</span><a href=\"StructureMap-SleepQualityBase.html\" title=\"Sleep Quality Base (WHOQOL-BREF scale to LOINC)\">https://fhir.hl7.at/prenudge/appdata/r4/StructureMap/SleepQualityBase</a><span style=\"color: navy\">\"&#xD;\n</span>&#xD;\n<span style=\"color: navy\">// </span><span style=\"color: green\">TODO: WAECHTER-FUNKTION Obs nur erstellen, wenn Q16 Antwort existiert</span>&#xD;\n<b>group </b>WhoQolBrefSleepQualityQuestionnaireResponseToObservation<span style=\"color: navy\">(</span><b>source</b> <span style=\"color: maroon\">src</span><span style=\"color: navy\"> : </span>QR, <b>target</b> <span style=\"color: maroon\">tgt</span><span style=\"color: navy\"> : </span>Obs<span style=\"color: navy\">)</span><span style=\"color: navy\"> {&#xD;\n</span>  src<b> then </b>SetObservationBase<span style=\"color: navy\">(</span><span style=\"color: maroon\">src</span><span style=\"color: navy\">, </span><span style=\"color: maroon\">tgt</span><span style=\"color: navy\">)</span> <i>\"Base\"</i><span style=\"color: navy\">;</span>&#xD;\n  src<b> then </b>SetSleepQualityObservation<span style=\"color: navy\">(</span><span style=\"color: maroon\">src</span><span style=\"color: navy\">, </span><span style=\"color: maroon\">tgt</span><span style=\"color: navy\">)</span> <i>\"SleepQualityDetails\"</i><span style=\"color: navy\">;</span>&#xD;\n  src.item<b> as </b><span style=\"color: maroon\">sec3</span><b> where </b><span style=\"color: navy\">(</span>linkId = 'section-3'<span style=\"color: navy\">)</span><b> then</b><span style=\"color: navy\"> {&#xD;\n</span>    sec3.item<b> as </b><span style=\"color: maroon\">q16Item</span><b> where </b><span style=\"color: navy\">(</span>linkId = 'Q16'<span style=\"color: navy\">)</span><b> then</b><span style=\"color: navy\"> {&#xD;\n</span>      q16Item.answer<b> as </b><span style=\"color: maroon\">answer</span><b> then</b><span style=\"color: navy\"> {&#xD;\n</span>        answer.valueCoding<b> as </b><span style=\"color: maroon\">coding</span><b> then </b>MapWhoQolToLoinc<span style=\"color: navy\">(</span><span style=\"color: maroon\">coding</span><span style=\"color: navy\">, </span><span style=\"color: maroon\">tgt</span><span style=\"color: navy\">)</span> <i>\"MapValueCoding\"</i><span style=\"color: navy\">;</span>&#xD;\n      <span style=\"color: navy\">}</span> <i>\"ProcessAnswer\"</i><span style=\"color: navy\">;</span>&#xD;\n    <span style=\"color: navy\">}</span> <i>\"ProcessQ16\"</i><span style=\"color: navy\">;</span>&#xD;\n  <span style=\"color: navy\">}</span> <i>\"ProcessSection3\"</i><span style=\"color: navy\">;</span>&#xD;\n<span style=\"color: navy\">}&#xD;\n&#xD;\n</span></pre></div>"
+  ] ;
+  fhir:StructureMap.url [ fhir:value "https://fhir.hl7.at/prenudge/appdata/r4/StructureMap/WhoQolBrefSleepQualityQuestionnaireResponseToObservation"] ;
+  fhir:StructureMap.version [ fhir:value "0.1.0"] ;
+  fhir:StructureMap.name [ fhir:value "WhoQolBrefSleepQualityQuestionnaireResponseToObservation"] ;
+  fhir:StructureMap.title [ fhir:value "WHOQOL-BREF Q to Sleep Quality O"] ;
+  fhir:StructureMap.status [ fhir:value "active"] ;
+  fhir:StructureMap.date [ fhir:value "2026-12-11T19:49:54+00:00"^^xsd:dateTime] ;
+  fhir:StructureMap.publisher [ fhir:value "The PreNUDGE Consortium"] ;
+  fhir:StructureMap.contact [
+     fhir:index 0 ;
+     fhir:ContactDetail.name [ fhir:value "The PreNUDGE Consortium" ] ;
+     fhir:ContactDetail.telecom [
+       fhir:index 0 ;
+       fhir:ContactPoint.system [ fhir:value "url" ] ;
+       fhir:ContactPoint.value [ fhir:value "https://prenudge.at" ]
+     ]
+  ], [
+     fhir:index 1 ;
+     fhir:ContactDetail.name [ fhir:value "The PreNUDGE Consortium" ] ;
+     fhir:ContactDetail.telecom [
+       fhir:index 0 ;
+       fhir:ContactPoint.system [ fhir:value "url" ] ;
+       fhir:ContactPoint.value [ fhir:value "https://prenudge.at" ] ;
+       fhir:ContactPoint.use [ fhir:value "work" ]
+     ]
+  ] ;
+  fhir:StructureMap.description [ fhir:value "WHOQOL-BREF Q to Sleep Quality O"] ;
+  fhir:StructureMap.structure [
+     fhir:index 0 ;
+     fhir:StructureMap.structure.url [
+       fhir:value "http://hl7.org/fhir/StructureDefinition/QuestionnaireResponse" ;
+       fhir:link <http://hl7.org/fhir/StructureDefinition/QuestionnaireResponse>
+     ] ;
+     fhir:StructureMap.structure.mode [ fhir:value "source" ] ;
+     fhir:StructureMap.structure.alias [ fhir:value "QR" ]
+  ], [
+     fhir:index 1 ;
+     fhir:StructureMap.structure.url [
+       fhir:value "http://hl7.org/fhir/StructureDefinition/Observation" ;
+       fhir:link <http://hl7.org/fhir/StructureDefinition/Observation>
+     ] ;
+     fhir:StructureMap.structure.mode [ fhir:value "target" ] ;
+     fhir:StructureMap.structure.alias [ fhir:value "Obs" ]
+  ] ;
+  fhir:StructureMap.import [
+     fhir:value "http://hl7.org/fhir/StructureMap/*" ;
+     fhir:index 0 ;
+     fhir:link <http://hl7.org/fhir/StructureMap/*>
+  ], [
+     fhir:value "https://fhir.hl7.at/prenudge/appdata/r4/StructureMap/QuestionnaireResponseToObservationBase" ;
+     fhir:index 1 ;
+     fhir:link <https://fhir.hl7.at/prenudge/appdata/r4/StructureMap/QuestionnaireResponseToObservationBase>
+  ], [
+     fhir:value "https://fhir.hl7.at/prenudge/appdata/r4/StructureMap/SleepQualityBase" ;
+     fhir:index 2 ;
+     fhir:link <https://fhir.hl7.at/prenudge/appdata/r4/StructureMap/SleepQualityBase>
+  ] ;
+  fhir:StructureMap.group [
+     fhir:index 0 ;
+     fhir:StructureMap.group.name [ fhir:value "WhoQolBrefSleepQualityQuestionnaireResponseToObservation" ] ;
+     fhir:StructureMap.group.typeMode [ fhir:value "none" ] ;
+     fhir:StructureMap.group.documentation [ fhir:value "TODO: WAECHTER-FUNKTION Obs nur erstellen, wenn Q16 Antwort existiert" ] ;
+     fhir:StructureMap.group.input [
+       fhir:index 0 ;
+       fhir:StructureMap.group.input.name [ fhir:value "src" ] ;
+       fhir:StructureMap.group.input.type [ fhir:value "QR" ] ;
+       fhir:StructureMap.group.input.mode [ fhir:value "source" ]
+     ], [
+       fhir:index 1 ;
+       fhir:StructureMap.group.input.name [ fhir:value "tgt" ] ;
+       fhir:StructureMap.group.input.type [ fhir:value "Obs" ] ;
+       fhir:StructureMap.group.input.mode [ fhir:value "target" ]
+     ] ;
+     fhir:StructureMap.group.rule [
+       fhir:index 0 ;
+       fhir:StructureMap.group.rule.name [ fhir:value "Base" ] ;
+       fhir:StructureMap.group.rule.source [
+         fhir:index 0 ;
+         fhir:StructureMap.group.rule.source.context [ fhir:value "src" ]
+       ] ;
+       fhir:StructureMap.group.rule.dependent [
+         fhir:index 0 ;
+         fhir:StructureMap.group.rule.dependent.name [ fhir:value "SetObservationBase" ] ;
+         fhir:StructureMap.group.rule.dependent.variable [
+           fhir:value "src" ;
+           fhir:index 0
+         ], [
+           fhir:value "tgt" ;
+           fhir:index 1
+         ]
+       ]
+     ], [
+       fhir:index 1 ;
+       fhir:StructureMap.group.rule.name [ fhir:value "SleepQualityDetails" ] ;
+       fhir:StructureMap.group.rule.source [
+         fhir:index 0 ;
+         fhir:StructureMap.group.rule.source.context [ fhir:value "src" ]
+       ] ;
+       fhir:StructureMap.group.rule.dependent [
+         fhir:index 0 ;
+         fhir:StructureMap.group.rule.dependent.name [ fhir:value "SetSleepQualityObservation" ] ;
+         fhir:StructureMap.group.rule.dependent.variable [
+           fhir:value "src" ;
+           fhir:index 0
+         ], [
+           fhir:value "tgt" ;
+           fhir:index 1
+         ]
+       ]
+     ], [
+       fhir:index 2 ;
+       fhir:StructureMap.group.rule.name [ fhir:value "ProcessSection3" ] ;
+       fhir:StructureMap.group.rule.source [
+         fhir:index 0 ;
+         fhir:StructureMap.group.rule.source.context [ fhir:value "src" ] ;
+         fhir:StructureMap.group.rule.source.element [ fhir:value "item" ] ;
+         fhir:StructureMap.group.rule.source.variable [ fhir:value "sec3" ] ;
+         fhir:StructureMap.group.rule.source.condition [ fhir:value "linkId = 'section-3'" ]
+       ] ;
+       fhir:StructureMap.group.rule.rule [
+         fhir:index 0 ;
+         fhir:StructureMap.group.rule.name [ fhir:value "ProcessQ16" ] ;
+         fhir:StructureMap.group.rule.source [
+           fhir:index 0 ;
+           fhir:StructureMap.group.rule.source.context [ fhir:value "sec3" ] ;
+           fhir:StructureMap.group.rule.source.element [ fhir:value "item" ] ;
+           fhir:StructureMap.group.rule.source.variable [ fhir:value "q16Item" ] ;
+           fhir:StructureMap.group.rule.source.condition [ fhir:value "linkId = 'Q16'" ]
+         ] ;
+         fhir:StructureMap.group.rule.rule [
+           fhir:index 0 ;
+           fhir:StructureMap.group.rule.name [ fhir:value "ProcessAnswer" ] ;
+           fhir:StructureMap.group.rule.source [
+             fhir:index 0 ;
+             fhir:StructureMap.group.rule.source.context [ fhir:value "q16Item" ] ;
+             fhir:StructureMap.group.rule.source.element [ fhir:value "answer" ] ;
+             fhir:StructureMap.group.rule.source.variable [ fhir:value "answer" ]
+           ] ;
+           fhir:StructureMap.group.rule.rule [
+             fhir:index 0 ;
+             fhir:StructureMap.group.rule.name [ fhir:value "MapValueCoding" ] ;
+             fhir:StructureMap.group.rule.source [
+               fhir:index 0 ;
+               fhir:StructureMap.group.rule.source.context [ fhir:value "answer" ] ;
+               fhir:StructureMap.group.rule.source.element [ fhir:value "valueCoding" ] ;
+               fhir:StructureMap.group.rule.source.variable [ fhir:value "coding" ]
+             ] ;
+             fhir:StructureMap.group.rule.dependent [
+               fhir:index 0 ;
+               fhir:StructureMap.group.rule.dependent.name [ fhir:value "MapWhoQolToLoinc" ] ;
+               fhir:StructureMap.group.rule.dependent.variable [
+                 fhir:value "coding" ;
+                 fhir:index 0
+               ], [
+                 fhir:value "tgt" ;
+                 fhir:index 1
+               ]
+             ]
+           ]
+         ]
+       ]
+     ]
+  ] .
+
+# - ontology header ------------------------------------------------------------
+
+<https://fhir.hl7.at/prenudge/appdata/r4/StructureMap/WhoQolBrefSleepQualityQuestionnaireResponseToObservation.ttl> a owl:Ontology ;
+  owl:imports fhir:fhir.ttl .
+
+# -------------------------------------------------------------------------------------
+

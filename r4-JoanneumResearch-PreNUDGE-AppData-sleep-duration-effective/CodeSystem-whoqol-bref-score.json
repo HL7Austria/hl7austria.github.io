@@ -1,0 +1,66 @@
+{
+  "resourceType" : "CodeSystem",
+  "id" : "whoqol-bref-score",
+  "text" : {
+    "status" : "generated",
+    "div" : "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p class=\"res-header-id\"><b>Generated Narrative: CodeSystem whoqol-bref-score</b></p><a name=\"whoqol-bref-score\"> </a><a name=\"hcwhoqol-bref-score\"> </a><p><b>Properties</b></p><p><b>This code system defines the following properties for its concepts</b></p><table class=\"grid\"><tr><td><b>Name</b></td><td><b>Code</b></td><td><b>Type</b></td><td><b>Description</b></td></tr><tr><td>loinc-item</td><td>loinc-item</td><td>Coding</td><td>LOINC code of the WHOQOL-BREF item the score is derived from (codes the ordinal answer 1–5).</td></tr></table><p><b>Concepts</b></p><p>This case-sensitive code system <code>https://fhir.hl7.at/prenudge/appdata/r4/CodeSystem/whoqol-bref-score</code> defines the following codes:</p><table class=\"codes\"><tr><td style=\"white-space:nowrap\"><b>Code</b></td><td><b>Display</b></td><td><b>Definition</b></td><td><b>loinc-item</b></td></tr><tr><td style=\"white-space:nowrap\">q1-score<a name=\"whoqol-bref-score-q1-score\"> </a></td><td>Q1 overall quality of life (0–100)</td><td>WHOQOL-BREF Q1 (G1) transformed to 0–100: (Q1 − 1) × 25. WHO scoring syntax variable f1b. Derived from LOINC 98918-6 &quot;Quality of life in last 2 weeks&quot;.</td><td><a href=\"http://terminology.hl7.org/6.5.0/CodeSystem-v3-loinc.html\" title=\"{http://loinc.org 98918-6}\">Quality of life in last 2 weeks</a></td></tr><tr><td style=\"white-space:nowrap\">q2-score<a name=\"whoqol-bref-score-q2-score\"> </a></td><td>Q2 satisfaction with health (0–100)</td><td>WHOQOL-BREF Q2 (G4) transformed to 0–100: (Q2 − 1) × 25. WHO scoring syntax variable f2b. Derived from LOINC 98919-4 &quot;Satisfaction with health in last 2 weeks&quot;.</td><td><a href=\"http://terminology.hl7.org/6.5.0/CodeSystem-v3-loinc.html\" title=\"{http://loinc.org 98919-4}\">Satisfaction with health in last 2 weeks</a></td></tr></table></div>"
+  },
+  "url" : "https://fhir.hl7.at/prenudge/appdata/r4/CodeSystem/whoqol-bref-score",
+  "version" : "0.1.0",
+  "name" : "WHOQOLBrefScore",
+  "title" : "AT PreNUDGE WHOQOL-BREF Scores",
+  "status" : "active",
+  "experimental" : false,
+  "date" : "2026-12-11T19:49:54+00:00",
+  "publisher" : "The PreNUDGE Consortium",
+  "contact" : [{
+    "name" : "The PreNUDGE Consortium",
+    "telecom" : [{
+      "system" : "url",
+      "value" : "https://prenudge.at"
+    }]
+  },
+  {
+    "name" : "The PreNUDGE Consortium",
+    "telecom" : [{
+      "system" : "url",
+      "value" : "https://prenudge.at",
+      "use" : "work"
+    }]
+  }],
+  "description" : "PreNUDGE codes for WHOQOL-BREF scores that have no standard code. Q1 and Q2 transformed to 0–100 correspond to the variables f1b and f2b of the WHO scoring syntax (https://www.who.int/tools/whoqol/whoqol-bref). The property loinc-item names the LOINC code of the underlying item. That LOINC code covers the ordinal answer (1–5), not the transformed score, and is therefore not used as the score code.",
+  "caseSensitive" : true,
+  "content" : "complete",
+  "count" : 2,
+  "property" : [{
+    "code" : "loinc-item",
+    "description" : "LOINC code of the WHOQOL-BREF item the score is derived from (codes the ordinal answer 1–5).",
+    "type" : "Coding"
+  }],
+  "concept" : [{
+    "code" : "q1-score",
+    "display" : "Q1 overall quality of life (0–100)",
+    "definition" : "WHOQOL-BREF Q1 (G1) transformed to 0–100: (Q1 − 1) × 25. WHO scoring syntax variable f1b. Derived from LOINC 98918-6 \"Quality of life in last 2 weeks\".",
+    "property" : [{
+      "code" : "loinc-item",
+      "valueCoding" : {
+        "system" : "http://loinc.org",
+        "code" : "98918-6",
+        "display" : "Quality of life in last 2 weeks"
+      }
+    }]
+  },
+  {
+    "code" : "q2-score",
+    "display" : "Q2 satisfaction with health (0–100)",
+    "definition" : "WHOQOL-BREF Q2 (G4) transformed to 0–100: (Q2 − 1) × 25. WHO scoring syntax variable f2b. Derived from LOINC 98919-4 \"Satisfaction with health in last 2 weeks\".",
+    "property" : [{
+      "code" : "loinc-item",
+      "valueCoding" : {
+        "system" : "http://loinc.org",
+        "code" : "98919-4",
+        "display" : "Satisfaction with health in last 2 weeks"
+      }
+    }]
+  }]
+}
