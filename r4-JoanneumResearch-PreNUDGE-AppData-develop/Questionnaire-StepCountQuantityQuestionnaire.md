@@ -9,7 +9,7 @@
 | | | |
 | :--- | :--- | :--- |
 | *Official URL*:https://fhir.hl7.at/prenudge/appdata/r4/Questionnaire/StepCountQuantityQuestionnaire | *Version*:0.1.0 | |
-| Active as of 2026-12-11 | *Responsible:*[The PreNUDGE Consortium](https://prenudge.at) | *Computable Name*:StepCountQuantityQuestionnaire |
+| Active as of 2026-12-14 | *Responsible:*[The PreNUDGE Consortium](https://prenudge.at) | *Computable Name*:StepCountQuantityQuestionnaire |
 
  
 A simple questionnaire for asking how many steps the patient has taken today. Only allows values between 0 and 150,000. 
@@ -32,7 +32,7 @@ A simple questionnaire for asking how many steps the patient has taken today. On
   "status" : "active",
   "experimental" : false,
   "subjectType" : ["Patient"],
-  "date" : "2026-12-11T17:04:32+00:00",
+  "date" : "2026-12-14T10:38:58+00:00",
   "publisher" : "The PreNUDGE Consortium",
   "contact" : [{
     "name" : "The PreNUDGE Consortium",

@@ -9,7 +9,7 @@
 | | | |
 | :--- | :--- | :--- |
 | *Official URL*:https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-nutrition-sugarsalty-observation | *Version*:0.1.0 | |
-| Draft as of 2026-12-11 | *Responsible:*[The PreNUDGE Consortium](https://prenudge.at) | *Computable Name*:AtPrenudgeObservationNutritionSugarSaltyFrequency |
+| Draft as of 2026-12-14 | *Responsible:*[The PreNUDGE Consortium](https://prenudge.at) | *Computable Name*:AtPrenudgeObservationNutritionSugarSaltyFrequency |
 
  
 Records the self-reported consumption frequency category for fatty, sugary, and salty foods and energy-dense drinks in a typical week, as reported in the PreNUDGE minimal-set questionnaire. The questionnaire groups foods and drinks in line with the Austrian dietary guidelines and uses frequency categories from ATHIS 2025 item DH6. Coded using SNOMED CT 364395008 'Dietary intake (observable entity)' as the observation concept; update if a more specific LOINC code is identified for this measurement. 
@@ -41,7 +41,7 @@ Other representations of profile: [CSV](StructureDefinition-at-prenudge-nutritio
   "name" : "AtPrenudgeObservationNutritionSugarSaltyFrequency",
   "title" : "AT PreNUDGE Observation Nutrition Sugar Salty Frequency",
   "status" : "draft",
-  "date" : "2026-12-11T17:04:32+00:00",
+  "date" : "2026-12-14T10:38:58+00:00",
   "publisher" : "The PreNUDGE Consortium",
   "contact" : [{
     "name" : "The PreNUDGE Consortium",

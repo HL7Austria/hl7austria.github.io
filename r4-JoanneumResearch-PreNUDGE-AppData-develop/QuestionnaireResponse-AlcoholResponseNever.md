@@ -42,7 +42,7 @@ Profile: [AT PreNUDGE Questionnaire Response](StructureDefinition-at-prenudge-qu
   "subject" : {
     "reference" : "Patient/example"
   },
-  "authored" : "2026-02-27",
+  "authored" : "2026-02-27T00:00:00Z",
   "item" : [{
     "linkId" : "alcohol-frequency",
     "answer" : [{

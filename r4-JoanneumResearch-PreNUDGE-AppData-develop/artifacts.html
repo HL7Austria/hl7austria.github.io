@@ -188,7 +188,7 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
                   title="Questionnaire/AlcoholUseQuestionnaire">Alkoholkonsum im letzten Jahr</a>
             </td>
             <td>
-<p>Categorical variable for the frequency of alcohol consumption in the last year (IPS compatible).</p>
+<p>PreNUDGE Health Profile questionnaire for drinking frequency in the last 12 months (ATHIS AL1) and the consumption category on a typical drinking day.</p>
 </td>
          </tr>
          <tr>
@@ -415,7 +415,7 @@ duration of that walking per day (Q3/PE3, coded using ATHIS group 9 answer set).
                   title="StructureDefinition/at-prenudge-alcoholuse-observation">AT PreNUDGE Observation Alcohol Use</a>
             </td>
             <td>
-<p>This FHIR profile is derived from the APS Observation Alcohol Use profile. Additional fields from the PreNUDGE Observation profile are added.</p>
+<p>APS-based profile for alcohol consumption in drinks per calendar day. Apps submit the alcohol QuestionnaireResponse, and the server generates this Observation. Values are estimated for the 12 months before assessment in questionnaire serving sizes. The linked QuestionnaireResponse preserves the reported categories. Missing, unsupported or contradictory answers are represented with dataAbsentReason.</p>
 </td>
          </tr>
          <tr>
@@ -795,6 +795,15 @@ implementation guidance rather than a machine-checkable rule.</p>
          </tr>
          <tr>
             <td style="column-width:30%">
+               <a href="CodeSystem-prenudge-alcoholuse-drinks-per-drinking-day.html"
+                  title="CodeSystem/prenudge-alcoholuse-drinks-per-drinking-day">AT PreNUDGE Alcoholic Drinks per Typical Drinking Day Categories</a>
+            </td>
+            <td>
+<p>Answer categories for the typical drinking day quantity question in the PreNUDGE Health Profile.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
                <a href="CodeSystem-at-prenudge-bdsst-codes.html"
                   title="CodeSystem/at-prenudge-bdsst-codes">AT PreNUDGE BDSST Codes</a>
             </td>
@@ -876,10 +885,10 @@ implementation guidance rather than a machine-checkable rule.</p>
          <tr>
             <td style="column-width:30%">
                <a href="StructureMap-AlcoholQuestionnaireResponseToObservation.html"
-                  title="StructureMap/AlcoholQuestionnaireResponseToObservation">Alcohol Use Q mapping frequency to O drinks per day</a>
+                  title="StructureMap/AlcoholQuestionnaireResponseToObservation">Alcohol Use QuestionnaireResponse to APS-based Observation</a>
             </td>
             <td>
-<p>Alcohol Use Q mapping frequency to O drinks per day</p>
+<p>Alcohol Use QuestionnaireResponse to APS-based Observation</p>
 </td>
          </tr>
          <tr>
@@ -1071,20 +1080,11 @@ implementation guidance rather than a machine-checkable rule.</p>
       <tbody>
          <tr>
             <td style="column-width:30%">
-               <a href="Observation-alcoholuse-moderate-example.html"
-                  title="Observation/alcoholuse-moderate-example">Alcohol Use O - Moderate (3-4 times weekly)</a>
-            </td>
-            <td>
-<p>Example of an alcohol use observation for a moderate drinker consuming alcohol 3-4 times per week (0.5 drinks per day).</p>
-</td>
-         </tr>
-         <tr>
-            <td style="column-width:30%">
                <a href="Observation-alcoholuse-occasional-example.html"
-                  title="Observation/alcoholuse-occasional-example">Alcohol Use O mapped from Q - Daily</a>
+                  title="Observation/alcoholuse-occasional-example">Alcohol Use O mapped from Q - Estimated Daily Average Over 12 Months</a>
             </td>
             <td>
-<p>Example of an alcohol use observation for a daily drinker (1 drink per day).</p>
+<p>Server-generated estimate for someone reporting daily or almost daily drinking and 4–5 drinks on a typical drinking day.</p>
 </td>
          </tr>
          <tr>
@@ -1093,7 +1093,7 @@ implementation guidance rather than a machine-checkable rule.</p>
                   title="Observation/alcoholuse-never-example">Alcohol Use O mapped from Q - Non-Drinker</a>
             </td>
             <td>
-<p>Example of an alcohol use observation for a lifetime non-drinker (0 drinks per day).</p>
+<p>Server-generated observation for a lifetime non-drinker (0 drinks per day; the quantity question is not shown).</p>
 </td>
          </tr>
          <tr>
@@ -1102,7 +1102,7 @@ implementation guidance rather than a machine-checkable rule.</p>
                   title="QuestionnaireResponse/AlcoholResponseDaily">Alcohol Use Q - Daily</a>
             </td>
             <td>
-<p>Example  of an alcohol use observation for a daily drinker.</p>
+<p>Example response reporting daily or almost daily drinking and 4–5 drinks on a typical drinking day.</p>
 </td>
          </tr>
          <tr>
@@ -1111,7 +1111,7 @@ implementation guidance rather than a machine-checkable rule.</p>
                   title="QuestionnaireResponse/AlcoholResponseNever">Alcohol Use Q - Non-Drinker</a>
             </td>
             <td>
-<p>Example  of an alcohol use observation for a lifetime non-drinker.</p>
+<p>Example response reporting lifetime non-drinking; the quantity question is not shown.</p>
 </td>
          </tr>
          <tr>
@@ -1921,7 +1921,7 @@ need either figure.</p>
 
 <div class="inner-wrapper">
   <p>
-    IG &#169; 2026+ <a style="color:var(--footer-hyperlink-text-color)" href="https://prenudge.at">The PreNUDGE Consortium</a>.  Package hl7.at.fhir.prenudge.appdata.r4#0.1.0 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR® 4.0.1</a>. Generated <span title="Fri, Dec 11, 2026 17:04+0000">2026-12-11</span>
+    IG &#169; 2026+ <a style="color:var(--footer-hyperlink-text-color)" href="https://prenudge.at">The PreNUDGE Consortium</a>.  Package hl7.at.fhir.prenudge.appdata.r4#0.1.0 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR® 4.0.1</a>. Generated <span title="Mon, Dec 14, 2026 10:38+0000">2026-12-14</span>
     <br/>
     <span style="color: var(--footer-highlight-text-color)"></span>
                 Links: <a style="color: var(--footer-hyperlink-text-color)" href="toc.html">Table of Contents</a> |

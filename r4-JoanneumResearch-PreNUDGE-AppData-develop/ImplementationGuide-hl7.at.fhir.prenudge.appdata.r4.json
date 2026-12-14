@@ -10,7 +10,7 @@
   "name" : "PreNUDGE-Appdata-R4",
   "title" : "PreNUDGE FHIR® IG for Data Provider / Data from Apps (R4)",
   "status" : "draft",
-  "date" : "2026-12-11T17:04:32+00:00",
+  "date" : "2026-12-14T10:38:58+00:00",
   "publisher" : "The PreNUDGE Consortium",
   "contact" : [{
     "name" : "The PreNUDGE Consortium",
@@ -349,22 +349,10 @@
         "valueString" : "Observation"
       }],
       "reference" : {
-        "reference" : "Observation/alcoholuse-moderate-example"
-      },
-      "name" : "Alcohol Use O - Moderate (3-4 times weekly)",
-      "description" : "Example of an alcohol use observation for a moderate drinker consuming alcohol 3-4 times per week (0.5 drinks per day).",
-      "exampleCanonical" : "https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-alcoholuse-observation"
-    },
-    {
-      "extension" : [{
-        "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
-        "valueString" : "Observation"
-      }],
-      "reference" : {
         "reference" : "Observation/alcoholuse-occasional-example"
       },
-      "name" : "Alcohol Use O mapped from Q - Daily",
-      "description" : "Example of an alcohol use observation for a daily drinker (1 drink per day).",
+      "name" : "Alcohol Use O mapped from Q - Estimated Daily Average Over 12 Months",
+      "description" : "Server-generated estimate for someone reporting daily or almost daily drinking and 4–5 drinks on a typical drinking day.",
       "exampleCanonical" : "https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-alcoholuse-observation"
     },
     {
@@ -376,7 +364,7 @@
         "reference" : "Observation/alcoholuse-never-example"
       },
       "name" : "Alcohol Use O mapped from Q - Non-Drinker",
-      "description" : "Example of an alcohol use observation for a lifetime non-drinker (0 drinks per day).",
+      "description" : "Server-generated observation for a lifetime non-drinker (0 drinks per day; the quantity question is not shown).",
       "exampleCanonical" : "https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-alcoholuse-observation"
     },
     {
@@ -388,7 +376,7 @@
         "reference" : "QuestionnaireResponse/AlcoholResponseDaily"
       },
       "name" : "Alcohol Use Q - Daily",
-      "description" : "Example  of an alcohol use observation for a daily drinker.",
+      "description" : "Example response reporting daily or almost daily drinking and 4–5 drinks on a typical drinking day.",
       "exampleCanonical" : "https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-questionnaireresponse"
     },
     {
@@ -400,7 +388,7 @@
         "reference" : "QuestionnaireResponse/AlcoholResponseNever"
       },
       "name" : "Alcohol Use Q - Non-Drinker",
-      "description" : "Example  of an alcohol use observation for a lifetime non-drinker.",
+      "description" : "Example response reporting lifetime non-drinking; the quantity question is not shown.",
       "exampleCanonical" : "https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-questionnaireresponse"
     },
     {
@@ -416,7 +404,7 @@
         "reference" : "Questionnaire/AlcoholUseQuestionnaire"
       },
       "name" : "Alkoholkonsum im letzten Jahr",
-      "description" : "Categorical variable for the frequency of alcohol consumption in the last year (IPS compatible).",
+      "description" : "PreNUDGE Health Profile questionnaire for drinking frequency in the last 12 months (ATHIS AL1) and the consumption category on a typical drinking day.",
       "exampleBoolean" : false
     },
     {
@@ -445,6 +433,18 @@
       },
       "name" : "AT PreNUDGE Alcohol Use Frequency",
       "description" : "Frequencies used in the PreNUDGE alcoholuse questionnaire.",
+      "exampleBoolean" : false
+    },
+    {
+      "extension" : [{
+        "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
+        "valueString" : "CodeSystem"
+      }],
+      "reference" : {
+        "reference" : "CodeSystem/prenudge-alcoholuse-drinks-per-drinking-day"
+      },
+      "name" : "AT PreNUDGE Alcoholic Drinks per Typical Drinking Day Categories",
+      "description" : "Answer categories for the typical drinking day quantity question in the PreNUDGE Health Profile.",
       "exampleBoolean" : false
     },
     {
@@ -564,7 +564,7 @@
         "reference" : "StructureDefinition/at-prenudge-alcoholuse-observation"
       },
       "name" : "AT PreNUDGE Observation Alcohol Use",
-      "description" : "This FHIR profile is derived from the APS Observation Alcohol Use profile. Additional fields from the PreNUDGE Observation profile are added.",
+      "description" : "APS-based profile for alcohol consumption in drinks per calendar day. Apps submit the alcohol QuestionnaireResponse, and the server generates this Observation. Values are estimated for the 12 months before assessment in questionnaire serving sizes. The linked QuestionnaireResponse preserves the reported categories. Missing, unsupported or contradictory answers are represented with dataAbsentReason.",
       "exampleBoolean" : false
     },
     {
@@ -2251,8 +2251,8 @@
       "reference" : {
         "reference" : "StructureMap/AlcoholQuestionnaireResponseToObservation"
       },
-      "name" : "Alcohol Use Q mapping frequency to O drinks per day",
-      "description" : "Alcohol Use Q mapping frequency to O drinks per day"
+      "name" : "Alcohol Use QuestionnaireResponse to APS-based Observation",
+      "description" : "Alcohol Use QuestionnaireResponse to APS-based Observation"
     },
     {
       "extension" : [{

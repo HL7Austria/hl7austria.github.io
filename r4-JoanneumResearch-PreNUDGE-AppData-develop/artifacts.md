@@ -13,7 +13,7 @@ These define forms used by systems conforming to this implementation guide to ca
 
 | | |
 | :--- | :--- |
-| [Alkoholkonsum im letzten Jahr](Questionnaire-AlcoholUseQuestionnaire.md) | Categorical variable for the frequency of alcohol consumption in the last year (IPS compatible). |
+| [Alkoholkonsum im letzten Jahr](Questionnaire-AlcoholUseQuestionnaire.md) | PreNUDGE Health Profile questionnaire for drinking frequency in the last 12 months (ATHIS AL1) and the consumption category on a typical drinking day. |
 | [Arbeitsfähigkeit (WAI Kurzmodul)](Questionnaire-WorkAbilityIndexQuestionnaire.md) | Short Work Ability Index (WAI) questionnaire module based on Tuomi et al. 1998. The raw answers are collected as QuestionnaireResponse. |
 | [Blutzucker bei der letzten Messung](Questionnaire-BloodGlucoseQuestionnaire.md) | A simple questionnaire for asking how high the blood glucose level is right now. The blood glucose option only allows values between 0 and 999 mg/dL. |
 | [Brief Daily Stressors Screening Tool (BDSST)](Questionnaire-BdsstQuestionnaire.md) | German BDSST for self-reported daily stressors over the past 12 months. PreNUDGE sums all ten items (0–40). |
@@ -48,7 +48,7 @@ These define constraints on FHIR resources for systems conforming to this implem
 
 | | |
 | :--- | :--- |
-| [AT PreNUDGE Observation Alcohol Use](StructureDefinition-at-prenudge-alcoholuse-observation.md) | This FHIR profile is derived from the APS Observation Alcohol Use profile. Additional fields from the PreNUDGE Observation profile are added. |
+| [AT PreNUDGE Observation Alcohol Use](StructureDefinition-at-prenudge-alcoholuse-observation.md) | APS-based profile for alcohol consumption in drinks per calendar day. Apps submit the alcohol QuestionnaireResponse, and the server generates this Observation. Values are estimated for the 12 months before assessment in questionnaire serving sizes. The linked QuestionnaireResponse preserves the reported categories. Missing, unsupported or contradictory answers are represented with dataAbsentReason. |
 | [AT PreNUDGE Observation BDSST Score](StructureDefinition-at-prenudge-bdsst-score-observation.md) | BDSST score for self-reported daily stressors over the past 12 months. The server maps the sum of all ten items from the submitted QuestionnaireResponse to a score of 0–40. The individual answers are recorded in the source QuestionnaireResponse. |
 | [AT PreNUDGE Observation Blood Glucose (only in mg/dL)](StructureDefinition-at-prenudge-bloodglucose-observation.md) | This FHIR profile is defining the Blood Glucose Observation. The blood glucose option only allows values between 0 and 999 mg/dL. |
 | [AT PreNUDGE Observation Body Height](StructureDefinition-at-prenudge-bodyheight-observation.md) | This FHIR profile defines a body height Observation based on the FHIR R4 Vital Signs body height concept. Body height is represented using LOINC 8302-2 and UCUM cm. |
@@ -100,6 +100,7 @@ These define new code systems used by systems conforming to this implementation 
 | | |
 | :--- | :--- |
 | [AT PreNUDGE ATHIS Answer Options](CodeSystem-athis-answers.md) | Complete set of answer options from the ATHIS questionnaire (Austrian Health Interview Survey (Österreichische Gesundheitsbefragung, STATISTIK AUSTRIA, version 2025-03-31). Codes are in English; display values remain in German (original questionnaire wording). Grouped by scale type. Note: existing PreNUDGE CodeSystems remain valid – whoqol-bref-scale (LQ16 satisfaction scale), prenudge-alcoholuse-frequency (AL1, SNOMED-based). |
+| [AT PreNUDGE Alcoholic Drinks per Typical Drinking Day Categories](CodeSystem-prenudge-alcoholuse-drinks-per-drinking-day.md) | Answer categories for the typical drinking day quantity question in the PreNUDGE Health Profile. |
 | [AT PreNUDGE BDSST Codes](CodeSystem-at-prenudge-bdsst-codes.md) | Local codes for the BDSST questionnaire, its total score and its five response options. |
 | [AT PreNUDGE ISCED-based Education Category Codes](CodeSystem-prenudge-isced-2011-education-level.md) | Local representation of the six ISCED-based answer groups for the highest completed education level used in PreNUDGE. |
 | [AT PreNUDGE Physical Activity Classification Method CodeSystem](CodeSystem-at-prenudge-physical-activity-classification-method-cs.md) | Codes for the algorithm or technique used to classify the intensity of a physical activity measurement into moderate / vigorous categories. |
@@ -115,7 +116,7 @@ These define transformations to convert between data structures used by systems 
 | | |
 | :--- | :--- |
 | [ATHIS-based Smoking Status Q to O](StructureMap-SmokingStatusQuestionnaireResponseToObservation.md) | ATHIS-based Smoking Status Q to O |
-| [Alcohol Use Q mapping frequency to O drinks per day](StructureMap-AlcoholQuestionnaireResponseToObservation.md) | Alcohol Use Q mapping frequency to O drinks per day |
+| [Alcohol Use QuestionnaireResponse to APS-based Observation](StructureMap-AlcoholQuestionnaireResponseToObservation.md) | Alcohol Use QuestionnaireResponse to APS-based Observation |
 | [BDSST QuestionnaireResponse to score Observation](StructureMap-BdsstQuestionnaireResponseToObservation.md) | BDSST QuestionnaireResponse to score Observation |
 | [BMI Q to Body Height, Body Weight and BMI Observations Bundle](StructureMap-BmiQuestionnaireResponseToObservations.md) | BMI Q to Body Height, Body Weight and BMI Observations Bundle |
 | [Blood Glucose Q to O](StructureMap-BloodGlucoseQuestionnaireResponseToObservation.md) | Blood Glucose Q to O |
@@ -149,11 +150,10 @@ These are example instances that show what data produced and consumed by systems
 
 | | |
 | :--- | :--- |
-| [Alcohol Use O - Moderate (3-4 times weekly)](Observation-alcoholuse-moderate-example.md) | Example of an alcohol use observation for a moderate drinker consuming alcohol 3-4 times per week (0.5 drinks per day). |
-| [Alcohol Use O mapped from Q - Daily](Observation-alcoholuse-occasional-example.md) | Example of an alcohol use observation for a daily drinker (1 drink per day). |
-| [Alcohol Use O mapped from Q - Non-Drinker](Observation-alcoholuse-never-example.md) | Example of an alcohol use observation for a lifetime non-drinker (0 drinks per day). |
-| [Alcohol Use Q - Daily](QuestionnaireResponse-AlcoholResponseDaily.md) | Example of an alcohol use observation for a daily drinker. |
-| [Alcohol Use Q - Non-Drinker](QuestionnaireResponse-AlcoholResponseNever.md) | Example of an alcohol use observation for a lifetime non-drinker. |
+| [Alcohol Use O mapped from Q - Estimated Daily Average Over 12 Months](Observation-alcoholuse-occasional-example.md) | Server-generated estimate for someone reporting daily or almost daily drinking and 4–5 drinks on a typical drinking day. |
+| [Alcohol Use O mapped from Q - Non-Drinker](Observation-alcoholuse-never-example.md) | Server-generated observation for a lifetime non-drinker (0 drinks per day; the quantity question is not shown). |
+| [Alcohol Use Q - Daily](QuestionnaireResponse-AlcoholResponseDaily.md) | Example response reporting daily or almost daily drinking and 4–5 drinks on a typical drinking day. |
+| [Alcohol Use Q - Non-Drinker](QuestionnaireResponse-AlcoholResponseNever.md) | Example response reporting lifetime non-drinking; the quantity question is not shown. |
 | [AtApsPatient-example](Patient-example.md) | An example of a patient with a license to krill. |
 | [BDSST QuestionnaireResponse Example](QuestionnaireResponse-bdsst-response-example.md) | Completed BDSST response. All ten items sum to 20. |
 | [BDSST Score Observation Example](Observation-bdsst-score-example.md) | Server-generated BDSST score of 20 derived from bdsst-response-example. |

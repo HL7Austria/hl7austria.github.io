@@ -11,7 +11,7 @@
   <name value="PreNUDGE-Appdata-R4"/>
   <title value="PreNUDGE FHIR® IG for Data Provider / Data from Apps (R4)"/>
   <status value="draft"/>
-  <date value="2026-12-11T17:04:32+00:00"/>
+  <date value="2026-12-14T10:38:58+00:00"/>
   <publisher value="The PreNUDGE Consortium"/>
   <contact>
     <name value="The PreNUDGE Consortium"/>
@@ -267,21 +267,10 @@
         <valueString value="Observation"/>
       </extension>
       <reference>
-        <reference value="Observation/alcoholuse-moderate-example"/>
-      </reference>
-      <name value="Alcohol Use O - Moderate (3-4 times weekly)"/>
-      <description value="Example of an alcohol use observation for a moderate drinker consuming alcohol 3-4 times per week (0.5 drinks per day)."/>
-      <exampleCanonical value="https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-alcoholuse-observation"/>
-    </resource>
-    <resource>
-      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
-        <valueString value="Observation"/>
-      </extension>
-      <reference>
         <reference value="Observation/alcoholuse-occasional-example"/>
       </reference>
-      <name value="Alcohol Use O mapped from Q - Daily"/>
-      <description value="Example of an alcohol use observation for a daily drinker (1 drink per day)."/>
+      <name value="Alcohol Use O mapped from Q - Estimated Daily Average Over 12 Months"/>
+      <description value="Server-generated estimate for someone reporting daily or almost daily drinking and 4–5 drinks on a typical drinking day."/>
       <exampleCanonical value="https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-alcoholuse-observation"/>
     </resource>
     <resource>
@@ -292,7 +281,7 @@
         <reference value="Observation/alcoholuse-never-example"/>
       </reference>
       <name value="Alcohol Use O mapped from Q - Non-Drinker"/>
-      <description value="Example of an alcohol use observation for a lifetime non-drinker (0 drinks per day)."/>
+      <description value="Server-generated observation for a lifetime non-drinker (0 drinks per day; the quantity question is not shown)."/>
       <exampleCanonical value="https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-alcoholuse-observation"/>
     </resource>
     <resource>
@@ -303,7 +292,7 @@
         <reference value="QuestionnaireResponse/AlcoholResponseDaily"/>
       </reference>
       <name value="Alcohol Use Q - Daily"/>
-      <description value="Example  of an alcohol use observation for a daily drinker."/>
+      <description value="Example response reporting daily or almost daily drinking and 4–5 drinks on a typical drinking day."/>
       <exampleCanonical value="https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-questionnaireresponse"/>
     </resource>
     <resource>
@@ -314,7 +303,7 @@
         <reference value="QuestionnaireResponse/AlcoholResponseNever"/>
       </reference>
       <name value="Alcohol Use Q - Non-Drinker"/>
-      <description value="Example  of an alcohol use observation for a lifetime non-drinker."/>
+      <description value="Example response reporting lifetime non-drinking; the quantity question is not shown."/>
       <exampleCanonical value="https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-questionnaireresponse"/>
     </resource>
     <resource>
@@ -328,7 +317,7 @@
         <reference value="Questionnaire/AlcoholUseQuestionnaire"/>
       </reference>
       <name value="Alkoholkonsum im letzten Jahr"/>
-      <description value="Categorical variable for the frequency of alcohol consumption in the last year (IPS compatible)."/>
+      <description value="PreNUDGE Health Profile questionnaire for drinking frequency in the last 12 months (ATHIS AL1) and the consumption category on a typical drinking day."/>
       <exampleBoolean value="false"/>
     </resource>
     <resource>
@@ -354,6 +343,17 @@
       </reference>
       <name value="AT PreNUDGE Alcohol Use Frequency"/>
       <description value="Frequencies used in the PreNUDGE alcoholuse questionnaire."/>
+      <exampleBoolean value="false"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="CodeSystem"/>
+      </extension>
+      <reference>
+        <reference value="CodeSystem/prenudge-alcoholuse-drinks-per-drinking-day"/>
+      </reference>
+      <name value="AT PreNUDGE Alcoholic Drinks per Typical Drinking Day Categories"/>
+      <description value="Answer categories for the typical drinking day quantity question in the PreNUDGE Health Profile."/>
       <exampleBoolean value="false"/>
     </resource>
     <resource>
@@ -463,7 +463,7 @@
         <reference value="StructureDefinition/at-prenudge-alcoholuse-observation"/>
       </reference>
       <name value="AT PreNUDGE Observation Alcohol Use"/>
-      <description value="This FHIR profile is derived from the APS Observation Alcohol Use profile. Additional fields from the PreNUDGE Observation profile are added."/>
+      <description value="APS-based profile for alcohol consumption in drinks per calendar day. Apps submit the alcohol QuestionnaireResponse, and the server generates this Observation. Values are estimated for the 12 months before assessment in questionnaire serving sizes. The linked QuestionnaireResponse preserves the reported categories. Missing, unsupported or contradictory answers are represented with dataAbsentReason."/>
       <exampleBoolean value="false"/>
     </resource>
     <resource>
@@ -1998,8 +1998,8 @@
       <reference>
         <reference value="StructureMap/AlcoholQuestionnaireResponseToObservation"/>
       </reference>
-      <name value="Alcohol Use Q mapping frequency to O drinks per day"/>
-      <description value="Alcohol Use Q mapping frequency to O drinks per day"/>
+      <name value="Alcohol Use QuestionnaireResponse to APS-based Observation"/>
+      <description value="Alcohol Use QuestionnaireResponse to APS-based Observation"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">

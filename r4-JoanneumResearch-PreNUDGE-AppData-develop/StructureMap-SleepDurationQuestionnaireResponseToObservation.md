@@ -9,7 +9,7 @@
 | | | |
 | :--- | :--- | :--- |
 | *Official URL*:https://fhir.hl7.at/prenudge/appdata/r4/StructureMap/SleepDurationQuestionnaireResponseToObservation | *Version*:0.1.0 | |
-| Active as of 2026-12-11 | *Responsible:*[The PreNUDGE Consortium](https://prenudge.at) | *Computable Name*:SleepDurationQuestionnaireResponseToObservation |
+| Active as of 2026-12-14 | *Responsible:*[The PreNUDGE Consortium](https://prenudge.at) | *Computable Name*:SleepDurationQuestionnaireResponseToObservation |
 
  
 Sleep Duration Q to O 
@@ -27,7 +27,7 @@ Sleep Duration Q to O
   "name" : "SleepDurationQuestionnaireResponseToObservation",
   "title" : "Sleep Duration Q to O",
   "status" : "active",
-  "date" : "2026-12-11T17:04:32+00:00",
+  "date" : "2026-12-14T10:38:58+00:00",
   "publisher" : "The PreNUDGE Consortium",
   "contact" : [{
     "name" : "The PreNUDGE Consortium",
@@ -133,6 +133,24 @@ Sleep Duration Q to O
       }]
     },
     {
+      "name" : "SetEffectiveDateTime",
+      "source" : [{
+        "context" : "src",
+        "element" : "authored",
+        "variable" : "authored"
+      }],
+      "target" : [{
+        "context" : "tgt",
+        "contextType" : "variable",
+        "element" : "effectiveDateTime",
+        "transform" : "copy",
+        "parameter" : [{
+          "valueId" : "authored"
+        }]
+      }],
+      "documentation" : "effectiveDateTime from authored: the questionnaire has no date item (#73)"
+    },
+    {
       "name" : "ProcessItem",
       "source" : [{
         "context" : "src",
@@ -167,41 +185,6 @@ Sleep Duration Q to O
         "variable" : "answer"
       }],
       "rule" : [{
-        "name" : "ProcessDate",
-        "source" : [{
-          "context" : "answer",
-          "element" : "item",
-          "variable" : "dtItem",
-          "condition" : "linkId = 'date'"
-        }],
-        "rule" : [{
-          "name" : "ExtractDate",
-          "source" : [{
-            "context" : "dtItem",
-            "element" : "answer",
-            "variable" : "dtAns"
-          }],
-          "rule" : [{
-            "name" : "SetEffectiveFromDate",
-            "source" : [{
-              "context" : "dtAns",
-              "element" : "valueDate",
-              "variable" : "dt"
-            }],
-            "target" : [{
-              "context" : "tgt",
-              "contextType" : "variable",
-              "element" : "effectiveDateTime",
-              "transform" : "copy",
-              "parameter" : [{
-                "valueId" : "dt"
-              }]
-            }]
-          }]
-        }],
-        "documentation" : "effectiveDateTime from nested date item"
-      },
-      {
         "name" : "MapValueQuantity",
         "source" : [{
           "context" : "answer",

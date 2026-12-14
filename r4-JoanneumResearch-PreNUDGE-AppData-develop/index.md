@@ -28,7 +28,7 @@ We focus on narrow standardization of the following **PreNUDGE measurements**:
 * Number of muscle-strengthening exercise sessions (per week) (from [**EHIS-PAQ Q8 / ATHIS PE8 questionnaire**](Questionnaire-EhisPaqMuscleStrengtheningQuestionnaire.md), [**quantity questionnaire**](Questionnaire-MuscleStrengtheningQuantityQuestionnaire.md) and (from a wearable device) as an [**observation**](StructureDefinition-at-prenudge-muscle-strengthening-observation.md))
 * Sitting hours (per day) (from [**EHIS-PAQ Q9 / ATHIS PE9 questionnaire**](Questionnaire-EhisPaqSittingHoursQuestionnaire.md) and (from wearable device) as an [**observation**](StructureDefinition-at-prenudge-sitting-hours-observation.md))
  
-* **Alcohol consumption** as number of drinks (from a [**questionnaire**](Questionnaire-AlcoholUseQuestionnaire.md) and from an [**observation**](StructureDefinition-at-prenudge-alcoholuse-observation.md))
+* **Alcohol**: drinking frequency over the previous 12 months and number of drinks on a typical drinking day (both from the same [**questionnaire**](Questionnaire-AlcoholUseQuestionnaire.md), with the estimated average number of alcoholic drinks per calendar day over that period derived from both answers and recorded as an [**observation**](StructureDefinition-at-prenudge-alcoholuse-observation.md))
 * **Quality of life** (from a [**questionnaire**](Questionnaire-WhoQolBrefQuestionnaire.md) with a calculated [**score as an observation**](StructureDefinition-at-prenudge-whoqol-bref-score-observation.md))
 * **Smoking**: Current smoking/tobacco use status (from a [**questionnaire**](Questionnaire-SmokingStatusQuestionnaire.md) and from an [**observation IPS style**](StructureDefinition-at-prenudge-smokingstatus-observation.md))
 * **Sleep** duration and quality 
@@ -86,7 +86,7 @@ An Observation is incomplete and does not conform to the PreNUDGE data quality e
   "name" : "PreNUDGE-Appdata-R4",
   "title" : "PreNUDGE FHIR® IG for Data Provider / Data from Apps (R4)",
   "status" : "draft",
-  "date" : "2026-12-11T17:04:32+00:00",
+  "date" : "2026-12-14T10:38:58+00:00",
   "publisher" : "The PreNUDGE Consortium",
   "contact" : [{
     "name" : "The PreNUDGE Consortium",
@@ -426,29 +426,13 @@ An Observation is incomplete and does not conform to the PreNUDGE data quality e
       },
       {
         "url" : "http://hl7.org/fhir/StructureDefinition/implementationguide-page",
-        "valueUri" : "Observation-alcoholuse-moderate-example.html"
-      }],
-      "reference" : {
-        "reference" : "Observation/alcoholuse-moderate-example"
-      },
-      "name" : "Alcohol Use O - Moderate (3-4 times weekly)",
-      "description" : "Example of an alcohol use observation for a moderate drinker consuming alcohol 3-4 times per week (0.5 drinks per day).",
-      "exampleCanonical" : "https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-alcoholuse-observation"
-    },
-    {
-      "extension" : [{
-        "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
-        "valueString" : "Observation"
-      },
-      {
-        "url" : "http://hl7.org/fhir/StructureDefinition/implementationguide-page",
         "valueUri" : "Observation-alcoholuse-occasional-example.html"
       }],
       "reference" : {
         "reference" : "Observation/alcoholuse-occasional-example"
       },
-      "name" : "Alcohol Use O mapped from Q - Daily",
-      "description" : "Example of an alcohol use observation for a daily drinker (1 drink per day).",
+      "name" : "Alcohol Use O mapped from Q - Estimated Daily Average Over 12 Months",
+      "description" : "Server-generated estimate for someone reporting daily or almost daily drinking and 4–5 drinks on a typical drinking day.",
       "exampleCanonical" : "https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-alcoholuse-observation"
     },
     {
@@ -464,7 +448,7 @@ An Observation is incomplete and does not conform to the PreNUDGE data quality e
         "reference" : "Observation/alcoholuse-never-example"
       },
       "name" : "Alcohol Use O mapped from Q - Non-Drinker",
-      "description" : "Example of an alcohol use observation for a lifetime non-drinker (0 drinks per day).",
+      "description" : "Server-generated observation for a lifetime non-drinker (0 drinks per day; the quantity question is not shown).",
       "exampleCanonical" : "https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-alcoholuse-observation"
     },
     {
@@ -480,7 +464,7 @@ An Observation is incomplete and does not conform to the PreNUDGE data quality e
         "reference" : "QuestionnaireResponse/AlcoholResponseDaily"
       },
       "name" : "Alcohol Use Q - Daily",
-      "description" : "Example  of an alcohol use observation for a daily drinker.",
+      "description" : "Example response reporting daily or almost daily drinking and 4–5 drinks on a typical drinking day.",
       "exampleCanonical" : "https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-questionnaireresponse"
     },
     {
@@ -496,7 +480,7 @@ An Observation is incomplete and does not conform to the PreNUDGE data quality e
         "reference" : "QuestionnaireResponse/AlcoholResponseNever"
       },
       "name" : "Alcohol Use Q - Non-Drinker",
-      "description" : "Example  of an alcohol use observation for a lifetime non-drinker.",
+      "description" : "Example response reporting lifetime non-drinking; the quantity question is not shown.",
       "exampleCanonical" : "https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-questionnaireresponse"
     },
     {
@@ -516,7 +500,7 @@ An Observation is incomplete and does not conform to the PreNUDGE data quality e
         "reference" : "Questionnaire/AlcoholUseQuestionnaire"
       },
       "name" : "Alkoholkonsum im letzten Jahr",
-      "description" : "Categorical variable for the frequency of alcohol consumption in the last year (IPS compatible).",
+      "description" : "PreNUDGE Health Profile questionnaire for drinking frequency in the last 12 months (ATHIS AL1) and the consumption category on a typical drinking day.",
       "exampleBoolean" : false
     },
     {
@@ -553,6 +537,22 @@ An Observation is incomplete and does not conform to the PreNUDGE data quality e
       },
       "name" : "AT PreNUDGE Alcohol Use Frequency",
       "description" : "Frequencies used in the PreNUDGE alcoholuse questionnaire.",
+      "exampleBoolean" : false
+    },
+    {
+      "extension" : [{
+        "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
+        "valueString" : "CodeSystem"
+      },
+      {
+        "url" : "http://hl7.org/fhir/StructureDefinition/implementationguide-page",
+        "valueUri" : "CodeSystem-prenudge-alcoholuse-drinks-per-drinking-day.html"
+      }],
+      "reference" : {
+        "reference" : "CodeSystem/prenudge-alcoholuse-drinks-per-drinking-day"
+      },
+      "name" : "AT PreNUDGE Alcoholic Drinks per Typical Drinking Day Categories",
+      "description" : "Answer categories for the typical drinking day quantity question in the PreNUDGE Health Profile.",
       "exampleBoolean" : false
     },
     {
@@ -712,7 +712,7 @@ An Observation is incomplete and does not conform to the PreNUDGE data quality e
         "reference" : "StructureDefinition/at-prenudge-alcoholuse-observation"
       },
       "name" : "AT PreNUDGE Observation Alcohol Use",
-      "description" : "This FHIR profile is derived from the APS Observation Alcohol Use profile. Additional fields from the PreNUDGE Observation profile are added.",
+      "description" : "APS-based profile for alcohol consumption in drinks per calendar day. Apps submit the alcohol QuestionnaireResponse, and the server generates this Observation. Values are estimated for the 12 months before assessment in questionnaire serving sizes. The linked QuestionnaireResponse preserves the reported categories. Missing, unsupported or contradictory answers are represented with dataAbsentReason.",
       "exampleBoolean" : false
     },
     {
@@ -2939,8 +2939,8 @@ An Observation is incomplete and does not conform to the PreNUDGE data quality e
       "reference" : {
         "reference" : "StructureMap/AlcoholQuestionnaireResponseToObservation"
       },
-      "name" : "Alcohol Use Q mapping frequency to O drinks per day",
-      "description" : "Alcohol Use Q mapping frequency to O drinks per day"
+      "name" : "Alcohol Use QuestionnaireResponse to APS-based Observation",
+      "description" : "Alcohol Use QuestionnaireResponse to APS-based Observation"
     },
     {
       "extension" : [{

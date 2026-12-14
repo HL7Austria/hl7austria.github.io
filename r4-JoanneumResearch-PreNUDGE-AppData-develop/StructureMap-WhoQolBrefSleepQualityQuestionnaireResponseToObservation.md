@@ -9,7 +9,7 @@
 | | | |
 | :--- | :--- | :--- |
 | *Official URL*:https://fhir.hl7.at/prenudge/appdata/r4/StructureMap/WhoQolBrefSleepQualityQuestionnaireResponseToObservation | *Version*:0.1.0 | |
-| Active as of 2026-12-11 | *Responsible:*[The PreNUDGE Consortium](https://prenudge.at) | *Computable Name*:WhoQolBrefSleepQualityQuestionnaireResponseToObservation |
+| Active as of 2026-12-14 | *Responsible:*[The PreNUDGE Consortium](https://prenudge.at) | *Computable Name*:WhoQolBrefSleepQualityQuestionnaireResponseToObservation |
 
  
 WHOQOL-BREF Q to Sleep Quality O 
@@ -27,7 +27,7 @@ WHOQOL-BREF Q to Sleep Quality O
   "name" : "WhoQolBrefSleepQualityQuestionnaireResponseToObservation",
   "title" : "WHOQOL-BREF Q to Sleep Quality O",
   "status" : "active",
-  "date" : "2026-12-11T17:04:32+00:00",
+  "date" : "2026-12-14T10:38:58+00:00",
   "publisher" : "The PreNUDGE Consortium",
   "contact" : [{
     "name" : "The PreNUDGE Consortium",
