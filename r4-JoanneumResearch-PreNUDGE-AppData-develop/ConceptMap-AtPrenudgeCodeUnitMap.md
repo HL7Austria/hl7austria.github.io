@@ -27,7 +27,7 @@ Maps observation codes to their expected UCUM units for the 'Other Quantities' o
   "title" : "AT PreNUDGE Code-to-Unit Mapping",
   "status" : "active",
   "experimental" : false,
-  "date" : "2026-12-14T10:38:58+00:00",
+  "date" : "2026-12-14T20:32:02+00:00",
   "publisher" : "The PreNUDGE Consortium",
   "contact" : [{
     "name" : "The PreNUDGE Consortium",

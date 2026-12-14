@@ -45,7 +45,7 @@ Other representations of profile: [CSV](StructureDefinition-at-prenudge-smokings
   "name" : "AtPrenudgeObservationSmokingStatus",
   "title" : "AT PreNUDGE Observation Smoking Status",
   "status" : "draft",
-  "date" : "2026-12-14T10:38:58+00:00",
+  "date" : "2026-12-14T20:32:02+00:00",
   "publisher" : "The PreNUDGE Consortium",
   "contact" : [{
     "name" : "The PreNUDGE Consortium",

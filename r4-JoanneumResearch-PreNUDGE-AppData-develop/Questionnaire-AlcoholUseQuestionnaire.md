@@ -31,7 +31,7 @@ PreNUDGE Health Profile questionnaire for drinking frequency in the last 12 mont
   "title" : "Alkoholkonsum im letzten Jahr",
   "status" : "active",
   "subjectType" : ["Patient"],
-  "date" : "2026-12-14T10:38:58+00:00",
+  "date" : "2026-12-14T20:32:02+00:00",
   "publisher" : "The PreNUDGE Consortium",
   "contact" : [{
     "name" : "The PreNUDGE Consortium",
