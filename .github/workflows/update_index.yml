@@ -13,16 +13,16 @@ jobs:
     steps:
 
     - name: Checkout the rendered Implementation Guide
-      uses: actions/checkout@v2
+      uses: actions/checkout@v4
       with:
         repository: HL7Austria/hl7austria.github.io
         path: .
 
     - name: Install Python
       if: success()
-      uses: actions/setup-python@v2
+      uses: actions/setup-python@v5
       with:
-        python-version: 3.8
+        python-version: '3.12'
 
     - name: Install Dependencies
       run: |
