@@ -10,6 +10,7 @@
 | :--- | :--- | :--- |
 | *Official URL*:https://fhir.hl7.at/prenudge/appdata/r4/Questionnaire/AlcoholUseQuestionnaire | *Version*:0.1.0 | |
 | Active as of 2026-12-14 | *Responsible:*[The PreNUDGE Consortium](https://prenudge.at) | *Computable Name*:AlcoholUseQuestionnaire |
+| **Usage:**Clinical Focus: Alcohol, Clinical Focus: Alcohol consumption frequency (days/week or drinks/day) | | |
 
  
 PreNUDGE Health Profile questionnaire for drinking frequency in the last 12 months (ATHIS AL1) and the consumption category on a typical drinking day. 
@@ -31,7 +32,7 @@ PreNUDGE Health Profile questionnaire for drinking frequency in the last 12 mont
   "title" : "Alkoholkonsum im letzten Jahr",
   "status" : "active",
   "subjectType" : ["Patient"],
-  "date" : "2026-12-14T20:32:02+00:00",
+  "date" : "2026-12-14T21:32:55+00:00",
   "publisher" : "The PreNUDGE Consortium",
   "contact" : [{
     "name" : "The PreNUDGE Consortium",
@@ -49,6 +50,30 @@ PreNUDGE Health Profile questionnaire for drinking frequency in the last 12 mont
     }]
   }],
   "description" : "PreNUDGE Health Profile questionnaire for drinking frequency in the last 12 months (ATHIS AL1) and the consumption category on a typical drinking day.",
+  "useContext" : [{
+    "code" : {
+      "system" : "http://terminology.hl7.org/CodeSystem/usage-context-type",
+      "code" : "focus"
+    },
+    "valueCodeableConcept" : {
+      "coding" : [{
+        "system" : "https://fhir.hl7.at/prenudge/appdata/r4/CodeSystem/prenudge-hp-category",
+        "code" : "alcohol"
+      }]
+    }
+  },
+  {
+    "code" : {
+      "system" : "http://terminology.hl7.org/CodeSystem/usage-context-type",
+      "code" : "focus"
+    },
+    "valueCodeableConcept" : {
+      "coding" : [{
+        "system" : "https://fhir.hl7.at/prenudge/appdata/r4/CodeSystem/prenudge-hp-observation",
+        "code" : "alcohol-consumption-frequency-and-amount"
+      }]
+    }
+  }],
   "item" : [{
     "linkId" : "alcohol-frequency",
     "text" : "Wie oft haben Sie in den letzten zwölf Monaten Alkohol getrunken?",

@@ -10,6 +10,7 @@
 | :--- | :--- | :--- |
 | *Official URL*:https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-bmi-observation | *Version*:0.1.0 | |
 | Draft as of 2026-12-14 | *Responsible:*[The PreNUDGE Consortium](https://prenudge.at) | *Computable Name*:AtPrenudgeObservationBodyMassIndex |
+| **Usage:**Clinical Focus: Anthropometry, Clinical Focus: Body-Mass-Index (kg/m²) | | |
 
  
 Body Mass Index (BMI) calculated from self-reported body height and weight in a QuestionnaireResponse. The profile follows the FHIR R4 Vital Signs BMI concept and uses LOINC 39156-5 and UCUM kg/m2. 
@@ -41,7 +42,7 @@ Other representations of profile: [CSV](StructureDefinition-at-prenudge-bmi-obse
   "name" : "AtPrenudgeObservationBodyMassIndex",
   "title" : "AT PreNUDGE Observation Body Mass Index",
   "status" : "draft",
-  "date" : "2026-12-14T20:32:02+00:00",
+  "date" : "2026-12-14T21:32:55+00:00",
   "publisher" : "The PreNUDGE Consortium",
   "contact" : [{
     "name" : "The PreNUDGE Consortium",
@@ -59,6 +60,32 @@ Other representations of profile: [CSV](StructureDefinition-at-prenudge-bmi-obse
     }]
   }],
   "description" : "Body Mass Index (BMI) calculated from self-reported body height and weight in a QuestionnaireResponse. The profile follows the FHIR R4 Vital Signs BMI concept and uses LOINC 39156-5 and UCUM kg/m2.",
+  "useContext" : [{
+    "code" : {
+      "system" : "http://terminology.hl7.org/CodeSystem/usage-context-type",
+      "code" : "focus"
+    },
+    "valueCodeableConcept" : {
+      "coding" : [{
+        "system" : "https://fhir.hl7.at/prenudge/appdata/r4/CodeSystem/prenudge-hp-category",
+        "code" : "anthropometry",
+        "display" : "Anthropometry"
+      }]
+    }
+  },
+  {
+    "code" : {
+      "system" : "http://terminology.hl7.org/CodeSystem/usage-context-type",
+      "code" : "focus"
+    },
+    "valueCodeableConcept" : {
+      "coding" : [{
+        "system" : "https://fhir.hl7.at/prenudge/appdata/r4/CodeSystem/prenudge-hp-observation",
+        "code" : "body-mass-index",
+        "display" : "Body-Mass-Index (kg/m²)"
+      }]
+    }
+  }],
   "fhirVersion" : "4.0.1",
   "mapping" : [{
     "identity" : "workflow",

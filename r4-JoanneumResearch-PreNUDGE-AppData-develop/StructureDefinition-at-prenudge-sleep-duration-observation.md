@@ -10,6 +10,7 @@
 | :--- | :--- | :--- |
 | *Official URL*:https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-sleep-duration-observation | *Version*:0.1.0 | |
 | Draft as of 2026-12-14 | *Responsible:*[The PreNUDGE Consortium](https://prenudge.at) | *Computable Name*:AtPrenudgeObservationSleepDuration |
+| **Usage:**Clinical Focus: Sleep, Clinical Focus: Sleep duration (hours/night) | | |
 
  
 This FHIR profile defines the Sleep Duration Observation recording average nightly sleep in hours. Applicable for both automated wearable measurements (method = automated) and self-reported values derived from a questionnaire (method = manual). 
@@ -41,7 +42,7 @@ Other representations of profile: [CSV](StructureDefinition-at-prenudge-sleep-du
   "name" : "AtPrenudgeObservationSleepDuration",
   "title" : "AT PreNUDGE Observation Sleep Duration",
   "status" : "draft",
-  "date" : "2026-12-14T20:32:02+00:00",
+  "date" : "2026-12-14T21:32:55+00:00",
   "publisher" : "The PreNUDGE Consortium",
   "contact" : [{
     "name" : "The PreNUDGE Consortium",
@@ -59,6 +60,32 @@ Other representations of profile: [CSV](StructureDefinition-at-prenudge-sleep-du
     }]
   }],
   "description" : "This FHIR profile defines the Sleep Duration Observation recording average nightly sleep in hours. Applicable for both automated wearable measurements (method = automated) and self-reported values derived from a questionnaire (method = manual).",
+  "useContext" : [{
+    "code" : {
+      "system" : "http://terminology.hl7.org/CodeSystem/usage-context-type",
+      "code" : "focus"
+    },
+    "valueCodeableConcept" : {
+      "coding" : [{
+        "system" : "https://fhir.hl7.at/prenudge/appdata/r4/CodeSystem/prenudge-hp-category",
+        "code" : "sleep",
+        "display" : "Sleep"
+      }]
+    }
+  },
+  {
+    "code" : {
+      "system" : "http://terminology.hl7.org/CodeSystem/usage-context-type",
+      "code" : "focus"
+    },
+    "valueCodeableConcept" : {
+      "coding" : [{
+        "system" : "https://fhir.hl7.at/prenudge/appdata/r4/CodeSystem/prenudge-hp-observation",
+        "code" : "sleep-duration",
+        "display" : "Sleep duration (hours/night)"
+      }]
+    }
+  }],
   "fhirVersion" : "4.0.1",
   "mapping" : [{
     "identity" : "workflow",

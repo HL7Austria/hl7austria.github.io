@@ -24,7 +24,7 @@
   fhir:Questionnaire.name [ fhir:value "EhisPaqMuscleStrengtheningQuestionnaire"] ;
   fhir:Questionnaire.title [ fhir:value "EHIS-PAQ Q8 / ATHIS PE8: Muskelkräftigungsübungen"] ;
   fhir:Questionnaire.status [ fhir:value "active"] ;
-  fhir:Questionnaire.date [ fhir:value "2026-12-14T20:32:02+00:00"^^xsd:dateTime] ;
+  fhir:Questionnaire.date [ fhir:value "2026-12-14T21:32:55+00:00"^^xsd:dateTime] ;
   fhir:Questionnaire.publisher [ fhir:value "The PreNUDGE Consortium"] ;
   fhir:Questionnaire.contact [
      fhir:index 0 ;
@@ -45,6 +45,33 @@
      ]
   ] ;
   fhir:Questionnaire.description [ fhir:value "EHIS-PAQ Q8 / ATHIS PE8: number of\ndays per week on which the respondent performs physical activities specifically aimed at\nbuilding or strengthening muscles (e.g. weight training, resistance-band exercises,\nbodyweight exercises, squats, push-ups, sit-ups). Answer options use existing ATHIS\nCodeSystem codes activity-never-or-rarely and activity-1-day through activity-7-days. Two mapping paths to\nAtPrenudgeObservationMuscleStrengthening are available: (1) directly from this\nquestionnaire via MuscleStrengtheningEhisPaqQuestionnaireResponseToObservation\n(translates never or less than once a week to 0 sessions/wk and 1–7 days to 1–7\nsessions/wk); (2) via MuscleStrengtheningQuantityQuestionnaire and\nMuscleStrengtheningQuestionnaireResponseToObservation when a numeric quantity answer\nis preferred."] ;
+  fhir:Questionnaire.useContext [
+     fhir:index 0 ;
+     fhir:UsageContext.code [
+       fhir:Coding.system [ fhir:value "http://terminology.hl7.org/CodeSystem/usage-context-type" ] ;
+       fhir:Coding.code [ fhir:value "focus" ]
+     ] ;
+     fhir:UsageContext.valueCodeableConcept [
+       fhir:CodeableConcept.coding [
+         fhir:index 0 ;
+         fhir:Coding.system [ fhir:value "https://fhir.hl7.at/prenudge/appdata/r4/CodeSystem/prenudge-hp-category" ] ;
+         fhir:Coding.code [ fhir:value "physical-activity" ]
+       ]
+     ]
+  ], [
+     fhir:index 1 ;
+     fhir:UsageContext.code [
+       fhir:Coding.system [ fhir:value "http://terminology.hl7.org/CodeSystem/usage-context-type" ] ;
+       fhir:Coding.code [ fhir:value "focus" ]
+     ] ;
+     fhir:UsageContext.valueCodeableConcept [
+       fhir:CodeableConcept.coding [
+         fhir:index 0 ;
+         fhir:Coding.system [ fhir:value "https://fhir.hl7.at/prenudge/appdata/r4/CodeSystem/prenudge-hp-observation" ] ;
+         fhir:Coding.code [ fhir:value "muscle-strengthening-exercises-units-week" ]
+       ]
+     ]
+  ] ;
   fhir:Questionnaire.item [
      fhir:index 0 ;
      fhir:Questionnaire.item.linkId [ fhir:value "Q8" ] ;

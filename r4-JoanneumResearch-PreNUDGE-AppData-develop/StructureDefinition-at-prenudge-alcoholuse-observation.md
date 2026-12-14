@@ -10,6 +10,7 @@
 | :--- | :--- | :--- |
 | *Official URL*:https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-alcoholuse-observation | *Version*:0.1.0 | |
 | Draft as of 2026-12-14 | *Responsible:*[The PreNUDGE Consortium](https://prenudge.at) | *Computable Name*:AtPrenudgeObservationAlcoholUse |
+| **Usage:**Clinical Focus: Alcohol, Clinical Focus: Alcohol consumption frequency (days/week or drinks/day) | | |
 
  
 APS-based profile for alcohol consumption in drinks per calendar day. Apps submit the alcohol QuestionnaireResponse, and the server generates this Observation. Values are estimated for the 12 months before assessment in questionnaire serving sizes. The linked QuestionnaireResponse preserves the reported categories. Missing, unsupported or contradictory answers are represented with dataAbsentReason. 
@@ -45,7 +46,7 @@ Other representations of profile: [CSV](StructureDefinition-at-prenudge-alcoholu
   "name" : "AtPrenudgeObservationAlcoholUse",
   "title" : "AT PreNUDGE Observation Alcohol Use",
   "status" : "draft",
-  "date" : "2026-12-14T20:32:02+00:00",
+  "date" : "2026-12-14T21:32:55+00:00",
   "publisher" : "The PreNUDGE Consortium",
   "contact" : [{
     "name" : "The PreNUDGE Consortium",
@@ -63,6 +64,32 @@ Other representations of profile: [CSV](StructureDefinition-at-prenudge-alcoholu
     }]
   }],
   "description" : "APS-based profile for alcohol consumption in drinks per calendar day. Apps submit the alcohol QuestionnaireResponse, and the server generates this Observation. Values are estimated for the 12 months before assessment in questionnaire serving sizes. The linked QuestionnaireResponse preserves the reported categories. Missing, unsupported or contradictory answers are represented with dataAbsentReason.",
+  "useContext" : [{
+    "code" : {
+      "system" : "http://terminology.hl7.org/CodeSystem/usage-context-type",
+      "code" : "focus"
+    },
+    "valueCodeableConcept" : {
+      "coding" : [{
+        "system" : "https://fhir.hl7.at/prenudge/appdata/r4/CodeSystem/prenudge-hp-category",
+        "code" : "alcohol",
+        "display" : "Alcohol"
+      }]
+    }
+  },
+  {
+    "code" : {
+      "system" : "http://terminology.hl7.org/CodeSystem/usage-context-type",
+      "code" : "focus"
+    },
+    "valueCodeableConcept" : {
+      "coding" : [{
+        "system" : "https://fhir.hl7.at/prenudge/appdata/r4/CodeSystem/prenudge-hp-observation",
+        "code" : "alcohol-consumption-frequency-and-amount",
+        "display" : "Alcohol consumption frequency (days/week or drinks/day)"
+      }]
+    }
+  }],
   "fhirVersion" : "4.0.1",
   "mapping" : [{
     "identity" : "workflow",

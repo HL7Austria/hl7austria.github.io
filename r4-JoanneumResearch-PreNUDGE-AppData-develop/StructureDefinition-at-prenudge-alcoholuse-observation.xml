@@ -27,7 +27,7 @@
   <name value="AtPrenudgeObservationAlcoholUse"/>
   <title value="AT PreNUDGE Observation Alcohol Use"/>
   <status value="draft"/>
-  <date value="2026-12-14T20:32:02+00:00"/>
+  <date value="2026-12-14T21:32:55+00:00"/>
   <publisher value="The PreNUDGE Consortium"/>
   <contact>
     <name value="The PreNUDGE Consortium"/>
@@ -45,6 +45,32 @@
     </telecom>
   </contact>
   <description value="APS-based profile for alcohol consumption in drinks per calendar day. Apps submit the alcohol QuestionnaireResponse, and the server generates this Observation. Values are estimated for the 12 months before assessment in questionnaire serving sizes. The linked QuestionnaireResponse preserves the reported categories. Missing, unsupported or contradictory answers are represented with dataAbsentReason."/>
+  <useContext>
+    <code>
+      <system value="http://terminology.hl7.org/CodeSystem/usage-context-type"/>
+      <code value="focus"/>
+    </code>
+    <valueCodeableConcept>
+      <coding>
+        <system value="https://fhir.hl7.at/prenudge/appdata/r4/CodeSystem/prenudge-hp-category"/>
+        <code value="alcohol"/>
+        <display value="Alcohol"/>
+      </coding>
+    </valueCodeableConcept>
+  </useContext>
+  <useContext>
+    <code>
+      <system value="http://terminology.hl7.org/CodeSystem/usage-context-type"/>
+      <code value="focus"/>
+    </code>
+    <valueCodeableConcept>
+      <coding>
+        <system value="https://fhir.hl7.at/prenudge/appdata/r4/CodeSystem/prenudge-hp-observation"/>
+        <code value="alcohol-consumption-frequency-and-amount"/>
+        <display value="Alcohol consumption frequency (days/week or drinks/day)"/>
+      </coding>
+    </valueCodeableConcept>
+  </useContext>
   <fhirVersion value="4.0.1"/>
   <mapping>
     <identity value="workflow"/>

@@ -10,6 +10,7 @@
 | :--- | :--- | :--- |
 | *Official URL*:https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-nutrition-vegetableportions-observation | *Version*:0.1.0 | |
 | Draft as of 2026-12-14 | *Responsible:*[The PreNUDGE Consortium](https://prenudge.at) | *Computable Name*:AtPrenudgeObservationNutritionVegetablePortions |
+| **Usage:**Clinical Focus: Nutrition, Clinical Focus: Vegetable consumption (portions/day) | | |
 
  
 Records self-reported portions of vegetables or salad on a typical day, from item DH4 of the PreNUDGE minimal-set questionnaire adapted from ATHIS 2025. The questionnaire records this value for both daily and occasional consumers. Observation code: LOINC 80459-1 'Vegetable servings 24 hour Estimated'. 
@@ -41,7 +42,7 @@ Other representations of profile: [CSV](StructureDefinition-at-prenudge-nutritio
   "name" : "AtPrenudgeObservationNutritionVegetablePortions",
   "title" : "AT PreNUDGE Observation Nutrition Vegetable Portions",
   "status" : "draft",
-  "date" : "2026-12-14T20:32:02+00:00",
+  "date" : "2026-12-14T21:32:55+00:00",
   "publisher" : "The PreNUDGE Consortium",
   "contact" : [{
     "name" : "The PreNUDGE Consortium",
@@ -59,6 +60,32 @@ Other representations of profile: [CSV](StructureDefinition-at-prenudge-nutritio
     }]
   }],
   "description" : "Records self-reported portions of vegetables or salad on a typical day, from item DH4 of the PreNUDGE minimal-set questionnaire adapted from ATHIS 2025. The questionnaire records this value for both daily and occasional consumers. Observation code: LOINC 80459-1 'Vegetable servings 24 hour Estimated'.",
+  "useContext" : [{
+    "code" : {
+      "system" : "http://terminology.hl7.org/CodeSystem/usage-context-type",
+      "code" : "focus"
+    },
+    "valueCodeableConcept" : {
+      "coding" : [{
+        "system" : "https://fhir.hl7.at/prenudge/appdata/r4/CodeSystem/prenudge-hp-category",
+        "code" : "nutrition",
+        "display" : "Nutrition"
+      }]
+    }
+  },
+  {
+    "code" : {
+      "system" : "http://terminology.hl7.org/CodeSystem/usage-context-type",
+      "code" : "focus"
+    },
+    "valueCodeableConcept" : {
+      "coding" : [{
+        "system" : "https://fhir.hl7.at/prenudge/appdata/r4/CodeSystem/prenudge-hp-observation",
+        "code" : "vegetable-consumption",
+        "display" : "Vegetable consumption (portions/day)"
+      }]
+    }
+  }],
   "fhirVersion" : "4.0.1",
   "mapping" : [{
     "identity" : "workflow",

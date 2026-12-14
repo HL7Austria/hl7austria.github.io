@@ -91,7 +91,7 @@
   <name value="AtPrenudgeObservationPhysicalActivity"/>
   <title value="AT PreNUDGE Observation Physical Activity Minutes"/>
   <status value="draft"/>
-  <date value="2026-12-14T20:32:02+00:00"/>
+  <date value="2026-12-14T21:32:55+00:00"/>
   <publisher value="The PreNUDGE Consortium"/>
   <contact>
     <name value="The PreNUDGE Consortium"/>
@@ -109,6 +109,32 @@
     </telecom>
   </contact>
   <description value="Observation profile for recording physical activity duration as a panel&#xA;(moderate, vigorous, and two alternative aggregate components) derived from either a&#xA;wearable device or the EHIS-PAQ/ATHIS questionnaire (Q7/PE7).&#xA;&#xA;Weekly durations are recorded in min/wk. For values that refer to a calendar&#xA;week, effectiveDateTime is Monday at 00:00 in the local time of the reporting&#xA;week. EHIS-PAQ/ATHIS Q7/PE7 describes a typical week without a calendar date.&#xA;For this source, effectiveDateTime records when the questionnaire was answered.&#xA;&#xA;Two aggregate flavors may be sent independently of each other:&#xA;  - aggregateActivity          — plain/unweighted total: moderateActivity (or 0) +&#xA;                                  vigorousActivity (or 0). Also used standalone when&#xA;                                  moderate/vigorous cannot be distinguished at all&#xA;                                  (e.g. a single questionnaire total). See pa-agg-02.&#xA;  - aggregateActivityWeighted  — WHO/IPAQ moderate-equivalent total: moderateActivity&#xA;                                  (or 0) + (vigorousActivity × 2, or 0). See pa-agg-01.&#xA;&#xA;Both, either, or neither aggregate MAY be present; pa-panel-01 only requires that at&#xA;least one component (of any kind) exists. Sending only an aggregate (without&#xA;moderateActivity/vigorousActivity) is valid and expected whenever the source cannot&#xA;distinguish intensity levels at all (e.g. a single questionnaire total). However,&#xA;whenever a source CAN distinguish moderate from vigorous activity, it SHOULD send&#xA;moderateActivity and vigorousActivity individually (in addition to any aggregate) —&#xA;sending only a pre-computed aggregate discards information a consumer might need.&#xA;This cannot be enforced by an invariant (an instance cannot express &quot;the source&#xA;could have distinguished this but chose not to&quot;), so it is stated here as&#xA;implementation guidance rather than a machine-checkable rule.&#xA;&#xA;Example component combinations (not exhaustive):&#xA;  (a) aggregateActivity only              — questionnaire source, no intensity split (Q7/PE7)&#xA;  (b) moderate only                       — manual source; vigorous implicitly 0,&#xA;                                             aggregates SHOULD equal moderateActivity&#xA;                                             (pa-agg-01/pa-agg-02 warning if absent)&#xA;  (c) moderate + aggregateActivityWeighted — partial wearable or manual source&#xA;  (d) vigorous + aggregateActivityWeighted — partial wearable source&#xA;  (e) moderate + vigorous + aggregateActivityWeighted            — full wearable source&#xA;  (g) moderate + vigorous + aggregateActivity + aggregateActivityWeighted — full wearable&#xA;      source reporting both aggregate flavors side by side"/>
+  <useContext>
+    <code>
+      <system value="http://terminology.hl7.org/CodeSystem/usage-context-type"/>
+      <code value="focus"/>
+    </code>
+    <valueCodeableConcept>
+      <coding>
+        <system value="https://fhir.hl7.at/prenudge/appdata/r4/CodeSystem/prenudge-hp-category"/>
+        <code value="physical-activity"/>
+        <display value="Physical Activity"/>
+      </coding>
+    </valueCodeableConcept>
+  </useContext>
+  <useContext>
+    <code>
+      <system value="http://terminology.hl7.org/CodeSystem/usage-context-type"/>
+      <code value="focus"/>
+    </code>
+    <valueCodeableConcept>
+      <coding>
+        <system value="https://fhir.hl7.at/prenudge/appdata/r4/CodeSystem/prenudge-hp-observation"/>
+        <code value="moderate-vigorous-endurance-oriented-activity-minutes-week"/>
+        <display value="Moderate and vigorous endurance-oriented activity (minutes/week)"/>
+      </coding>
+    </valueCodeableConcept>
+  </useContext>
   <fhirVersion value="4.0.1"/>
   <mapping>
     <identity value="workflow"/>

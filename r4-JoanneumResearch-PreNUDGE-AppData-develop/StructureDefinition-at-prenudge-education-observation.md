@@ -10,6 +10,7 @@
 | :--- | :--- | :--- |
 | *Official URL*:https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-education-observation | *Version*:0.1.0 | |
 | Draft as of 2026-12-14 | *Responsible:*[The PreNUDGE Consortium](https://prenudge.at) | *Computable Name*:AtPrenudgeObservationEducation |
+| **Usage:**Clinical Focus: Sociodemographic Data, Clinical Focus: Highest completed education (ISCED level) | | |
 
  
 This FHIR profile defines the person's highest completed education level using the six ISCED-based PreNUDGE answer groups. It is intended for sociodemographic data collected by a questionnaire. 
@@ -41,7 +42,7 @@ Other representations of profile: [CSV](StructureDefinition-at-prenudge-educatio
   "name" : "AtPrenudgeObservationEducation",
   "title" : "AT PreNUDGE Observation Highest Completed Education",
   "status" : "draft",
-  "date" : "2026-12-14T20:32:02+00:00",
+  "date" : "2026-12-14T21:32:55+00:00",
   "publisher" : "The PreNUDGE Consortium",
   "contact" : [{
     "name" : "The PreNUDGE Consortium",
@@ -59,6 +60,32 @@ Other representations of profile: [CSV](StructureDefinition-at-prenudge-educatio
     }]
   }],
   "description" : "This FHIR profile defines the person's highest completed education level using the six ISCED-based PreNUDGE answer groups. It is intended for sociodemographic data collected by a questionnaire.",
+  "useContext" : [{
+    "code" : {
+      "system" : "http://terminology.hl7.org/CodeSystem/usage-context-type",
+      "code" : "focus"
+    },
+    "valueCodeableConcept" : {
+      "coding" : [{
+        "system" : "https://fhir.hl7.at/prenudge/appdata/r4/CodeSystem/prenudge-hp-category",
+        "code" : "sociodemographic-data",
+        "display" : "Sociodemographic Data"
+      }]
+    }
+  },
+  {
+    "code" : {
+      "system" : "http://terminology.hl7.org/CodeSystem/usage-context-type",
+      "code" : "focus"
+    },
+    "valueCodeableConcept" : {
+      "coding" : [{
+        "system" : "https://fhir.hl7.at/prenudge/appdata/r4/CodeSystem/prenudge-hp-observation",
+        "code" : "education-level-isced",
+        "display" : "Highest completed education (ISCED level)"
+      }]
+    }
+  }],
   "fhirVersion" : "4.0.1",
   "mapping" : [{
     "identity" : "workflow",

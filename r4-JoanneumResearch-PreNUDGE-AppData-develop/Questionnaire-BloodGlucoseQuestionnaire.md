@@ -10,6 +10,7 @@
 | :--- | :--- | :--- |
 | *Official URL*:https://fhir.hl7.at/prenudge/appdata/r4/Questionnaire/BloodGlucoseQuestionnaire | *Version*:0.1.0 | |
 | Active as of 2026-12-14 | *Responsible:*[The PreNUDGE Consortium](https://prenudge.at) | *Computable Name*:BloodGlucoseQuestionnaire |
+| **Usage:**Clinical Focus: Self-management, Clinical Focus: Blood glucose level (mmol/l) | | |
 
  
 A simple questionnaire for asking how high the blood glucose level is right now. The blood glucose option only allows values between 0 and 999 mg/dL. 
@@ -32,7 +33,7 @@ A simple questionnaire for asking how high the blood glucose level is right now.
   "status" : "active",
   "experimental" : false,
   "subjectType" : ["Patient"],
-  "date" : "2026-12-14T20:32:02+00:00",
+  "date" : "2026-12-14T21:32:55+00:00",
   "publisher" : "The PreNUDGE Consortium",
   "contact" : [{
     "name" : "The PreNUDGE Consortium",
@@ -50,6 +51,30 @@ A simple questionnaire for asking how high the blood glucose level is right now.
     }]
   }],
   "description" : "A simple questionnaire for asking how high the blood glucose level is right now. The blood glucose option only allows values between 0 and 999 mg/dL.",
+  "useContext" : [{
+    "code" : {
+      "system" : "http://terminology.hl7.org/CodeSystem/usage-context-type",
+      "code" : "focus"
+    },
+    "valueCodeableConcept" : {
+      "coding" : [{
+        "system" : "https://fhir.hl7.at/prenudge/appdata/r4/CodeSystem/prenudge-hp-category",
+        "code" : "self-management"
+      }]
+    }
+  },
+  {
+    "code" : {
+      "system" : "http://terminology.hl7.org/CodeSystem/usage-context-type",
+      "code" : "focus"
+    },
+    "valueCodeableConcept" : {
+      "coding" : [{
+        "system" : "https://fhir.hl7.at/prenudge/appdata/r4/CodeSystem/prenudge-hp-observation",
+        "code" : "blood-glucose-level"
+      }]
+    }
+  }],
   "item" : [{
     "extension" : [{
       "url" : "http://hl7.org/fhir/StructureDefinition/questionnaire-unitOption",

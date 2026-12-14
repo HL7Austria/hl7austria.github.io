@@ -10,6 +10,7 @@
 | :--- | :--- | :--- |
 | *Official URL*:https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-bdsst-score-observation | *Version*:0.1.0 | |
 | Draft as of 2026-12-14 | *Responsible:*[The PreNUDGE Consortium](https://prenudge.at) | *Computable Name*:AtPrenudgeObservationBdsstScore |
+| **Usage:**Clinical Focus: Psychosocial Factors, Clinical Focus: Self-reported stress | | |
 
  
 BDSST score for self-reported daily stressors over the past 12 months. The server maps the sum of all ten items from the submitted QuestionnaireResponse to a score of 0–40. The individual answers are recorded in the source QuestionnaireResponse. 
@@ -41,7 +42,7 @@ Other representations of profile: [CSV](StructureDefinition-at-prenudge-bdsst-sc
   "name" : "AtPrenudgeObservationBdsstScore",
   "title" : "AT PreNUDGE Observation BDSST Score",
   "status" : "draft",
-  "date" : "2026-12-14T20:32:02+00:00",
+  "date" : "2026-12-14T21:32:55+00:00",
   "publisher" : "The PreNUDGE Consortium",
   "contact" : [{
     "name" : "The PreNUDGE Consortium",
@@ -59,6 +60,32 @@ Other representations of profile: [CSV](StructureDefinition-at-prenudge-bdsst-sc
     }]
   }],
   "description" : "BDSST score for self-reported daily stressors over the past 12 months. The server maps the sum of all ten items from the submitted QuestionnaireResponse to a score of 0–40. The individual answers are recorded in the source QuestionnaireResponse.",
+  "useContext" : [{
+    "code" : {
+      "system" : "http://terminology.hl7.org/CodeSystem/usage-context-type",
+      "code" : "focus"
+    },
+    "valueCodeableConcept" : {
+      "coding" : [{
+        "system" : "https://fhir.hl7.at/prenudge/appdata/r4/CodeSystem/prenudge-hp-category",
+        "code" : "psychosocial-factors",
+        "display" : "Psychosocial Factors"
+      }]
+    }
+  },
+  {
+    "code" : {
+      "system" : "http://terminology.hl7.org/CodeSystem/usage-context-type",
+      "code" : "focus"
+    },
+    "valueCodeableConcept" : {
+      "coding" : [{
+        "system" : "https://fhir.hl7.at/prenudge/appdata/r4/CodeSystem/prenudge-hp-observation",
+        "code" : "self-reported-stress",
+        "display" : "Self-reported stress"
+      }]
+    }
+  }],
   "fhirVersion" : "4.0.1",
   "mapping" : [{
     "identity" : "workflow",

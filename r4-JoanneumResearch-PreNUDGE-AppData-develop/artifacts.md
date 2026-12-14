@@ -102,6 +102,8 @@ These define new code systems used by systems conforming to this implementation 
 | [AT PreNUDGE ATHIS Answer Options](CodeSystem-athis-answers.md) | Complete set of answer options from the ATHIS questionnaire (Austrian Health Interview Survey (Österreichische Gesundheitsbefragung, STATISTIK AUSTRIA, version 2025-03-31). Codes are in English; display values remain in German (original questionnaire wording). Grouped by scale type. Note: existing PreNUDGE CodeSystems remain valid – whoqol-bref-scale (LQ16 satisfaction scale), prenudge-alcoholuse-frequency (AL1, SNOMED-based). |
 | [AT PreNUDGE Alcoholic Drinks per Typical Drinking Day Categories](CodeSystem-prenudge-alcoholuse-drinks-per-drinking-day.md) | Answer categories for the typical drinking day quantity question in the PreNUDGE Health Profile. |
 | [AT PreNUDGE BDSST Codes](CodeSystem-at-prenudge-bdsst-codes.md) | Local codes for the BDSST questionnaire, its total score and its five response options. |
+| [AT PreNUDGE Health Profile Categories](CodeSystem-prenudge-hp-category.md) | Categories of the PreNUDGE Health Profile. The code is the health-profile key; colour, icon and texts are maintained in the health-profile metadata and joined by this key. |
+| [AT PreNUDGE Health Profile Indicators](CodeSystem-prenudge-hp-observation.md) | Indicators (observations) of the PreNUDGE Health Profile. The code is the health-profile key; the property category gives the health-profile category. |
 | [AT PreNUDGE ISCED-based Education Category Codes](CodeSystem-prenudge-isced-2011-education-level.md) | Local representation of the six ISCED-based answer groups for the highest completed education level used in PreNUDGE. |
 | [AT PreNUDGE Physical Activity Classification Method CodeSystem](CodeSystem-at-prenudge-physical-activity-classification-method-cs.md) | Codes for the algorithm or technique used to classify the intensity of a physical activity measurement into moderate / vigorous categories. |
 | [AT PreNUDGE WAI Answer Codes](CodeSystem-prenudge-wai-answer.md) | Local answer codes for categorical Work Ability Index answer options. |
@@ -131,6 +133,7 @@ These define transformations to convert between data structures used by systems 
 | [Sitting Hours Q to O](StructureMap-SittingHoursQuestionnaireResponseToObservation.md) | Sitting Hours EHIS-PAQ Q9 / ATHIS PE9 to O |
 | [Sleep Duration Q to O](StructureMap-SleepDurationQuestionnaireResponseToObservation.md) | Sleep Duration Q to O |
 | [Sleep Quality Base (WHOQOL-BREF scale to LOINC)](StructureMap-SleepQualityBase.md) | Sleep Quality Base (WHOQOL-BREF scale to LOINC) |
+| [Sleep Quality Q to O](StructureMap-SleepQualityQuestionnaireResponseToObservation.md) | Sleep Quality Q to O |
 | [Step Count Q to O](StructureMap-StepCountQuestionnaireResponseToObservation.md) | Step Count Q to O |
 | [WHOQOL-BREF Q score to O score](StructureMap-WHOQOLBrefQuestionnaireResponseToObservation.md) | WHOQOL-BREF Q score to O score |
 | [WHOQOL-BREF Q to Sleep Quality O](StructureMap-WhoQolBrefSleepQualityQuestionnaireResponseToObservation.md) | WHOQOL-BREF Q to Sleep Quality O |

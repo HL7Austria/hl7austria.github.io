@@ -18,7 +18,7 @@
   fhir:StructureDefinition.name [ fhir:value "AtPrenudgeObservationStepCount"] ;
   fhir:StructureDefinition.title [ fhir:value "AT PreNUDGE Observation Step Count"] ;
   fhir:StructureDefinition.status [ fhir:value "draft"] ;
-  fhir:StructureDefinition.date [ fhir:value "2026-12-14T20:32:02+00:00"^^xsd:dateTime] ;
+  fhir:StructureDefinition.date [ fhir:value "2026-12-14T21:32:55+00:00"^^xsd:dateTime] ;
   fhir:StructureDefinition.publisher [ fhir:value "The PreNUDGE Consortium"] ;
   fhir:StructureDefinition.contact [
      fhir:index 0 ;
@@ -39,6 +39,35 @@
      ]
   ] ;
   fhir:StructureDefinition.description [ fhir:value "This FHIR profile is defining the Step Count Observation. The step count only allows values between 0 and 150,000 steps per 24 hours."] ;
+  fhir:StructureDefinition.useContext [
+     fhir:index 0 ;
+     fhir:UsageContext.code [
+       fhir:Coding.system [ fhir:value "http://terminology.hl7.org/CodeSystem/usage-context-type" ] ;
+       fhir:Coding.code [ fhir:value "focus" ]
+     ] ;
+     fhir:UsageContext.valueCodeableConcept [
+       fhir:CodeableConcept.coding [
+         fhir:index 0 ;
+         fhir:Coding.system [ fhir:value "https://fhir.hl7.at/prenudge/appdata/r4/CodeSystem/prenudge-hp-category" ] ;
+         fhir:Coding.code [ fhir:value "physical-activity" ] ;
+         fhir:Coding.display [ fhir:value "Physical Activity" ]
+       ]
+     ]
+  ], [
+     fhir:index 1 ;
+     fhir:UsageContext.code [
+       fhir:Coding.system [ fhir:value "http://terminology.hl7.org/CodeSystem/usage-context-type" ] ;
+       fhir:Coding.code [ fhir:value "focus" ]
+     ] ;
+     fhir:UsageContext.valueCodeableConcept [
+       fhir:CodeableConcept.coding [
+         fhir:index 0 ;
+         fhir:Coding.system [ fhir:value "https://fhir.hl7.at/prenudge/appdata/r4/CodeSystem/prenudge-hp-observation" ] ;
+         fhir:Coding.code [ fhir:value "walking-steps-day" ] ;
+         fhir:Coding.display [ fhir:value "Walking (steps/day)" ]
+       ]
+     ]
+  ] ;
   fhir:StructureDefinition.fhirVersion [ fhir:value "4.0.1"] ;
   fhir:StructureDefinition.mapping [
      fhir:index 0 ;

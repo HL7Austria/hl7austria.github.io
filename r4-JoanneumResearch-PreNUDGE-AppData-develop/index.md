@@ -17,38 +17,37 @@ For more, see [Background](background.md).
 
 This Implementation Guide (IG) explains how application providers can use the **PreNUDGE FHIR API** to deliver **health indicators**.
 
-We focus on narrow standardization of the following **PreNUDGE measurements**:
+We focus on narrow standardization of the following **PreNUDGE measurements**. Categories and indicators are those of the PreNUDGE Health Profile (see [Health Profile categories and indicators](background.md#health-profile-categories-and-indicators)); the table is generated from the `useContext` of the profiles and questionnaires and from the StructureMap rules.
 
-* **Physical Activity**: 
-* Minutes of moderate and vigorous/intense physical activity (per week) (from [**EHIS-PAQ Q4–Q7 / ATHIS PE4–PE7 questionnaire**](Questionnaire-EhisPaqPhysicalActivityQuestionnaire.md) and (from a wearable device) as an [**observation**](StructureDefinition-at-prenudge-physical-activity-minutes-observation.md))
-* Walking (steps/day) 
-* Walking for transport: frequency (days per week) and duration on a typical day, reported via the [**EHIS-PAQ Q2–Q3 / ATHIS PE2–PE3 questionnaire**](Questionnaire-StepCountEhisPaqQuestionnaire.md).
-* Daily step count: entered via the [**quantity questionnaire**](Questionnaire-StepCountQuantityQuestionnaire.md) or measured by a wearable and recorded as a [**step count observation**](StructureDefinition-at-prenudge-stepcount-observation.md).
- 
-* Number of muscle-strengthening exercise sessions (per week) (from [**EHIS-PAQ Q8 / ATHIS PE8 questionnaire**](Questionnaire-EhisPaqMuscleStrengtheningQuestionnaire.md), [**quantity questionnaire**](Questionnaire-MuscleStrengtheningQuantityQuestionnaire.md) and (from a wearable device) as an [**observation**](StructureDefinition-at-prenudge-muscle-strengthening-observation.md))
-* Sitting hours (per day) (from [**EHIS-PAQ Q9 / ATHIS PE9 questionnaire**](Questionnaire-EhisPaqSittingHoursQuestionnaire.md) and (from wearable device) as an [**observation**](StructureDefinition-at-prenudge-sitting-hours-observation.md))
- 
-* **Alcohol**: drinking frequency over the previous 12 months and number of drinks on a typical drinking day (both from the same [**questionnaire**](Questionnaire-AlcoholUseQuestionnaire.md), with the estimated average number of alcoholic drinks per calendar day over that period derived from both answers and recorded as an [**observation**](StructureDefinition-at-prenudge-alcoholuse-observation.md))
-* **Quality of life** (from a [**questionnaire**](Questionnaire-WhoQolBrefQuestionnaire.md) with a calculated [**score as an observation**](StructureDefinition-at-prenudge-whoqol-bref-score-observation.md))
-* **Smoking**: Current smoking/tobacco use status (from a [**questionnaire**](Questionnaire-SmokingStatusQuestionnaire.md) and from an [**observation IPS style**](StructureDefinition-at-prenudge-smokingstatus-observation.md))
-* **Sleep** duration and quality 
-* Duration - from [**questionnaire**](Questionnaire-SleepDurationQuestionnaire.md) or as an [**observation**](StructureDefinition-at-prenudge-sleep-duration-observation.md)
-* Self-assessment of sleep quality – satisfaction with sleep in the past two weeks, collected via question 16 of the [**WHOQOL-BREF questionnaire**](Questionnaire-WhoQolBrefQuestionnaire.md) or the [**standalone sleep questionnaire**](Questionnaire-SleepQualityQuestionnaire.md) and reported as an [**observation**](StructureDefinition-at-prenudge-sleep-quality-observation.md).
- 
-* Sociodemographic Data: **Highest completed education** (ISCED level) (from a [**questionnaire**](Questionnaire-EducationQuestionnaire.md) and from an [**observation**](StructureDefinition-at-prenudge-education-observation.md))
-* **Workability** 
-* Work Ability Index (WAI) - [**questionnaire**](Questionnaire-WorkAbilityIndexQuestionnaire.md) only
- 
-* Anthropometry: **Body Mass Index** (BMI) in kg/m² (calculated by a StructureMap from height and weight in the [**questionnaire**](Questionnaire-BmiQuestionnaire.md) and recorded as an [**observation**](StructureDefinition-at-prenudge-bmi-observation.md))
-* Psychosocial Factors: 
-* **Self-reported emotional burden** (Whooley Questions) (from a [**questionnaire**](Questionnaire-WhooleyQuestionnaire.md), result mapped to an [**observation**](StructureDefinition-at-prenudge-whooley-observation.md))
-* **Self-reported stress** (Brief Daily Stressors Screening Tool, BDSST) - daily stressors in the past 12 months, recorded in a [**questionnaire**](Questionnaire-BdsstQuestionnaire.md) and mapped to a [**score observation**](StructureDefinition-at-prenudge-bdsst-score-observation.md).
- 
-* **Nutrition**: 
-* Portions of fruit and vegetables on a typical day from a [**questionnaire**](Questionnaire-NutritionFruitVegetableQuestionnaire.md) and as a [**fruit portions observation**](StructureDefinition-at-prenudge-nutrition-fruitportions-observation.md) and a [**vegetable portions observation**](StructureDefinition-at-prenudge-nutrition-vegetableportions-observation.md)
-* Consumption frequency of fatty, sugary and salty foods and energy-dense drinks in a typical week, collected with a [**questionnaire**](Questionnaire-NutritionSugarSaltyQuestionnaire.md) and reported as a categorical [**observation**](StructureDefinition-at-prenudge-nutrition-sugarsalty-observation.md).
- 
-* **For Demo Purposes: **Blood glucose** in mg/dL (from a [**questionnaire**](Questionnaire-BloodGlucoseQuestionnaire.md) and from a [**device as an observation**](StructureDefinition-at-prenudge-bloodglucose-observation.md))**
+| | | | | |
+| :--- | :--- | :--- | :--- | :--- |
+| **Alcohol** | Alcohol consumption frequency (days/week or drinks/day) | [AlcoholUseQuestionnaire](Questionnaire-AlcoholUseQuestionnaire.md) | [AlcoholQuestionnaireResponseToObservation](StructureMap-AlcoholQuestionnaireResponseToObservation.md) | [at-prenudge-alcoholuse-observation](StructureDefinition-at-prenudge-alcoholuse-observation.md) |
+| **Anthropometry** | Body-Mass-Index (kg/m²) | [BmiQuestionnaire](Questionnaire-BmiQuestionnaire.md) | [BmiQuestionnaireResponseToObservations](StructureMap-BmiQuestionnaireResponseToObservations.md) | [at-prenudge-bmi-observation](StructureDefinition-at-prenudge-bmi-observation.md)[at-prenudge-bodyheight-observation](StructureDefinition-at-prenudge-bodyheight-observation.md)[at-prenudge-bodyweight-observation](StructureDefinition-at-prenudge-bodyweight-observation.md) |
+| **Nutrition** | Fruit consumption (portions/day) | [NutritionFruitVegetableQuestionnaire](Questionnaire-NutritionFruitVegetableQuestionnaire.md) | [NutritionFruitPortionsQuestionnaireResponseToObservation](StructureMap-NutritionFruitPortionsQuestionnaireResponseToObservation.md) | [at-prenudge-nutrition-fruitportions-observation](StructureDefinition-at-prenudge-nutrition-fruitportions-observation.md) |
+|   | Consumption of sugary and salty foods (portions/week) | [NutritionSugarSaltyQuestionnaire](Questionnaire-NutritionSugarSaltyQuestionnaire.md) | [NutritionSugarSaltyFrequencyQuestionnaireResponseToObservation](StructureMap-NutritionSugarSaltyFrequencyQuestionnaireResponseToObservation.md) | [at-prenudge-nutrition-sugarsalty-observation](StructureDefinition-at-prenudge-nutrition-sugarsalty-observation.md) |
+|   | Vegetable consumption (portions/day) | [NutritionFruitVegetableQuestionnaire](Questionnaire-NutritionFruitVegetableQuestionnaire.md) | [NutritionVegetablePortionsQuestionnaireResponseToObservation](StructureMap-NutritionVegetablePortionsQuestionnaireResponseToObservation.md) | [at-prenudge-nutrition-vegetableportions-observation](StructureDefinition-at-prenudge-nutrition-vegetableportions-observation.md) |
+| **Physical Activity** | Moderate and vigorous endurance-oriented activity (minutes/week) | [EhisPaqPhysicalActivityQuestionnaire](Questionnaire-EhisPaqPhysicalActivityQuestionnaire.md) | [PhysicalActivityMinutesQtoO](StructureMap-PhysicalActivityMinutesQtoO.md) | [at-prenudge-physical-activity-minutes-observation](StructureDefinition-at-prenudge-physical-activity-minutes-observation.md) |
+|   | Walking (steps/day) | [StepCountEhisPaqQuestionnaire](Questionnaire-StepCountEhisPaqQuestionnaire.md)[StepCountQuantityQuestionnaire](Questionnaire-StepCountQuantityQuestionnaire.md) | [StepCountQuestionnaireResponseToObservation](StructureMap-StepCountQuestionnaireResponseToObservation.md) | [at-prenudge-stepcount-observation](StructureDefinition-at-prenudge-stepcount-observation.md) |
+|   | Muscle-strengthening exercises (units/week) | [EhisPaqMuscleStrengtheningQuestionnaire](Questionnaire-EhisPaqMuscleStrengtheningQuestionnaire.md)[MuscleStrengtheningQuantityQuestionnaire](Questionnaire-MuscleStrengtheningQuantityQuestionnaire.md) | [MuscleStrengtheningEhisPaqQuestionnaireResponseToObservation](StructureMap-MuscleStrengtheningEhisPaqQuestionnaireResponseToObservation.md)[MuscleStrengtheningQuestionnaireResponseToObservation](StructureMap-MuscleStrengtheningQuestionnaireResponseToObservation.md) | [at-prenudge-muscle-strengthening-observation](StructureDefinition-at-prenudge-muscle-strengthening-observation.md) |
+|   | Sitting time (hours/day) | [EhisPaqSittingHoursQuestionnaire](Questionnaire-EhisPaqSittingHoursQuestionnaire.md) | [SittingHoursQuestionnaireResponseToObservation](StructureMap-SittingHoursQuestionnaireResponseToObservation.md) | [at-prenudge-sitting-hours-observation](StructureDefinition-at-prenudge-sitting-hours-observation.md) |
+| **Psychosocial Factors** | Self-reported stress | [BdsstQuestionnaire](Questionnaire-BdsstQuestionnaire.md) | [BdsstQuestionnaireResponseToObservation](StructureMap-BdsstQuestionnaireResponseToObservation.md) | [at-prenudge-bdsst-score-observation](StructureDefinition-at-prenudge-bdsst-score-observation.md) |
+|   | Self-reported emotional burden | [WhooleyQuestionnaire](Questionnaire-WhooleyQuestionnaire.md) | [WhooleyQuestionnaireResponseToObservation](StructureMap-WhooleyQuestionnaireResponseToObservation.md) | [at-prenudge-whooley-observation](StructureDefinition-at-prenudge-whooley-observation.md) |
+| **Quality of Life** | Quality of Life (0-100 Score) | [WhoQolBrefQuestionnaire](Questionnaire-WhoQolBrefQuestionnaire.md) | [WHOQOLBrefQuestionnaireResponseToObservation](StructureMap-WHOQOLBrefQuestionnaireResponseToObservation.md) | [at-prenudge-whoqol-bref-score-observation](StructureDefinition-at-prenudge-whoqol-bref-score-observation.md) |
+| **Self-management** | Blood glucose level (mmol/l) | [BloodGlucoseQuestionnaire](Questionnaire-BloodGlucoseQuestionnaire.md) | [BloodGlucoseQuestionnaireResponseToObservation](StructureMap-BloodGlucoseQuestionnaireResponseToObservation.md) | [at-prenudge-bloodglucose-observation](StructureDefinition-at-prenudge-bloodglucose-observation.md) |
+| **Sleep** | Sleep duration (hours/night) | [SleepDurationQuestionnaire](Questionnaire-SleepDurationQuestionnaire.md) | [SleepDurationQuestionnaireResponseToObservation](StructureMap-SleepDurationQuestionnaireResponseToObservation.md) | [at-prenudge-sleep-duration-observation](StructureDefinition-at-prenudge-sleep-duration-observation.md) |
+|   | Self-assessment of sleep quality | [SleepQualityQuestionnaire](Questionnaire-SleepQualityQuestionnaire.md)[WhoQolBrefQuestionnaire](Questionnaire-WhoQolBrefQuestionnaire.md) | [SleepQualityQuestionnaireResponseToObservation](StructureMap-SleepQualityQuestionnaireResponseToObservation.md)[WhoQolBrefSleepQualityQuestionnaireResponseToObservation](StructureMap-WhoQolBrefSleepQualityQuestionnaireResponseToObservation.md) | [at-prenudge-sleep-quality-observation](StructureDefinition-at-prenudge-sleep-quality-observation.md) |
+| **Smoking** | Smoking status (never, former, current) | [SmokingStatusQuestionnaire](Questionnaire-SmokingStatusQuestionnaire.md) | [SmokingStatusQuestionnaireResponseToObservation](StructureMap-SmokingStatusQuestionnaireResponseToObservation.md) | [at-prenudge-smokingstatus-observation](StructureDefinition-at-prenudge-smokingstatus-observation.md) |
+| **Sociodemographic Data** | Highest completed education (ISCED level) | [EducationQuestionnaire](Questionnaire-EducationQuestionnaire.md) | [EducationQuestionnaireResponseToObservation](StructureMap-EducationQuestionnaireResponseToObservation.md) | [at-prenudge-education-observation](StructureDefinition-at-prenudge-education-observation.md) |
+| **Workability** | Work ability (Score) | [WorkAbilityIndexQuestionnaire](Questionnaire-WorkAbilityIndexQuestionnaire.md) | – | – |
+
+Notes on the table:
+
+* **Wearables and devices:** physical activity minutes, step count, muscle-strengthening sessions, sitting hours, sleep duration and blood glucose can also be sent directly as an observation (without a questionnaire).
+* **Physical activity:** the EHIS-PAQ questionnaires follow EHIS-PAQ / ATHIS: Q2–Q3 (walking for transport), Q4–Q7 (endurance activity), Q8 (muscle strengthening), Q9 (sitting).
+* **Alcohol:** the observation is the estimated average number of drinks per calendar day, derived from drinking frequency (previous 12 months) and drinks on a typical drinking day.
+* **Sleep quality:** from question 16 of WHOQOL-BREF or from the standalone sleep quality questionnaire.
+* **Work ability:** Work Ability Index (WAI), questionnaire only.
+* **Blood glucose:** for demo purposes.
 
 For viewing the full questionnaires use tools like [lhcforms](https://lhcfhirtools.nlm.nih.gov/lhcforms).
 
@@ -86,7 +85,7 @@ An Observation is incomplete and does not conform to the PreNUDGE data quality e
   "name" : "PreNUDGE-Appdata-R4",
   "title" : "PreNUDGE FHIR® IG for Data Provider / Data from Apps (R4)",
   "status" : "draft",
-  "date" : "2026-12-14T20:32:02+00:00",
+  "date" : "2026-12-14T21:32:55+00:00",
   "publisher" : "The PreNUDGE Consortium",
   "contact" : [{
     "name" : "The PreNUDGE Consortium",
@@ -617,6 +616,38 @@ An Observation is incomplete and does not conform to the PreNUDGE data quality e
       },
       "name" : "AT PreNUDGE Code-to-Unit Mapping",
       "description" : "Maps observation codes to their expected UCUM units for the 'Other Quantities' observation profile.",
+      "exampleBoolean" : false
+    },
+    {
+      "extension" : [{
+        "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
+        "valueString" : "CodeSystem"
+      },
+      {
+        "url" : "http://hl7.org/fhir/StructureDefinition/implementationguide-page",
+        "valueUri" : "CodeSystem-prenudge-hp-category.html"
+      }],
+      "reference" : {
+        "reference" : "CodeSystem/prenudge-hp-category"
+      },
+      "name" : "AT PreNUDGE Health Profile Categories",
+      "description" : "Categories of the PreNUDGE Health Profile. The code is the health-profile key; colour, icon and texts are maintained in the health-profile metadata and joined by this key.",
+      "exampleBoolean" : false
+    },
+    {
+      "extension" : [{
+        "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
+        "valueString" : "CodeSystem"
+      },
+      {
+        "url" : "http://hl7.org/fhir/StructureDefinition/implementationguide-page",
+        "valueUri" : "CodeSystem-prenudge-hp-observation.html"
+      }],
+      "reference" : {
+        "reference" : "CodeSystem/prenudge-hp-observation"
+      },
+      "name" : "AT PreNUDGE Health Profile Indicators",
+      "description" : "Indicators (observations) of the PreNUDGE Health Profile. The code is the health-profile key; the property category gives the health-profile category.",
       "exampleBoolean" : false
     },
     {
@@ -3181,6 +3212,21 @@ An Observation is incomplete and does not conform to the PreNUDGE data quality e
       },
       "name" : "WHOQOL-BREF Q to Sleep Quality O",
       "description" : "WHOQOL-BREF Q to Sleep Quality O"
+    },
+    {
+      "extension" : [{
+        "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
+        "valueString" : "StructureMap"
+      },
+      {
+        "url" : "http://hl7.org/fhir/StructureDefinition/implementationguide-page",
+        "valueUri" : "StructureMap-SleepQualityQuestionnaireResponseToObservation.html"
+      }],
+      "reference" : {
+        "reference" : "StructureMap/SleepQualityQuestionnaireResponseToObservation"
+      },
+      "name" : "Sleep Quality Q to O",
+      "description" : "Sleep Quality Q to O"
     },
     {
       "extension" : [{

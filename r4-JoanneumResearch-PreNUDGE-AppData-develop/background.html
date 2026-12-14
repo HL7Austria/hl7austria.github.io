@@ -155,6 +155,7 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
   <li><a href="#why" id="markdown-toc-why">Why</a></li>
   <li><a href="#how" id="markdown-toc-how">How</a></li>
   <li><a href="#what" id="markdown-toc-what">What</a></li>
+  <li><a href="#health-profile-categories-and-indicators" id="markdown-toc-health-profile-categories-and-indicators">Health Profile categories and indicators</a></li>
 </ul>
 
 </div>
@@ -215,8 +216,20 @@ Health Literacy</p>
   <li>Ensuring sustainable utilization</li>
 </ul>
 
-<p>The current standardized set of health indicators is as follows, the checkmark indicates that these indicators are already specified in this IG:
-<a href="PreNUDGE_Health_Profile_FHIR_IG.png"><img src="PreNUDGE_Health_Profile_FHIR_IG.png" alt="aim" style="width: 100%" /></a></p>
+<p>The current standardized set of health indicators is maintained in the <a href="https://jr-health.github.io/prenudge-health-profile/"><strong>PreNUDGE Health Profile</strong></a>; the indicators already specified in this IG are listed in the <a href="index.html">overview on the home page</a>.</p>
+
+<h3 id="health-profile-categories-and-indicators">Health Profile categories and indicators</h3>
+
+<p>The health indicators are maintained in the <a href="https://jr-health.github.io/prenudge-health-profile/"><strong>PreNUDGE Health Profile</strong></a>, a catalogue of categories and indicators with medical metadata. The code systems below are generated from its machine-readable export <a href="https://github.com/jr-health/prenudge-health-profile/blob/main/health-profile.json"><code class="language-plaintext highlighter-rouge">health-profile.json</code></a>; the code is the Health Profile key:</p>
+
+<ul>
+  <li><a href="CodeSystem-prenudge-hp-category.html">Health Profile Categories</a> (e.g. <code class="language-plaintext highlighter-rouge">anthropometry</code>, <code class="language-plaintext highlighter-rouge">sleep</code>)</li>
+  <li><a href="CodeSystem-prenudge-hp-observation.html">Health Profile Indicators</a> (e.g. <code class="language-plaintext highlighter-rouge">body-mass-index</code>, <code class="language-plaintext highlighter-rouge">sleep-quality</code>); the property <code class="language-plaintext highlighter-rouge">category</code> gives the category of each indicator.</li>
+</ul>
+
+<p>Every narrow observation profile and every questionnaire states its category and indicator in <code class="language-plaintext highlighter-rouge">useContext</code> (code <code class="language-plaintext highlighter-rouge">focus</code>), e.g. the BMI profile carries <code class="language-plaintext highlighter-rouge">anthropometry</code> and <code class="language-plaintext highlighter-rouge">body-mass-index</code>. A questionnaire that feeds several indicators (e.g. WHOQOL-BREF: quality of life score and sleep quality) carries all of them. Apps and portals can use these codes to group data; colour, icon and texts for display come from the Health Profile metadata, joined by the same key. The <a href="index.html">overview on the home page</a> lists all assignments.</p>
+
+<p>The code systems and the assignments are generated and checked against the Health Profile by <code class="language-plaintext highlighter-rouge">scripts/health_profile_mapping.py</code>. The broad standardized profiles (other quantities / other not quantities) carry no fixed assignment.</p>
 
 <p>For more, see <a href="https://prenudge.at">https://prenudge.at</a>.</p>
 
@@ -238,7 +251,7 @@ Health Literacy</p>
 
 <div class="inner-wrapper">
   <p>
-    IG &#169; 2026+ <a style="color:var(--footer-hyperlink-text-color)" href="https://prenudge.at">The PreNUDGE Consortium</a>.  Package hl7.at.fhir.prenudge.appdata.r4#0.1.0 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR® 4.0.1</a>. Generated <span title="Mon, Dec 14, 2026 20:32+0000">2026-12-14</span>
+    IG &#169; 2026+ <a style="color:var(--footer-hyperlink-text-color)" href="https://prenudge.at">The PreNUDGE Consortium</a>.  Package hl7.at.fhir.prenudge.appdata.r4#0.1.0 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR® 4.0.1</a>. Generated <span title="Mon, Dec 14, 2026 21:32+0000">2026-12-14</span>
     <br/>
     <span style="color: var(--footer-highlight-text-color)"></span>
                 Links: <a style="color: var(--footer-hyperlink-text-color)" href="toc.html">Table of Contents</a> |

@@ -18,7 +18,7 @@
   fhir:StructureDefinition.name [ fhir:value "AtPrenudgeObservationWhooley"] ;
   fhir:StructureDefinition.title [ fhir:value "AT PreNUDGE Observation Whooley Depression Screening"] ;
   fhir:StructureDefinition.status [ fhir:value "draft"] ;
-  fhir:StructureDefinition.date [ fhir:value "2026-12-14T20:32:02+00:00"^^xsd:dateTime] ;
+  fhir:StructureDefinition.date [ fhir:value "2026-12-14T21:32:55+00:00"^^xsd:dateTime] ;
   fhir:StructureDefinition.publisher [ fhir:value "The PreNUDGE Consortium"] ;
   fhir:StructureDefinition.contact [
      fhir:index 0 ;
@@ -39,6 +39,35 @@
      ]
   ] ;
   fhir:StructureDefinition.description [ fhir:value "Records the binary result of the Whooley Questions (yes/no) as referenced in the Nationale VersorgungsLeitlinie Depression (AWMF nvl-005, https://register.awmf.org/de/leitlinien/detail/nvl-005). The reference period is the last month (letzter Monat). Interpretation of valueCodeableConcept: SNOMED CT 10828004 (Positive) = both Whooley questions answered 'Ja' (positive depression screen); SNOMED CT 260385009 (Negative) = at least one answer was 'Nein' (negative screen). Werden beide Fragen mit 'Ja' beantwortet, identifiziert der Test das Vorliegen depressiver Störungen mit einer Sensitivität von 96 % und einer Spezifität von 57 % (NVL Depression, AWMF nvl-005)."] ;
+  fhir:StructureDefinition.useContext [
+     fhir:index 0 ;
+     fhir:UsageContext.code [
+       fhir:Coding.system [ fhir:value "http://terminology.hl7.org/CodeSystem/usage-context-type" ] ;
+       fhir:Coding.code [ fhir:value "focus" ]
+     ] ;
+     fhir:UsageContext.valueCodeableConcept [
+       fhir:CodeableConcept.coding [
+         fhir:index 0 ;
+         fhir:Coding.system [ fhir:value "https://fhir.hl7.at/prenudge/appdata/r4/CodeSystem/prenudge-hp-category" ] ;
+         fhir:Coding.code [ fhir:value "psychosocial-factors" ] ;
+         fhir:Coding.display [ fhir:value "Psychosocial Factors" ]
+       ]
+     ]
+  ], [
+     fhir:index 1 ;
+     fhir:UsageContext.code [
+       fhir:Coding.system [ fhir:value "http://terminology.hl7.org/CodeSystem/usage-context-type" ] ;
+       fhir:Coding.code [ fhir:value "focus" ]
+     ] ;
+     fhir:UsageContext.valueCodeableConcept [
+       fhir:CodeableConcept.coding [
+         fhir:index 0 ;
+         fhir:Coding.system [ fhir:value "https://fhir.hl7.at/prenudge/appdata/r4/CodeSystem/prenudge-hp-observation" ] ;
+         fhir:Coding.code [ fhir:value "self-reported-emotional-burden" ] ;
+         fhir:Coding.display [ fhir:value "Self-reported emotional burden" ]
+       ]
+     ]
+  ] ;
   fhir:StructureDefinition.fhirVersion [ fhir:value "4.0.1"] ;
   fhir:StructureDefinition.mapping [
      fhir:index 0 ;

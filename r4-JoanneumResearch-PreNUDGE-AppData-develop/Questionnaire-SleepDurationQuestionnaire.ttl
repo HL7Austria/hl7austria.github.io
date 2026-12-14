@@ -30,7 +30,7 @@
      fhir:value "Patient" ;
      fhir:index 0
   ] ;
-  fhir:Questionnaire.date [ fhir:value "2026-12-14T20:32:02+00:00"^^xsd:dateTime] ;
+  fhir:Questionnaire.date [ fhir:value "2026-12-14T21:32:55+00:00"^^xsd:dateTime] ;
   fhir:Questionnaire.publisher [ fhir:value "The PreNUDGE Consortium"] ;
   fhir:Questionnaire.contact [
      fhir:index 0 ;
@@ -51,6 +51,33 @@
      ]
   ] ;
   fhir:Questionnaire.description [ fhir:value "A simple questionnaire for self-reporting average sleep duration per night in hours. Only allows values between 0 and 24 hours."] ;
+  fhir:Questionnaire.useContext [
+     fhir:index 0 ;
+     fhir:UsageContext.code [
+       fhir:Coding.system [ fhir:value "http://terminology.hl7.org/CodeSystem/usage-context-type" ] ;
+       fhir:Coding.code [ fhir:value "focus" ]
+     ] ;
+     fhir:UsageContext.valueCodeableConcept [
+       fhir:CodeableConcept.coding [
+         fhir:index 0 ;
+         fhir:Coding.system [ fhir:value "https://fhir.hl7.at/prenudge/appdata/r4/CodeSystem/prenudge-hp-category" ] ;
+         fhir:Coding.code [ fhir:value "sleep" ]
+       ]
+     ]
+  ], [
+     fhir:index 1 ;
+     fhir:UsageContext.code [
+       fhir:Coding.system [ fhir:value "http://terminology.hl7.org/CodeSystem/usage-context-type" ] ;
+       fhir:Coding.code [ fhir:value "focus" ]
+     ] ;
+     fhir:UsageContext.valueCodeableConcept [
+       fhir:CodeableConcept.coding [
+         fhir:index 0 ;
+         fhir:Coding.system [ fhir:value "https://fhir.hl7.at/prenudge/appdata/r4/CodeSystem/prenudge-hp-observation" ] ;
+         fhir:Coding.code [ fhir:value "sleep-duration" ]
+       ]
+     ]
+  ] ;
   fhir:Questionnaire.item [
      fhir:index 0 ;
      fhir:Element.extension [
