@@ -42,7 +42,7 @@ Other representations of profile: [CSV](StructureDefinition-at-prenudge-sleep-qu
   "name" : "AtPrenudgeObservationSleepQuality",
   "title" : "AT PreNUDGE Observation Sleep Quality",
   "status" : "draft",
-  "date" : "2026-12-14T21:32:55+00:00",
+  "date" : "2026-12-14T23:28:43+00:00",
   "publisher" : "The PreNUDGE Consortium",
   "contact" : [{
     "name" : "The PreNUDGE Consortium",

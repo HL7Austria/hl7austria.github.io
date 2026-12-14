@@ -85,7 +85,7 @@ An Observation is incomplete and does not conform to the PreNUDGE data quality e
   "name" : "PreNUDGE-Appdata-R4",
   "title" : "PreNUDGE FHIR® IG for Data Provider / Data from Apps (R4)",
   "status" : "draft",
-  "date" : "2026-12-14T21:32:55+00:00",
+  "date" : "2026-12-14T23:28:43+00:00",
   "publisher" : "The PreNUDGE Consortium",
   "contact" : [{
     "name" : "The PreNUDGE Consortium",
@@ -162,6 +162,28 @@ An Observation is incomplete and does not conform to the PreNUDGE data quality e
       {
         "url" : "value",
         "valueString" : "ci-build"
+      }],
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/ig-parameter"
+    },
+    {
+      "extension" : [{
+        "url" : "code",
+        "valueCode" : "apply-version"
+      },
+      {
+        "url" : "value",
+        "valueString" : "false"
+      }],
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/ig-parameter"
+    },
+    {
+      "extension" : [{
+        "url" : "code",
+        "valueCode" : "default-version"
+      },
+      {
+        "url" : "value",
+        "valueString" : "true"
       }],
       "url" : "http://hl7.org/fhir/tools/StructureDefinition/ig-parameter"
     },
@@ -334,17 +356,6 @@ An Observation is incomplete and does not conform to the PreNUDGE data quality e
       "extension" : [{
         "url" : "code",
         "valueCode" : "apply-publisher"
-      },
-      {
-        "url" : "value",
-        "valueString" : "true"
-      }],
-      "url" : "http://hl7.org/fhir/tools/StructureDefinition/ig-parameter"
-    },
-    {
-      "extension" : [{
-        "url" : "code",
-        "valueCode" : "apply-version"
       },
       {
         "url" : "value",
@@ -3300,6 +3311,11 @@ An Observation is incomplete and does not conform to the PreNUDGE data quality e
       {
         "nameUrl" : "downloads.html",
         "title" : "Downloads",
+        "generation" : "markdown"
+      },
+      {
+        "nameUrl" : "questionnaire-versions.html",
+        "title" : "Questionnaire Versions",
         "generation" : "markdown"
       }]
     },

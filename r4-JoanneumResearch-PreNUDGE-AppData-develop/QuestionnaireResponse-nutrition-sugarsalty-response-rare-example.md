@@ -37,7 +37,7 @@ Profile: [AT PreNUDGE Questionnaire Response](StructureDefinition-at-prenudge-qu
     "system" : "https://www.joanneum.at",
     "value" : "qr-nut-ss-2026-06-02-001"
   },
-  "questionnaire" : "https://fhir.hl7.at/prenudge/appdata/r4/Questionnaire/NutritionSugarSaltyQuestionnaire",
+  "questionnaire" : "https://fhir.hl7.at/prenudge/appdata/r4/Questionnaire/NutritionSugarSaltyQuestionnaire|0.9.0",
   "status" : "completed",
   "subject" : {
     "reference" : "Patient/example"

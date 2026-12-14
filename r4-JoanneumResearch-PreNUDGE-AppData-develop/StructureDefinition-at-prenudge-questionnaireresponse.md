@@ -41,7 +41,7 @@ Other representations of profile: [CSV](StructureDefinition-at-prenudge-question
   "name" : "AtPrenudgeQuestionnaireResponse",
   "title" : "AT PreNUDGE Questionnaire Response",
   "status" : "draft",
-  "date" : "2026-12-14T21:32:55+00:00",
+  "date" : "2026-12-14T23:28:43+00:00",
   "publisher" : "The PreNUDGE Consortium",
   "contact" : [{
     "name" : "The PreNUDGE Consortium",
@@ -101,6 +101,18 @@ Other representations of profile: [CSV](StructureDefinition-at-prenudge-question
       "id" : "QuestionnaireResponse.identifier.value",
       "path" : "QuestionnaireResponse.identifier.value",
       "min" : 1
+    },
+    {
+      "id" : "QuestionnaireResponse.questionnaire",
+      "path" : "QuestionnaireResponse.questionnaire",
+      "short" : "Canonical of the answered questionnaire with its version: url|version",
+      "constraint" : [{
+        "key" : "at-prenudge-qr-versioned",
+        "severity" : "warning",
+        "human" : "questionnaire SHALL reference a specific version of the questionnaire (url|version)",
+        "expression" : "$this.contains('|')",
+        "source" : "https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-questionnaireresponse"
+      }]
     },
     {
       "id" : "QuestionnaireResponse.status",

@@ -8,7 +8,7 @@
 
 | | | |
 | :--- | :--- | :--- |
-| *Official URL*:https://fhir.hl7.at/prenudge/appdata/r4/Questionnaire/BloodGlucoseQuestionnaire | *Version*:0.1.0 | |
+| *Official URL*:https://fhir.hl7.at/prenudge/appdata/r4/Questionnaire/BloodGlucoseQuestionnaire | *Version*:0.9.0 | |
 | Active as of 2026-12-14 | *Responsible:*[The PreNUDGE Consortium](https://prenudge.at) | *Computable Name*:BloodGlucoseQuestionnaire |
 | **Usage:**Clinical Focus: Self-management, Clinical Focus: Blood glucose level (mmol/l) | | |
 
@@ -27,13 +27,13 @@ A simple questionnaire for asking how high the blood glucose level is right now.
     "profile" : ["https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-questionnaire"]
   },
   "url" : "https://fhir.hl7.at/prenudge/appdata/r4/Questionnaire/BloodGlucoseQuestionnaire",
-  "version" : "0.1.0",
+  "version" : "0.9.0",
   "name" : "BloodGlucoseQuestionnaire",
   "title" : "Blutzucker bei der letzten Messung",
   "status" : "active",
   "experimental" : false,
   "subjectType" : ["Patient"],
-  "date" : "2026-12-14T21:32:55+00:00",
+  "date" : "2026-12-14T23:28:43+00:00",
   "publisher" : "The PreNUDGE Consortium",
   "contact" : [{
     "name" : "The PreNUDGE Consortium",

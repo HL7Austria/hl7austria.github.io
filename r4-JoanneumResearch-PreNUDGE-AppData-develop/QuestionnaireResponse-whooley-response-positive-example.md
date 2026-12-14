@@ -41,7 +41,7 @@ Profile: [AT PreNUDGE Questionnaire Response](StructureDefinition-at-prenudge-qu
     "system" : "https://www.joanneum.at",
     "value" : "qr-whooley-2026-04-15-positive"
   },
-  "questionnaire" : "https://fhir.hl7.at/prenudge/appdata/r4/Questionnaire/WhooleyQuestionnaire",
+  "questionnaire" : "https://fhir.hl7.at/prenudge/appdata/r4/Questionnaire/WhooleyQuestionnaire|0.9.0",
   "status" : "completed",
   "subject" : {
     "reference" : "Patient/example"

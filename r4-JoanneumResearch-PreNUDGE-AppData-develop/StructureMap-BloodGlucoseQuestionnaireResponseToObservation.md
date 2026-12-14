@@ -27,7 +27,7 @@ Blood Glucose Q to O
   "name" : "BloodGlucoseQuestionnaireResponseToObservation",
   "title" : "Blood Glucose Q to O",
   "status" : "active",
-  "date" : "2026-12-14T21:32:55+00:00",
+  "date" : "2026-12-14T23:28:43+00:00",
   "publisher" : "The PreNUDGE Consortium",
   "contact" : [{
     "name" : "The PreNUDGE Consortium",

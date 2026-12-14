@@ -61,7 +61,7 @@ Profile: [AT PreNUDGE Questionnaire Response](StructureDefinition-at-prenudge-qu
     "system" : "https://www.joanneum.at",
     "value" : "qr-nut-fv-2026-06-01-001"
   },
-  "questionnaire" : "https://fhir.hl7.at/prenudge/appdata/r4/Questionnaire/NutritionFruitVegetableQuestionnaire",
+  "questionnaire" : "https://fhir.hl7.at/prenudge/appdata/r4/Questionnaire/NutritionFruitVegetableQuestionnaire|0.9.0",
   "status" : "completed",
   "subject" : {
     "reference" : "Patient/example"

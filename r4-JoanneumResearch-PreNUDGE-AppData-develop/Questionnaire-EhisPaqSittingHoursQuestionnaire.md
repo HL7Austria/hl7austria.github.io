@@ -8,7 +8,7 @@
 
 | | | |
 | :--- | :--- | :--- |
-| *Official URL*:https://fhir.hl7.at/prenudge/appdata/r4/Questionnaire/EhisPaqSittingHoursQuestionnaire | *Version*:0.1.0 | |
+| *Official URL*:https://fhir.hl7.at/prenudge/appdata/r4/Questionnaire/EhisPaqSittingHoursQuestionnaire | *Version*:0.9.0 | |
 | Active as of 2026-12-14 | *Responsible:*[The PreNUDGE Consortium](https://prenudge.at) | *Computable Name*:EhisPaqSittingHoursQuestionnaire |
 | **Usage:**Clinical Focus: Physical Activity, Clinical Focus: Sitting time (hours/day) | | |
 
@@ -27,11 +27,11 @@ EHIS-PAQ Q9 / ATHIS PE9: total time spent sitting or resting on a typical day (e
     "profile" : ["https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-questionnaire"]
   },
   "url" : "https://fhir.hl7.at/prenudge/appdata/r4/Questionnaire/EhisPaqSittingHoursQuestionnaire",
-  "version" : "0.1.0",
+  "version" : "0.9.0",
   "name" : "EhisPaqSittingHoursQuestionnaire",
   "title" : "EHIS-PAQ Q9 / ATHIS PE9: Sitzen und Ruhen",
   "status" : "active",
-  "date" : "2026-12-14T21:32:55+00:00",
+  "date" : "2026-12-14T23:28:43+00:00",
   "publisher" : "The PreNUDGE Consortium",
   "contact" : [{
     "name" : "The PreNUDGE Consortium",

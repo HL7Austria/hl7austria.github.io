@@ -8,7 +8,7 @@
 
 | | | |
 | :--- | :--- | :--- |
-| *Official URL*:https://fhir.hl7.at/prenudge/appdata/r4/Questionnaire/WhoQolBrefQuestionnaire | *Version*:0.1.0 | |
+| *Official URL*:https://fhir.hl7.at/prenudge/appdata/r4/Questionnaire/WhoQolBrefQuestionnaire | *Version*:0.9.0 | |
 | Active as of 2026-12-14 | *Responsible:*[The PreNUDGE Consortium](https://prenudge.at) | *Computable Name*:AtPrenudgeQoLByWhoQolBref |
 | **Usage:**Clinical Focus: Quality of Life, Clinical Focus: Quality of Life (0-100 Score), Clinical Focus: Sleep, Clinical Focus: Self-assessment of sleep quality | | |
 | **Copyright/Legal**: © World Health Organization. Usage with permission from WHO. | | |
@@ -32,13 +32,13 @@ Assessment of subjective quality of life in the general population and in patien
   },
   "language" : "de-AT",
   "url" : "https://fhir.hl7.at/prenudge/appdata/r4/Questionnaire/WhoQolBrefQuestionnaire",
-  "version" : "0.1.0",
+  "version" : "0.9.0",
   "name" : "AtPrenudgeQoLByWhoQolBref",
   "title" : "WHOQOL-BREF Lebensstil Selbsteinschätzung",
   "status" : "active",
   "experimental" : false,
   "subjectType" : ["Patient"],
-  "date" : "2026-12-14T21:32:55+00:00",
+  "date" : "2026-12-14T23:28:43+00:00",
   "publisher" : "The PreNUDGE Consortium",
   "contact" : [{
     "name" : "The PreNUDGE Consortium",
