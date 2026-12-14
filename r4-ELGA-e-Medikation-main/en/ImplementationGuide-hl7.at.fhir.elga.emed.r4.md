@@ -14,7 +14,7 @@
   "name" : "ELGA-e-Medikation-R4",
   "title" : "ELGA e-Medikation (R4) DRAFT",
   "status" : "draft",
-  "date" : "2026-12-09T16:10:48+00:00",
+  "date" : "2026-12-14T17:32:02+00:00",
   "publisher" : "ELGA GmbH",
   "contact" : [{
     "name" : "ELGA GmbH",
@@ -2602,10 +2602,6 @@
     {
       "code" : "path-resource",
       "value" : "fsh-generated/resources"
-    },
-    {
-      "code" : "path-pages",
-      "value" : "template/config"
     },
     {
       "code" : "path-pages",

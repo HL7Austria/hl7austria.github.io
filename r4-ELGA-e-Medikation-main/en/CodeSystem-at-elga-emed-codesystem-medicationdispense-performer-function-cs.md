@@ -24,7 +24,7 @@ This Code system is referenced in the definition of the following value sets:
   "title" : "AT ELGA e-Medikation MedicationDispense Performer Function CodeSystem",
   "status" : "active",
   "experimental" : false,
-  "date" : "2026-12-09T16:10:48+00:00",
+  "date" : "2026-12-14T17:32:02+00:00",
   "publisher" : "ELGA GmbH",
   "contact" : [{
     "name" : "ELGA GmbH",
