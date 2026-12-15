@@ -36,7 +36,7 @@ The profile [AT PreNUDGE Questionnaire Response](StructureDefinition-at-prenudge
 | [SleepQualityQuestionnaire](Questionnaire-SleepQualityQuestionnaire.md) | Schlafqualität – Selbsteinschätzung (WHOQOL-BREF Q16) | 0.9.0 | `https://fhir.hl7.at/prenudge/appdata/r4/Questionnaire/SleepQualityQuestionnaire|0.9.0` |
 | [StepCountQuantityQuestionnaire](Questionnaire-StepCountQuantityQuestionnaire.md) | Schrittzahl am heutigen Tag | 0.9.0 | `https://fhir.hl7.at/prenudge/appdata/r4/Questionnaire/StepCountQuantityQuestionnaire|0.9.0` |
 | [WhooleyQuestionnaire](Questionnaire-WhooleyQuestionnaire.md) | Whooley Questions | 0.9.0 | `https://fhir.hl7.at/prenudge/appdata/r4/Questionnaire/WhooleyQuestionnaire|0.9.0` |
-| [WhoQolBrefQuestionnaire](Questionnaire-WhoQolBrefQuestionnaire.md) | WHOQOL-BREF Lebensstil Selbsteinschätzung | 0.9.0 | `https://fhir.hl7.at/prenudge/appdata/r4/Questionnaire/WhoQolBrefQuestionnaire|0.9.0` |
+| [WhoQolBrefQuestionnaire](Questionnaire-WhoQolBrefQuestionnaire.md) | WHOQOL-BREF Lebensstil Selbsteinschätzung | 0.9.1 | `https://fhir.hl7.at/prenudge/appdata/r4/Questionnaire/WhoQolBrefQuestionnaire|0.9.1` |
 
 ### Versioning rules
 
@@ -58,5 +58,6 @@ The build checks that a questionnaire whose content changed has a higher version
 
 | | | | |
 | :--- | :--- | :--- | :--- |
+| 2026-12-15 | WhoQolBrefQuestionnaire | 0.9.1 | Description: deviation from the WHO scoring, all 26 items required, no minimum-items rules ([#89](https://github.com/HL7Austria/JoanneumResearch-PreNUDGE-AppData-R4/issues/89)). |
 | 2026-12-15 | all | 0.9.0 | Start of questionnaire versioning ([#72](https://github.com/HL7Austria/JoanneumResearch-PreNUDGE-AppData-R4/issues/72)). WHOQOL-BREF was previously labelled 1.0.0 but published as 0.1.0. |
 

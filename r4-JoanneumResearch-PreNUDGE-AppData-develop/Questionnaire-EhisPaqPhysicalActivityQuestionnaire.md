@@ -31,7 +31,7 @@ EHIS-PAQ Q4–Q7 (equivalent to ATHIS PE4–PE7). Q7 only is mapped to the AT Pr
   "name" : "EhisPaqPhysicalActivityQuestionnaire",
   "title" : "EHIS-PAQ/ATHIS: Körperliche Aktivität",
   "status" : "active",
-  "date" : "2026-12-15T12:26:43+00:00",
+  "date" : "2026-12-15T16:12:44+00:00",
   "publisher" : "The PreNUDGE Consortium",
   "contact" : [{
     "name" : "The PreNUDGE Consortium",

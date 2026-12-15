@@ -8,13 +8,14 @@
 
 | | | |
 | :--- | :--- | :--- |
-| *Official URL*:https://fhir.hl7.at/prenudge/appdata/r4/Questionnaire/WhoQolBrefQuestionnaire | *Version*:0.9.0 | |
+| *Official URL*:https://fhir.hl7.at/prenudge/appdata/r4/Questionnaire/WhoQolBrefQuestionnaire | *Version*:0.9.1 | |
 | Active as of 2026-12-15 | *Responsible:*[The PreNUDGE Consortium](https://prenudge.at) | *Computable Name*:AtPrenudgeQoLByWhoQolBref |
 | **Usage:**Clinical Focus: Quality of Life, Clinical Focus: Quality of Life (0-100 Score), Clinical Focus: Sleep, Clinical Focus: Self-assessment of sleep quality | | |
 | **Copyright/Legal**: © World Health Organization. Usage with permission from WHO. | | |
 
  
 The WHOQOL-BREF is a 26-item instrument for assessing subjective quality of life in four domains: physical, psychological, social relationships, and environment. Developed by the WHO. 
+**Deviation from the WHO scoring (PreNUDGE):** all 26 items are required. The WHO rules for missing answers are therefore not applied: a domain score is calculated from all items of the domain, not from the answered items only if a minimum is reached (physical health 6 of 7, psychological 5 of 6, social relationships 2 of 3, environment 6 of 8), and the rule that at least 21 of 26 items must be answered does not apply (WHO scoring syntax WHOQOL-BREF.SPS, https://www.who.int/tools/whoqol/whoqol-bref). The general score on 0–100 is a PreNUDGE extension. See [#89](https://github.com/HL7Austria/JoanneumResearch-PreNUDGE-AppData-R4/issues/89). 
 
  
 Assessment of subjective quality of life in the general population and in patients. 
@@ -32,13 +33,13 @@ Assessment of subjective quality of life in the general population and in patien
   },
   "language" : "de-AT",
   "url" : "https://fhir.hl7.at/prenudge/appdata/r4/Questionnaire/WhoQolBrefQuestionnaire",
-  "version" : "0.9.0",
+  "version" : "0.9.1",
   "name" : "AtPrenudgeQoLByWhoQolBref",
   "title" : "WHOQOL-BREF Lebensstil Selbsteinschätzung",
   "status" : "active",
   "experimental" : false,
   "subjectType" : ["Patient"],
-  "date" : "2026-12-15T12:26:43+00:00",
+  "date" : "2026-12-15T16:12:44+00:00",
   "publisher" : "The PreNUDGE Consortium",
   "contact" : [{
     "name" : "The PreNUDGE Consortium",
@@ -55,7 +56,7 @@ Assessment of subjective quality of life in the general population and in patien
       "use" : "work"
     }]
   }],
-  "description" : "The WHOQOL-BREF is a 26-item instrument for assessing subjective quality of life in four domains: physical, psychological, social relationships, and environment. Developed by the WHO.",
+  "description" : "The WHOQOL-BREF is a 26-item instrument for assessing subjective quality of life in four domains: physical, psychological, social relationships, and environment. Developed by the WHO.\n\n**Deviation from the WHO scoring (PreNUDGE):** all 26 items are required. The WHO rules for missing answers are therefore not applied: a domain score is calculated from all items of the domain, not from the answered items only if a minimum is reached (physical health 6 of 7, psychological 5 of 6, social relationships 2 of 3, environment 6 of 8), and the rule that at least 21 of 26 items must be answered does not apply (WHO scoring syntax WHOQOL-BREF.SPS, https://www.who.int/tools/whoqol/whoqol-bref). The general score on 0–100 is a PreNUDGE extension. See [#89](https://github.com/HL7Austria/JoanneumResearch-PreNUDGE-AppData-R4/issues/89).",
   "useContext" : [{
     "code" : {
       "system" : "http://terminology.hl7.org/CodeSystem/usage-context-type",

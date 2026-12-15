@@ -32,7 +32,7 @@ Local PreNUDGE codes for the Work Ability Index questionnaire and its items.
   "title" : "AT PreNUDGE Workability Codes",
   "status" : "active",
   "experimental" : false,
-  "date" : "2026-12-15T12:26:43+00:00",
+  "date" : "2026-12-15T16:12:44+00:00",
   "publisher" : "The PreNUDGE Consortium",
   "contact" : [{
     "name" : "The PreNUDGE Consortium",
