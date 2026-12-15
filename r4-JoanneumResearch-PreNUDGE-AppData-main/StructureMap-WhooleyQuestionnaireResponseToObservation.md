@@ -1,18 +1,18 @@
-# HL7.AT.FHIR.PRENUDGE.APPDATA.R4\PHQ-2/Whooley Q to O - FHIR® v4.0.1
+# HL7.AT.FHIR.PRENUDGE.APPDATA.R4\Whooley Q to O - FHIR® v4.0.1
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)
-* **PHQ-2/Whooley Q to O**
+* **Whooley Q to O**
 
-## StructureMap: PHQ-2/Whooley Q to O 
+## StructureMap: Whooley Q to O 
 
 | | | |
 | :--- | :--- | :--- |
-| *Official URL*:https://fhir.hl7.at/prenudge/appdata/r4/StructureMap/WhooleyQuestionnaireResponseToObservation | *Version*:0.1.0 | |
-| Active as of 2026-12-10 | *Responsible:*[The PreNUDGE Consortium](https://prenudge.at) | *Computable Name*:WhooleyQuestionnaireResponseToObservation |
+| *Official URL*:https://fhir.hl7.at/prenudge/appdata/r4/StructureMap/WhooleyQuestionnaireResponseToObservation | *Version*:0.1.1 | |
+| Active as of 2026-12-15 | *Responsible:*[The PreNUDGE Consortium](https://prenudge.at) | *Computable Name*:WhooleyQuestionnaireResponseToObservation |
 
  
-PHQ-2/Whooley Q to O 
+Whooley Q to O 
 
 
 
@@ -23,11 +23,11 @@ PHQ-2/Whooley Q to O
   "resourceType" : "StructureMap",
   "id" : "WhooleyQuestionnaireResponseToObservation",
   "url" : "https://fhir.hl7.at/prenudge/appdata/r4/StructureMap/WhooleyQuestionnaireResponseToObservation",
-  "version" : "0.1.0",
+  "version" : "0.1.1",
   "name" : "WhooleyQuestionnaireResponseToObservation",
-  "title" : "PHQ-2/Whooley Q to O",
+  "title" : "Whooley Q to O",
   "status" : "active",
-  "date" : "2026-12-10T08:46:23+00:00",
+  "date" : "2026-12-15T11:55:22+00:00",
   "publisher" : "The PreNUDGE Consortium",
   "contact" : [{
     "name" : "The PreNUDGE Consortium",
@@ -44,7 +44,7 @@ PHQ-2/Whooley Q to O
       "use" : "work"
     }]
   }],
-  "description" : "PHQ-2/Whooley Q to O",
+  "description" : "Whooley Q to O",
   "structure" : [{
     "url" : "http://hl7.org/fhir/StructureDefinition/QuestionnaireResponse",
     "mode" : "source",
@@ -171,7 +171,7 @@ PHQ-2/Whooley Q to O
           "valueString" : "Adult depression screening assessment"
         }]
       }],
-      "documentation" : "LOINC 55757-9: closest available code for a PHQ-2 screening result.\r\nThe Whooley Ja/Nein variant over the last month differs from the standard scored PHQ-2."
+      "documentation" : "LOINC 73832-8 identifies the adult depression screening assessment."
     },
     {
       "name" : "setManualMethod",

@@ -1,19 +1,20 @@
-# HL7.AT.FHIR.PRENUDGE.APPDATA.R4\PHQ-2; "Whooley Questions" - FHIR® v4.0.1
+# HL7.AT.FHIR.PRENUDGE.APPDATA.R4\Whooley Questions - FHIR® v4.0.1
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)
-* **PHQ-2; "Whooley Questions"**
+* **Whooley Questions**
 
-## Questionnaire: PHQ-2; "Whooley Questions" 
+## Questionnaire: Whooley Questions 
 
 | | | |
 | :--- | :--- | :--- |
-| *Official URL*:https://fhir.hl7.at/prenudge/appdata/r4/Questionnaire/WhooleyQuestionnaire | *Version*:0.1.0 | |
-| Active as of 2026-12-10 | *Responsible:*[The PreNUDGE Consortium](https://prenudge.at) | *Computable Name*:WhooleyQuestionnaire |
+| *Official URL*:https://fhir.hl7.at/prenudge/appdata/r4/Questionnaire/WhooleyQuestionnaire | *Version*:0.9.0 | |
+| Active as of 2026-12-15 | *Responsible:*[The PreNUDGE Consortium](https://prenudge.at) | *Computable Name*:WhooleyQuestionnaire |
+| **Usage:**Clinical Focus: Psychosocial Factors, Clinical Focus: Self-reported emotional burden | | |
 | **Copyright/Legal**: Based on the Nationale VersorgungsLeitlinie (NVL) Depression, AWMF nvl-005. https://register.awmf.org/de/leitlinien/detail/nvl-005 | | |
 
  
-Short screening for emotional burden and depressive disorders (Whooley Questions / PHQ-2 Yes/No version) as referenced in the Nationale VersorgungsLeitlinie (NVL) Depression (AWMF nvl-005, https://register.awmf.org/de/leitlinien/detail/nvl-005). Reference period: last month (deviating from the standard PHQ-2 period of two weeks). When both questions are answered 'Yes', the instrument identifies depressive disorders with a sensitivity of 96% and a specificity of 57%. 
+Short screening for emotional burden and depressive disorders (Whooley Questions, yes/no) as referenced in the Nationale VersorgungsLeitlinie (NVL) Depression (AWMF nvl-005, https://register.awmf.org/de/leitlinien/detail/nvl-005). Reference period: last month. When both questions are answered 'Yes', the instrument identifies depressive disorders with a sensitivity of 96% and a specificity of 57%. 
 
 
 
@@ -28,12 +29,12 @@ Short screening for emotional burden and depressive disorders (Whooley Questions
   },
   "language" : "de-AT",
   "url" : "https://fhir.hl7.at/prenudge/appdata/r4/Questionnaire/WhooleyQuestionnaire",
-  "version" : "0.1.0",
+  "version" : "0.9.0",
   "name" : "WhooleyQuestionnaire",
-  "title" : "PHQ-2; \"Whooley Questions\"",
+  "title" : "Whooley Questions",
   "status" : "active",
   "subjectType" : ["Patient"],
-  "date" : "2026-12-10T08:46:23+00:00",
+  "date" : "2026-12-15T11:55:22+00:00",
   "publisher" : "The PreNUDGE Consortium",
   "contact" : [{
     "name" : "The PreNUDGE Consortium",
@@ -50,11 +51,35 @@ Short screening for emotional burden and depressive disorders (Whooley Questions
       "use" : "work"
     }]
   }],
-  "description" : "Short screening for emotional burden and depressive disorders (Whooley Questions / PHQ-2 Yes/No version) as referenced in the Nationale VersorgungsLeitlinie (NVL) Depression (AWMF nvl-005, https://register.awmf.org/de/leitlinien/detail/nvl-005). Reference period: last month (deviating from the standard PHQ-2 period of two weeks). When both questions are answered 'Yes', the instrument identifies depressive disorders with a sensitivity of 96% and a specificity of 57%.",
+  "description" : "Short screening for emotional burden and depressive disorders (Whooley Questions, yes/no) as referenced in the Nationale VersorgungsLeitlinie (NVL) Depression (AWMF nvl-005, https://register.awmf.org/de/leitlinien/detail/nvl-005). Reference period: last month. When both questions are answered 'Yes', the instrument identifies depressive disorders with a sensitivity of 96% and a specificity of 57%.",
+  "useContext" : [{
+    "code" : {
+      "system" : "http://terminology.hl7.org/CodeSystem/usage-context-type",
+      "code" : "focus"
+    },
+    "valueCodeableConcept" : {
+      "coding" : [{
+        "system" : "https://fhir.hl7.at/prenudge/appdata/r4/CodeSystem/prenudge-hp-category",
+        "code" : "psychosocial-factors"
+      }]
+    }
+  },
+  {
+    "code" : {
+      "system" : "http://terminology.hl7.org/CodeSystem/usage-context-type",
+      "code" : "focus"
+    },
+    "valueCodeableConcept" : {
+      "coding" : [{
+        "system" : "https://fhir.hl7.at/prenudge/appdata/r4/CodeSystem/prenudge-hp-observation",
+        "code" : "self-reported-emotional-burden"
+      }]
+    }
+  }],
   "copyright" : "Based on the Nationale VersorgungsLeitlinie (NVL) Depression, AWMF nvl-005. https://register.awmf.org/de/leitlinien/detail/nvl-005",
   "item" : [{
     "linkId" : "whooley",
-    "text" : "PHQ-2; \"Whooley Questions\"",
+    "text" : "Whooley Questions",
     "type" : "group",
     "item" : [{
       "linkId" : "whooley-q1",

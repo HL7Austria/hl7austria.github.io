@@ -8,11 +8,11 @@
 
 | | | |
 | :--- | :--- | :--- |
-| *Official URL*:https://fhir.hl7.at/prenudge/appdata/r4/ValueSet/at-prenudge-whooley-screen-result | *Version*:0.1.0 | |
-| Active as of 2026-12-10 | *Responsible:*[The PreNUDGE Consortium](https://prenudge.at) | *Computable Name*:AtPrenudgeValueSetWhooleyScreenResult |
+| *Official URL*:https://fhir.hl7.at/prenudge/appdata/r4/ValueSet/at-prenudge-whooley-screen-result | *Version*:0.1.1 | |
+| Active as of 2026-12-15 | *Responsible:*[The PreNUDGE Consortium](https://prenudge.at) | *Computable Name*:AtPrenudgeValueSetWhooleyScreenResult |
 
  
-Binary result of the PHQ-2; "Whooley" Questions (Ja/Nein-Version). Positive = both questions answered 'Ja'; Negative = at least one question answered 'Nein'. 
+Binary result of the Whooley Questions (yes/no). Positive = both questions answered 'Ja'; Negative = at least one question answered 'Nein'. 
 
  **References** 
 
@@ -46,12 +46,12 @@ Binary result of the PHQ-2; "Whooley" Questions (Ja/Nein-Version). Positive = bo
   "resourceType" : "ValueSet",
   "id" : "at-prenudge-whooley-screen-result",
   "url" : "https://fhir.hl7.at/prenudge/appdata/r4/ValueSet/at-prenudge-whooley-screen-result",
-  "version" : "0.1.0",
+  "version" : "0.1.1",
   "name" : "AtPrenudgeValueSetWhooleyScreenResult",
   "title" : "AT PreNUDGE ValueSet Whooley Screen Result",
   "status" : "active",
   "experimental" : false,
-  "date" : "2026-12-10T08:46:23+00:00",
+  "date" : "2026-12-15T11:55:22+00:00",
   "publisher" : "The PreNUDGE Consortium",
   "contact" : [{
     "name" : "The PreNUDGE Consortium",
@@ -68,7 +68,7 @@ Binary result of the PHQ-2; "Whooley" Questions (Ja/Nein-Version). Positive = bo
       "use" : "work"
     }]
   }],
-  "description" : "Binary result of the PHQ-2; \"Whooley\" Questions (Ja/Nein-Version). Positive = both questions answered 'Ja'; Negative = at least one question answered 'Nein'.",
+  "description" : "Binary result of the Whooley Questions (yes/no). Positive = both questions answered 'Ja'; Negative = at least one question answered 'Nein'.",
   "compose" : {
     "include" : [{
       "system" : "http://snomed.info/sct",

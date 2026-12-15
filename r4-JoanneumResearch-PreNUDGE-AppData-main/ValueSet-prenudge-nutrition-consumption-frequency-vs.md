@@ -8,11 +8,11 @@
 
 | | | |
 | :--- | :--- | :--- |
-| *Official URL*:https://fhir.hl7.at/prenudge/appdata/r4/ValueSet/prenudge-nutrition-consumption-frequency-vs | *Version*:0.1.0 | |
-| Active as of 2026-12-10 | *Responsible:*[The PreNUDGE Consortium](https://prenudge.at) | *Computable Name*:AtPrenudgeValueSetNutritionConsumptionFrequency |
+| *Official URL*:https://fhir.hl7.at/prenudge/appdata/r4/ValueSet/prenudge-nutrition-consumption-frequency-vs | *Version*:0.1.1 | |
+| Active as of 2026-12-15 | *Responsible:*[The PreNUDGE Consortium](https://prenudge.at) | *Computable Name*:AtPrenudgeValueSetNutritionConsumptionFrequency |
 
  
-All frequency options for fruit and vegetable consumption questions DH1 and DH3 from ATHIS 2025, including the two universal ATHIS metadata answers. 
+Frequency options from ATHIS 2025 items DH1 and DH3 for fruit and vegetable consumption, including the shared answers for unknown and not stated. 
 
  **References** 
 
@@ -46,12 +46,12 @@ This value set is not used here; it may be used elsewhere (e.g. specifications a
   "resourceType" : "ValueSet",
   "id" : "prenudge-nutrition-consumption-frequency-vs",
   "url" : "https://fhir.hl7.at/prenudge/appdata/r4/ValueSet/prenudge-nutrition-consumption-frequency-vs",
-  "version" : "0.1.0",
+  "version" : "0.1.1",
   "name" : "AtPrenudgeValueSetNutritionConsumptionFrequency",
   "title" : "AT PreNUDGE Nutrition Consumption Frequency",
   "status" : "active",
   "experimental" : false,
-  "date" : "2026-12-10T08:46:23+00:00",
+  "date" : "2026-12-15T11:55:22+00:00",
   "publisher" : "The PreNUDGE Consortium",
   "contact" : [{
     "name" : "The PreNUDGE Consortium",
@@ -68,7 +68,7 @@ This value set is not used here; it may be used elsewhere (e.g. specifications a
       "use" : "work"
     }]
   }],
-  "description" : "All frequency options for fruit and vegetable consumption questions DH1 and DH3 from ATHIS 2025, including the two universal ATHIS metadata answers.",
+  "description" : "Frequency options from ATHIS 2025 items DH1 and DH3 for fruit and vegetable consumption, including the shared answers for unknown and not stated.",
   "compose" : {
     "include" : [{
       "system" : "https://fhir.hl7.at/prenudge/appdata/r4/CodeSystem/athis-answers",

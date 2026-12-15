@@ -8,11 +8,12 @@
 
 | | | |
 | :--- | :--- | :--- |
-| *Official URL*:https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-nutrition-fruitportions-observation | *Version*:0.1.0 | |
-| Draft as of 2026-12-10 | *Responsible:*[The PreNUDGE Consortium](https://prenudge.at) | *Computable Name*:AtPrenudgeObservationNutritionFruitPortions |
+| *Official URL*:https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-nutrition-fruitportions-observation | *Version*:0.1.1 | |
+| Draft as of 2026-12-15 | *Responsible:*[The PreNUDGE Consortium](https://prenudge.at) | *Computable Name*:AtPrenudgeObservationNutritionFruitPortions |
+| **Usage:**Clinical Focus: Nutrition, Clinical Focus: Fruit consumption (portions/day) | | |
 
  
-Records self-reported daily portions of fruit based on ATHIS 2025 question DH2. Applicable only for respondents who eat fruit daily (DH1 = 'Täglich oder mehrmals täglich'). Observation code: LOINC 80457-5 'Fruit servings 24 hour Estimated'. 
+Records self-reported portions of fruit on a typical day, from item DH2 of the PreNUDGE minimal-set questionnaire adapted from ATHIS 2025. The questionnaire records this value for both daily and occasional consumers. Observation code: LOINC 80457-5 'Fruit servings 24 hour Estimated'. 
 
 **Usages:**
 
@@ -37,11 +38,11 @@ Other representations of profile: [CSV](StructureDefinition-at-prenudge-nutritio
   "resourceType" : "StructureDefinition",
   "id" : "at-prenudge-nutrition-fruitportions-observation",
   "url" : "https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-nutrition-fruitportions-observation",
-  "version" : "0.1.0",
+  "version" : "0.1.1",
   "name" : "AtPrenudgeObservationNutritionFruitPortions",
   "title" : "AT PreNUDGE Observation Nutrition Fruit Portions",
   "status" : "draft",
-  "date" : "2026-12-10T08:46:23+00:00",
+  "date" : "2026-12-15T11:55:22+00:00",
   "publisher" : "The PreNUDGE Consortium",
   "contact" : [{
     "name" : "The PreNUDGE Consortium",
@@ -58,7 +59,33 @@ Other representations of profile: [CSV](StructureDefinition-at-prenudge-nutritio
       "use" : "work"
     }]
   }],
-  "description" : "Records self-reported daily portions of fruit based on ATHIS 2025 question DH2. Applicable only for respondents who eat fruit daily (DH1 = 'Täglich oder mehrmals täglich'). Observation code: LOINC 80457-5 'Fruit servings 24 hour Estimated'.",
+  "description" : "Records self-reported portions of fruit on a typical day, from item DH2 of the PreNUDGE minimal-set questionnaire adapted from ATHIS 2025. The questionnaire records this value for both daily and occasional consumers. Observation code: LOINC 80457-5 'Fruit servings 24 hour Estimated'.",
+  "useContext" : [{
+    "code" : {
+      "system" : "http://terminology.hl7.org/CodeSystem/usage-context-type",
+      "code" : "focus"
+    },
+    "valueCodeableConcept" : {
+      "coding" : [{
+        "system" : "https://fhir.hl7.at/prenudge/appdata/r4/CodeSystem/prenudge-hp-category",
+        "code" : "nutrition",
+        "display" : "Nutrition"
+      }]
+    }
+  },
+  {
+    "code" : {
+      "system" : "http://terminology.hl7.org/CodeSystem/usage-context-type",
+      "code" : "focus"
+    },
+    "valueCodeableConcept" : {
+      "coding" : [{
+        "system" : "https://fhir.hl7.at/prenudge/appdata/r4/CodeSystem/prenudge-hp-observation",
+        "code" : "fruit-consumption",
+        "display" : "Fruit consumption (portions/day)"
+      }]
+    }
+  }],
   "fhirVersion" : "4.0.1",
   "mapping" : [{
     "identity" : "workflow",

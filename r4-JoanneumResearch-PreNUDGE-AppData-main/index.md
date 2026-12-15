@@ -15,41 +15,39 @@ For more, see [Background](background.md).
 
 ### PreNUDGE FHIR® IG for Data Provider / Data from Apps
 
-This Implementation Guide (IG) explains how application providers can use the **PreNUDGE FHIR API** to deliver **health indicators**.
+This Implementation Guide (IG) explains how application providers can use the **PreNUDGE FHIR API** to deliver **health indicators**. What changed in each release is listed in the [Change Log](changes.md).
 
-We focus on narrow standardization of the following **PreNUDGE measurements**:
+We focus on narrow standardization of the following **PreNUDGE measurements**. Categories and indicators are those of the PreNUDGE Health Profile (see [Health Profile categories and indicators](background.md#health-profile-categories-and-indicators)); the table is generated from the `useContext` of the profiles and questionnaires and from the StructureMap rules.
 
-* **Physical Activity**: 
-* Minutes of moderate and vigorous/intense physical activity (per week) (from [**EHIS-PAQ Q4–Q7 / ATHIS PE4–PE7 questionnaire**](Questionnaire-EhisPaqPhysicalActivityQuestionnaire.md) and (from a wearable device) as an [**observation**](StructureDefinition-at-prenudge-physical-activity-minutes-observation.md))
-* Daily activity as Steps per day (from a [**EHIS-PAQ Q2–Q3 / ATHIS PE2–PE3 questionnaire**](Questionnaire-StepCountEhisPaqQuestionnaire.md), [**quantity questionnaire**](Questionnaire-StepCountQuantityQuestionnaire.md) and (from a wearable device) as an [**observation**](StructureDefinition-at-prenudge-stepcount-observation.md))
-* Number of muscle-strengthening exercise sessions (per week) (from [**EHIS-PAQ Q8 / ATHIS PE8 questionnaire**](Questionnaire-EhisPaqMuscleStrengtheningQuestionnaire.md), [**quantity questionnaire**](Questionnaire-MuscleStrengtheningQuantityQuestionnaire.md) and (from a wearable device) as an [**observation**](StructureDefinition-at-prenudge-muscle-strengthening-observation.md))
-* Sitting hours (per day) (from [**EHIS-PAQ Q9 / ATHIS PE9 questionnaire**](Questionnaire-EhisPaqSittingHoursQuestionnaire.md) and (from wearable device) as an [**observation**](StructureDefinition-at-prenudge-sitting-hours-observation.md))
- 
-* **Alcohol consumption** as number of drinks (from a [**questionnaire**](Questionnaire-AlcoholUseQuestionnaire.md) and from an [**observation**](StructureDefinition-at-prenudge-alcoholuse-observation.md))
-* **Quality of life** (from a [**questionnaire**](Questionnaire-WhoQolBrefQuestionnaire.md) with a calculated [**score as an observation**](StructureDefinition-at-prenudge-whoqol-bref-score-observation.md))
-* **Smoking**: Current smoking/tobacco use status (from a [**questionnaire**](Questionnaire-SmokingStatusQuestionnaire.md) and from an [**observation IPS style**](StructureDefinition-at-prenudge-smokingstatus-observation.md))
-* **Sleep** duration and quality 
-* Duration - from [**questionnaire**](Questionnaire-SleepDurationQuestionnaire.md) or as an [**observation**](StructureDefinition-at-prenudge-sleep-duration-observation.md)
-* Quality - question 16 from the [**WHOQOL-BRE questionnaire**](Questionnaire-WhoQolBrefQuestionnaire.md) or same question 16 from a [**single quesion questionnaire**](Questionnaire-SleepQualityQuestionnaire.md) or as an [**observation**](StructureDefinition-at-prenudge-sleep-quality-observation.md)
- 
-* Sociodemographic Data: **Highest completed education** (ISCED level) (from a [**questionnaire**](Questionnaire-EducationQuestionnaire.md) and from an [**observation**](StructureDefinition-at-prenudge-education-observation.md))
-* **Workability** 
-* Work-related Sense of Coherence (Work-SoC) - [**questionnaire**](Questionnaire-WorkSocQuestionnaire.md) with a calculated score as an [**observation**](StructureDefinition-at-prenudge-work-soc-score-observation.md)
-* Work Ability Index (WAI) - [**questionnaire**](Questionnaire-WorkAbilityIndexQuestionnaire.md) only
- 
-* Anthropometry: **Body Mass Index** (BMI) in kg/m² (from a [**questionnaire**](Questionnaire-BmiQuestionnaire.md) and from an [**observation**](StructureDefinition-at-prenudge-bmi-observation.md))
-* Psychosocial Factors: 
-* **Self-reported emotional burden** (PHQ-2; „Whooley Questions”) (from a [**questionnaire**](Questionnaire-WhooleyQuestionnaire.md), result mapped to an [**observation**](StructureDefinition-at-prenudge-whooley-observation.md))
-* **Self-reported stress** (PSS-4 / PSS-10) - perceived stress over the past month/four weeks 
-* PSS-4 (4-item) - from a [**questionnaire**](Questionnaire-Pss4Questionnaire.md) with calculated score as an [**observation**](StructureDefinition-at-prenudge-pss4-score-observation.md)
-* PSS-10 (10-item) - from a [**questionnaire**](Questionnaire-Pss10Questionnaire.md) with calculated score as an [**observation**](StructureDefinition-at-prenudge-pss10-score-observation.md)
- 
- 
-* **Nutrition**: 
-* Portions of fruit and vegetables (per day) from a [**questionnaire**](Questionnaire-NutritionFruitVegetableQuestionnaire.md) and as a [**fruit portions observation**](StructureDefinition-at-prenudge-nutrition-fruitportions-observation.md) and a [**vegetable portions observation**](StructureDefinition-at-prenudge-nutrition-vegetableportions-observation.md)
-* Consumption frequency of sugary and salty foods (per week) from a [**questionnaire**](Questionnaire-NutritionSugarSaltyQuestionnaire.md) and as an [**observation**](StructureDefinition-at-prenudge-nutrition-sugarsalty-observation.md)
- 
-* **For Demo Purposes: **Blood glucose** in mg/dL (from a [**questionnaire**](Questionnaire-BloodGlucoseQuestionnaire.md) and from a [**device as an observation**](StructureDefinition-at-prenudge-bloodglucose-observation.md))**
+| | | | | |
+| :--- | :--- | :--- | :--- | :--- |
+| **Alcohol** | Alcohol consumption frequency (days/week or drinks/day) | [AlcoholUseQuestionnaire](Questionnaire-AlcoholUseQuestionnaire.md) | [AlcoholQuestionnaireResponseToObservation](StructureMap-AlcoholQuestionnaireResponseToObservation.md) | [at-prenudge-alcoholuse-observation](StructureDefinition-at-prenudge-alcoholuse-observation.md) |
+| **Anthropometry** | Body-Mass-Index (kg/m²) | [BmiQuestionnaire](Questionnaire-BmiQuestionnaire.md) | [BmiQuestionnaireResponseToObservations](StructureMap-BmiQuestionnaireResponseToObservations.md) | [at-prenudge-bmi-observation](StructureDefinition-at-prenudge-bmi-observation.md)[at-prenudge-bodyheight-observation](StructureDefinition-at-prenudge-bodyheight-observation.md)[at-prenudge-bodyweight-observation](StructureDefinition-at-prenudge-bodyweight-observation.md) |
+| **Nutrition** | Fruit consumption (portions/day) | [NutritionFruitVegetableQuestionnaire](Questionnaire-NutritionFruitVegetableQuestionnaire.md) | [NutritionFruitPortionsQuestionnaireResponseToObservation](StructureMap-NutritionFruitPortionsQuestionnaireResponseToObservation.md) | [at-prenudge-nutrition-fruitportions-observation](StructureDefinition-at-prenudge-nutrition-fruitportions-observation.md) |
+|   | Consumption of sugary and salty foods (portions/week) | [NutritionSugarSaltyQuestionnaire](Questionnaire-NutritionSugarSaltyQuestionnaire.md) | [NutritionSugarSaltyFrequencyQuestionnaireResponseToObservation](StructureMap-NutritionSugarSaltyFrequencyQuestionnaireResponseToObservation.md) | [at-prenudge-nutrition-sugarsalty-observation](StructureDefinition-at-prenudge-nutrition-sugarsalty-observation.md) |
+|   | Vegetable consumption (portions/day) | [NutritionFruitVegetableQuestionnaire](Questionnaire-NutritionFruitVegetableQuestionnaire.md) | [NutritionVegetablePortionsQuestionnaireResponseToObservation](StructureMap-NutritionVegetablePortionsQuestionnaireResponseToObservation.md) | [at-prenudge-nutrition-vegetableportions-observation](StructureDefinition-at-prenudge-nutrition-vegetableportions-observation.md) |
+| **Physical Activity** | Moderate and vigorous endurance-oriented activity (minutes/week) | [EhisPaqPhysicalActivityQuestionnaire](Questionnaire-EhisPaqPhysicalActivityQuestionnaire.md) | [PhysicalActivityMinutesQtoO](StructureMap-PhysicalActivityMinutesQtoO.md) | [at-prenudge-physical-activity-minutes-observation](StructureDefinition-at-prenudge-physical-activity-minutes-observation.md) |
+|   | Walking (steps/day) | [StepCountEhisPaqQuestionnaire](Questionnaire-StepCountEhisPaqQuestionnaire.md)[StepCountQuantityQuestionnaire](Questionnaire-StepCountQuantityQuestionnaire.md) | [StepCountQuestionnaireResponseToObservation](StructureMap-StepCountQuestionnaireResponseToObservation.md) | [at-prenudge-stepcount-observation](StructureDefinition-at-prenudge-stepcount-observation.md) |
+|   | Muscle-strengthening exercises (units/week) | [EhisPaqMuscleStrengtheningQuestionnaire](Questionnaire-EhisPaqMuscleStrengtheningQuestionnaire.md)[MuscleStrengtheningQuantityQuestionnaire](Questionnaire-MuscleStrengtheningQuantityQuestionnaire.md) | [MuscleStrengtheningEhisPaqQuestionnaireResponseToObservation](StructureMap-MuscleStrengtheningEhisPaqQuestionnaireResponseToObservation.md)[MuscleStrengtheningQuestionnaireResponseToObservation](StructureMap-MuscleStrengtheningQuestionnaireResponseToObservation.md) | [at-prenudge-muscle-strengthening-observation](StructureDefinition-at-prenudge-muscle-strengthening-observation.md) |
+|   | Sitting time (hours/day) | [EhisPaqSittingHoursQuestionnaire](Questionnaire-EhisPaqSittingHoursQuestionnaire.md) | [SittingHoursQuestionnaireResponseToObservation](StructureMap-SittingHoursQuestionnaireResponseToObservation.md) | [at-prenudge-sitting-hours-observation](StructureDefinition-at-prenudge-sitting-hours-observation.md) |
+| **Psychosocial Factors** | Self-reported stress | [BdsstQuestionnaire](Questionnaire-BdsstQuestionnaire.md) | [BdsstQuestionnaireResponseToObservation](StructureMap-BdsstQuestionnaireResponseToObservation.md) | [at-prenudge-bdsst-score-observation](StructureDefinition-at-prenudge-bdsst-score-observation.md) |
+|   | Self-reported emotional burden | [WhooleyQuestionnaire](Questionnaire-WhooleyQuestionnaire.md) | [WhooleyQuestionnaireResponseToObservation](StructureMap-WhooleyQuestionnaireResponseToObservation.md) | [at-prenudge-whooley-observation](StructureDefinition-at-prenudge-whooley-observation.md) |
+| **Quality of Life** | Quality of Life (0-100 Score) | [WhoQolBrefQuestionnaire](Questionnaire-WhoQolBrefQuestionnaire.md) | [WHOQOLBrefQuestionnaireResponseToObservation](StructureMap-WHOQOLBrefQuestionnaireResponseToObservation.md) | [at-prenudge-whoqol-bref-score-observation](StructureDefinition-at-prenudge-whoqol-bref-score-observation.md) |
+| **Self-management** | Blood glucose level (mmol/l) | [BloodGlucoseQuestionnaire](Questionnaire-BloodGlucoseQuestionnaire.md) | [BloodGlucoseQuestionnaireResponseToObservation](StructureMap-BloodGlucoseQuestionnaireResponseToObservation.md) | [at-prenudge-bloodglucose-observation](StructureDefinition-at-prenudge-bloodglucose-observation.md) |
+| **Sleep** | Sleep duration (hours/night) | [SleepDurationQuestionnaire](Questionnaire-SleepDurationQuestionnaire.md) | [SleepDurationQuestionnaireResponseToObservation](StructureMap-SleepDurationQuestionnaireResponseToObservation.md) | [at-prenudge-sleep-duration-observation](StructureDefinition-at-prenudge-sleep-duration-observation.md) |
+|   | Self-assessment of sleep quality | [SleepQualityQuestionnaire](Questionnaire-SleepQualityQuestionnaire.md)[WhoQolBrefQuestionnaire](Questionnaire-WhoQolBrefQuestionnaire.md) | [SleepQualityQuestionnaireResponseToObservation](StructureMap-SleepQualityQuestionnaireResponseToObservation.md)[WhoQolBrefSleepQualityQuestionnaireResponseToObservation](StructureMap-WhoQolBrefSleepQualityQuestionnaireResponseToObservation.md) | [at-prenudge-sleep-quality-observation](StructureDefinition-at-prenudge-sleep-quality-observation.md) |
+| **Smoking** | Smoking status (never, former, current) | [SmokingStatusQuestionnaire](Questionnaire-SmokingStatusQuestionnaire.md) | [SmokingStatusQuestionnaireResponseToObservation](StructureMap-SmokingStatusQuestionnaireResponseToObservation.md) | [at-prenudge-smokingstatus-observation](StructureDefinition-at-prenudge-smokingstatus-observation.md) |
+| **Sociodemographic Data** | Highest completed education (ISCED level) | [EducationQuestionnaire](Questionnaire-EducationQuestionnaire.md) | [EducationQuestionnaireResponseToObservation](StructureMap-EducationQuestionnaireResponseToObservation.md) | [at-prenudge-education-observation](StructureDefinition-at-prenudge-education-observation.md) |
+| **Workability** | Work ability (Score) | [WorkAbilityIndexQuestionnaire](Questionnaire-WorkAbilityIndexQuestionnaire.md) | – | – |
+
+Notes on the table:
+
+* **Wearables and devices:** physical activity minutes, step count, muscle-strengthening sessions, sitting hours, sleep duration and blood glucose can also be sent directly as an observation (without a questionnaire).
+* **Physical activity:** the EHIS-PAQ questionnaires follow EHIS-PAQ / ATHIS: Q2–Q3 (walking for transport), Q4–Q7 (endurance activity), Q8 (muscle strengthening), Q9 (sitting).
+* **Alcohol:** the observation is the estimated average number of drinks per calendar day, derived from drinking frequency (previous 12 months) and drinks on a typical drinking day.
+* **Sleep quality:** from question 16 of WHOQOL-BREF or from the standalone sleep quality questionnaire.
+* **Work ability:** Work Ability Index (WAI), questionnaire only.
+* **Blood glucose:** for demo purposes.
 
 For viewing the full questionnaires use tools like [lhcforms](https://lhcfhirtools.nlm.nih.gov/lhcforms).
 
@@ -83,11 +81,11 @@ An Observation is incomplete and does not conform to the PreNUDGE data quality e
   "resourceType" : "ImplementationGuide",
   "id" : "hl7.at.fhir.prenudge.appdata.r4",
   "url" : "https://fhir.hl7.at/prenudge/appdata/r4/ImplementationGuide/hl7.at.fhir.prenudge.appdata.r4",
-  "version" : "0.1.0",
+  "version" : "0.1.1",
   "name" : "PreNUDGE-Appdata-R4",
   "title" : "PreNUDGE FHIR® IG for Data Provider / Data from Apps (R4)",
   "status" : "draft",
-  "date" : "2026-12-10T08:46:23+00:00",
+  "date" : "2026-12-15T11:55:22+00:00",
   "publisher" : "The PreNUDGE Consortium",
   "contact" : [{
     "name" : "The PreNUDGE Consortium",
@@ -164,6 +162,28 @@ An Observation is incomplete and does not conform to the PreNUDGE data quality e
       {
         "url" : "value",
         "valueString" : "ci-build"
+      }],
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/ig-parameter"
+    },
+    {
+      "extension" : [{
+        "url" : "code",
+        "valueCode" : "apply-version"
+      },
+      {
+        "url" : "value",
+        "valueString" : "false"
+      }],
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/ig-parameter"
+    },
+    {
+      "extension" : [{
+        "url" : "code",
+        "valueCode" : "default-version"
+      },
+      {
+        "url" : "value",
+        "valueString" : "true"
       }],
       "url" : "http://hl7.org/fhir/tools/StructureDefinition/ig-parameter"
     },
@@ -346,17 +366,6 @@ An Observation is incomplete and does not conform to the PreNUDGE data quality e
     {
       "extension" : [{
         "url" : "code",
-        "valueCode" : "apply-version"
-      },
-      {
-        "url" : "value",
-        "valueString" : "true"
-      }],
-      "url" : "http://hl7.org/fhir/tools/StructureDefinition/ig-parameter"
-    },
-    {
-      "extension" : [{
-        "url" : "code",
         "valueCode" : "apply-wg"
       },
       {
@@ -427,29 +436,13 @@ An Observation is incomplete and does not conform to the PreNUDGE data quality e
       },
       {
         "url" : "http://hl7.org/fhir/StructureDefinition/implementationguide-page",
-        "valueUri" : "Observation-alcoholuse-moderate-example.html"
-      }],
-      "reference" : {
-        "reference" : "Observation/alcoholuse-moderate-example"
-      },
-      "name" : "Alcohol Use O - Moderate (3-4 times weekly)",
-      "description" : "Example of an alcohol use observation for a moderate drinker consuming alcohol 3-4 times per week (0.5 drinks per day).",
-      "exampleCanonical" : "https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-alcoholuse-observation"
-    },
-    {
-      "extension" : [{
-        "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
-        "valueString" : "Observation"
-      },
-      {
-        "url" : "http://hl7.org/fhir/StructureDefinition/implementationguide-page",
         "valueUri" : "Observation-alcoholuse-occasional-example.html"
       }],
       "reference" : {
         "reference" : "Observation/alcoholuse-occasional-example"
       },
-      "name" : "Alcohol Use O mapped from Q - Daily",
-      "description" : "Example of an alcohol use observation for a daily drinker (1 drink per day).",
+      "name" : "Alcohol Use O mapped from Q - Estimated Daily Average Over 12 Months",
+      "description" : "Server-generated estimate for someone reporting daily or almost daily drinking and 4–5 drinks on a typical drinking day.",
       "exampleCanonical" : "https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-alcoholuse-observation"
     },
     {
@@ -465,7 +458,7 @@ An Observation is incomplete and does not conform to the PreNUDGE data quality e
         "reference" : "Observation/alcoholuse-never-example"
       },
       "name" : "Alcohol Use O mapped from Q - Non-Drinker",
-      "description" : "Example of an alcohol use observation for a lifetime non-drinker (0 drinks per day).",
+      "description" : "Server-generated observation for a lifetime non-drinker (0 drinks per day; the quantity question is not shown).",
       "exampleCanonical" : "https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-alcoholuse-observation"
     },
     {
@@ -481,7 +474,7 @@ An Observation is incomplete and does not conform to the PreNUDGE data quality e
         "reference" : "QuestionnaireResponse/AlcoholResponseDaily"
       },
       "name" : "Alcohol Use Q - Daily",
-      "description" : "Example  of an alcohol use observation for a daily drinker.",
+      "description" : "Example response reporting daily or almost daily drinking and 4–5 drinks on a typical drinking day.",
       "exampleCanonical" : "https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-questionnaireresponse"
     },
     {
@@ -497,7 +490,7 @@ An Observation is incomplete and does not conform to the PreNUDGE data quality e
         "reference" : "QuestionnaireResponse/AlcoholResponseNever"
       },
       "name" : "Alcohol Use Q - Non-Drinker",
-      "description" : "Example  of an alcohol use observation for a lifetime non-drinker.",
+      "description" : "Example response reporting lifetime non-drinking; the quantity question is not shown.",
       "exampleCanonical" : "https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-questionnaireresponse"
     },
     {
@@ -517,27 +510,7 @@ An Observation is incomplete and does not conform to the PreNUDGE data quality e
         "reference" : "Questionnaire/AlcoholUseQuestionnaire"
       },
       "name" : "Alkoholkonsum im letzten Jahr",
-      "description" : "Categorical variable for the frequency of alcohol consumption in the last year (IPS compatible).",
-      "exampleBoolean" : false
-    },
-    {
-      "extension" : [{
-        "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
-        "valueString" : "Questionnaire"
-      },
-      {
-        "url" : "http://hl7.org/fhir/StructureDefinition/implementationguide-page",
-        "valueUri" : "Questionnaire-WorkSocQuestionnaire.html"
-      },
-      {
-        "url" : "http://hl7.org/fhir/5.0/StructureDefinition/extension-ImplementationGuide.definition.resource.profile",
-        "valueCanonical" : "https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-questionnaire"
-      }],
-      "reference" : {
-        "reference" : "Questionnaire/WorkSocQuestionnaire"
-      },
-      "name" : "Arbeitsbezogenes Kohärenzgefühl (Work-SoC)",
-      "description" : "Work-related Sense of Coherence (Work-SoC) questionnaire. The raw item responses are collected in the QuestionnaireResponse. Category scores are defined as SDC calculated expressions and may be mapped to a Work-SoC score Observation.",
+      "description" : "PreNUDGE Health Profile questionnaire for drinking frequency in the last 12 months (ATHIS AL1) and the consumption category on a typical drinking day.",
       "exampleBoolean" : false
     },
     {
@@ -583,6 +556,22 @@ An Observation is incomplete and does not conform to the PreNUDGE data quality e
       },
       {
         "url" : "http://hl7.org/fhir/StructureDefinition/implementationguide-page",
+        "valueUri" : "CodeSystem-prenudge-alcoholuse-drinks-per-drinking-day.html"
+      }],
+      "reference" : {
+        "reference" : "CodeSystem/prenudge-alcoholuse-drinks-per-drinking-day"
+      },
+      "name" : "AT PreNUDGE Alcoholic Drinks per Typical Drinking Day Categories",
+      "description" : "Answer categories for the typical drinking day quantity question in the PreNUDGE Health Profile.",
+      "exampleBoolean" : false
+    },
+    {
+      "extension" : [{
+        "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
+        "valueString" : "CodeSystem"
+      },
+      {
+        "url" : "http://hl7.org/fhir/StructureDefinition/implementationguide-page",
         "valueUri" : "CodeSystem-athis-answers.html"
       }],
       "reference" : {
@@ -590,6 +579,22 @@ An Observation is incomplete and does not conform to the PreNUDGE data quality e
       },
       "name" : "AT PreNUDGE ATHIS Answer Options",
       "description" : "Complete set of answer options from the ATHIS questionnaire (Austrian Health Interview Survey (Österreichische Gesundheitsbefragung, STATISTIK AUSTRIA, version 2025-03-31). Codes are in English; display values remain in German (original questionnaire wording). Grouped by scale type. Note: existing PreNUDGE CodeSystems remain valid – whoqol-bref-scale (LQ16 satisfaction scale), prenudge-alcoholuse-frequency (AL1, SNOMED-based).",
+      "exampleBoolean" : false
+    },
+    {
+      "extension" : [{
+        "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
+        "valueString" : "CodeSystem"
+      },
+      {
+        "url" : "http://hl7.org/fhir/StructureDefinition/implementationguide-page",
+        "valueUri" : "CodeSystem-at-prenudge-bdsst-codes.html"
+      }],
+      "reference" : {
+        "reference" : "CodeSystem/at-prenudge-bdsst-codes"
+      },
+      "name" : "AT PreNUDGE BDSST Codes",
+      "description" : "Local codes for the BDSST questionnaire, its total score and its five response options.",
       "exampleBoolean" : false
     },
     {
@@ -631,13 +636,45 @@ An Observation is incomplete and does not conform to the PreNUDGE data quality e
       },
       {
         "url" : "http://hl7.org/fhir/StructureDefinition/implementationguide-page",
+        "valueUri" : "CodeSystem-prenudge-hp-category.html"
+      }],
+      "reference" : {
+        "reference" : "CodeSystem/prenudge-hp-category"
+      },
+      "name" : "AT PreNUDGE Health Profile Categories",
+      "description" : "Categories of the PreNUDGE Health Profile. The code is the health-profile key; colour, icon and texts are maintained in the health-profile metadata and joined by this key.",
+      "exampleBoolean" : false
+    },
+    {
+      "extension" : [{
+        "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
+        "valueString" : "CodeSystem"
+      },
+      {
+        "url" : "http://hl7.org/fhir/StructureDefinition/implementationguide-page",
+        "valueUri" : "CodeSystem-prenudge-hp-observation.html"
+      }],
+      "reference" : {
+        "reference" : "CodeSystem/prenudge-hp-observation"
+      },
+      "name" : "AT PreNUDGE Health Profile Indicators",
+      "description" : "Indicators (observations) of the PreNUDGE Health Profile. The code is the health-profile key; the property category gives the health-profile category.",
+      "exampleBoolean" : false
+    },
+    {
+      "extension" : [{
+        "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
+        "valueString" : "CodeSystem"
+      },
+      {
+        "url" : "http://hl7.org/fhir/StructureDefinition/implementationguide-page",
         "valueUri" : "CodeSystem-prenudge-isced-2011-education-level.html"
       }],
       "reference" : {
         "reference" : "CodeSystem/prenudge-isced-2011-education-level"
       },
       "name" : "AT PreNUDGE ISCED-based Education Category Codes",
-      "description" : "Local representation of the eight ISCED-based answer categories for the highest completed education level used in PreNUDGE.",
+      "description" : "Local representation of the six ISCED-based answer groups for the highest completed education level used in PreNUDGE.",
       "exampleBoolean" : false
     },
     {
@@ -653,7 +690,7 @@ An Observation is incomplete and does not conform to the PreNUDGE data quality e
         "reference" : "ValueSet/prenudge-isced-2011-education-level"
       },
       "name" : "AT PreNUDGE ISCED-based Education Category ValueSet",
-      "description" : "Permitted ISCED-based answer categories for the highest completed education level.",
+      "description" : "The six current answer groups for highest completed education in PreNUDGE.",
       "exampleBoolean" : false
     },
     {
@@ -669,7 +706,7 @@ An Observation is incomplete and does not conform to the PreNUDGE data quality e
         "reference" : "ValueSet/prenudge-nutrition-consumption-frequency-vs"
       },
       "name" : "AT PreNUDGE Nutrition Consumption Frequency",
-      "description" : "All frequency options for fruit and vegetable consumption questions DH1 and DH3 from ATHIS 2025, including the two universal ATHIS metadata answers.",
+      "description" : "Frequency options from ATHIS 2025 items DH1 and DH3 for fruit and vegetable consumption, including the shared answers for unknown and not stated.",
       "exampleBoolean" : false
     },
     {
@@ -685,7 +722,7 @@ An Observation is incomplete and does not conform to the PreNUDGE data quality e
         "reference" : "ValueSet/prenudge-nutrition-sugarsalty-frequency-vs"
       },
       "name" : "AT PreNUDGE Nutrition Sugar Salty Consumption Frequency",
-      "description" : "Analytical frequency values for sugary, fatty, and salty food consumption (ATHIS 2025 question DH6). The questionnaire's universal metadata answers are represented in Observation.dataAbsentReason and are therefore excluded from this ValueSet.",
+      "description" : "Frequency categories from ATHIS 2025 item DH6 used for the combined PreNUDGE question on fatty, sugary, and salty foods and energy-dense drinks. The questionnaire's universal metadata answers are represented in Observation.dataAbsentReason and are therefore excluded from this ValueSet.",
       "exampleBoolean" : false
     },
     {
@@ -717,7 +754,23 @@ An Observation is incomplete and does not conform to the PreNUDGE data quality e
         "reference" : "StructureDefinition/at-prenudge-alcoholuse-observation"
       },
       "name" : "AT PreNUDGE Observation Alcohol Use",
-      "description" : "This FHIR profile is derived from the APS Observation Alcohol Use profile. Additional fields from the PreNUDGE Observation profile are added.",
+      "description" : "APS-based profile for alcohol consumption in drinks per calendar day. Apps submit the alcohol QuestionnaireResponse, and the server generates this Observation. Values are estimated for the 12 months before assessment in questionnaire serving sizes. The linked QuestionnaireResponse preserves the reported categories. Missing, unsupported or contradictory answers are represented with dataAbsentReason.",
+      "exampleBoolean" : false
+    },
+    {
+      "extension" : [{
+        "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
+        "valueString" : "StructureDefinition:resource"
+      },
+      {
+        "url" : "http://hl7.org/fhir/StructureDefinition/implementationguide-page",
+        "valueUri" : "StructureDefinition-at-prenudge-bdsst-score-observation.html"
+      }],
+      "reference" : {
+        "reference" : "StructureDefinition/at-prenudge-bdsst-score-observation"
+      },
+      "name" : "AT PreNUDGE Observation BDSST Score",
+      "description" : "BDSST score for self-reported daily stressors over the past 12 months. The server maps the sum of all ten items from the submitted QuestionnaireResponse to a score of 0–40. The individual answers are recorded in the source QuestionnaireResponse.",
       "exampleBoolean" : false
     },
     {
@@ -765,7 +818,7 @@ An Observation is incomplete and does not conform to the PreNUDGE data quality e
         "reference" : "StructureDefinition/at-prenudge-bmi-observation"
       },
       "name" : "AT PreNUDGE Observation Body Mass Index",
-      "description" : "This FHIR profile defines a Body Mass Index (BMI) Observation based on the FHIR R4 Vital Signs BMI concept. BMI is represented using LOINC 39156-5 and UCUM kg/m2.",
+      "description" : "Body Mass Index (BMI) calculated from self-reported body height and weight in a QuestionnaireResponse. The profile follows the FHIR R4 Vital Signs BMI concept and uses LOINC 39156-5 and UCUM kg/m2.",
       "exampleBoolean" : false
     },
     {
@@ -797,7 +850,7 @@ An Observation is incomplete and does not conform to the PreNUDGE data quality e
         "reference" : "StructureDefinition/at-prenudge-education-observation"
       },
       "name" : "AT PreNUDGE Observation Highest Completed Education",
-      "description" : "This FHIR profile defines the person's highest completed education level using the eight ISCED-based PreNUDGE answer categories. It is intended for sociodemographic data collected by a simple questionnaire.",
+      "description" : "This FHIR profile defines the person's highest completed education level using the six ISCED-based PreNUDGE answer groups. It is intended for sociodemographic data collected by a questionnaire.",
       "exampleBoolean" : false
     },
     {
@@ -845,7 +898,7 @@ An Observation is incomplete and does not conform to the PreNUDGE data quality e
         "reference" : "StructureDefinition/at-prenudge-nutrition-fruitportions-observation"
       },
       "name" : "AT PreNUDGE Observation Nutrition Fruit Portions",
-      "description" : "Records self-reported daily portions of fruit based on ATHIS 2025 question DH2. Applicable only for respondents who eat fruit daily (DH1 = 'Täglich oder mehrmals täglich'). Observation code: LOINC 80457-5 'Fruit servings 24 hour Estimated'.",
+      "description" : "Records self-reported portions of fruit on a typical day, from item DH2 of the PreNUDGE minimal-set questionnaire adapted from ATHIS 2025. The questionnaire records this value for both daily and occasional consumers. Observation code: LOINC 80457-5 'Fruit servings 24 hour Estimated'.",
       "exampleBoolean" : false
     },
     {
@@ -861,7 +914,7 @@ An Observation is incomplete and does not conform to the PreNUDGE data quality e
         "reference" : "StructureDefinition/at-prenudge-nutrition-sugarsalty-observation"
       },
       "name" : "AT PreNUDGE Observation Nutrition Sugar Salty Frequency",
-      "description" : "Records self-reported consumption frequency of sugary, fatty, and salty foods and energy-dense drinks, based on ATHIS 2025 question DH6. Coded using SNOMED CT 364395008 'Dietary intake (observable entity)' as the observation concept; update if a more specific LOINC code is identified for this measurement.",
+      "description" : "Records the self-reported consumption frequency category for fatty, sugary, and salty foods and energy-dense drinks in a typical week, as reported in the PreNUDGE minimal-set questionnaire. The questionnaire groups foods and drinks in line with the Austrian dietary guidelines and uses frequency categories from ATHIS 2025 item DH6. Coded using SNOMED CT 364395008 'Dietary intake (observable entity)' as the observation concept; update if a more specific LOINC code is identified for this measurement.",
       "exampleBoolean" : false
     },
     {
@@ -877,7 +930,7 @@ An Observation is incomplete and does not conform to the PreNUDGE data quality e
         "reference" : "StructureDefinition/at-prenudge-nutrition-vegetableportions-observation"
       },
       "name" : "AT PreNUDGE Observation Nutrition Vegetable Portions",
-      "description" : "Records self-reported daily portions of vegetables or salad based on ATHIS 2025 question DH4. Applicable only for respondents who eat vegetables daily (DH3 = 'Täglich oder mehrmals täglich'). Observation code: LOINC 80459-1 'Vegetable servings 24 hour Estimated'.",
+      "description" : "Records self-reported portions of vegetables or salad on a typical day, from item DH4 of the PreNUDGE minimal-set questionnaire adapted from ATHIS 2025. The questionnaire records this value for both daily and occasional consumers. Observation code: LOINC 80459-1 'Vegetable servings 24 hour Estimated'.",
       "exampleBoolean" : false
     },
     {
@@ -925,39 +978,7 @@ An Observation is incomplete and does not conform to the PreNUDGE data quality e
         "reference" : "StructureDefinition/at-prenudge-physical-activity-minutes-observation"
       },
       "name" : "AT PreNUDGE Observation Physical Activity Minutes",
-      "description" : "Observation profile for recording physical activity duration as a panel\n(moderate, vigorous, and two alternative aggregate components) derived from either a\nwearable device or the EHIS-PAQ/ATHIS questionnaire (Q7/PE7).\n\nTwo aggregate flavors may be sent independently of each other:\n  - aggregateActivity          — plain/unweighted total: moderateActivity (or 0) +\n                                  vigorousActivity (or 0). Also used standalone when\n                                  moderate/vigorous cannot be distinguished at all\n                                  (e.g. a single questionnaire total). See pa-agg-02.\n  - aggregateActivityWeighted  — WHO/IPAQ moderate-equivalent total: moderateActivity\n                                  (or 0) + (vigorousActivity × 2, or 0). See pa-agg-01.\n\nBoth, either, or neither aggregate MAY be present; pa-panel-01 only requires that at\nleast one component (of any kind) exists. Sending only an aggregate (without\nmoderateActivity/vigorousActivity) is valid and expected whenever the source cannot\ndistinguish intensity levels at all (e.g. a single questionnaire total). However,\nwhenever a source CAN distinguish moderate from vigorous activity, it SHOULD send\nmoderateActivity and vigorousActivity individually (in addition to any aggregate) —\nsending only a pre-computed aggregate discards information a consumer might need.\nThis cannot be enforced by an invariant (an instance cannot express \"the source\ncould have distinguished this but chose not to\"), so it is stated here as\nimplementation guidance rather than a machine-checkable rule.\n\nExample component combinations (not exhaustive):\n  (a) aggregateActivity only              — questionnaire source, no intensity split (Q7/PE7)\n  (b) moderate only                       — manual source; vigorous implicitly 0,\n                                             aggregates SHOULD equal moderateActivity\n                                             (pa-agg-01/pa-agg-02 warning if absent)\n  (c) moderate + aggregateActivityWeighted — partial wearable or manual source\n  (d) vigorous + aggregateActivityWeighted — partial wearable source\n  (e) moderate + vigorous + aggregateActivityWeighted            — full wearable source\n  (g) moderate + vigorous + aggregateActivity + aggregateActivityWeighted — full wearable\n      source reporting both aggregate flavors side by side",
-      "exampleBoolean" : false
-    },
-    {
-      "extension" : [{
-        "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
-        "valueString" : "StructureDefinition:resource"
-      },
-      {
-        "url" : "http://hl7.org/fhir/StructureDefinition/implementationguide-page",
-        "valueUri" : "StructureDefinition-at-prenudge-pss10-score-observation.html"
-      }],
-      "reference" : {
-        "reference" : "StructureDefinition/at-prenudge-pss10-score-observation"
-      },
-      "name" : "AT PreNUDGE Observation PSS-10 Score",
-      "description" : "Observation profile for recording the calculated PSS-10 total score (LOINC 106860-0). Observation.value holds the integer total score (0–40). Components hold the raw categorical answers per item (bound to the PSS frequency ValueSet). Derived from a completed PSS-10 QuestionnaireResponse.",
-      "exampleBoolean" : false
-    },
-    {
-      "extension" : [{
-        "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
-        "valueString" : "StructureDefinition:resource"
-      },
-      {
-        "url" : "http://hl7.org/fhir/StructureDefinition/implementationguide-page",
-        "valueUri" : "StructureDefinition-at-prenudge-pss4-score-observation.html"
-      }],
-      "reference" : {
-        "reference" : "StructureDefinition/at-prenudge-pss4-score-observation"
-      },
-      "name" : "AT PreNUDGE Observation PSS-4 Score",
-      "description" : "Observation profile for recording the calculated PSS-4 total score. Observation.value holds the integer total score (0–16). Components hold the raw categorical answers per item (bound to the PSS frequency ValueSet). Derived from a completed PSS-4 QuestionnaireResponse.",
+      "description" : "Observation profile for recording physical activity duration as a panel\n(moderate, vigorous, and two alternative aggregate components) derived from either a\nwearable device or the EHIS-PAQ/ATHIS questionnaire (Q7/PE7).\n\nWeekly durations are recorded in min/wk. For values that refer to a calendar\nweek, effectiveDateTime is Monday at 00:00 in the local time of the reporting\nweek. EHIS-PAQ/ATHIS Q7/PE7 describes a typical week without a calendar date.\nFor this source, effectiveDateTime records when the questionnaire was answered.\n\nTwo aggregate flavors may be sent independently of each other:\n  - aggregateActivity          — plain/unweighted total: moderateActivity (or 0) +\n                                  vigorousActivity (or 0). Also used standalone when\n                                  moderate/vigorous cannot be distinguished at all\n                                  (e.g. a single questionnaire total). See pa-agg-02.\n  - aggregateActivityWeighted  — WHO/IPAQ moderate-equivalent total: moderateActivity\n                                  (or 0) + (vigorousActivity × 2, or 0). See pa-agg-01.\n\nBoth, either, or neither aggregate MAY be present; pa-panel-01 only requires that at\nleast one component (of any kind) exists. Sending only an aggregate (without\nmoderateActivity/vigorousActivity) is valid and expected whenever the source cannot\ndistinguish intensity levels at all (e.g. a single questionnaire total). However,\nwhenever a source CAN distinguish moderate from vigorous activity, it SHOULD send\nmoderateActivity and vigorousActivity individually (in addition to any aggregate) —\nsending only a pre-computed aggregate discards information a consumer might need.\nThis cannot be enforced by an invariant (an instance cannot express \"the source\ncould have distinguished this but chose not to\"), so it is stated here as\nimplementation guidance rather than a machine-checkable rule.\n\nExample component combinations (not exhaustive):\n  (a) aggregateActivity only              — questionnaire source, no intensity split (Q7/PE7)\n  (b) moderate only                       — manual source; vigorous implicitly 0,\n                                             aggregates SHOULD equal moderateActivity\n                                             (pa-agg-01/pa-agg-02 warning if absent)\n  (c) moderate + aggregateActivityWeighted — partial wearable or manual source\n  (d) vigorous + aggregateActivityWeighted — partial wearable source\n  (e) moderate + vigorous + aggregateActivityWeighted            — full wearable source\n  (g) moderate + vigorous + aggregateActivity + aggregateActivityWeighted — full wearable\n      source reporting both aggregate flavors side by side",
       "exampleBoolean" : false
     },
     {
@@ -1005,7 +1026,7 @@ An Observation is incomplete and does not conform to the PreNUDGE data quality e
         "reference" : "StructureDefinition/at-prenudge-sleep-quality-observation"
       },
       "name" : "AT PreNUDGE Observation Sleep Quality",
-      "description" : "Records the self-assessed sleep quality from PROMIS (My sleep quality was...in past 7 days). Also used to map WHOQOL-BREF Q16 from standalone SleepQualityQuestionnaire or the full WhoQolBrefQuestionnaire.",
+      "description" : "Records self-reported satisfaction with sleep over the past two weeks (WHOQOL-BREF Q16), collected via the standalone sleep questionnaire or the full WHOQOL-BREF.",
       "exampleBoolean" : false
     },
     {
@@ -1053,7 +1074,7 @@ An Observation is incomplete and does not conform to the PreNUDGE data quality e
         "reference" : "StructureDefinition/at-prenudge-whooley-observation"
       },
       "name" : "AT PreNUDGE Observation Whooley Depression Screening",
-      "description" : "Records the binary result of the PHQ-2/Whooley depression screening (Ja/Nein-Version) as referenced in the Nationale VersorgungsLeitlinie Depression (AWMF nvl-005, https://register.awmf.org/de/leitlinien/detail/nvl-005). The reference period is the last month (letzter Monat), not the standard PHQ-2 period of two weeks. Interpretation of valueCodeableConcept: SNOMED CT 10828004 (Positive) = both Whooley questions answered 'Ja' (positive depression screen); SNOMED CT 260385009 (Negative) = at least one answer was 'Nein' (negative screen). Werden beide Fragen mit 'Ja' beantwortet, identifiziert der Test das Vorliegen depressiver Störungen mit einer Sensitivität von 96 % und einer Spezifität von 57 % (NVL Depression, AWMF nvl-005).",
+      "description" : "Records the binary result of the Whooley Questions (yes/no) as referenced in the Nationale VersorgungsLeitlinie Depression (AWMF nvl-005, https://register.awmf.org/de/leitlinien/detail/nvl-005). The reference period is the last month (letzter Monat). Interpretation of valueCodeableConcept: SNOMED CT 10828004 (Positive) = both Whooley questions answered 'Ja' (positive depression screen); SNOMED CT 260385009 (Negative) = at least one answer was 'Nein' (negative screen). Werden beide Fragen mit 'Ja' beantwortet, identifiziert der Test das Vorliegen depressiver Störungen mit einer Sensitivität von 96 % und einer Spezifität von 57 % (NVL Depression, AWMF nvl-005).",
       "exampleBoolean" : false
     },
     {
@@ -1069,23 +1090,7 @@ An Observation is incomplete and does not conform to the PreNUDGE data quality e
         "reference" : "StructureDefinition/at-prenudge-whoqol-bref-score-observation"
       },
       "name" : "AT PreNUDGE Observation WHOQOL-BREF Score",
-      "description" : "Observation profile for recording WHOQOL-BREF domain scores. The overall score is represented in Observation.value, individual domain scores are recorded as components.",
-      "exampleBoolean" : false
-    },
-    {
-      "extension" : [{
-        "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
-        "valueString" : "StructureDefinition:resource"
-      },
-      {
-        "url" : "http://hl7.org/fhir/StructureDefinition/implementationguide-page",
-        "valueUri" : "StructureDefinition-at-prenudge-work-soc-score-observation.html"
-      }],
-      "reference" : {
-        "reference" : "StructureDefinition/at-prenudge-work-soc-score-observation"
-      },
-      "name" : "AT PreNUDGE Observation Work-SoC Category Score",
-      "description" : "This FHIR profile defines the calculated work-related sense of coherence (Work-SoC) category score observation. It contains the category scores for comprehensibility, manageability and meaningfulness as Observation components. The raw Work-SoC item answers are represented in the source QuestionnaireResponse.",
+      "description" : "Observation profile for recording WHOQOL-BREF scores. All scores are recorded as components on a 0–100 scale; Observation.value is not used.\n\nThe four domain scores and the single items Q1 and Q2 follow the WHO scoring syntax (WHOQOL-BREF.SPS, variables dom1b–dom4b, f1b and f2b).\n\n**PreNUDGE extension:** the component `generalized` is not part of the WHO 0–100 output. The WHO syntax computes `overall` = mean(Q1, Q2) × 4 on a 4–20 scale only. PreNUDGE transforms it to 0–100 with the same formula used for the domains: (overall − 4) × 100/16, which equals (mean(Q1, Q2) − 1) × 25.\n\nLOINC 98944-2 \"Total score [WHOQOL_BREF]\" is not used: the WHO scoring defines no total score across all items.",
       "exampleBoolean" : false
     },
     {
@@ -1155,38 +1160,6 @@ An Observation is incomplete and does not conform to the PreNUDGE data quality e
     {
       "extension" : [{
         "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
-        "valueString" : "CodeSystem"
-      },
-      {
-        "url" : "http://hl7.org/fhir/StructureDefinition/implementationguide-page",
-        "valueUri" : "CodeSystem-at-prenudge-pss-frequency-codesystem.html"
-      }],
-      "reference" : {
-        "reference" : "CodeSystem/at-prenudge-pss-frequency-codesystem"
-      },
-      "name" : "AT PreNUDGE PSS Frequency Answer Scale",
-      "description" : "5-point frequency answer scale (0–4) used by the Perceived Stress Scale (PSS-4 and PSS-10) instruments. Based on Cohen, S., Kamarck, T., & Mermelstein, R. (1983). A global measure of perceived stress. Journal of Health and Social Behavior, 24(4), 385–396.",
-      "exampleBoolean" : false
-    },
-    {
-      "extension" : [{
-        "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
-        "valueString" : "CodeSystem"
-      },
-      {
-        "url" : "http://hl7.org/fhir/StructureDefinition/implementationguide-page",
-        "valueUri" : "CodeSystem-at-prenudge-pss-codes-codesystem.html"
-      }],
-      "reference" : {
-        "reference" : "CodeSystem/at-prenudge-pss-codes-codesystem"
-      },
-      "name" : "AT PreNUDGE PSS Instrument Codes",
-      "description" : "IG-internal codes for PSS-4 instrument identification and per-item Observation component codes for PSS-4 and PSS-10.",
-      "exampleBoolean" : false
-    },
-    {
-      "extension" : [{
-        "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
         "valueString" : "StructureDefinition:resource:abstract"
       },
       {
@@ -1223,13 +1196,13 @@ An Observation is incomplete and does not conform to the PreNUDGE data quality e
       },
       {
         "url" : "http://hl7.org/fhir/StructureDefinition/implementationguide-page",
-        "valueUri" : "ValueSet-at-prenudge-pss-frequency-valueset.html"
+        "valueUri" : "ValueSet-at-prenudge-sleep-satisfaction.html"
       }],
       "reference" : {
-        "reference" : "ValueSet/at-prenudge-pss-frequency-valueset"
+        "reference" : "ValueSet/at-prenudge-sleep-satisfaction"
       },
-      "name" : "AT PreNUDGE ValueSet PSS Frequency Answer Scale",
-      "description" : "All five PSS frequency answer options (Nie–Sehr oft) used in PSS-4 and PSS-10 questionnaire items.",
+      "name" : "AT PreNUDGE Sleep Satisfaction Answers",
+      "description" : "The five answers from the WHOQOL-BREF Q16 LOINC answer list LL6072-4.",
       "exampleBoolean" : false
     },
     {
@@ -1245,7 +1218,7 @@ An Observation is incomplete and does not conform to the PreNUDGE data quality e
         "reference" : "ValueSet/at-prenudge-whooley-screen-result"
       },
       "name" : "AT PreNUDGE ValueSet Whooley Screen Result",
-      "description" : "Binary result of the PHQ-2; \"Whooley\" Questions (Ja/Nein-Version). Positive = both questions answered 'Ja'; Negative = at least one question answered 'Nein'.",
+      "description" : "Binary result of the Whooley Questions (yes/no). Positive = both questions answered 'Ja'; Negative = at least one question answered 'Nein'.",
       "exampleBoolean" : false
     },
     {
@@ -1293,7 +1266,7 @@ An Observation is incomplete and does not conform to the PreNUDGE data quality e
         "reference" : "CodeSystem/whoqol-bref-scale"
       },
       "name" : "AT PreNUDGE WHOQOL-BREF Answer Scales",
-      "description" : "Consolidated CodeSystem for all answer scales of the WHOQOL-BREF questionnaire.",
+      "description" : "Consolidated CodeSystem for all answer scales of the WHOQOL-BREF questionnaire. The correspondence to the LOINC answer lists is documented on this page.",
       "exampleBoolean" : false
     },
     {
@@ -1309,7 +1282,23 @@ An Observation is incomplete and does not conform to the PreNUDGE data quality e
         "reference" : "ValueSet/prenudge-whoqol-bref-score-type"
       },
       "name" : "AT PreNUDGE WHOQOL-BREF Score Type ValueSet",
-      "description" : "ValueSet containing SNOMED CT codes for differentiating WHOQOL-BREF overall and domain scores.",
+      "description" : "ValueSet for differentiating WHOQOL-BREF overall, single-item and domain scores: SNOMED CT codes for the general and domain scores, PreNUDGE codes q1-score and q2-score for the transformed single items Q1 (LOINC item 98918-6) and Q2 (LOINC item 98919-4).",
+      "exampleBoolean" : false
+    },
+    {
+      "extension" : [{
+        "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
+        "valueString" : "CodeSystem"
+      },
+      {
+        "url" : "http://hl7.org/fhir/StructureDefinition/implementationguide-page",
+        "valueUri" : "CodeSystem-whoqol-bref-score.html"
+      }],
+      "reference" : {
+        "reference" : "CodeSystem/whoqol-bref-score"
+      },
+      "name" : "AT PreNUDGE WHOQOL-BREF Scores",
+      "description" : "PreNUDGE codes for WHOQOL-BREF scores that have no standard code. Q1 and Q2 transformed to 0–100 correspond to the variables f1b and f2b of the WHO scoring syntax (https://www.who.int/tools/whoqol/whoqol-bref). The property loinc-item names the LOINC code of the underlying item. That LOINC code covers the ordinal answer (1–5), not the transformed score, and is therefore not used as the score code.",
       "exampleBoolean" : false
     },
     {
@@ -1325,7 +1314,7 @@ An Observation is incomplete and does not conform to the PreNUDGE data quality e
         "reference" : "CodeSystem/prenudge-workability"
       },
       "name" : "AT PreNUDGE Workability Codes",
-      "description" : "Local PreNUDGE codes for workability questionnaires and derived Work-SoC score observations. Work-SoC source DOI: https://doi.org/10.4102/sajip.v39i1.1111",
+      "description" : "Local PreNUDGE codes for the Work Ability Index questionnaire and its items.",
       "exampleBoolean" : false
     },
     {
@@ -1343,6 +1332,38 @@ An Observation is incomplete and does not conform to the PreNUDGE data quality e
       "name" : "AtApsPatient-example",
       "description" : "An example of a patient with a license to krill.",
       "exampleBoolean" : true
+    },
+    {
+      "extension" : [{
+        "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
+        "valueString" : "QuestionnaireResponse"
+      },
+      {
+        "url" : "http://hl7.org/fhir/StructureDefinition/implementationguide-page",
+        "valueUri" : "QuestionnaireResponse-bdsst-response-example.html"
+      }],
+      "reference" : {
+        "reference" : "QuestionnaireResponse/bdsst-response-example"
+      },
+      "name" : "BDSST QuestionnaireResponse Example",
+      "description" : "Completed BDSST response. All ten items sum to 20.",
+      "exampleCanonical" : "https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-questionnaireresponse"
+    },
+    {
+      "extension" : [{
+        "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
+        "valueString" : "Observation"
+      },
+      {
+        "url" : "http://hl7.org/fhir/StructureDefinition/implementationguide-page",
+        "valueUri" : "Observation-bdsst-score-example.html"
+      }],
+      "reference" : {
+        "reference" : "Observation/bdsst-score-example"
+      },
+      "name" : "BDSST Score Observation Example",
+      "description" : "Server-generated BDSST score of 20 derived from bdsst-response-example.",
+      "exampleCanonical" : "https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-bdsst-score-observation"
     },
     {
       "extension" : [{
@@ -1457,7 +1478,7 @@ An Observation is incomplete and does not conform to the PreNUDGE data quality e
         "reference" : "QuestionnaireResponse/bmi-questionnaire-response-example"
       },
       "name" : "BMI Questionnaire Response Example",
-      "description" : "Example of a BMI questionnaire response with body height, body weight and a calculated BMI value.",
+      "description" : "Example of self-reported body height and weight used to calculate BMI.",
       "exampleCanonical" : "https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-questionnaireresponse"
     },
     {
@@ -1515,6 +1536,26 @@ An Observation is incomplete and does not conform to the PreNUDGE data quality e
       },
       {
         "url" : "http://hl7.org/fhir/StructureDefinition/implementationguide-page",
+        "valueUri" : "Questionnaire-BdsstQuestionnaire.html"
+      },
+      {
+        "url" : "http://hl7.org/fhir/5.0/StructureDefinition/extension-ImplementationGuide.definition.resource.profile",
+        "valueCanonical" : "https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-questionnaire"
+      }],
+      "reference" : {
+        "reference" : "Questionnaire/BdsstQuestionnaire"
+      },
+      "name" : "Brief Daily Stressors Screening Tool (BDSST)",
+      "description" : "German BDSST for self-reported daily stressors over the past 12 months. PreNUDGE sums all ten items (0–40).",
+      "exampleBoolean" : false
+    },
+    {
+      "extension" : [{
+        "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
+        "valueString" : "Questionnaire"
+      },
+      {
+        "url" : "http://hl7.org/fhir/StructureDefinition/implementationguide-page",
         "valueUri" : "Questionnaire-SleepDurationQuestionnaire.html"
       },
       {
@@ -1540,7 +1581,7 @@ An Observation is incomplete and does not conform to the PreNUDGE data quality e
       "reference" : {
         "reference" : "Observation/education-upper-secondary-example"
       },
-      "name" : "Education O mapped from Q - ISCED 3c Example",
+      "name" : "Education O mapped from Q - ISCED 3 Example",
       "description" : "Example of a highest completed education observation mapped from the EducationQuestionnaire.",
       "exampleCanonical" : "https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-education-observation"
     },
@@ -1572,8 +1613,8 @@ An Observation is incomplete and does not conform to the PreNUDGE data quality e
       "reference" : {
         "reference" : "QuestionnaireResponse/education-response-upper-secondary-example"
       },
-      "name" : "Education Q - ISCED 3c Example",
-      "description" : "Example of a highest completed education questionnaire response using the ISCED 3c category.",
+      "name" : "Education Q - ISCED 3 Example",
+      "description" : "Example of a highest completed education questionnaire response for AHS upper secondary education, in the ISCED 3 group.",
       "exampleCanonical" : "https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-questionnaireresponse"
     },
     {
@@ -1631,6 +1672,22 @@ An Observation is incomplete and does not conform to the PreNUDGE data quality e
       },
       {
         "url" : "http://hl7.org/fhir/StructureDefinition/implementationguide-page",
+        "valueUri" : "QuestionnaireResponse-muscle-strengthening-ehis-paq-response-zero-example.html"
+      }],
+      "reference" : {
+        "reference" : "QuestionnaireResponse/muscle-strengthening-ehis-paq-response-zero-example"
+      },
+      "name" : "EHIS-PAQ Q8 / ATHIS PE8 Muscle Strengthening Q - Never or Rarely Example",
+      "description" : "Example QuestionnaireResponse for muscle-strengthening exercise never or less than once a week.",
+      "exampleCanonical" : "https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-questionnaireresponse"
+    },
+    {
+      "extension" : [{
+        "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
+        "valueString" : "QuestionnaireResponse"
+      },
+      {
+        "url" : "http://hl7.org/fhir/StructureDefinition/implementationguide-page",
         "valueUri" : "QuestionnaireResponse-muscle-strengthening-ehis-paq-response-unknown-example.html"
       }],
       "reference" : {
@@ -1657,7 +1714,7 @@ An Observation is incomplete and does not conform to the PreNUDGE data quality e
         "reference" : "Questionnaire/EhisPaqMuscleStrengtheningQuestionnaire"
       },
       "name" : "EHIS-PAQ Q8 / ATHIS PE8: Muskelkräftigungsübungen",
-      "description" : "EHIS-PAQ Q8 / ATHIS PE8: number of\ndays per week on which the respondent performs physical activities specifically aimed at\nbuilding or strengthening muscles (e.g. weight training, resistance-band exercises,\nbodyweight exercises, squats, push-ups, sit-ups). Answer options use existing ATHIS\nCodeSystem codes activity-1-day through activity-7-days. Two mapping paths to\nAtPrenudgeObservationMuscleStrengthening are available: (1) directly from this\nquestionnaire via MuscleStrengtheningEhisPaqQuestionnaireResponseToObservation\n(translates coded day-count to numeric sessions/wk: 1 day = 1 session/wk, …, 7 days\n= 7 sessions/wk); (2) via MuscleStrengtheningQuantityQuestionnaire and\nMuscleStrengtheningQuestionnaireResponseToObservation when a numeric quantity answer\nis preferred.",
+      "description" : "EHIS-PAQ Q8 / ATHIS PE8: number of\ndays per week on which the respondent performs physical activities specifically aimed at\nbuilding or strengthening muscles (e.g. weight training, resistance-band exercises,\nbodyweight exercises, squats, push-ups, sit-ups). Answer options use existing ATHIS\nCodeSystem codes activity-never-or-rarely and activity-1-day through activity-7-days. Two mapping paths to\nAtPrenudgeObservationMuscleStrengthening are available: (1) directly from this\nquestionnaire via MuscleStrengtheningEhisPaqQuestionnaireResponseToObservation\n(translates never or less than once a week to 0 sessions/wk and 1–7 days to 1–7\nsessions/wk); (2) via MuscleStrengtheningQuantityQuestionnaire and\nMuscleStrengtheningQuestionnaireResponseToObservation when a numeric quantity answer\nis preferred.",
       "exampleBoolean" : false
     },
     {
@@ -1753,7 +1810,7 @@ An Observation is incomplete and does not conform to the PreNUDGE data quality e
         "reference" : "Questionnaire/EducationQuestionnaire"
       },
       "name" : "Höchster abgeschlossener Bildungsabschluss",
-      "description" : "A simple questionnaire asking for the person's highest completed education level using eight ISCED-based answer categories.",
+      "description" : "A simple questionnaire asking for the person's highest completed education level using six ISCED-based answer categories.",
       "exampleBoolean" : false
     },
     {
@@ -1772,8 +1829,8 @@ An Observation is incomplete and does not conform to the PreNUDGE data quality e
       "reference" : {
         "reference" : "Questionnaire/NutritionSugarSaltyQuestionnaire"
       },
-      "name" : "Konsumhäufigkeit fett-, zucker- und salzreicher Lebensmittel",
-      "description" : "Questionnaire based on ATHIS 2025 question DH6 (STATISTIK AUSTRIA) to self-report the weekly consumption frequency of sugary, fatty, and salty foods and energy-dense drinks.",
+      "name" : "Konsumhäufigkeit fett-, zucker- und salzreicher Lebensmittel und energiereicher Getränke",
+      "description" : "PreNUDGE minimal-set questionnaire on the consumption frequency of fatty, sugary, and salty foods and energy-dense drinks in a typical week. The question groups foods and drinks in line with the Austrian dietary guidelines. The question reuses the frequency categories and soft-drink guidance from ATHIS 2025 item DH6.",
       "exampleBoolean" : false
     },
     {
@@ -1793,7 +1850,7 @@ An Observation is incomplete and does not conform to the PreNUDGE data quality e
         "reference" : "Questionnaire/BmiQuestionnaire"
       },
       "name" : "Körpergröße, Körpergewicht und Body Mass Index (BMI)",
-      "description" : "Questionnaire for self-reporting body height and body weight. The Body Mass Index (BMI) is defined as an SDC calculated expression based on height in cm and weight in kg. The QuestionnaireResponse may be mapped to separate body height, body weight and BMI Observations.",
+      "description" : "Questionnaire for self-reporting body height in cm and current body weight in kg. The server-side StructureMap extracts separate height and weight Observations and calculates the BMI Observation from these answers.",
       "exampleBoolean" : false
     },
     {
@@ -1941,7 +1998,7 @@ An Observation is incomplete and does not conform to the PreNUDGE data quality e
         "reference" : "QuestionnaireResponse/nutrition-fruitvegetable-response-nondaily-example"
       },
       "name" : "Nutrition Fruit & Veg Q - Non-Daily Eater Example",
-      "description" : "Example response for a non-daily fruit and vegetable eater: fruit 4–6 times per week (DH1, DH2 not enabled), vegetables 1–3 times per week (DH3, DH4 not enabled).",
+      "description" : "Example response for a non-daily consumer: 2 fruit portions and 3 vegetable portions reported for a typical day.",
       "exampleCanonical" : "https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-questionnaireresponse"
     },
     {
@@ -2139,66 +2196,6 @@ An Observation is incomplete and does not conform to the PreNUDGE data quality e
     {
       "extension" : [{
         "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
-        "valueString" : "Questionnaire"
-      },
-      {
-        "url" : "http://hl7.org/fhir/StructureDefinition/implementationguide-page",
-        "valueUri" : "Questionnaire-Pss10Questionnaire.html"
-      },
-      {
-        "url" : "http://hl7.org/fhir/5.0/StructureDefinition/extension-ImplementationGuide.definition.resource.profile",
-        "valueCanonical" : "https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-questionnaire"
-      }],
-      "reference" : {
-        "reference" : "Questionnaire/Pss10Questionnaire"
-      },
-      "name" : "Perceived Stress Scale (PSS-10)",
-      "description" : "10-item Perceived Stress Scale (PSS-10; LOINC 106875-8) measuring subjective experience of stress over the past four weeks. Scoring: items q4, q5, q7, q8 are positive items reversed (4 – ordinal); items q1, q2, q3, q6, q9, q10 are used as-is. Total score range 0–40; higher scores indicate greater perceived stress.",
-      "exampleBoolean" : false
-    },
-    {
-      "extension" : [{
-        "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
-        "valueString" : "Questionnaire"
-      },
-      {
-        "url" : "http://hl7.org/fhir/StructureDefinition/implementationguide-page",
-        "valueUri" : "Questionnaire-Pss4Questionnaire.html"
-      },
-      {
-        "url" : "http://hl7.org/fhir/5.0/StructureDefinition/extension-ImplementationGuide.definition.resource.profile",
-        "valueCanonical" : "https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-questionnaire"
-      }],
-      "reference" : {
-        "reference" : "Questionnaire/Pss4Questionnaire"
-      },
-      "name" : "Perceived Stress Scale (PSS-4)",
-      "description" : "4-item short version of the Perceived Stress Scale (PSS-4) measuring subjective experience of stress over the past month. Scoring: items pss4-q2 and pss4-q3 are positive items reversed (4 – ordinal); items pss4-q1 and pss4-q4 are used as-is. Total score range 0–16; higher scores indicate greater perceived stress.",
-      "exampleBoolean" : false
-    },
-    {
-      "extension" : [{
-        "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
-        "valueString" : "Questionnaire"
-      },
-      {
-        "url" : "http://hl7.org/fhir/StructureDefinition/implementationguide-page",
-        "valueUri" : "Questionnaire-WhooleyQuestionnaire.html"
-      },
-      {
-        "url" : "http://hl7.org/fhir/5.0/StructureDefinition/extension-ImplementationGuide.definition.resource.profile",
-        "valueCanonical" : "https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-questionnaire"
-      }],
-      "reference" : {
-        "reference" : "Questionnaire/WhooleyQuestionnaire"
-      },
-      "name" : "PHQ-2; \"Whooley Questions\"",
-      "description" : "Short screening for emotional burden and depressive disorders (Whooley Questions / PHQ-2 Yes/No version) as referenced in the Nationale VersorgungsLeitlinie (NVL) Depression (AWMF nvl-005, https://register.awmf.org/de/leitlinien/detail/nvl-005). Reference period: last month (deviating from the standard PHQ-2 period of two weeks). When both questions are answered 'Yes', the instrument identifies depressive disorders with a sensitivity of 96% and a specificity of 57%.",
-      "exampleBoolean" : false
-    },
-    {
-      "extension" : [{
-        "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
         "valueString" : "Observation"
       },
       {
@@ -2289,7 +2286,7 @@ An Observation is incomplete and does not conform to the PreNUDGE data quality e
         "reference" : "Observation/physical-activity-minutes-ehispaq-q7-mapped-example"
       },
       "name" : "Physical Activity Minutes O - (f) EHIS-PAQ/ATHIS Q7/PE7 Mapped (Aggregate Only)",
-      "description" : "Scenario (f): Observation produced by applying\nPhysicalActivityMinutesQtoO to\nphysical-activity-ehispaq-response-example.\nQ7/PE7 answer: 2 Stunden + 30 Minuten → aggregateActivity (plain) = (2×60)+30 = 150 min/wk.\nNo intensity weighting is applied because Q7 does not separate moderate from\nvigorous activity, so the value goes on the plain aggregateActivity component\nrather than aggregateActivityWeighted.  derivedFrom links back to the source\nQuestionnaireResponse.  classificationMethod is absent; pa-manual-comp-01 is\nsatisfied by absence.",
+      "description" : "Scenario (f): Observation produced by applying\nPhysicalActivityMinutesQtoO to\nphysical-activity-ehispaq-response-example.\nQ7/PE7 answer: 2 Stunden + 30 Minuten → aggregateActivity (plain) = (2×60)+30 = 150 min/wk.\nNo intensity weighting is applied because Q7 does not separate moderate from\nvigorous activity, so the value goes on the plain aggregateActivity component\nrather than aggregateActivityWeighted.  derivedFrom links back to the source\nQuestionnaireResponse. The value describes a typical week, so effectiveDateTime\nis the questionnaire answer time.  classificationMethod is absent; pa-manual-comp-01 is\nsatisfied by absence.",
       "exampleCanonical" : "https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-physical-activity-minutes-observation"
     },
     {
@@ -2325,8 +2322,24 @@ An Observation is incomplete and does not conform to the PreNUDGE data quality e
         "reference" : "Questionnaire/NutritionFruitVegetableQuestionnaire"
       },
       "name" : "Portionen Obst und Gemüse pro Tag",
-      "description" : "Questionnaire based on ATHIS 2025 questions DH1–DH4 (STATISTIK AUSTRIA) to self-report daily portions of fruit and vegetables. DH2 is only enabled when DH1 = 'Täglich oder mehrmals täglich'; DH4 is only enabled when DH3 = 'Täglich oder mehrmals täglich'.",
+      "description" : "PreNUDGE minimal-set questionnaire adapted from ATHIS 2025 items DH1–DH4 (Statistics Austria). It asks how often respondents consume fruit and vegetables. DH2 and DH4 ask about portions on a typical day whenever the corresponding food is consumed at least occasionally. The portion definitions and examples are based on ATHIS.",
       "exampleBoolean" : false
+    },
+    {
+      "extension" : [{
+        "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
+        "valueString" : "Device"
+      },
+      {
+        "url" : "http://hl7.org/fhir/StructureDefinition/implementationguide-page",
+        "valueUri" : "Device-device-glucometer-example.html"
+      }],
+      "reference" : {
+        "reference" : "Device/device-glucometer-example"
+      },
+      "name" : "PreNUDGE Glucometer Device Example",
+      "description" : "Example of a glucometer that automatically transfers capillary blood glucose measurements.",
+      "exampleBoolean" : true
     },
     {
       "extension" : [{
@@ -2343,70 +2356,6 @@ An Observation is incomplete and does not conform to the PreNUDGE data quality e
       "name" : "PreNUDGE Wearable Device Example",
       "description" : "Example of a wearable fitness tracker referenced from the physical activity wearable observation example.",
       "exampleBoolean" : true
-    },
-    {
-      "extension" : [{
-        "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
-        "valueString" : "QuestionnaireResponse"
-      },
-      {
-        "url" : "http://hl7.org/fhir/StructureDefinition/implementationguide-page",
-        "valueUri" : "QuestionnaireResponse-pss10-response-example.html"
-      }],
-      "reference" : {
-        "reference" : "QuestionnaireResponse/pss10-response-example"
-      },
-      "name" : "PSS-10 Q - Example",
-      "description" : "Example of a completed PSS-10 QuestionnaireResponse with all ten items answered and the pre-computed total score. Derived Observation: score = 19 (see pss10-score-example).",
-      "exampleCanonical" : "https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-questionnaireresponse"
-    },
-    {
-      "extension" : [{
-        "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
-        "valueString" : "Observation"
-      },
-      {
-        "url" : "http://hl7.org/fhir/StructureDefinition/implementationguide-page",
-        "valueUri" : "Observation-pss10-score-example.html"
-      }],
-      "reference" : {
-        "reference" : "Observation/pss10-score-example"
-      },
-      "name" : "PSS-10 Score O mapped from Q - Example",
-      "description" : "Example of a PSS-10 score Observation derived from pss10-response-example. Total score = 19.",
-      "exampleCanonical" : "https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-pss10-score-observation"
-    },
-    {
-      "extension" : [{
-        "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
-        "valueString" : "QuestionnaireResponse"
-      },
-      {
-        "url" : "http://hl7.org/fhir/StructureDefinition/implementationguide-page",
-        "valueUri" : "QuestionnaireResponse-pss4-response-example.html"
-      }],
-      "reference" : {
-        "reference" : "QuestionnaireResponse/pss4-response-example"
-      },
-      "name" : "PSS-4 Q - Example",
-      "description" : "Example of a completed PSS-4 QuestionnaireResponse with all four items answered and the pre-computed total score. Derived Observation: score = 8 (see pss4-score-example).",
-      "exampleCanonical" : "https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-questionnaireresponse"
-    },
-    {
-      "extension" : [{
-        "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
-        "valueString" : "Observation"
-      },
-      {
-        "url" : "http://hl7.org/fhir/StructureDefinition/implementationguide-page",
-        "valueUri" : "Observation-pss4-score-example.html"
-      }],
-      "reference" : {
-        "reference" : "Observation/pss4-score-example"
-      },
-      "name" : "PSS-4 Score O mapped from Q - Example",
-      "description" : "Example of a PSS-4 score Observation derived from pss4-response-example. Total score = 8.",
-      "exampleCanonical" : "https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-pss4-score-observation"
     },
     {
       "extension" : [{
@@ -2593,7 +2542,7 @@ An Observation is incomplete and does not conform to the PreNUDGE data quality e
         "reference" : "Observation/sleep-quality-dissatisfied-example"
       },
       "name" : "Sleep Quality O mapped from Q - Dissatisfied Example",
-      "description" : "Example of a sleep quality observation indicating poor sleep satisfaction (LA8969-3 - Poor), derived from the standalone SleepQualityQuestionnaire (S2 - Unzufrieden mapped to LOINC).",
+      "description" : "Sleep satisfaction derived from the standalone questionnaire (S2 - Unzufrieden mapped to the WHOQOL-BREF LOINC answer).",
       "exampleCanonical" : "https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-sleep-quality-observation"
     },
     {
@@ -2609,7 +2558,7 @@ An Observation is incomplete and does not conform to the PreNUDGE data quality e
         "reference" : "Observation/sleep-quality-satisfied-example"
       },
       "name" : "Sleep Quality O mapped from Q - Satisfied Example",
-      "description" : "Example of a sleep quality observation indicating good sleep satisfaction (LA8967-7 - Good), derived from the standalone SleepQualityQuestionnaire (S4 - Zufrieden mapped to LOINC).",
+      "description" : "Sleep satisfaction derived from the standalone questionnaire (S4 - Zufrieden mapped to the WHOQOL-BREF LOINC answer).",
       "exampleCanonical" : "https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-sleep-quality-observation"
     },
     {
@@ -2929,7 +2878,7 @@ An Observation is incomplete and does not conform to the PreNUDGE data quality e
         "reference" : "QuestionnaireResponse/whooley-response-negative-example"
       },
       "name" : "Whooley Q - Negative Screen Example (q1 Ja, q2 Nein)",
-      "description" : "Example of a Whooley (PHQ-2 Ja/Nein-Version) questionnaire response where the first question is answered 'Ja' but the second is 'Nein'. The derived Observation maps to valueBoolean = false (negative depression screen).",
+      "description" : "Example of a response to the Whooley Questions where the first question is answered 'Ja' but the second is 'Nein'. The derived Observation records a negative depression screen.",
       "exampleCanonical" : "https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-questionnaireresponse"
     },
     {
@@ -2945,8 +2894,28 @@ An Observation is incomplete and does not conform to the PreNUDGE data quality e
         "reference" : "QuestionnaireResponse/whooley-response-positive-example"
       },
       "name" : "Whooley Q - Positive Screen Example (both Ja)",
-      "description" : "Example of a Whooley (PHQ-2 Ja/Nein-Version) questionnaire response where both questions are answered 'Ja'. The derived Observation maps to valueBoolean = true (positive depression screen).",
+      "description" : "Example of a response to the Whooley Questions where both questions are answered 'Ja'. The derived Observation records a positive depression screen.",
       "exampleCanonical" : "https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-questionnaireresponse"
+    },
+    {
+      "extension" : [{
+        "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
+        "valueString" : "Questionnaire"
+      },
+      {
+        "url" : "http://hl7.org/fhir/StructureDefinition/implementationguide-page",
+        "valueUri" : "Questionnaire-WhooleyQuestionnaire.html"
+      },
+      {
+        "url" : "http://hl7.org/fhir/5.0/StructureDefinition/extension-ImplementationGuide.definition.resource.profile",
+        "valueCanonical" : "https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-questionnaire"
+      }],
+      "reference" : {
+        "reference" : "Questionnaire/WhooleyQuestionnaire"
+      },
+      "name" : "Whooley Questions",
+      "description" : "Short screening for emotional burden and depressive disorders (Whooley Questions, yes/no) as referenced in the Nationale VersorgungsLeitlinie (NVL) Depression (AWMF nvl-005, https://register.awmf.org/de/leitlinien/detail/nvl-005). Reference period: last month. When both questions are answered 'Yes', the instrument identifies depressive disorders with a sensitivity of 96% and a specificity of 57%.",
+      "exampleBoolean" : false
     },
     {
       "extension" : [{
@@ -2981,7 +2950,7 @@ An Observation is incomplete and does not conform to the PreNUDGE data quality e
         "reference" : "Observation/whoqol-bref-score-example"
       },
       "name" : "WHOQOL-BREF O Score only mapped from Q",
-      "description" : "Example of a WHOQOL-BREF score observation with a general score and all four domain scores.",
+      "description" : "Example of a WHOQOL-BREF score observation with the general score, the Q1 and Q2 scores and all four domain scores.",
       "exampleCanonical" : "https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-whoqol-bref-score-observation"
     },
     {
@@ -3003,38 +2972,6 @@ An Observation is incomplete and does not conform to the PreNUDGE data quality e
     {
       "extension" : [{
         "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
-        "valueString" : "QuestionnaireResponse"
-      },
-      {
-        "url" : "http://hl7.org/fhir/StructureDefinition/implementationguide-page",
-        "valueUri" : "QuestionnaireResponse-work-soc-response-example.html"
-      }],
-      "reference" : {
-        "reference" : "QuestionnaireResponse/work-soc-response-example"
-      },
-      "name" : "Work-SoC Q - Example",
-      "description" : "Example of a Work-SoC questionnaire response with nine raw item answers.",
-      "exampleCanonical" : "https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-questionnaireresponse"
-    },
-    {
-      "extension" : [{
-        "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
-        "valueString" : "Observation"
-      },
-      {
-        "url" : "http://hl7.org/fhir/StructureDefinition/implementationguide-page",
-        "valueUri" : "Observation-work-soc-score-example.html"
-      }],
-      "reference" : {
-        "reference" : "Observation/work-soc-score-example"
-      },
-      "name" : "Work-SoC Score O mapped from Q - Example",
-      "description" : "Example of a calculated Work-SoC category score observation derived from the WorkSocQuestionnaire.",
-      "exampleCanonical" : "https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-work-soc-score-observation"
-    },
-    {
-      "extension" : [{
-        "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
         "valueString" : "StructureMap"
       },
       {
@@ -3044,8 +2981,23 @@ An Observation is incomplete and does not conform to the PreNUDGE data quality e
       "reference" : {
         "reference" : "StructureMap/AlcoholQuestionnaireResponseToObservation"
       },
-      "name" : "Alcohol Use Q mapping frequency to O drinks per day",
-      "description" : "Alcohol Use Q mapping frequency to O drinks per day"
+      "name" : "Alcohol Use QuestionnaireResponse to APS-based Observation",
+      "description" : "Alcohol Use QuestionnaireResponse to APS-based Observation"
+    },
+    {
+      "extension" : [{
+        "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
+        "valueString" : "StructureMap"
+      },
+      {
+        "url" : "http://hl7.org/fhir/StructureDefinition/implementationguide-page",
+        "valueUri" : "StructureMap-BdsstQuestionnaireResponseToObservation.html"
+      }],
+      "reference" : {
+        "reference" : "StructureMap/BdsstQuestionnaireResponseToObservation"
+      },
+      "name" : "BDSST QuestionnaireResponse to score Observation",
+      "description" : "BDSST QuestionnaireResponse to score Observation"
     },
     {
       "extension" : [{
@@ -3189,36 +3141,6 @@ An Observation is incomplete and does not conform to the PreNUDGE data quality e
       },
       {
         "url" : "http://hl7.org/fhir/StructureDefinition/implementationguide-page",
-        "valueUri" : "StructureMap-Pss10QuestionnaireResponseToObservation.html"
-      }],
-      "reference" : {
-        "reference" : "StructureMap/Pss10QuestionnaireResponseToObservation"
-      },
-      "name" : "PSS-10 Q score to O score",
-      "description" : "PSS-10 Q score to O score"
-    },
-    {
-      "extension" : [{
-        "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
-        "valueString" : "StructureMap"
-      },
-      {
-        "url" : "http://hl7.org/fhir/StructureDefinition/implementationguide-page",
-        "valueUri" : "StructureMap-Pss4QuestionnaireResponseToObservation.html"
-      }],
-      "reference" : {
-        "reference" : "StructureMap/Pss4QuestionnaireResponseToObservation"
-      },
-      "name" : "PSS-4 Q score to O score",
-      "description" : "PSS-4 Q score to O score"
-    },
-    {
-      "extension" : [{
-        "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
-        "valueString" : "StructureMap"
-      },
-      {
-        "url" : "http://hl7.org/fhir/StructureDefinition/implementationguide-page",
         "valueUri" : "StructureMap-QuestionnaireResponseToObservationBase.html"
       }],
       "reference" : {
@@ -3294,6 +3216,36 @@ An Observation is incomplete and does not conform to the PreNUDGE data quality e
       },
       {
         "url" : "http://hl7.org/fhir/StructureDefinition/implementationguide-page",
+        "valueUri" : "StructureMap-WhoQolBrefSleepQualityQuestionnaireResponseToObservation.html"
+      }],
+      "reference" : {
+        "reference" : "StructureMap/WhoQolBrefSleepQualityQuestionnaireResponseToObservation"
+      },
+      "name" : "WHOQOL-BREF Q to Sleep Quality O",
+      "description" : "WHOQOL-BREF Q to Sleep Quality O"
+    },
+    {
+      "extension" : [{
+        "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
+        "valueString" : "StructureMap"
+      },
+      {
+        "url" : "http://hl7.org/fhir/StructureDefinition/implementationguide-page",
+        "valueUri" : "StructureMap-SleepQualityQuestionnaireResponseToObservation.html"
+      }],
+      "reference" : {
+        "reference" : "StructureMap/SleepQualityQuestionnaireResponseToObservation"
+      },
+      "name" : "Sleep Quality Q to O",
+      "description" : "Sleep Quality Q to O"
+    },
+    {
+      "extension" : [{
+        "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
+        "valueString" : "StructureMap"
+      },
+      {
+        "url" : "http://hl7.org/fhir/StructureDefinition/implementationguide-page",
         "valueUri" : "StructureMap-SmokingStatusQuestionnaireResponseToObservation.html"
       }],
       "reference" : {
@@ -3329,23 +3281,8 @@ An Observation is incomplete and does not conform to the PreNUDGE data quality e
       "reference" : {
         "reference" : "StructureMap/WhooleyQuestionnaireResponseToObservation"
       },
-      "name" : "PHQ-2/Whooley Q to O",
-      "description" : "PHQ-2/Whooley Q to O"
-    },
-    {
-      "extension" : [{
-        "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
-        "valueString" : "StructureMap"
-      },
-      {
-        "url" : "http://hl7.org/fhir/StructureDefinition/implementationguide-page",
-        "valueUri" : "StructureMap-WorkSocQuestionnaireResponseToObservation.html"
-      }],
-      "reference" : {
-        "reference" : "StructureMap/WorkSocQuestionnaireResponseToObservation"
-      },
-      "name" : "Work-SoC Q score to O score",
-      "description" : "Work-SoC Q score to O score"
+      "name" : "Whooley Q to O",
+      "description" : "Whooley Q to O"
     }],
     "page" : {
       "nameUrl" : "toc.html",
@@ -3374,6 +3311,16 @@ An Observation is incomplete and does not conform to the PreNUDGE data quality e
       {
         "nameUrl" : "downloads.html",
         "title" : "Downloads",
+        "generation" : "markdown"
+      },
+      {
+        "nameUrl" : "questionnaire-versions.html",
+        "title" : "Questionnaire Versions",
+        "generation" : "markdown"
+      },
+      {
+        "nameUrl" : "changes.html",
+        "title" : "Change Log",
         "generation" : "markdown"
       }]
     },

@@ -8,8 +8,8 @@
 
 | | | |
 | :--- | :--- | :--- |
-| *Official URL*:https://fhir.hl7.at/prenudge/appdata/r4/ConceptMap/AtPrenudgeCodeUnitMap | *Version*:0.1.0 | |
-| Active as of 2026-12-10 | *Responsible:*[The PreNUDGE Consortium](https://prenudge.at) | *Computable Name*: |
+| *Official URL*:https://fhir.hl7.at/prenudge/appdata/r4/ConceptMap/AtPrenudgeCodeUnitMap | *Version*:0.1.1 | |
+| Active as of 2026-12-15 | *Responsible:*[The PreNUDGE Consortium](https://prenudge.at) | *Computable Name*: |
 
  
 Maps observation codes to their expected UCUM units for the 'Other Quantities' observation profile. 
@@ -23,11 +23,11 @@ Maps observation codes to their expected UCUM units for the 'Other Quantities' o
   "resourceType" : "ConceptMap",
   "id" : "AtPrenudgeCodeUnitMap",
   "url" : "https://fhir.hl7.at/prenudge/appdata/r4/ConceptMap/AtPrenudgeCodeUnitMap",
-  "version" : "0.1.0",
+  "version" : "0.1.1",
   "title" : "AT PreNUDGE Code-to-Unit Mapping",
   "status" : "active",
   "experimental" : false,
-  "date" : "2026-12-10T08:46:23+00:00",
+  "date" : "2026-12-15T11:55:22+00:00",
   "publisher" : "The PreNUDGE Consortium",
   "contact" : [{
     "name" : "The PreNUDGE Consortium",

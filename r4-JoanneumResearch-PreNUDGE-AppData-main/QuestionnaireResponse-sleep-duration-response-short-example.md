@@ -37,7 +37,7 @@ Profile: [AT PreNUDGE Questionnaire Response](StructureDefinition-at-prenudge-qu
     "system" : "https://www.joanneum.at",
     "value" : "qr-sl-2026-03-11-001"
   },
-  "questionnaire" : "https://fhir.hl7.at/prenudge/appdata/r4/Questionnaire/SleepDurationQuestionnaire",
+  "questionnaire" : "https://fhir.hl7.at/prenudge/appdata/r4/Questionnaire/SleepDurationQuestionnaire|0.9.0",
   "status" : "completed",
   "subject" : {
     "reference" : "Patient/example"

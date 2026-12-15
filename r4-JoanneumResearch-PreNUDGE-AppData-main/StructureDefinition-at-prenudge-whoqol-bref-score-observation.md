@@ -8,11 +8,15 @@
 
 | | | |
 | :--- | :--- | :--- |
-| *Official URL*:https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-whoqol-bref-score-observation | *Version*:0.1.0 | |
-| Draft as of 2026-12-10 | *Responsible:*[The PreNUDGE Consortium](https://prenudge.at) | *Computable Name*:AtPrenudgeObservationWHOQOLBrefScore |
+| *Official URL*:https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-whoqol-bref-score-observation | *Version*:0.1.1 | |
+| Draft as of 2026-12-15 | *Responsible:*[The PreNUDGE Consortium](https://prenudge.at) | *Computable Name*:AtPrenudgeObservationWHOQOLBrefScore |
+| **Usage:**Clinical Focus: Quality of Life, Clinical Focus: Quality of Life (0-100 Score) | | |
 
  
-Observation profile for recording WHOQOL-BREF domain scores. The overall score is represented in Observation.value, individual domain scores are recorded as components. 
+Observation profile for recording WHOQOL-BREF scores. All scores are recorded as components on a 0–100 scale; Observation.value is not used. 
+The four domain scores and the single items Q1 and Q2 follow the WHO scoring syntax (WHOQOL-BREF.SPS, variables dom1b–dom4b, f1b and f2b). 
+**PreNUDGE extension:** the component `generalized` is not part of the WHO 0–100 output. The WHO syntax computes `overall` = mean(Q1, Q2) × 4 on a 4–20 scale only. PreNUDGE transforms it to 0–100 with the same formula used for the domains: (overall − 4) × 100/16, which equals (mean(Q1, Q2) − 1) × 25. 
+LOINC 98944-2 "Total score [WHOQOL_BREF]" is not used: the WHO scoring defines no total score across all items. 
 
 **Usages:**
 
@@ -37,11 +41,11 @@ Other representations of profile: [CSV](StructureDefinition-at-prenudge-whoqol-b
   "resourceType" : "StructureDefinition",
   "id" : "at-prenudge-whoqol-bref-score-observation",
   "url" : "https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-whoqol-bref-score-observation",
-  "version" : "0.1.0",
+  "version" : "0.1.1",
   "name" : "AtPrenudgeObservationWHOQOLBrefScore",
   "title" : "AT PreNUDGE Observation WHOQOL-BREF Score",
   "status" : "draft",
-  "date" : "2026-12-10T08:46:23+00:00",
+  "date" : "2026-12-15T11:55:22+00:00",
   "publisher" : "The PreNUDGE Consortium",
   "contact" : [{
     "name" : "The PreNUDGE Consortium",
@@ -58,7 +62,33 @@ Other representations of profile: [CSV](StructureDefinition-at-prenudge-whoqol-b
       "use" : "work"
     }]
   }],
-  "description" : "Observation profile for recording WHOQOL-BREF domain scores. The overall score is represented in Observation.value, individual domain scores are recorded as components.",
+  "description" : "Observation profile for recording WHOQOL-BREF scores. All scores are recorded as components on a 0–100 scale; Observation.value is not used.\n\nThe four domain scores and the single items Q1 and Q2 follow the WHO scoring syntax (WHOQOL-BREF.SPS, variables dom1b–dom4b, f1b and f2b).\n\n**PreNUDGE extension:** the component `generalized` is not part of the WHO 0–100 output. The WHO syntax computes `overall` = mean(Q1, Q2) × 4 on a 4–20 scale only. PreNUDGE transforms it to 0–100 with the same formula used for the domains: (overall − 4) × 100/16, which equals (mean(Q1, Q2) − 1) × 25.\n\nLOINC 98944-2 \"Total score [WHOQOL_BREF]\" is not used: the WHO scoring defines no total score across all items.",
+  "useContext" : [{
+    "code" : {
+      "system" : "http://terminology.hl7.org/CodeSystem/usage-context-type",
+      "code" : "focus"
+    },
+    "valueCodeableConcept" : {
+      "coding" : [{
+        "system" : "https://fhir.hl7.at/prenudge/appdata/r4/CodeSystem/prenudge-hp-category",
+        "code" : "quality-of-life",
+        "display" : "Quality of Life"
+      }]
+    }
+  },
+  {
+    "code" : {
+      "system" : "http://terminology.hl7.org/CodeSystem/usage-context-type",
+      "code" : "focus"
+    },
+    "valueCodeableConcept" : {
+      "coding" : [{
+        "system" : "https://fhir.hl7.at/prenudge/appdata/r4/CodeSystem/prenudge-hp-observation",
+        "code" : "quality-of-life-score",
+        "display" : "Quality of Life (0-100 Score)"
+      }]
+    }
+  }],
   "fhirVersion" : "4.0.1",
   "mapping" : [{
     "identity" : "workflow",
@@ -112,8 +142,9 @@ Other representations of profile: [CSV](StructureDefinition-at-prenudge-whoqol-b
       "path" : "Observation.code",
       "patternCodeableConcept" : {
         "coding" : [{
-          "system" : "http://snomed.info/sct",
-          "code" : "405152002"
+          "system" : "http://loinc.org",
+          "code" : "98917-8",
+          "display" : "WHO Quality of life-BREF [WHOQOL_BREF]"
         }]
       }
     },
@@ -143,14 +174,16 @@ Other representations of profile: [CSV](StructureDefinition-at-prenudge-whoqol-b
         }],
         "rules" : "closed"
       },
-      "short" : "WHOQOL-BREF scores: general and four domain scores",
-      "min" : 5,
-      "max" : "5"
+      "short" : "WHOQOL-BREF scores: general score (PreNUDGE extension), Q1, Q2 and four domain scores",
+      "min" : 7,
+      "max" : "7"
     },
     {
       "id" : "Observation.component:generalized",
       "path" : "Observation.component",
       "sliceName" : "generalized",
+      "short" : "PreNUDGE extension: WHO overall (Q1 and Q2) transformed to 0–100",
+      "definition" : "Not part of the WHO 0–100 output. WHO overall = mean(Q1, Q2) × 4 (4–20), transformed by PreNUDGE to 0–100: (overall − 4) × 100/16.",
       "min" : 1,
       "max" : "1"
     },
@@ -189,6 +222,98 @@ Other representations of profile: [CSV](StructureDefinition-at-prenudge-whoqol-b
     },
     {
       "id" : "Observation.component:generalized.value[x].code",
+      "path" : "Observation.component.value[x].code",
+      "patternCode" : "{score}"
+    },
+    {
+      "id" : "Observation.component:q1",
+      "path" : "Observation.component",
+      "sliceName" : "q1",
+      "short" : "Q1 overall quality of life, 0–100 (WHO f1b)",
+      "min" : 1,
+      "max" : "1"
+    },
+    {
+      "id" : "Observation.component:q1.code",
+      "path" : "Observation.component.code",
+      "patternCodeableConcept" : {
+        "coding" : [{
+          "system" : "https://fhir.hl7.at/prenudge/appdata/r4/CodeSystem/whoqol-bref-score",
+          "code" : "q1-score",
+          "display" : "Q1 overall quality of life (0–100)"
+        }]
+      }
+    },
+    {
+      "id" : "Observation.component:q1.value[x]",
+      "path" : "Observation.component.value[x]",
+      "type" : [{
+        "code" : "Quantity"
+      }]
+    },
+    {
+      "id" : "Observation.component:q1.value[x].value",
+      "path" : "Observation.component.value[x].value",
+      "min" : 1
+    },
+    {
+      "id" : "Observation.component:q1.value[x].unit",
+      "path" : "Observation.component.value[x].unit",
+      "patternString" : "score"
+    },
+    {
+      "id" : "Observation.component:q1.value[x].system",
+      "path" : "Observation.component.value[x].system",
+      "patternUri" : "http://unitsofmeasure.org"
+    },
+    {
+      "id" : "Observation.component:q1.value[x].code",
+      "path" : "Observation.component.value[x].code",
+      "patternCode" : "{score}"
+    },
+    {
+      "id" : "Observation.component:q2",
+      "path" : "Observation.component",
+      "sliceName" : "q2",
+      "short" : "Q2 satisfaction with health, 0–100 (WHO f2b)",
+      "min" : 1,
+      "max" : "1"
+    },
+    {
+      "id" : "Observation.component:q2.code",
+      "path" : "Observation.component.code",
+      "patternCodeableConcept" : {
+        "coding" : [{
+          "system" : "https://fhir.hl7.at/prenudge/appdata/r4/CodeSystem/whoqol-bref-score",
+          "code" : "q2-score",
+          "display" : "Q2 satisfaction with health (0–100)"
+        }]
+      }
+    },
+    {
+      "id" : "Observation.component:q2.value[x]",
+      "path" : "Observation.component.value[x]",
+      "type" : [{
+        "code" : "Quantity"
+      }]
+    },
+    {
+      "id" : "Observation.component:q2.value[x].value",
+      "path" : "Observation.component.value[x].value",
+      "min" : 1
+    },
+    {
+      "id" : "Observation.component:q2.value[x].unit",
+      "path" : "Observation.component.value[x].unit",
+      "patternString" : "score"
+    },
+    {
+      "id" : "Observation.component:q2.value[x].system",
+      "path" : "Observation.component.value[x].system",
+      "patternUri" : "http://unitsofmeasure.org"
+    },
+    {
+      "id" : "Observation.component:q2.value[x].code",
       "path" : "Observation.component.value[x].code",
       "patternCode" : "{score}"
     },

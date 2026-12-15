@@ -8,8 +8,9 @@
 
 | | | |
 | :--- | :--- | :--- |
-| *Official URL*:https://fhir.hl7.at/prenudge/appdata/r4/Questionnaire/SleepQualityQuestionnaire | *Version*:0.1.0 | |
-| Active as of 2026-12-10 | *Responsible:*[The PreNUDGE Consortium](https://prenudge.at) | *Computable Name*:SleepQualityQuestionnaire |
+| *Official URL*:https://fhir.hl7.at/prenudge/appdata/r4/Questionnaire/SleepQualityQuestionnaire | *Version*:0.9.0 | |
+| Active as of 2026-12-15 | *Responsible:*[The PreNUDGE Consortium](https://prenudge.at) | *Computable Name*:SleepQualityQuestionnaire |
+| **Usage:**Clinical Focus: Sleep, Clinical Focus: Self-assessment of sleep quality | | |
 
  
 Standalone questionnaire for self-assessing sleep quality based on WHOQOL-BREF question Q16 ('Wie zufrieden sind Sie mit Ihrem Schlaf?'). 
@@ -26,13 +27,13 @@ Standalone questionnaire for self-assessing sleep quality based on WHOQOL-BREF q
     "profile" : ["https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-questionnaire"]
   },
   "url" : "https://fhir.hl7.at/prenudge/appdata/r4/Questionnaire/SleepQualityQuestionnaire",
-  "version" : "0.1.0",
+  "version" : "0.9.0",
   "name" : "SleepQualityQuestionnaire",
   "title" : "Schlafqualität – Selbsteinschätzung (WHOQOL-BREF Q16)",
   "status" : "active",
   "experimental" : false,
   "subjectType" : ["Patient"],
-  "date" : "2026-12-10T08:46:23+00:00",
+  "date" : "2026-12-15T11:55:22+00:00",
   "publisher" : "The PreNUDGE Consortium",
   "contact" : [{
     "name" : "The PreNUDGE Consortium",
@@ -50,8 +51,42 @@ Standalone questionnaire for self-assessing sleep quality based on WHOQOL-BREF q
     }]
   }],
   "description" : "Standalone questionnaire for self-assessing sleep quality based on WHOQOL-BREF question Q16 ('Wie zufrieden sind Sie mit Ihrem Schlaf?').",
+  "useContext" : [{
+    "code" : {
+      "system" : "http://terminology.hl7.org/CodeSystem/usage-context-type",
+      "code" : "focus"
+    },
+    "valueCodeableConcept" : {
+      "coding" : [{
+        "system" : "https://fhir.hl7.at/prenudge/appdata/r4/CodeSystem/prenudge-hp-category",
+        "code" : "sleep"
+      }]
+    }
+  },
+  {
+    "code" : {
+      "system" : "http://terminology.hl7.org/CodeSystem/usage-context-type",
+      "code" : "focus"
+    },
+    "valueCodeableConcept" : {
+      "coding" : [{
+        "system" : "https://fhir.hl7.at/prenudge/appdata/r4/CodeSystem/prenudge-hp-observation",
+        "code" : "sleep-quality"
+      }]
+    }
+  }],
   "item" : [{
+    "linkId" : "recall-period",
+    "text" : "Bitte denken Sie bei Ihrer Antwort an die vergangenen zwei Wochen.",
+    "type" : "display"
+  },
+  {
     "linkId" : "Q16",
+    "code" : [{
+      "system" : "http://loinc.org",
+      "code" : "98933-5",
+      "display" : "Satisfaction with sleep in last 2 weeks"
+    }],
     "text" : "Wie zufrieden sind Sie mit Ihrem Schlaf?",
     "type" : "choice",
     "required" : true,

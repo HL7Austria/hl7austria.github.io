@@ -20,7 +20,7 @@ Profile: [AT PreNUDGE Observation Highest Completed Education](StructureDefiniti
 
 **issued**: 2026-03-20 09:00:00+0000
 
-**value**: ISCED 6–8: Hochschulabschlüsse (Bachelor, Master, Doktor)
+**value**: ISCED 6–8: Bachelor-, Master-, Diplom- und Doktoratstudium
 
 **note**: 
 
@@ -65,7 +65,7 @@ Bachelorabschluss an einer Fachhochschule.
     "coding" : [{
       "system" : "https://fhir.hl7.at/prenudge/appdata/r4/CodeSystem/prenudge-isced-2011-education-level",
       "code" : "isced-6-8",
-      "display" : "ISCED 6–8: Hochschulabschlüsse (Bachelor, Master, Doktor)"
+      "display" : "ISCED 6–8: Bachelor-, Master-, Diplom- und Doktoratstudium"
     }]
   },
   "note" : [{

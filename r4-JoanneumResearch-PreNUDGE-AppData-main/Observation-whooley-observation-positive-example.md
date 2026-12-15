@@ -24,7 +24,7 @@ Profile: [AT PreNUDGE Observation Whooley Depression Screening](StructureDefinit
 
 **method**: Manual
 
-**derivedFrom**: [Response to Questionnaire '->PHQ-2; "Whooley Questions"' about '->James Pond Male, DoB: 1990-01-01 ( urn:oid:1.2.40.0.10.1.4.3.1#1234567890)'](QuestionnaireResponse-whooley-response-positive-example.md)
+**derivedFrom**: [Response to Questionnaire '->Whooley Questions' about '->James Pond Male, DoB: 1990-01-01 ( urn:oid:1.2.40.0.10.1.4.3.1#1234567890)'](QuestionnaireResponse-whooley-response-positive-example.md)
 
 
 

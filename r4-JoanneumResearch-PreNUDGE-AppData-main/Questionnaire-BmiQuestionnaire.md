@@ -8,11 +8,12 @@
 
 | | | |
 | :--- | :--- | :--- |
-| *Official URL*:https://fhir.hl7.at/prenudge/appdata/r4/Questionnaire/BmiQuestionnaire | *Version*:0.1.0 | |
-| Active as of 2026-12-10 | *Responsible:*[The PreNUDGE Consortium](https://prenudge.at) | *Computable Name*:BmiQuestionnaire |
+| *Official URL*:https://fhir.hl7.at/prenudge/appdata/r4/Questionnaire/BmiQuestionnaire | *Version*:0.9.0 | |
+| Active as of 2026-12-15 | *Responsible:*[The PreNUDGE Consortium](https://prenudge.at) | *Computable Name*:BmiQuestionnaire |
+| **Usage:**Clinical Focus: Anthropometry, Clinical Focus: Body-Mass-Index (kg/m²) | | |
 
  
-Questionnaire for self-reporting body height and body weight. The Body Mass Index (BMI) is defined as an SDC calculated expression based on height in cm and weight in kg. The QuestionnaireResponse may be mapped to separate body height, body weight and BMI Observations. 
+Questionnaire for self-reporting body height in cm and current body weight in kg. The server-side StructureMap extracts separate height and weight Observations and calculates the BMI Observation from these answers. 
 
 
 
@@ -26,13 +27,13 @@ Questionnaire for self-reporting body height and body weight. The Body Mass Inde
     "profile" : ["https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-questionnaire"]
   },
   "url" : "https://fhir.hl7.at/prenudge/appdata/r4/Questionnaire/BmiQuestionnaire",
-  "version" : "0.1.0",
+  "version" : "0.9.0",
   "name" : "BmiQuestionnaire",
   "title" : "Körpergröße, Körpergewicht und Body Mass Index (BMI)",
   "status" : "active",
   "experimental" : false,
   "subjectType" : ["Patient"],
-  "date" : "2026-12-10T08:46:23+00:00",
+  "date" : "2026-12-15T11:55:22+00:00",
   "publisher" : "The PreNUDGE Consortium",
   "contact" : [{
     "name" : "The PreNUDGE Consortium",
@@ -49,7 +50,31 @@ Questionnaire for self-reporting body height and body weight. The Body Mass Inde
       "use" : "work"
     }]
   }],
-  "description" : "Questionnaire for self-reporting body height and body weight. The Body Mass Index (BMI) is defined as an SDC calculated expression based on height in cm and weight in kg. The QuestionnaireResponse may be mapped to separate body height, body weight and BMI Observations.",
+  "description" : "Questionnaire for self-reporting body height in cm and current body weight in kg. The server-side StructureMap extracts separate height and weight Observations and calculates the BMI Observation from these answers.",
+  "useContext" : [{
+    "code" : {
+      "system" : "http://terminology.hl7.org/CodeSystem/usage-context-type",
+      "code" : "focus"
+    },
+    "valueCodeableConcept" : {
+      "coding" : [{
+        "system" : "https://fhir.hl7.at/prenudge/appdata/r4/CodeSystem/prenudge-hp-category",
+        "code" : "anthropometry"
+      }]
+    }
+  },
+  {
+    "code" : {
+      "system" : "http://terminology.hl7.org/CodeSystem/usage-context-type",
+      "code" : "focus"
+    },
+    "valueCodeableConcept" : {
+      "coding" : [{
+        "system" : "https://fhir.hl7.at/prenudge/appdata/r4/CodeSystem/prenudge-hp-observation",
+        "code" : "body-mass-index"
+      }]
+    }
+  }],
   "item" : [{
     "linkId" : "bmi",
     "text" : "Body Mass Index (BMI)",
@@ -62,6 +87,10 @@ Questionnaire for self-reporting body height and body weight. The Body Mass Inde
       {
         "url" : "http://hl7.org/fhir/StructureDefinition/maxValue",
         "valueDecimal" : 250
+      },
+      {
+        "url" : "http://hl7.org/fhir/StructureDefinition/maxDecimalPlaces",
+        "valueInteger" : 1
       }],
       "linkId" : "height-cm",
       "code" : [{
@@ -69,7 +98,7 @@ Questionnaire for self-reporting body height and body weight. The Body Mass Inde
         "code" : "8302-2",
         "display" : "Body height"
       }],
-      "text" : "Körpergröße in Zentimetern (cm)",
+      "text" : "Wie groß sind Sie in cm?",
       "type" : "decimal",
       "required" : true
     },
@@ -81,6 +110,10 @@ Questionnaire for self-reporting body height and body weight. The Body Mass Inde
       {
         "url" : "http://hl7.org/fhir/StructureDefinition/maxValue",
         "valueDecimal" : 300
+      },
+      {
+        "url" : "http://hl7.org/fhir/StructureDefinition/maxDecimalPlaces",
+        "valueInteger" : 1
       }],
       "linkId" : "weight-kg",
       "code" : [{
@@ -88,36 +121,9 @@ Questionnaire for self-reporting body height and body weight. The Body Mass Inde
         "code" : "29463-7",
         "display" : "Body weight"
       }],
-      "text" : "Körpergewicht in Kilogramm (kg)",
+      "text" : "Welches Gewicht in kg haben Sie zurzeit?",
       "type" : "decimal",
       "required" : true
-    },
-    {
-      "extension" : [{
-        "url" : "http://hl7.org/fhir/StructureDefinition/minValue",
-        "valueDecimal" : 5
-      },
-      {
-        "url" : "http://hl7.org/fhir/StructureDefinition/maxValue",
-        "valueDecimal" : 100
-      },
-      {
-        "url" : "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-calculatedExpression",
-        "valueExpression" : {
-          "language" : "text/fhirpath",
-          "expression" : "%resource.item.where(linkId = 'bmi').item.where(linkId = 'weight-kg').answer.valueDecimal.first() / ((%resource.item.where(linkId = 'bmi').item.where(linkId = 'height-cm').answer.valueDecimal.first() / 100) * (%resource.item.where(linkId = 'bmi').item.where(linkId = 'height-cm').answer.valueDecimal.first() / 100))"
-        }
-      }],
-      "linkId" : "bmi-kg-m2",
-      "code" : [{
-        "system" : "http://loinc.org",
-        "code" : "39156-5",
-        "display" : "Body mass index (BMI) [Ratio]"
-      }],
-      "text" : "Body Mass Index (BMI) in kg/m²",
-      "type" : "decimal",
-      "required" : false,
-      "readOnly" : true
     },
     {
       "linkId" : "comment",

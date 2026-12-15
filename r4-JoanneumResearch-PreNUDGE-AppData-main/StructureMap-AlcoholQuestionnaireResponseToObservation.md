@@ -1,18 +1,18 @@
-# HL7.AT.FHIR.PRENUDGE.APPDATA.R4\Alcohol Use Q mapping frequency to O drinks per day - FHIR® v4.0.1
+# HL7.AT.FHIR.PRENUDGE.APPDATA.R4\Alcohol Use QuestionnaireResponse to APS-based Observation - FHIR® v4.0.1
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)
-* **Alcohol Use Q mapping frequency to O drinks per day**
+* **Alcohol Use QuestionnaireResponse to APS-based Observation**
 
-## StructureMap: Alcohol Use Q mapping frequency to O drinks per day 
+## StructureMap: Alcohol Use QuestionnaireResponse to APS-based Observation 
 
 | | | |
 | :--- | :--- | :--- |
-| *Official URL*:https://fhir.hl7.at/prenudge/appdata/r4/StructureMap/AlcoholQuestionnaireResponseToObservation | *Version*:0.1.0 | |
-| Active as of 2026-12-10 | *Responsible:*[The PreNUDGE Consortium](https://prenudge.at) | *Computable Name*:AlcoholQuestionnaireResponseToObservation |
+| *Official URL*:https://fhir.hl7.at/prenudge/appdata/r4/StructureMap/AlcoholQuestionnaireResponseToObservation | *Version*:0.1.1 | |
+| Active as of 2026-12-15 | *Responsible:*[The PreNUDGE Consortium](https://prenudge.at) | *Computable Name*:AlcoholQuestionnaireResponseToObservation |
 
  
-Alcohol Use Q mapping frequency to O drinks per day 
+Alcohol Use QuestionnaireResponse to APS-based Observation 
 
 
 
@@ -23,11 +23,11 @@ Alcohol Use Q mapping frequency to O drinks per day
   "resourceType" : "StructureMap",
   "id" : "AlcoholQuestionnaireResponseToObservation",
   "url" : "https://fhir.hl7.at/prenudge/appdata/r4/StructureMap/AlcoholQuestionnaireResponseToObservation",
-  "version" : "0.1.0",
+  "version" : "0.1.1",
   "name" : "AlcoholQuestionnaireResponseToObservation",
-  "title" : "Alcohol Use Q mapping frequency to O drinks per day",
+  "title" : "Alcohol Use QuestionnaireResponse to APS-based Observation",
   "status" : "active",
-  "date" : "2026-12-10T08:46:23+00:00",
+  "date" : "2026-12-15T11:55:22+00:00",
   "publisher" : "The PreNUDGE Consortium",
   "contact" : [{
     "name" : "The PreNUDGE Consortium",
@@ -44,7 +44,7 @@ Alcohol Use Q mapping frequency to O drinks per day
       "use" : "work"
     }]
   }],
-  "description" : "Alcohol Use Q mapping frequency to O drinks per day",
+  "description" : "Alcohol Use QuestionnaireResponse to APS-based Observation",
   "structure" : [{
     "url" : "http://hl7.org/fhir/StructureDefinition/QuestionnaireResponse",
     "mode" : "source",
@@ -54,14 +54,8 @@ Alcohol Use Q mapping frequency to O drinks per day
     "url" : "http://hl7.org/fhir/StructureDefinition/Observation",
     "mode" : "target",
     "alias" : "Obs"
-  },
-  {
-    "url" : "http://hl7.org/fhir/StructureDefinition/Coding",
-    "mode" : "source",
-    "alias" : "Coding"
   }],
-  "import" : ["http://hl7.org/fhir/StructureMap/*",
-  "https://fhir.hl7.at/prenudge/appdata/r4/StructureMap/QuestionnaireResponseToObservationBase"],
+  "import" : ["https://fhir.hl7.at/prenudge/appdata/r4/StructureMap/QuestionnaireResponseToObservationBase"],
   "group" : [{
     "name" : "AlcoholQuestionnaireResponseToObservation",
     "typeMode" : "none",
@@ -94,7 +88,11 @@ Alcohol Use Q mapping frequency to O drinks per day
         "context" : "tgt",
         "contextType" : "variable",
         "element" : "meta",
-        "variable" : "meta"
+        "variable" : "meta",
+        "transform" : "create",
+        "parameter" : [{
+          "valueString" : "Meta"
+        }]
       },
       {
         "context" : "meta",
@@ -107,14 +105,61 @@ Alcohol Use Q mapping frequency to O drinks per day
       }]
     },
     {
-      "name" : "SetCode",
+      "name" : "SetEffective",
       "source" : [{
-        "context" : "src"
+        "context" : "src",
+        "variable" : "response",
+        "condition" : "authored.exists()"
+      }],
+      "target" : [{
+        "context" : "tgt",
+        "contextType" : "variable",
+        "element" : "effective",
+        "variable" : "effective",
+        "transform" : "create",
+        "parameter" : [{
+          "valueString" : "dateTime"
+        }]
+      },
+      {
+        "context" : "effective",
+        "contextType" : "variable",
+        "element" : "value",
+        "transform" : "evaluate",
+        "parameter" : [{
+          "valueString" : "%response.authored.toString()"
+        }]
+      }],
+      "documentation" : "Preserve the supplied precision. A date without a time cannot be copied to issued (instant)."
+    },
+    {
+      "name" : "SetIssuedForDateOnly",
+      "source" : [{
+        "context" : "src",
+        "variable" : "response",
+        "condition" : "authored.toString().length() <= 10"
+      }],
+      "target" : [{
+        "context" : "tgt",
+        "contextType" : "variable",
+        "element" : "issued",
+        "transform" : "evaluate",
+        "parameter" : [{
+          "valueString" : "now()"
+        }]
+      }]
+    },
+    {
+      "name" : "EstimateDailyAverage",
+      "source" : [{
+        "context" : "src",
+        "variable" : "response"
       }],
       "target" : [{
         "context" : "tgt",
         "contextType" : "variable",
         "element" : "code",
+        "variable" : "measure",
         "transform" : "cc",
         "parameter" : [{
           "valueString" : "http://loinc.org"
@@ -125,591 +170,211 @@ Alcohol Use Q mapping frequency to O drinks per day
         {
           "valueString" : "Alcoholic drinks per day"
         }]
-      }]
-    },
-    {
-      "name" : "SetEffective",
-      "source" : [{
-        "context" : "src",
-        "element" : "authored",
-        "variable" : "authored"
-      }],
-      "target" : [{
-        "context" : "tgt",
-        "contextType" : "variable",
-        "element" : "effectiveDateTime",
-        "variable" : "dt",
-        "transform" : "create",
+      },
+      {
+        "variable" : "drinkingDayRate",
+        "transform" : "evaluate",
         "parameter" : [{
-          "valueString" : "dateTime"
+          "valueString" : "%response.item.where(linkId = 'alcohol-frequency').answer.value.ofType(Coding).where(system = 'http://snomed.info/sct').code.select(iif($this = '69620002', 13 / 14, iif($this = '307447001', 11 / 14, iif($this = '396113003', 7 / 14, iif($this = '229800002', 3 / 14, iif($this = '307452006', 30 / 365, iif($this = '307450003', 12 / 365, iif($this = '445547001', 6 / 365, iif(($this = '105542008') or ($this = '783261004'), 0, {}))))))))).toDecimal()"
         }]
       },
       {
-        "context" : "dt",
-        "contextType" : "variable",
-        "element" : "value",
-        "transform" : "copy",
+        "variable" : "drinksOnDrinkingDay",
+        "transform" : "evaluate",
         "parameter" : [{
-          "valueId" : "authored"
+          "valueString" : "%response.item.where(linkId = 'alcohol-drinks-per-drinking-day').answer.value.ofType(Coding).where(system = 'https://fhir.hl7.at/prenudge/appdata/r4/CodeSystem/prenudge-alcoholuse-drinks-per-drinking-day').code.select(iif($this = '16-or-more', 16, iif($this = '10-15', 25 / 2, iif($this = '6-9', 15 / 2, iif($this = '4-5', 9 / 2, iif($this = '3', 3, iif($this = '2', 2, iif($this = '1', 1, iif($this = '0', 0, {}))))))))).toDecimal()"
         }]
-      }],
-      "documentation" : "EffectiveDateTime from authored"
-    },
-    {
-      "name" : "ProcessItem",
-      "source" : [{
-        "context" : "src",
-        "element" : "item",
-        "variable" : "item",
-        "condition" : "linkId = 'alcohol-frequency'"
-      }],
-      "dependent" : [{
-        "name" : "MapAlcoholFrequency",
-        "variable" : ["item", "tgt"]
-      }]
-    }]
-  },
-  {
-    "name" : "MapAlcoholFrequency",
-    "typeMode" : "none",
-    "input" : [{
-      "name" : "src",
-      "type" : "QR",
-      "mode" : "source"
-    },
-    {
-      "name" : "tgt",
-      "type" : "Obs",
-      "mode" : "target"
-    }],
-    "rule" : [{
-      "name" : "ProcessAnswer",
-      "source" : [{
-        "context" : "src",
-        "element" : "answer",
-        "variable" : "answer"
       }],
       "rule" : [{
-        "name" : "MapValueCoding",
+        "name" : "SetEstimatedDailyAverage",
         "source" : [{
-          "context" : "answer",
-          "element" : "valueCoding",
-          "variable" : "coding"
+          "context" : "response",
+          "variable" : "answers",
+          "condition" : "(%drinkingDayRate > 0) and (%drinksOnDrinkingDay > 0)"
         }],
-        "dependent" : [{
-          "name" : "MapAlcoholCodingToQuantity",
-          "variable" : ["coding", "tgt"]
+        "target" : [{
+          "context" : "measure",
+          "contextType" : "variable",
+          "element" : "text",
+          "transform" : "copy",
+          "parameter" : [{
+            "valueString" : "Estimated average alcoholic drinks per calendar day over the previous 12 months"
+          }]
+        },
+        {
+          "context" : "tgt",
+          "contextType" : "variable",
+          "element" : "value",
+          "variable" : "qty",
+          "transform" : "create",
+          "parameter" : [{
+            "valueString" : "Quantity"
+          }]
+        },
+        {
+          "context" : "qty",
+          "contextType" : "variable",
+          "element" : "value",
+          "transform" : "evaluate",
+          "parameter" : [{
+            "valueString" : "(%drinkingDayRate * %drinksOnDrinkingDay).round(2)"
+          }]
+        },
+        {
+          "context" : "qty",
+          "contextType" : "variable",
+          "element" : "unit",
+          "transform" : "copy",
+          "parameter" : [{
+            "valueString" : "drinks/day"
+          }]
+        },
+        {
+          "context" : "qty",
+          "contextType" : "variable",
+          "element" : "system",
+          "transform" : "copy",
+          "parameter" : [{
+            "valueString" : "http://unitsofmeasure.org"
+          }]
+        },
+        {
+          "context" : "qty",
+          "contextType" : "variable",
+          "element" : "code",
+          "transform" : "copy",
+          "parameter" : [{
+            "valueString" : "{drinks}/d"
+          }]
+        },
+        {
+          "context" : "tgt",
+          "contextType" : "variable",
+          "element" : "note",
+          "variable" : "estimate",
+          "transform" : "create",
+          "parameter" : [{
+            "valueString" : "Annotation"
+          }]
+        },
+        {
+          "context" : "estimate",
+          "contextType" : "variable",
+          "element" : "text",
+          "transform" : "copy",
+          "parameter" : [{
+            "valueString" : "Estimated average per calendar day over the 12 months before assessment, based on self-reported frequency and quantity categories."
+          }]
+        }],
+        "documentation" : "The note uses a fixed literal. See MaLaC-HD issue #128 for mapping a FHIR string to Annotation.text.\r\nhttps://gitlab.com/cdehealth/malac-hd/-/issues/128\r\nDrinkers: frequency x quantity."
+      },
+      {
+        "name" : "SetNonDrinker",
+        "source" : [{
+          "context" : "response",
+          "variable" : "answers",
+          "condition" : "%drinkingDayRate = 0"
+        }],
+        "target" : [{
+          "context" : "measure",
+          "contextType" : "variable",
+          "element" : "text",
+          "transform" : "copy",
+          "parameter" : [{
+            "valueString" : "Estimated average alcoholic drinks per calendar day over the previous 12 months"
+          }]
+        },
+        {
+          "context" : "tgt",
+          "contextType" : "variable",
+          "element" : "value",
+          "variable" : "qty",
+          "transform" : "create",
+          "parameter" : [{
+            "valueString" : "Quantity"
+          }]
+        },
+        {
+          "context" : "qty",
+          "contextType" : "variable",
+          "element" : "value",
+          "transform" : "copy",
+          "parameter" : [{
+            "valueString" : "0"
+          }]
+        },
+        {
+          "context" : "qty",
+          "contextType" : "variable",
+          "element" : "unit",
+          "transform" : "copy",
+          "parameter" : [{
+            "valueString" : "drinks/day"
+          }]
+        },
+        {
+          "context" : "qty",
+          "contextType" : "variable",
+          "element" : "system",
+          "transform" : "copy",
+          "parameter" : [{
+            "valueString" : "http://unitsofmeasure.org"
+          }]
+        },
+        {
+          "context" : "qty",
+          "contextType" : "variable",
+          "element" : "code",
+          "transform" : "copy",
+          "parameter" : [{
+            "valueString" : "{drinks}/d"
+          }]
+        },
+        {
+          "context" : "tgt",
+          "contextType" : "variable",
+          "element" : "note",
+          "variable" : "estimate",
+          "transform" : "create",
+          "parameter" : [{
+            "valueString" : "Annotation"
+          }]
+        },
+        {
+          "context" : "estimate",
+          "contextType" : "variable",
+          "element" : "text",
+          "transform" : "copy",
+          "parameter" : [{
+            "valueString" : "Estimated average per calendar day over the 12 months before assessment, based on self-reported frequency and quantity categories."
+          }]
+        }],
+        "documentation" : "Non-drinkers (never, or not in the last 12 months): 0, whether or not the quantity item was answered.\r\nThe quantity item is only enabled for drinkers."
+      },
+      {
+        "name" : "SetAbsentDailyAverage",
+        "source" : [{
+          "context" : "response",
+          "variable" : "answers",
+          "condition" : "%drinkingDayRate.empty() or ((%drinkingDayRate > 0) and (%drinksOnDrinkingDay.empty() or (%drinksOnDrinkingDay = 0)))"
+        }],
+        "target" : [{
+          "context" : "tgt",
+          "contextType" : "variable",
+          "element" : "dataAbsentReason",
+          "transform" : "cc",
+          "parameter" : [{
+            "valueString" : "http://terminology.hl7.org/CodeSystem/data-absent-reason"
+          },
+          {
+            "valueString" : "unknown"
+          },
+          {
+            "valueString" : "Unknown"
+          }]
         }]
-      }]
-    }]
-  },
-  {
-    "name" : "MapAlcoholCodingToQuantity",
-    "typeMode" : "none",
-    "input" : [{
-      "name" : "coding",
-      "type" : "Coding",
-      "mode" : "source"
-    },
-    {
-      "name" : "tgt",
-      "type" : "Obs",
-      "mode" : "target"
-    }],
-    "rule" : [{
-      "name" : "MapDaily",
-      "source" : [{
-        "context" : "coding",
-        "element" : "code",
-        "variable" : "c",
-        "condition" : "$this = '69620002'"
       }],
-      "target" : [{
-        "context" : "tgt",
-        "contextType" : "variable",
-        "element" : "value",
-        "variable" : "qty",
-        "transform" : "create",
-        "parameter" : [{
-          "valueString" : "Quantity"
-        }]
-      },
-      {
-        "context" : "qty",
-        "contextType" : "variable",
-        "element" : "value",
-        "transform" : "copy",
-        "parameter" : [{
-          "valueString" : "1"
-        }]
-      },
-      {
-        "context" : "qty",
-        "contextType" : "variable",
-        "element" : "unit",
-        "transform" : "copy",
-        "parameter" : [{
-          "valueString" : "drinks/day"
-        }]
-      },
-      {
-        "context" : "qty",
-        "contextType" : "variable",
-        "element" : "system",
-        "transform" : "copy",
-        "parameter" : [{
-          "valueString" : "http://unitsofmeasure.org"
-        }]
-      },
-      {
-        "context" : "qty",
-        "contextType" : "variable",
-        "element" : "code",
-        "transform" : "copy",
-        "parameter" : [{
-          "valueString" : "{drinks}/d"
-        }]
-      }]
-    },
-    {
-      "name" : "MapSixTimesWeekly",
-      "source" : [{
-        "context" : "coding",
-        "element" : "code",
-        "variable" : "c",
-        "condition" : "$this = '307447001'"
-      }],
-      "target" : [{
-        "context" : "tgt",
-        "contextType" : "variable",
-        "element" : "value",
-        "variable" : "qty",
-        "transform" : "create",
-        "parameter" : [{
-          "valueString" : "Quantity"
-        }]
-      },
-      {
-        "context" : "qty",
-        "contextType" : "variable",
-        "element" : "value",
-        "transform" : "copy",
-        "parameter" : [{
-          "valueString" : "0.79"
-        }]
-      },
-      {
-        "context" : "qty",
-        "contextType" : "variable",
-        "element" : "unit",
-        "transform" : "copy",
-        "parameter" : [{
-          "valueString" : "drinks/day"
-        }]
-      },
-      {
-        "context" : "qty",
-        "contextType" : "variable",
-        "element" : "system",
-        "transform" : "copy",
-        "parameter" : [{
-          "valueString" : "http://unitsofmeasure.org"
-        }]
-      },
-      {
-        "context" : "qty",
-        "contextType" : "variable",
-        "element" : "code",
-        "transform" : "copy",
-        "parameter" : [{
-          "valueString" : "{drinks}/d"
-        }]
-      }]
-    },
-    {
-      "name" : "MapThreeToFourTimesWeekly",
-      "source" : [{
-        "context" : "coding",
-        "element" : "code",
-        "variable" : "c",
-        "condition" : "$this = '396113003'"
-      }],
-      "target" : [{
-        "context" : "tgt",
-        "contextType" : "variable",
-        "element" : "value",
-        "variable" : "qty",
-        "transform" : "create",
-        "parameter" : [{
-          "valueString" : "Quantity"
-        }]
-      },
-      {
-        "context" : "qty",
-        "contextType" : "variable",
-        "element" : "value",
-        "transform" : "copy",
-        "parameter" : [{
-          "valueString" : "0.5"
-        }]
-      },
-      {
-        "context" : "qty",
-        "contextType" : "variable",
-        "element" : "unit",
-        "transform" : "copy",
-        "parameter" : [{
-          "valueString" : "drinks/day"
-        }]
-      },
-      {
-        "context" : "qty",
-        "contextType" : "variable",
-        "element" : "system",
-        "transform" : "copy",
-        "parameter" : [{
-          "valueString" : "http://unitsofmeasure.org"
-        }]
-      },
-      {
-        "context" : "qty",
-        "contextType" : "variable",
-        "element" : "code",
-        "transform" : "copy",
-        "parameter" : [{
-          "valueString" : "{drinks}/d"
-        }]
-      }]
-    },
-    {
-      "name" : "MapTwiceWeekly",
-      "source" : [{
-        "context" : "coding",
-        "element" : "code",
-        "variable" : "c",
-        "condition" : "$this = '229800002'"
-      }],
-      "target" : [{
-        "context" : "tgt",
-        "contextType" : "variable",
-        "element" : "value",
-        "variable" : "qty",
-        "transform" : "create",
-        "parameter" : [{
-          "valueString" : "Quantity"
-        }]
-      },
-      {
-        "context" : "qty",
-        "contextType" : "variable",
-        "element" : "value",
-        "transform" : "copy",
-        "parameter" : [{
-          "valueString" : "0.21"
-        }]
-      },
-      {
-        "context" : "qty",
-        "contextType" : "variable",
-        "element" : "unit",
-        "transform" : "copy",
-        "parameter" : [{
-          "valueString" : "drinks/day"
-        }]
-      },
-      {
-        "context" : "qty",
-        "contextType" : "variable",
-        "element" : "system",
-        "transform" : "copy",
-        "parameter" : [{
-          "valueString" : "http://unitsofmeasure.org"
-        }]
-      },
-      {
-        "context" : "qty",
-        "contextType" : "variable",
-        "element" : "code",
-        "transform" : "copy",
-        "parameter" : [{
-          "valueString" : "{drinks}/d"
-        }]
-      }]
-    },
-    {
-      "name" : "MapThreeTimesMonthly",
-      "source" : [{
-        "context" : "coding",
-        "element" : "code",
-        "variable" : "c",
-        "condition" : "$this = '307452006'"
-      }],
-      "target" : [{
-        "context" : "tgt",
-        "contextType" : "variable",
-        "element" : "value",
-        "variable" : "qty",
-        "transform" : "create",
-        "parameter" : [{
-          "valueString" : "Quantity"
-        }]
-      },
-      {
-        "context" : "qty",
-        "contextType" : "variable",
-        "element" : "value",
-        "transform" : "copy",
-        "parameter" : [{
-          "valueString" : "0.08"
-        }]
-      },
-      {
-        "context" : "qty",
-        "contextType" : "variable",
-        "element" : "unit",
-        "transform" : "copy",
-        "parameter" : [{
-          "valueString" : "drinks/day"
-        }]
-      },
-      {
-        "context" : "qty",
-        "contextType" : "variable",
-        "element" : "system",
-        "transform" : "copy",
-        "parameter" : [{
-          "valueString" : "http://unitsofmeasure.org"
-        }]
-      },
-      {
-        "context" : "qty",
-        "contextType" : "variable",
-        "element" : "code",
-        "transform" : "copy",
-        "parameter" : [{
-          "valueString" : "{drinks}/d"
-        }]
-      }]
-    },
-    {
-      "name" : "MapOnceMonthly",
-      "source" : [{
-        "context" : "coding",
-        "element" : "code",
-        "variable" : "c",
-        "condition" : "$this = '307450003'"
-      }],
-      "target" : [{
-        "context" : "tgt",
-        "contextType" : "variable",
-        "element" : "value",
-        "variable" : "qty",
-        "transform" : "create",
-        "parameter" : [{
-          "valueString" : "Quantity"
-        }]
-      },
-      {
-        "context" : "qty",
-        "contextType" : "variable",
-        "element" : "value",
-        "transform" : "copy",
-        "parameter" : [{
-          "valueString" : "0.03"
-        }]
-      },
-      {
-        "context" : "qty",
-        "contextType" : "variable",
-        "element" : "unit",
-        "transform" : "copy",
-        "parameter" : [{
-          "valueString" : "drinks/day"
-        }]
-      },
-      {
-        "context" : "qty",
-        "contextType" : "variable",
-        "element" : "system",
-        "transform" : "copy",
-        "parameter" : [{
-          "valueString" : "http://unitsofmeasure.org"
-        }]
-      },
-      {
-        "context" : "qty",
-        "contextType" : "variable",
-        "element" : "code",
-        "transform" : "copy",
-        "parameter" : [{
-          "valueString" : "{drinks}/d"
-        }]
-      }]
-    },
-    {
-      "name" : "MapEveryTwoMonths",
-      "source" : [{
-        "context" : "coding",
-        "element" : "code",
-        "variable" : "c",
-        "condition" : "$this = '445547001'"
-      }],
-      "target" : [{
-        "context" : "tgt",
-        "contextType" : "variable",
-        "element" : "value",
-        "variable" : "qty",
-        "transform" : "create",
-        "parameter" : [{
-          "valueString" : "Quantity"
-        }]
-      },
-      {
-        "context" : "qty",
-        "contextType" : "variable",
-        "element" : "value",
-        "transform" : "copy",
-        "parameter" : [{
-          "valueString" : "0.02"
-        }]
-      },
-      {
-        "context" : "qty",
-        "contextType" : "variable",
-        "element" : "unit",
-        "transform" : "copy",
-        "parameter" : [{
-          "valueString" : "drinks/day"
-        }]
-      },
-      {
-        "context" : "qty",
-        "contextType" : "variable",
-        "element" : "system",
-        "transform" : "copy",
-        "parameter" : [{
-          "valueString" : "http://unitsofmeasure.org"
-        }]
-      },
-      {
-        "context" : "qty",
-        "contextType" : "variable",
-        "element" : "code",
-        "transform" : "copy",
-        "parameter" : [{
-          "valueString" : "{drinks}/d"
-        }]
-      }]
-    },
-    {
-      "name" : "MapCurrentNonDrinker",
-      "source" : [{
-        "context" : "coding",
-        "element" : "code",
-        "variable" : "c",
-        "condition" : "$this = '105542008'"
-      }],
-      "target" : [{
-        "context" : "tgt",
-        "contextType" : "variable",
-        "element" : "value",
-        "variable" : "qty",
-        "transform" : "create",
-        "parameter" : [{
-          "valueString" : "Quantity"
-        }]
-      },
-      {
-        "context" : "qty",
-        "contextType" : "variable",
-        "element" : "value",
-        "transform" : "copy",
-        "parameter" : [{
-          "valueString" : "0.001"
-        }]
-      },
-      {
-        "context" : "qty",
-        "contextType" : "variable",
-        "element" : "unit",
-        "transform" : "copy",
-        "parameter" : [{
-          "valueString" : "drinks/day"
-        }]
-      },
-      {
-        "context" : "qty",
-        "contextType" : "variable",
-        "element" : "system",
-        "transform" : "copy",
-        "parameter" : [{
-          "valueString" : "http://unitsofmeasure.org"
-        }]
-      },
-      {
-        "context" : "qty",
-        "contextType" : "variable",
-        "element" : "code",
-        "transform" : "copy",
-        "parameter" : [{
-          "valueString" : "{drinks}/d"
-        }]
-      }]
-    },
-    {
-      "name" : "MapLifetimeNonDrinker",
-      "source" : [{
-        "context" : "coding",
-        "element" : "code",
-        "variable" : "c",
-        "condition" : "$this = '783261004'"
-      }],
-      "target" : [{
-        "context" : "tgt",
-        "contextType" : "variable",
-        "element" : "value",
-        "variable" : "qty",
-        "transform" : "create",
-        "parameter" : [{
-          "valueString" : "Quantity"
-        }]
-      },
-      {
-        "context" : "qty",
-        "contextType" : "variable",
-        "element" : "value",
-        "transform" : "copy",
-        "parameter" : [{
-          "valueString" : "0"
-        }]
-      },
-      {
-        "context" : "qty",
-        "contextType" : "variable",
-        "element" : "unit",
-        "transform" : "copy",
-        "parameter" : [{
-          "valueString" : "drinks/day"
-        }]
-      },
-      {
-        "context" : "qty",
-        "contextType" : "variable",
-        "element" : "system",
-        "transform" : "copy",
-        "parameter" : [{
-          "valueString" : "http://unitsofmeasure.org"
-        }]
-      },
-      {
-        "context" : "qty",
-        "contextType" : "variable",
-        "element" : "code",
-        "transform" : "copy",
-        "parameter" : [{
-          "valueString" : "{drinks}/d"
-        }]
-      }]
+      "documentation" : "Use category midpoints. The two open frequency categories are represented by\r\n6.5 days/week (daily or almost daily) and 6 days/year (less than monthly).\r\nThe open quantity category 16 or more is represented by 16.\r\nKeep eight decimal places on the frequency numerators so the HL7 engine\r\nretains enough precision during division. Round the estimate after multiplication."
     }]
   }]
 }

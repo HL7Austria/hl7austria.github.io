@@ -42,8 +42,8 @@
     <script type="text/javascript" src="assets/js/mermaid.js"></script>
     <script type="text/javascript" src="assets/js/mermaid-init.js"></script>
 
-    <style type="text/css">h2{--heading-prefix:"6.71"}
-    h3,h4,h5,h6{--heading-prefix:"6.71"}</style>
+    <style type="text/css">h2{--heading-prefix:"8.71"}
+    h3,h4,h5,h6{--heading-prefix:"8.71"}</style>
     <div id="segment-header" class="segment">  <!-- segment-header -->
       <div class="container">  <!-- container -->
         <!-- at-fhir-ig-template begin -->
@@ -59,7 +59,7 @@
             <div id="ig-status">
               <p>
                 <span style="font-size:12pt;font-weight:bold">PreNUDGE FHIR® IG for Data Provider / Data from Apps (R4)</span><br/>
-                <span class="label label-info">0.1.0 - ci-build</span>
+                <span class="label label-info">0.1.1 - ci-build</span>
               </p>
             </div>
         <!-- at-fhir-ig-template begin -->
@@ -90,11 +90,13 @@
   <li><a href="artifacts.html">Artifacts</a></li>
   <li><a href="background.html">Background</a></li>
   <li><a href="workflow.html">Workflow</a></li>
+  <li><a href="changes.html">Change Log</a></li>
   <li class="dropdown">
     <a data-toggle="dropdown" href="#" class="dropdown-toggle">Other</a>
     <ul class="dropdown-menu">
      <li><a href="about.html">About</a></li>
      <li><a href="downloads.html">Downloads</a></li>
+     <li><a href="questionnaire-versions.html">Questionnaire Versions</a></li>
      
      <li><a target="_blank" href="https://prenudge.at/">PreNUDGE Project</a></li>
      <li><a target="_blank" href="https://portal.dev.prenudge.at/">Dev. Portal</a></li>
@@ -126,7 +128,7 @@
         <div class="row">
           <div class="inner-wrapper">
 <div class="col-12">
-  <!--ReleaseHeader--><p id="publish-box">PreNUDGE FHIR® IG for Data Provider / Data from Apps (R4) - Local Development build (v0.1.0) built by the FHIR (HL7® FHIR® Standard) Build Tools. See the <a href='https://fhir.hl7.at/prenudge/appdata/r4/history.html'>Directory of published versions</a></p><!--EndReleaseHeader-->
+  <!--ReleaseHeader--><p id="publish-box">PreNUDGE FHIR® IG for Data Provider / Data from Apps (R4) - Local Development build (v0.1.1) built by the FHIR (HL7® FHIR® Standard) Build Tools. See the <a href='https://fhir.hl7.at/prenudge/appdata/r4/history.html'>Directory of published versions</a></p><!--EndReleaseHeader-->
   
 
 
@@ -180,7 +182,7 @@
       <td colspan="4"><i>Official URL</i>: <span class="copy-text">https://fhir.hl7.at/prenudge/appdata/r4/StructureMap/BmiQuestionnaireResponseToObservations<button title="Click to copy URL" class="btn-copy" data-clipboard-text="https://fhir.hl7.at/prenudge/appdata/r4/StructureMap/BmiQuestionnaireResponseToObservations"/></span>
       </td>
       <td><i>Version</i>:
-      <span class="copy-text">0.1.0<button title="Click to copy versioned URL" class="btn-copy" data-clipboard-text="https://fhir.hl7.at/prenudge/appdata/r4/StructureMap/BmiQuestionnaireResponseToObservations|0.1.0"/></span>
+      <span class="copy-text">0.1.1<button title="Click to copy versioned URL" class="btn-copy" data-clipboard-text="https://fhir.hl7.at/prenudge/appdata/r4/StructureMap/BmiQuestionnaireResponseToObservations|0.1.1"/></span>
       </td>
     </tr>
 
@@ -196,7 +198,7 @@
         
           Active
           
-            as of 2026-12-10
+            as of 2026-12-15
           
         
       </td>
@@ -248,15 +250,22 @@
 
 <b>group </b>BmiQuestionnaireResponseToObservations<span style="color: navy">(</span><b>source</b> <span style="color: maroon">src</span><span style="color: navy"> : </span>QR, <b>target</b> <span style="color: maroon">tgt</span><span style="color: navy"> : </span>Bundle<span style="color: navy">)</span><span style="color: navy"> {
 </span>  src<span style="color: navy"><b> -&gt; </b></span>tgt.type = <span style="color: blue">'collection'</span> <i>&quot;SetBundleType&quot;</i><span style="color: navy">;</span>
-  src<span style="color: navy"><b> -&gt; </b></span> tgt.entry<b> as </b><span style="color: maroon">heightEntry</span><span style="color: navy">, </span> heightEntry.resource = <b>create</b><span style="color: navy">(</span><span style="color: blue">'Observation'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">heightObs</span><b> then</b><span style="color: navy"> {
-</span>    src<b> then </b>MapBodyHeightObservation<span style="color: navy">(</span><span style="color: maroon">src</span><span style="color: navy">, </span><span style="color: maroon">heightObs</span><span style="color: navy">)</span> <i>&quot;MapBodyHeightObservation&quot;</i><span style="color: navy">;</span>
-  <span style="color: navy">}</span> <i>&quot;CreateBodyHeightEntry&quot;</i><span style="color: navy">;</span>
-  src<span style="color: navy"><b> -&gt; </b></span> tgt.entry<b> as </b><span style="color: maroon">weightEntry</span><span style="color: navy">, </span> weightEntry.resource = <b>create</b><span style="color: navy">(</span><span style="color: blue">'Observation'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">weightObs</span><b> then</b><span style="color: navy"> {
-</span>    src<b> then </b>MapBodyWeightObservation<span style="color: navy">(</span><span style="color: maroon">src</span><span style="color: navy">, </span><span style="color: maroon">weightObs</span><span style="color: navy">)</span> <i>&quot;MapBodyWeightObservation&quot;</i><span style="color: navy">;</span>
-  <span style="color: navy">}</span> <i>&quot;CreateBodyWeightEntry&quot;</i><span style="color: navy">;</span>
-  src<span style="color: navy"><b> -&gt; </b></span> tgt.entry<b> as </b><span style="color: maroon">bmiEntry</span><span style="color: navy">, </span> bmiEntry.resource = <b>create</b><span style="color: navy">(</span><span style="color: blue">'Observation'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">bmiObs</span><b> then</b><span style="color: navy"> {
-</span>    src<b> then </b>MapBodyMassIndexObservation<span style="color: navy">(</span><span style="color: maroon">src</span><span style="color: navy">, </span><span style="color: maroon">bmiObs</span><span style="color: navy">)</span> <i>&quot;MapBodyMassIndexObservation&quot;</i><span style="color: navy">;</span>
-  <span style="color: navy">}</span> <i>&quot;CreateBmiEntry&quot;</i><span style="color: navy">;</span>
+  src.item<b> as </b><span style="color: maroon">bmiGroup</span><b> where </b><span style="color: navy">(</span>bmiGroup.linkId = 'bmi'<span style="color: navy">)</span><b> then</b><span style="color: navy"> {
+</span>    bmiGroup.item<b> as </b><span style="color: maroon">heightItem</span><b> where </b><span style="color: navy">(</span>(heightItem.linkId = 'height-cm') and (heightItem.answer.value.ofType(decimal).toDecimal() &gt;= 50) and (heightItem.answer.value.ofType(decimal).toDecimal() &lt;= 250)<span style="color: navy">)</span><span style="color: navy"><b> -&gt; </b></span> tgt.entry<b> as </b><span style="color: maroon">heightEntry</span><span style="color: navy">, </span> heightEntry.resource = <b>create</b><span style="color: navy">(</span><span style="color: blue">'Observation'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">heightObs</span><b> then</b><span style="color: navy"> {
+</span>      src<b> then </b>MapBodyHeightObservation<span style="color: navy">(</span><span style="color: maroon">src</span><span style="color: navy">, </span><span style="color: maroon">heightObs</span><span style="color: navy">)</span> <i>&quot;MapBodyHeightObservation&quot;</i><span style="color: navy">;</span>
+    <span style="color: navy">}</span> <i>&quot;CreateBodyHeightEntry&quot;</i><span style="color: navy">;</span>
+    bmiGroup.item<b> as </b><span style="color: maroon">weightItem</span><b> where </b><span style="color: navy">(</span>(weightItem.linkId = 'weight-kg') and (weightItem.answer.value.ofType(decimal).toDecimal() &gt;= 20) and (weightItem.answer.value.ofType(decimal).toDecimal() &lt;= 300)<span style="color: navy">)</span><span style="color: navy"><b> -&gt; </b></span> tgt.entry<b> as </b><span style="color: maroon">weightEntry</span><span style="color: navy">, </span> weightEntry.resource = <b>create</b><span style="color: navy">(</span><span style="color: blue">'Observation'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">weightObs</span><b> then</b><span style="color: navy"> {
+</span>      src<b> then </b>MapBodyWeightObservation<span style="color: navy">(</span><span style="color: maroon">src</span><span style="color: navy">, </span><span style="color: maroon">weightObs</span><span style="color: navy">)</span> <i>&quot;MapBodyWeightObservation&quot;</i><span style="color: navy">;</span>
+      bmiGroup.item<b> as </b><span style="color: maroon">heightItem</span><b> where </b><span style="color: navy">(</span>(heightItem.linkId = 'height-cm') and (heightItem.answer.value.ofType(decimal).toDecimal() &gt;= 50) and (heightItem.answer.value.ofType(decimal).toDecimal() &lt;= 250)<span style="color: navy">)</span><b> then </b>CalculateBodyMassIndex<span style="color: navy">(</span><span style="color: maroon">src</span><span style="color: navy">, </span><span style="color: maroon">heightItem</span><span style="color: navy">, </span><span style="color: maroon">weightItem</span><span style="color: navy">, </span><span style="color: maroon">tgt</span><span style="color: navy">)</span> <i>&quot;CalculateForValidAnswers&quot;</i><span style="color: navy">;</span>
+    <span style="color: navy">}</span> <i>&quot;CreateBodyWeightEntry&quot;</i><span style="color: navy">;</span>
+  <span style="color: navy">}</span> <i>&quot;ProcessBmiGroup&quot;</i><span style="color: navy">;</span>
+<span style="color: navy">}
+
+</span><b>group </b>CalculateBodyMassIndex<span style="color: navy">(</span><b>source</b> <span style="color: maroon">src</span><span style="color: navy"> : </span>QR, <b>source</b> <span style="color: maroon">heightItem</span>, <b>source</b> <span style="color: maroon">weightItem</span>, <b>target</b> <span style="color: maroon">tgt</span><span style="color: navy"> : </span>Bundle<span style="color: navy">)</span><span style="color: navy"> {
+</span>  <span style="color: navy">// </span><span style="color: green">10000 converts the squared height from cm² to m² in the denominator.</span>
+  src<span style="color: navy"><b> -&gt; </b></span><span style="color: navy">(</span>(%weightItem.answer.value.toDecimal() * 10000) / (%heightItem.answer.value.toDecimal() * %heightItem.answer.value.toDecimal())<span style="color: navy">)</span><b> as </b><span style="color: maroon">bmi</span><b> then</b><span style="color: navy"> {
+</span>    src<b> where </b><span style="color: navy">(</span>(%bmi &gt;= 5) and (%bmi &lt;= 100)<span style="color: navy">)</span><span style="color: navy"><b> -&gt; </b></span> tgt.entry<b> as </b><span style="color: maroon">bmiEntry</span><span style="color: navy">, </span> bmiEntry.resource = <b>create</b><span style="color: navy">(</span><span style="color: blue">'Observation'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">bmiObs</span><span style="color: navy">, </span> bmiObs.value = <b>create</b><span style="color: navy">(</span><span style="color: blue">'Quantity'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">qty</span><span style="color: navy">, </span> qty.value = <span style="color: navy">(</span>%bmi.round(1)<span style="color: navy">)</span><span style="color: navy">, </span> qty.unit = <span style="color: blue">'kg/m2'</span><span style="color: navy">, </span> qty.system = <span style="color: blue">'http://unitsofmeasure.org'</span><span style="color: navy">, </span> qty.code = <span style="color: blue">'kg/m2'</span><b> then </b>MapBodyMassIndexObservation<span style="color: navy">(</span><span style="color: maroon">src</span><span style="color: navy">, </span><span style="color: maroon">bmiObs</span><span style="color: navy">)</span> <i>&quot;CreateBmiEntry&quot;</i><span style="color: navy">;</span>
+  <span style="color: navy">}</span> <i>&quot;CalculateBmi&quot;</i><span style="color: navy">;</span>
 <span style="color: navy">}
 
 </span><b>group </b>SetCommonObservationFields<span style="color: navy">(</span><b>source</b> <span style="color: maroon">src</span><span style="color: navy"> : </span>QR, <b>target</b> <span style="color: maroon">tgt</span><span style="color: navy"> : </span>Obs<span style="color: navy">)</span><span style="color: navy"> {
@@ -319,15 +328,6 @@
 </span>    identifier.system<b> as </b><span style="color: maroon">system</span><span style="color: navy"><b> -&gt; </b></span>targetIdentifier.system = <span style="color: maroon">system</span> <i>&quot;SetIdentifierSystem&quot;</i><span style="color: navy">;</span>
     identifier.value<b> as </b><span style="color: maroon">value</span><span style="color: navy"><b> -&gt; </b></span>targetIdentifier.value = <b>append</b><span style="color: navy">(</span><span style="color: maroon">value</span><span style="color: navy">, </span><span style="color: blue">'-bmi'</span><span style="color: navy">)</span> <i>&quot;SetIdentifierValue&quot;</i><span style="color: navy">;</span>
   <span style="color: navy">}</span> <i>&quot;SetIdentifier&quot;</i><span style="color: navy">;</span>
-  src.item<b> as </b><span style="color: maroon">bmiGroup</span><b> where </b><span style="color: navy">(</span>bmiGroup.linkId = 'bmi'<span style="color: navy">)</span><b> then</b><span style="color: navy"> {
-</span>    bmiGroup.item<b> as </b><span style="color: maroon">bmiItem</span><b> where </b><span style="color: navy">(</span>bmiItem.linkId = 'bmi-kg-m2'<span style="color: navy">)</span><b> then</b><span style="color: navy"> {
-</span>      bmiItem.answer<b> as </b><span style="color: maroon">answer</span><b> then</b><span style="color: navy"> {
-</span>        answer.value<b> as </b><span style="color: maroon">val</span><b> then</b><span style="color: navy"> {
-</span>          val.value<b> as </b><span style="color: maroon">numVal</span><span style="color: navy"><b> -&gt; </b></span> tgt.value = <b>create</b><span style="color: navy">(</span><span style="color: blue">'Quantity'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">qty</span><span style="color: navy">, </span> qty.value = <span style="color: maroon">numVal</span><span style="color: navy">, </span> qty.unit = <span style="color: blue">'kg/m2'</span><span style="color: navy">, </span> qty.system = <span style="color: blue">'http://unitsofmeasure.org'</span><span style="color: navy">, </span> qty.code = <span style="color: blue">'kg/m2'</span> <i>&quot;SetValue&quot;</i><span style="color: navy">;</span>
-        <span style="color: navy">}</span> <i>&quot;ExtractPrimitiveValue&quot;</i><span style="color: navy">;</span>
-      <span style="color: navy">}</span> <i>&quot;ProcessAnswer&quot;</i><span style="color: navy">;</span>
-    <span style="color: navy">}</span> <i>&quot;ProcessBmiItem&quot;</i><span style="color: navy">;</span>
-  <span style="color: navy">}</span> <i>&quot;ProcessBmiGroup&quot;</i><span style="color: navy">;</span>
 <span style="color: navy">}
 
 </span></pre></div>
@@ -355,7 +355,7 @@
 
 <div class="inner-wrapper">
   <p>
-    IG &#169; 2026+ <a style="color:var(--footer-hyperlink-text-color)" href="https://prenudge.at">The PreNUDGE Consortium</a>.  Package hl7.at.fhir.prenudge.appdata.r4#0.1.0 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR® 4.0.1</a>. Generated <span title="Thu, Dec 10, 2026 08:46+0000">2026-12-10</span>
+    IG &#169; 2026+ <a style="color:var(--footer-hyperlink-text-color)" href="https://prenudge.at">The PreNUDGE Consortium</a>.  Package hl7.at.fhir.prenudge.appdata.r4#0.1.1 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR® 4.0.1</a>. Generated <span title="Tue, Dec 15, 2026 11:55+0000">2026-12-15</span>
     <br/>
     <span style="color: var(--footer-highlight-text-color)"></span>
                 Links: <a style="color: var(--footer-hyperlink-text-color)" href="toc.html">Table of Contents</a> |

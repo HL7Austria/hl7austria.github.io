@@ -42,8 +42,8 @@
     <script type="text/javascript" src="assets/js/mermaid.js"></script>
     <script type="text/javascript" src="assets/js/mermaid-init.js"></script>
 
-    <style type="text/css">h2{--heading-prefix:"6.73"}
-    h3,h4,h5,h6{--heading-prefix:"6.73"}</style>
+    <style type="text/css">h2{--heading-prefix:"8.73"}
+    h3,h4,h5,h6{--heading-prefix:"8.73"}</style>
     <div id="segment-header" class="segment">  <!-- segment-header -->
       <div class="container">  <!-- container -->
         <!-- at-fhir-ig-template begin -->
@@ -59,7 +59,7 @@
             <div id="ig-status">
               <p>
                 <span style="font-size:12pt;font-weight:bold">PreNUDGE FHIR® IG for Data Provider / Data from Apps (R4)</span><br/>
-                <span class="label label-info">0.1.0 - ci-build</span>
+                <span class="label label-info">0.1.1 - ci-build</span>
               </p>
             </div>
         <!-- at-fhir-ig-template begin -->
@@ -90,11 +90,13 @@
   <li><a href="artifacts.html">Artifacts</a></li>
   <li><a href="background.html">Background</a></li>
   <li><a href="workflow.html">Workflow</a></li>
+  <li><a href="changes.html">Change Log</a></li>
   <li class="dropdown">
     <a data-toggle="dropdown" href="#" class="dropdown-toggle">Other</a>
     <ul class="dropdown-menu">
      <li><a href="about.html">About</a></li>
      <li><a href="downloads.html">Downloads</a></li>
+     <li><a href="questionnaire-versions.html">Questionnaire Versions</a></li>
      
      <li><a target="_blank" href="https://prenudge.at/">PreNUDGE Project</a></li>
      <li><a target="_blank" href="https://portal.dev.prenudge.at/">Dev. Portal</a></li>
@@ -126,7 +128,7 @@
         <div class="row">
           <div class="inner-wrapper">
 <div class="col-12">
-  <!--ReleaseHeader--><p id="publish-box">PreNUDGE FHIR® IG for Data Provider / Data from Apps (R4) - Local Development build (v0.1.0) built by the FHIR (HL7® FHIR® Standard) Build Tools. See the <a href='https://fhir.hl7.at/prenudge/appdata/r4/history.html'>Directory of published versions</a></p><!--EndReleaseHeader-->
+  <!--ReleaseHeader--><p id="publish-box">PreNUDGE FHIR® IG for Data Provider / Data from Apps (R4) - Local Development build (v0.1.1) built by the FHIR (HL7® FHIR® Standard) Build Tools. See the <a href='https://fhir.hl7.at/prenudge/appdata/r4/history.html'>Directory of published versions</a></p><!--EndReleaseHeader-->
   
 
 
@@ -180,7 +182,7 @@
       <td colspan="4"><i>Official URL</i>: <span class="copy-text">https://fhir.hl7.at/prenudge/appdata/r4/StructureMap/MuscleStrengtheningEhisPaqQuestionnaireResponseToObservation<button title="Click to copy URL" class="btn-copy" data-clipboard-text="https://fhir.hl7.at/prenudge/appdata/r4/StructureMap/MuscleStrengtheningEhisPaqQuestionnaireResponseToObservation"/></span>
       </td>
       <td><i>Version</i>:
-      <span class="copy-text">0.1.0<button title="Click to copy versioned URL" class="btn-copy" data-clipboard-text="https://fhir.hl7.at/prenudge/appdata/r4/StructureMap/MuscleStrengtheningEhisPaqQuestionnaireResponseToObservation|0.1.0"/></span>
+      <span class="copy-text">0.1.1<button title="Click to copy versioned URL" class="btn-copy" data-clipboard-text="https://fhir.hl7.at/prenudge/appdata/r4/StructureMap/MuscleStrengtheningEhisPaqQuestionnaireResponseToObservation|0.1.1"/></span>
       </td>
     </tr>
 
@@ -196,7 +198,7 @@
         
           Active
           
-            as of 2026-12-10
+            as of 2026-12-15
           
         
       </td>
@@ -267,7 +269,8 @@
 <span style="color: navy">}
 
 </span><b>group </b>MapQ8CodingToQuantity<span style="color: navy">(</span><b>source</b> <span style="color: maroon">coding</span><span style="color: navy"> : </span>Coding, <b>target</b> <span style="color: maroon">tgt</span><span style="color: navy"> : </span>Obs<span style="color: navy">)</span><span style="color: navy"> {
-</span>  coding.code<b> as </b><span style="color: maroon">c</span><b> where </b><span style="color: navy">(</span>$this = 'activity-1-day'<span style="color: navy">)</span><span style="color: navy"><b> -&gt; </b></span> tgt.value = <b>create</b><span style="color: navy">(</span><span style="color: blue">'Quantity'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">qty</span><span style="color: navy">, </span> qty.value = <span style="color: blue">'1'</span><span style="color: navy">, </span> qty.unit = <span style="color: blue">'{sessions}/wk'</span><span style="color: navy">, </span> qty.system = <span style="color: blue">'http://unitsofmeasure.org'</span><span style="color: navy">, </span> qty.code = <span style="color: blue">'{sessions}/wk'</span> <i>&quot;Map1Day&quot;</i><span style="color: navy">;</span>
+</span>  coding.code<b> as </b><span style="color: maroon">c</span><b> where </b><span style="color: navy">(</span>$this = 'activity-never-or-rarely'<span style="color: navy">)</span><span style="color: navy"><b> -&gt; </b></span> tgt.value = <b>create</b><span style="color: navy">(</span><span style="color: blue">'Quantity'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">qty</span><span style="color: navy">, </span> qty.value = <span style="color: blue">'0'</span><span style="color: navy">, </span> qty.unit = <span style="color: blue">'{sessions}/wk'</span><span style="color: navy">, </span> qty.system = <span style="color: blue">'http://unitsofmeasure.org'</span><span style="color: navy">, </span> qty.code = <span style="color: blue">'{sessions}/wk'</span> <i>&quot;MapNeverOrRarely&quot;</i><span style="color: navy">;</span>
+  coding.code<b> as </b><span style="color: maroon">c</span><b> where </b><span style="color: navy">(</span>$this = 'activity-1-day'<span style="color: navy">)</span><span style="color: navy"><b> -&gt; </b></span> tgt.value = <b>create</b><span style="color: navy">(</span><span style="color: blue">'Quantity'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">qty</span><span style="color: navy">, </span> qty.value = <span style="color: blue">'1'</span><span style="color: navy">, </span> qty.unit = <span style="color: blue">'{sessions}/wk'</span><span style="color: navy">, </span> qty.system = <span style="color: blue">'http://unitsofmeasure.org'</span><span style="color: navy">, </span> qty.code = <span style="color: blue">'{sessions}/wk'</span> <i>&quot;Map1Day&quot;</i><span style="color: navy">;</span>
   coding.code<b> as </b><span style="color: maroon">c</span><b> where </b><span style="color: navy">(</span>$this = 'activity-2-days'<span style="color: navy">)</span><span style="color: navy"><b> -&gt; </b></span> tgt.value = <b>create</b><span style="color: navy">(</span><span style="color: blue">'Quantity'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">qty</span><span style="color: navy">, </span> qty.value = <span style="color: blue">'2'</span><span style="color: navy">, </span> qty.unit = <span style="color: blue">'{sessions}/wk'</span><span style="color: navy">, </span> qty.system = <span style="color: blue">'http://unitsofmeasure.org'</span><span style="color: navy">, </span> qty.code = <span style="color: blue">'{sessions}/wk'</span> <i>&quot;Map2Days&quot;</i><span style="color: navy">;</span>
   coding.code<b> as </b><span style="color: maroon">c</span><b> where </b><span style="color: navy">(</span>$this = 'activity-3-days'<span style="color: navy">)</span><span style="color: navy"><b> -&gt; </b></span> tgt.value = <b>create</b><span style="color: navy">(</span><span style="color: blue">'Quantity'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">qty</span><span style="color: navy">, </span> qty.value = <span style="color: blue">'3'</span><span style="color: navy">, </span> qty.unit = <span style="color: blue">'{sessions}/wk'</span><span style="color: navy">, </span> qty.system = <span style="color: blue">'http://unitsofmeasure.org'</span><span style="color: navy">, </span> qty.code = <span style="color: blue">'{sessions}/wk'</span> <i>&quot;Map3Days&quot;</i><span style="color: navy">;</span>
   coding.code<b> as </b><span style="color: maroon">c</span><b> where </b><span style="color: navy">(</span>$this = 'activity-4-days'<span style="color: navy">)</span><span style="color: navy"><b> -&gt; </b></span> tgt.value = <b>create</b><span style="color: navy">(</span><span style="color: blue">'Quantity'</span><span style="color: navy">)</span><b> as </b><span style="color: maroon">qty</span><span style="color: navy">, </span> qty.value = <span style="color: blue">'4'</span><span style="color: navy">, </span> qty.unit = <span style="color: blue">'{sessions}/wk'</span><span style="color: navy">, </span> qty.system = <span style="color: blue">'http://unitsofmeasure.org'</span><span style="color: navy">, </span> qty.code = <span style="color: blue">'{sessions}/wk'</span> <i>&quot;Map4Days&quot;</i><span style="color: navy">;</span>
@@ -303,7 +306,7 @@
 
 <div class="inner-wrapper">
   <p>
-    IG &#169; 2026+ <a style="color:var(--footer-hyperlink-text-color)" href="https://prenudge.at">The PreNUDGE Consortium</a>.  Package hl7.at.fhir.prenudge.appdata.r4#0.1.0 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR® 4.0.1</a>. Generated <span title="Thu, Dec 10, 2026 08:46+0000">2026-12-10</span>
+    IG &#169; 2026+ <a style="color:var(--footer-hyperlink-text-color)" href="https://prenudge.at">The PreNUDGE Consortium</a>.  Package hl7.at.fhir.prenudge.appdata.r4#0.1.1 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR® 4.0.1</a>. Generated <span title="Tue, Dec 15, 2026 11:55+0000">2026-12-15</span>
     <br/>
     <span style="color: var(--footer-highlight-text-color)"></span>
                 Links: <a style="color: var(--footer-hyperlink-text-color)" href="toc.html">Table of Contents</a> |

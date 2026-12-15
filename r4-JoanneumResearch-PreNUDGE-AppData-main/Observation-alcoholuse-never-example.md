@@ -12,11 +12,11 @@ Profile: [AT PreNUDGE Observation Alcohol Use](StructureDefinition-at-prenudge-a
 
 **status**: Final
 
-**code**: Alcoholic drinks per day
+**code**: Estimated average alcoholic drinks per calendar day over the previous 12 months
 
 **subject**: [James Pond Male, DoB: 1990-01-01 ( urn:oid:1.2.40.0.10.1.4.3.1#1234567890)](Patient-example.md)
 
-**effective**: 2026-02-27
+**effective**: 2026-02-27 00:00:00+0000
 
 **issued**: 2026-02-27 00:00:00+0000
 
@@ -26,7 +26,7 @@ Profile: [AT PreNUDGE Observation Alcohol Use](StructureDefinition-at-prenudge-a
 
 > 
 
-Ich trinke zwar nicht, bin aber als Kind in ein Fass hausgemachten Schnaps gefallen. Zählt das?
+Estimated average per calendar day over the 12 months before assessment, based on self-reported frequency and quantity categories.
 
 
 **method**: Manual
@@ -54,12 +54,13 @@ Ich trinke zwar nicht, bin aber als Kind in ein Fass hausgemachten Schnaps gefal
       "system" : "http://loinc.org",
       "code" : "74013-4",
       "display" : "Alcoholic drinks per day"
-    }]
+    }],
+    "text" : "Estimated average alcoholic drinks per calendar day over the previous 12 months"
   },
   "subject" : {
     "reference" : "Patient/example"
   },
-  "effectiveDateTime" : "2026-02-27",
+  "effectiveDateTime" : "2026-02-27T00:00:00Z",
   "issued" : "2026-02-27T00:00:00Z",
   "valueQuantity" : {
     "value" : 0,
@@ -68,7 +69,7 @@ Ich trinke zwar nicht, bin aber als Kind in ein Fass hausgemachten Schnaps gefal
     "code" : "{drinks}/d"
   },
   "note" : [{
-    "text" : "Ich trinke zwar nicht, bin aber als Kind in ein Fass hausgemachten Schnaps gefallen. Zählt das?"
+    "text" : "Estimated average per calendar day over the 12 months before assessment, based on self-reported frequency and quantity categories."
   }],
   "method" : {
     "coding" : [{
