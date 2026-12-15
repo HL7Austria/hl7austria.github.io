@@ -8,7 +8,7 @@
 
 | | | |
 | :--- | :--- | :--- |
-| *Official URL*:https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-bloodglucose-observation | *Version*:0.1.0 | |
+| *Official URL*:https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-bloodglucose-observation | *Version*:0.1.1 | |
 | Draft as of 2026-12-15 | *Responsible:*[The PreNUDGE Consortium](https://prenudge.at) | *Computable Name*:AtPrenudgeObservationBloodGlucose |
 | **Usage:**Clinical Focus: Self-management, Clinical Focus: Blood glucose level (mmol/l) | | |
 
@@ -38,11 +38,11 @@ Other representations of profile: [CSV](StructureDefinition-at-prenudge-bloodglu
   "resourceType" : "StructureDefinition",
   "id" : "at-prenudge-bloodglucose-observation",
   "url" : "https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-bloodglucose-observation",
-  "version" : "0.1.0",
+  "version" : "0.1.1",
   "name" : "AtPrenudgeObservationBloodGlucose",
   "title" : "AT PreNUDGE Observation Blood Glucose (only in mg/dL)",
   "status" : "draft",
-  "date" : "2026-12-15T10:50:18+00:00",
+  "date" : "2026-12-15T12:26:43+00:00",
   "publisher" : "The PreNUDGE Consortium",
   "contact" : [{
     "name" : "The PreNUDGE Consortium",

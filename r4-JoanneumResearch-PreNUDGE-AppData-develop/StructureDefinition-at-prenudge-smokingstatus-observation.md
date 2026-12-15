@@ -8,7 +8,7 @@
 
 | | | |
 | :--- | :--- | :--- |
-| *Official URL*:https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-smokingstatus-observation | *Version*:0.1.0 | |
+| *Official URL*:https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-smokingstatus-observation | *Version*:0.1.1 | |
 | Draft as of 2026-12-15 | *Responsible:*[The PreNUDGE Consortium](https://prenudge.at) | *Computable Name*:AtPrenudgeObservationSmokingStatus |
 | **Usage:**Clinical Focus: Smoking, Clinical Focus: Smoking status (never, former, current) | | |
 
@@ -42,11 +42,11 @@ Other representations of profile: [CSV](StructureDefinition-at-prenudge-smokings
     "valueCanonical" : "http://hl7.org/fhir/uv/ips/StructureDefinition/Observation-tobaccouse-uv-ips"
   }],
   "url" : "https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-smokingstatus-observation",
-  "version" : "0.1.0",
+  "version" : "0.1.1",
   "name" : "AtPrenudgeObservationSmokingStatus",
   "title" : "AT PreNUDGE Observation Smoking Status",
   "status" : "draft",
-  "date" : "2026-12-15T10:50:18+00:00",
+  "date" : "2026-12-15T12:26:43+00:00",
   "publisher" : "The PreNUDGE Consortium",
   "contact" : [{
     "name" : "The PreNUDGE Consortium",

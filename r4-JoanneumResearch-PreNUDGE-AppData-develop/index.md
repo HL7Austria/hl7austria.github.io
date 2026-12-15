@@ -15,7 +15,7 @@ For more, see [Background](background.md).
 
 ### PreNUDGE FHIR® IG for Data Provider / Data from Apps
 
-This Implementation Guide (IG) explains how application providers can use the **PreNUDGE FHIR API** to deliver **health indicators**.
+This Implementation Guide (IG) explains how application providers can use the **PreNUDGE FHIR API** to deliver **health indicators**. What changed in each release is listed in the [Change Log](changes.md).
 
 We focus on narrow standardization of the following **PreNUDGE measurements**. Categories and indicators are those of the PreNUDGE Health Profile (see [Health Profile categories and indicators](background.md#health-profile-categories-and-indicators)); the table is generated from the `useContext` of the profiles and questionnaires and from the StructureMap rules.
 
@@ -81,11 +81,11 @@ An Observation is incomplete and does not conform to the PreNUDGE data quality e
   "resourceType" : "ImplementationGuide",
   "id" : "hl7.at.fhir.prenudge.appdata.r4",
   "url" : "https://fhir.hl7.at/prenudge/appdata/r4/ImplementationGuide/hl7.at.fhir.prenudge.appdata.r4",
-  "version" : "0.1.0",
+  "version" : "0.1.1",
   "name" : "PreNUDGE-Appdata-R4",
   "title" : "PreNUDGE FHIR® IG for Data Provider / Data from Apps (R4)",
   "status" : "draft",
-  "date" : "2026-12-15T10:50:18+00:00",
+  "date" : "2026-12-15T12:26:43+00:00",
   "publisher" : "The PreNUDGE Consortium",
   "contact" : [{
     "name" : "The PreNUDGE Consortium",
@@ -3316,6 +3316,11 @@ An Observation is incomplete and does not conform to the PreNUDGE data quality e
       {
         "nameUrl" : "questionnaire-versions.html",
         "title" : "Questionnaire Versions",
+        "generation" : "markdown"
+      },
+      {
+        "nameUrl" : "changes.html",
+        "title" : "Change Log",
         "generation" : "markdown"
       }]
     },

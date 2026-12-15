@@ -8,7 +8,7 @@
 
 | | | |
 | :--- | :--- | :--- |
-| *Official URL*:https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-sitting-hours-observation | *Version*:0.1.0 | |
+| *Official URL*:https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-sitting-hours-observation | *Version*:0.1.1 | |
 | Draft as of 2026-12-15 | *Responsible:*[The PreNUDGE Consortium](https://prenudge.at) | *Computable Name*:AtPrenudgeObservationSittingHours |
 | **Usage:**Clinical Focus: Physical Activity, Clinical Focus: Sitting time (hours/day) | | |
 
@@ -38,11 +38,11 @@ Other representations of profile: [CSV](StructureDefinition-at-prenudge-sitting-
   "resourceType" : "StructureDefinition",
   "id" : "at-prenudge-sitting-hours-observation",
   "url" : "https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-sitting-hours-observation",
-  "version" : "0.1.0",
+  "version" : "0.1.1",
   "name" : "AtPrenudgeObservationSittingHours",
   "title" : "AT PreNUDGE Observation Sitting Hours",
   "status" : "draft",
-  "date" : "2026-12-15T10:50:18+00:00",
+  "date" : "2026-12-15T12:26:43+00:00",
   "publisher" : "The PreNUDGE Consortium",
   "contact" : [{
     "name" : "The PreNUDGE Consortium",
