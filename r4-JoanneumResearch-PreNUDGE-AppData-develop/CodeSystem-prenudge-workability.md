@@ -9,7 +9,7 @@
 | | | |
 | :--- | :--- | :--- |
 | *Official URL*:https://fhir.hl7.at/prenudge/appdata/r4/CodeSystem/prenudge-workability | *Version*:0.1.0 | |
-| Active as of 2026-12-14 | *Responsible:*[The PreNUDGE Consortium](https://prenudge.at) | *Computable Name*:AtPrenudgeCodeSystemWorkability |
+| Active as of 2026-12-15 | *Responsible:*[The PreNUDGE Consortium](https://prenudge.at) | *Computable Name*:AtPrenudgeCodeSystemWorkability |
 
  
 Local PreNUDGE codes for the Work Ability Index questionnaire and its items. 
@@ -32,7 +32,7 @@ Local PreNUDGE codes for the Work Ability Index questionnaire and its items.
   "title" : "AT PreNUDGE Workability Codes",
   "status" : "active",
   "experimental" : false,
-  "date" : "2026-12-14T23:28:43+00:00",
+  "date" : "2026-12-15T10:50:18+00:00",
   "publisher" : "The PreNUDGE Consortium",
   "contact" : [{
     "name" : "The PreNUDGE Consortium",

@@ -9,7 +9,7 @@
 | | | |
 | :--- | :--- | :--- |
 | *Official URL*:https://fhir.hl7.at/prenudge/appdata/r4/StructureMap/NutritionVegetablePortionsQuestionnaireResponseToObservation | *Version*:0.1.0 | |
-| Active as of 2026-12-14 | *Responsible:*[The PreNUDGE Consortium](https://prenudge.at) | *Computable Name*:NutritionVegetablePortionsQuestionnaireResponseToObservation |
+| Active as of 2026-12-15 | *Responsible:*[The PreNUDGE Consortium](https://prenudge.at) | *Computable Name*:NutritionVegetablePortionsQuestionnaireResponseToObservation |
 
  
 Nutrition Vegetable Portions Q to O 
@@ -27,7 +27,7 @@ Nutrition Vegetable Portions Q to O
   "name" : "NutritionVegetablePortionsQuestionnaireResponseToObservation",
   "title" : "Nutrition Vegetable Portions Q to O",
   "status" : "active",
-  "date" : "2026-12-14T23:28:43+00:00",
+  "date" : "2026-12-15T10:50:18+00:00",
   "publisher" : "The PreNUDGE Consortium",
   "contact" : [{
     "name" : "The PreNUDGE Consortium",

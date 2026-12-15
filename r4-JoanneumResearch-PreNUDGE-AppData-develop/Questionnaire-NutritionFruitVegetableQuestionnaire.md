@@ -9,7 +9,7 @@
 | | | |
 | :--- | :--- | :--- |
 | *Official URL*:https://fhir.hl7.at/prenudge/appdata/r4/Questionnaire/NutritionFruitVegetableQuestionnaire | *Version*:0.9.0 | |
-| Active as of 2026-12-14 | *Responsible:*[The PreNUDGE Consortium](https://prenudge.at) | *Computable Name*:NutritionFruitVegetableQuestionnaire |
+| Active as of 2026-12-15 | *Responsible:*[The PreNUDGE Consortium](https://prenudge.at) | *Computable Name*:NutritionFruitVegetableQuestionnaire |
 | **Usage:**Clinical Focus: Nutrition, Clinical Focus: Fruit consumption (portions/day), Clinical Focus: Nutrition, Clinical Focus: Vegetable consumption (portions/day) | | |
 
  
@@ -33,7 +33,7 @@ PreNUDGE minimal-set questionnaire adapted from ATHIS 2025 items DH1–DH4 (Stat
   "status" : "active",
   "experimental" : false,
   "subjectType" : ["Patient"],
-  "date" : "2026-12-14T23:28:43+00:00",
+  "date" : "2026-12-15T10:50:18+00:00",
   "publisher" : "The PreNUDGE Consortium",
   "contact" : [{
     "name" : "The PreNUDGE Consortium",

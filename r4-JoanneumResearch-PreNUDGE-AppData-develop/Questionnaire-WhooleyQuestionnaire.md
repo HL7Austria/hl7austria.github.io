@@ -9,7 +9,7 @@
 | | | |
 | :--- | :--- | :--- |
 | *Official URL*:https://fhir.hl7.at/prenudge/appdata/r4/Questionnaire/WhooleyQuestionnaire | *Version*:0.9.0 | |
-| Active as of 2026-12-14 | *Responsible:*[The PreNUDGE Consortium](https://prenudge.at) | *Computable Name*:WhooleyQuestionnaire |
+| Active as of 2026-12-15 | *Responsible:*[The PreNUDGE Consortium](https://prenudge.at) | *Computable Name*:WhooleyQuestionnaire |
 | **Usage:**Clinical Focus: Psychosocial Factors, Clinical Focus: Self-reported emotional burden | | |
 | **Copyright/Legal**: Based on the Nationale VersorgungsLeitlinie (NVL) Depression, AWMF nvl-005. https://register.awmf.org/de/leitlinien/detail/nvl-005 | | |
 
@@ -34,7 +34,7 @@ Short screening for emotional burden and depressive disorders (Whooley Questions
   "title" : "Whooley Questions",
   "status" : "active",
   "subjectType" : ["Patient"],
-  "date" : "2026-12-14T23:28:43+00:00",
+  "date" : "2026-12-15T10:50:18+00:00",
   "publisher" : "The PreNUDGE Consortium",
   "contact" : [{
     "name" : "The PreNUDGE Consortium",

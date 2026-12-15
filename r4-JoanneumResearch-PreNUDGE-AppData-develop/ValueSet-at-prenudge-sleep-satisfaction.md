@@ -9,7 +9,7 @@
 | | | |
 | :--- | :--- | :--- |
 | *Official URL*:https://fhir.hl7.at/prenudge/appdata/r4/ValueSet/at-prenudge-sleep-satisfaction | *Version*:0.1.0 | |
-| Active as of 2026-12-14 | *Responsible:*[The PreNUDGE Consortium](https://prenudge.at) | *Computable Name*:AtPrenudgeValueSetSleepSatisfaction |
+| Active as of 2026-12-15 | *Responsible:*[The PreNUDGE Consortium](https://prenudge.at) | *Computable Name*:AtPrenudgeValueSetSleepSatisfaction |
 
  
 The five answers from the WHOQOL-BREF Q16 LOINC answer list LL6072-4. 
@@ -51,7 +51,7 @@ The five answers from the WHOQOL-BREF Q16 LOINC answer list LL6072-4.
   "title" : "AT PreNUDGE Sleep Satisfaction Answers",
   "status" : "active",
   "experimental" : false,
-  "date" : "2026-12-14T23:28:43+00:00",
+  "date" : "2026-12-15T10:50:18+00:00",
   "publisher" : "The PreNUDGE Consortium",
   "contact" : [{
     "name" : "The PreNUDGE Consortium",
