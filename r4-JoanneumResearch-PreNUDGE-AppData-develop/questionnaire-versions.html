@@ -398,6 +398,15 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
   <li>The server validates every response when it is stored and rejects an invalid one with an error message (HTTP 422). To test without storing, use <code class="language-plaintext highlighter-rouge">POST [base]/QuestionnaireResponse/$validate</code> (optional).</li>
 </ul>
 
+<h4 id="profiles-questionnaires-and-older-versions-on-the-server">Profiles, questionnaires and older versions on the server</h4>
+
+<ul>
+  <li><strong>Profiles:</strong> declare a profile in <code class="language-plaintext highlighter-rouge">meta.profile</code> <strong>without a version</strong> (the plain canonical URL, as in the examples). The server validates against the most recently installed version of the profile. A versioned reference (<code class="language-plaintext highlighter-rouge">url|version</code>) is not accepted at the moment.</li>
+  <li><strong>Questionnaires:</strong> send <code class="language-plaintext highlighter-rouge">questionnaire</code> as <code class="language-plaintext highlighter-rouge">url|version</code>. Without a version the newest installed questionnaire applies. A response that was valid for an older questionnaire version stays valid when it names that version, as long as the server still has it installed. In a check of the examples of IG 0.1.0, all of them validated against questionnaire version 0.1.0, and the ones whose questionnaire changed (see the table above) failed against 0.9.0.</li>
+  <li><strong>Installed versions:</strong> the server lists the installed IG versions in <code class="language-plaintext highlighter-rouge">CapabilityStatement.implementationGuide</code> (<code class="language-plaintext highlighter-rouge">GET [base]/metadata</code>, no login needed). The PreNUDGE portal shows them on its start page.</li>
+  <li>Switching old versions off and running several IG versions in parallel is under discussion, see <a href="https://github.com/HL7Austria/JoanneumResearch-PreNUDGE-AppData-R4/issues/96">issue 96</a>.</li>
+</ul>
+
 <h3 id="history">History</h3>
 
 <table>
@@ -444,7 +453,7 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
 
 <div class="inner-wrapper">
   <p>
-    IG &#169; 2026+ <a style="color:var(--footer-hyperlink-text-color)" href="https://prenudge.at">The PreNUDGE Consortium</a>.  Package hl7.at.fhir.prenudge.appdata.r4#0.1.1 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR® 4.0.1</a>. Generated <span title="Wed, Dec 16, 2026 11:35+0000">2026-12-16</span>
+    IG &#169; 2026+ <a style="color:var(--footer-hyperlink-text-color)" href="https://prenudge.at">The PreNUDGE Consortium</a>.  Package hl7.at.fhir.prenudge.appdata.r4#0.1.1 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR® 4.0.1</a>. Generated <span title="Wed, Dec 16, 2026 19:26+0000">2026-12-16</span>
     <br/>
     <span style="color: var(--footer-highlight-text-color)"></span>
                 Links: <a style="color: var(--footer-hyperlink-text-color)" href="toc.html">Table of Contents</a> |

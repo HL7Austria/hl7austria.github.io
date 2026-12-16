@@ -31,7 +31,7 @@ Local codes for the BDSST questionnaire, its total score and its five response o
   "name" : "AtPrenudgeBdsstCodes",
   "title" : "AT PreNUDGE BDSST Codes",
   "status" : "active",
-  "date" : "2026-12-16T11:35:24+00:00",
+  "date" : "2026-12-16T19:26:11+00:00",
   "publisher" : "The PreNUDGE Consortium",
   "contact" : [{
     "name" : "The PreNUDGE Consortium",
