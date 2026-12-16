@@ -9,7 +9,7 @@
 | | | |
 | :--- | :--- | :--- |
 | *Official URL*:https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-bdsst-score-observation | *Version*:0.1.1 | |
-| Draft as of 2026-12-15 | *Responsible:*[The PreNUDGE Consortium](https://prenudge.at) | *Computable Name*:AtPrenudgeObservationBdsstScore |
+| Draft as of 2026-12-16 | *Responsible:*[The PreNUDGE Consortium](https://prenudge.at) | *Computable Name*:AtPrenudgeObservationBdsstScore |
 | **Usage:**Clinical Focus: Psychosocial Factors, Clinical Focus: Self-reported stress | | |
 
  
@@ -42,7 +42,7 @@ Other representations of profile: [CSV](StructureDefinition-at-prenudge-bdsst-sc
   "name" : "AtPrenudgeObservationBdsstScore",
   "title" : "AT PreNUDGE Observation BDSST Score",
   "status" : "draft",
-  "date" : "2026-12-15T16:12:44+00:00",
+  "date" : "2026-12-16T11:35:24+00:00",
   "publisher" : "The PreNUDGE Consortium",
   "contact" : [{
     "name" : "The PreNUDGE Consortium",

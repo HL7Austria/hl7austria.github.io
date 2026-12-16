@@ -9,7 +9,7 @@
 | | | |
 | :--- | :--- | :--- |
 | *Official URL*:https://fhir.hl7.at/prenudge/appdata/r4/StructureMap/SleepQualityQuestionnaireResponseToObservation | *Version*:0.1.1 | |
-| Active as of 2026-12-15 | *Responsible:*[The PreNUDGE Consortium](https://prenudge.at) | *Computable Name*:SleepQualityQuestionnaireResponseToObservation |
+| Active as of 2026-12-16 | *Responsible:*[The PreNUDGE Consortium](https://prenudge.at) | *Computable Name*:SleepQualityQuestionnaireResponseToObservation |
 
  
 Sleep Quality Q to O 
@@ -27,7 +27,7 @@ Sleep Quality Q to O
   "name" : "SleepQualityQuestionnaireResponseToObservation",
   "title" : "Sleep Quality Q to O",
   "status" : "active",
-  "date" : "2026-12-15T16:12:44+00:00",
+  "date" : "2026-12-16T11:35:24+00:00",
   "publisher" : "The PreNUDGE Consortium",
   "contact" : [{
     "name" : "The PreNUDGE Consortium",

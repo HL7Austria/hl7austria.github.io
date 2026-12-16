@@ -85,7 +85,7 @@ An Observation is incomplete and does not conform to the PreNUDGE data quality e
   "name" : "PreNUDGE-Appdata-R4",
   "title" : "PreNUDGE FHIR® IG for Data Provider / Data from Apps (R4)",
   "status" : "draft",
-  "date" : "2026-12-15T16:12:44+00:00",
+  "date" : "2026-12-16T11:35:24+00:00",
   "publisher" : "The PreNUDGE Consortium",
   "contact" : [{
     "name" : "The PreNUDGE Consortium",

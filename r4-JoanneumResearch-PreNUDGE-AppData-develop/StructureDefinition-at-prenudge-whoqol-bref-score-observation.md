@@ -9,7 +9,7 @@
 | | | |
 | :--- | :--- | :--- |
 | *Official URL*:https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-whoqol-bref-score-observation | *Version*:0.1.1 | |
-| Draft as of 2026-12-15 | *Responsible:*[The PreNUDGE Consortium](https://prenudge.at) | *Computable Name*:AtPrenudgeObservationWHOQOLBrefScore |
+| Draft as of 2026-12-16 | *Responsible:*[The PreNUDGE Consortium](https://prenudge.at) | *Computable Name*:AtPrenudgeObservationWHOQOLBrefScore |
 | **Usage:**Clinical Focus: Quality of Life, Clinical Focus: Quality of Life (0-100 Score) | | |
 
  
@@ -45,7 +45,7 @@ Other representations of profile: [CSV](StructureDefinition-at-prenudge-whoqol-b
   "name" : "AtPrenudgeObservationWHOQOLBrefScore",
   "title" : "AT PreNUDGE Observation WHOQOL-BREF Score",
   "status" : "draft",
-  "date" : "2026-12-15T16:12:44+00:00",
+  "date" : "2026-12-16T11:35:24+00:00",
   "publisher" : "The PreNUDGE Consortium",
   "contact" : [{
     "name" : "The PreNUDGE Consortium",

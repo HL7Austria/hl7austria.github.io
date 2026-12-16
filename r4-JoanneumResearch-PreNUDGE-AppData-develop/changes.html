@@ -152,10 +152,67 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
 
 
     <p><!-- white space is critical inside of capture --></p>
-<div>
-<!-- do not remove - needed to prevent Jekyll from adding a p tag to any non block level element in the markdown.-->
+<div class="markdown-toc">
+<ul id="markdown-toc">
+  <li><a href="#mapped-observations-secondary-use" id="markdown-toc-mapped-observations-secondary-use">Mapped observations (secondary use)</a></li>
+  <li><a href="#011-2026-12-15" id="markdown-toc-011-2026-12-15">0.1.1 (2026-12-15)</a></li>
+</ul>
+
 </div>
 <p>This page lists the changes of each release of this IG. Questionnaires have their own versions, see <a href="questionnaire-versions.html">Questionnaire Versions</a>. The issue numbers refer to the <a href="https://github.com/HL7Austria/JoanneumResearch-PreNUDGE-AppData-R4/issues">GitHub repository</a>.</p>
+
+<h3 id="mapped-observations-secondary-use">Mapped observations (secondary use)</h3>
+
+<p>For secondary users of the data (for example AIT): these observations, which the server derives from a <code class="language-plaintext highlighter-rouge">QuestionnaireResponse</code> by StructureMap, changed between IG 0.1.0 and 0.1.1. Data providers do not send them. The rules are in <code class="language-plaintext highlighter-rouge">input/maps/rules.json</code>.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Topic</th>
+      <th>Change of the derived observation</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Alcohol</td>
+      <td>Estimated average number of drinks per day over the last 12 months, calculated from the frequency and the new answer on drinks per drinking day (LOINC 74013-4).</td>
+    </tr>
+    <tr>
+      <td>BMI</td>
+      <td>Calculated from body height and weight and rounded to one decimal (kg/m2). A value is created only for a height of 50 to 250 cm and a weight of 20 to 300 kg.</td>
+    </tr>
+    <tr>
+      <td>Education</td>
+      <td>Six ISCED groups (<code class="language-plaintext highlighter-rouge">isced-1</code> … <code class="language-plaintext highlighter-rouge">isced-6-8</code>). The former 3a, 3b and 3c are one group <code class="language-plaintext highlighter-rouge">isced-3</code>.</td>
+    </tr>
+    <tr>
+      <td>Quality of life</td>
+      <td>LOINC panel 98917-8 with the WHO scores for the four domains and for the items Q1 and Q2 (0 to 100).</td>
+    </tr>
+    <tr>
+      <td>Sleep quality</td>
+      <td>Satisfaction with sleep in the last 2 weeks (LOINC 98933-5, answers LA14638-3, LA29496-9, LA31733-1, LA29495-1, LA14642-5) instead of PROMIS sleep quality (LOINC 61987-4).</td>
+    </tr>
+    <tr>
+      <td>Stress</td>
+      <td>BDSST total score (0 to 40, calculated by the server) in the profile <code class="language-plaintext highlighter-rouge">at-prenudge-bdsst-score-observation</code>. The PSS-4 and PSS-10 observations and the WORK-SoC observation no longer exist.</td>
+    </tr>
+    <tr>
+      <td>Physical activity</td>
+      <td>Minutes of moderate and vigorous activity with LOINC 101689-8 and 101690-6.</td>
+    </tr>
+    <tr>
+      <td>Nutrition</td>
+      <td>Fruit and vegetable portions for every frequency except "never". Answers on fatty, sugary and salty foods and "don't know" / "no answer" are mapped now.</td>
+    </tr>
+    <tr>
+      <td>Sleep duration</td>
+      <td><code class="language-plaintext highlighter-rouge">effectiveDateTime</code> is taken from <code class="language-plaintext highlighter-rouge">authored</code>.</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>A questionnaire answer that cannot be mapped (changed <code class="language-plaintext highlighter-rouge">linkId</code> or answer code) yields an observation with <code class="language-plaintext highlighter-rouge">dataAbsentReason = unknown</code>.</p>
 
 <h3 id="011-2026-12-15">0.1.1 (2026-12-15)</h3>
 
@@ -210,7 +267,7 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
 
 <div class="inner-wrapper">
   <p>
-    IG &#169; 2026+ <a style="color:var(--footer-hyperlink-text-color)" href="https://prenudge.at">The PreNUDGE Consortium</a>.  Package hl7.at.fhir.prenudge.appdata.r4#0.1.1 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR® 4.0.1</a>. Generated <span title="Tue, Dec 15, 2026 16:12+0000">2026-12-15</span>
+    IG &#169; 2026+ <a style="color:var(--footer-hyperlink-text-color)" href="https://prenudge.at">The PreNUDGE Consortium</a>.  Package hl7.at.fhir.prenudge.appdata.r4#0.1.1 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR® 4.0.1</a>. Generated <span title="Wed, Dec 16, 2026 11:35+0000">2026-12-16</span>
     <br/>
     <span style="color: var(--footer-highlight-text-color)"></span>
                 Links: <a style="color: var(--footer-hyperlink-text-color)" href="toc.html">Table of Contents</a> |

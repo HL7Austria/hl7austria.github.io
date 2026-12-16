@@ -9,7 +9,7 @@
 | | | |
 | :--- | :--- | :--- |
 | *Official URL*:https://fhir.hl7.at/prenudge/appdata/r4/Questionnaire/MuscleStrengtheningQuantityQuestionnaire | *Version*:0.9.0 | |
-| Active as of 2026-12-15 | *Responsible:*[The PreNUDGE Consortium](https://prenudge.at) | *Computable Name*:MuscleStrengtheningQuantityQuestionnaire |
+| Active as of 2026-12-16 | *Responsible:*[The PreNUDGE Consortium](https://prenudge.at) | *Computable Name*:MuscleStrengtheningQuantityQuestionnaire |
 | **Usage:**Clinical Focus: Physical Activity, Clinical Focus: Muscle-strengthening exercises (units/week) | | |
 
  
@@ -33,7 +33,7 @@ A numeric questionnaire for directly entering the number of muscle-strengthening
   "status" : "active",
   "experimental" : false,
   "subjectType" : ["Patient"],
-  "date" : "2026-12-15T16:12:44+00:00",
+  "date" : "2026-12-16T11:35:24+00:00",
   "publisher" : "The PreNUDGE Consortium",
   "contact" : [{
     "name" : "The PreNUDGE Consortium",

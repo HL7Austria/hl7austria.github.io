@@ -9,7 +9,7 @@
 | | | |
 | :--- | :--- | :--- |
 | *Official URL*:https://fhir.hl7.at/prenudge/appdata/r4/StructureDefinition/at-prenudge-bmi-observation | *Version*:0.1.1 | |
-| Draft as of 2026-12-15 | *Responsible:*[The PreNUDGE Consortium](https://prenudge.at) | *Computable Name*:AtPrenudgeObservationBodyMassIndex |
+| Draft as of 2026-12-16 | *Responsible:*[The PreNUDGE Consortium](https://prenudge.at) | *Computable Name*:AtPrenudgeObservationBodyMassIndex |
 | **Usage:**Clinical Focus: Anthropometry, Clinical Focus: Body-Mass-Index (kg/m²) | | |
 
  
@@ -42,7 +42,7 @@ Other representations of profile: [CSV](StructureDefinition-at-prenudge-bmi-obse
   "name" : "AtPrenudgeObservationBodyMassIndex",
   "title" : "AT PreNUDGE Observation Body Mass Index",
   "status" : "draft",
-  "date" : "2026-12-15T16:12:44+00:00",
+  "date" : "2026-12-16T11:35:24+00:00",
   "publisher" : "The PreNUDGE Consortium",
   "contact" : [{
     "name" : "The PreNUDGE Consortium",

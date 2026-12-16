@@ -9,7 +9,7 @@
 | | | |
 | :--- | :--- | :--- |
 | *Official URL*:https://fhir.hl7.at/prenudge/appdata/r4/CodeSystem/prenudge-hp-observation | *Version*:0.1.1 | |
-| Draft as of 2026-12-15 | *Responsible:*[The PreNUDGE Consortium](https://prenudge.at) | *Computable Name*:AtPrenudgeCodeSystemHpObservation |
+| Draft as of 2026-12-16 | *Responsible:*[The PreNUDGE Consortium](https://prenudge.at) | *Computable Name*:AtPrenudgeCodeSystemHpObservation |
 
  
 Indicators (observations) of the PreNUDGE Health Profile. The code is the health-profile key; the property category gives the health-profile category. 
@@ -35,7 +35,7 @@ Indicators of the PreNUDGE Health Profile. Profiles and questionnaires refer to 
   "title" : "AT PreNUDGE Health Profile Indicators",
   "status" : "draft",
   "experimental" : false,
-  "date" : "2026-12-15T16:12:44+00:00",
+  "date" : "2026-12-16T11:35:24+00:00",
   "publisher" : "The PreNUDGE Consortium",
   "contact" : [{
     "name" : "The PreNUDGE Consortium",
