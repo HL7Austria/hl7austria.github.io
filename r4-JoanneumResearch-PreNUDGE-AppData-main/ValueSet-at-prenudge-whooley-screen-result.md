@@ -9,7 +9,7 @@
 | | | |
 | :--- | :--- | :--- |
 | *Official URL*:https://fhir.hl7.at/prenudge/appdata/r4/ValueSet/at-prenudge-whooley-screen-result | *Version*:0.1.1 | |
-| Active as of 2026-12-15 | *Responsible:*[The PreNUDGE Consortium](https://prenudge.at) | *Computable Name*:AtPrenudgeValueSetWhooleyScreenResult |
+| Active as of 2026-12-16 | *Responsible:*[The PreNUDGE Consortium](https://prenudge.at) | *Computable Name*:AtPrenudgeValueSetWhooleyScreenResult |
 
  
 Binary result of the Whooley Questions (yes/no). Positive = both questions answered 'Ja'; Negative = at least one question answered 'Nein'. 
@@ -51,7 +51,7 @@ Binary result of the Whooley Questions (yes/no). Positive = both questions answe
   "title" : "AT PreNUDGE ValueSet Whooley Screen Result",
   "status" : "active",
   "experimental" : false,
-  "date" : "2026-12-15T11:55:22+00:00",
+  "date" : "2026-12-16T16:57:10+00:00",
   "publisher" : "The PreNUDGE Consortium",
   "contact" : [{
     "name" : "The PreNUDGE Consortium",

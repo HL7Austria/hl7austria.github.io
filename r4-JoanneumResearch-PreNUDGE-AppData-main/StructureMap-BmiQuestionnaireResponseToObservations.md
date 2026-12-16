@@ -9,7 +9,7 @@
 | | | |
 | :--- | :--- | :--- |
 | *Official URL*:https://fhir.hl7.at/prenudge/appdata/r4/StructureMap/BmiQuestionnaireResponseToObservations | *Version*:0.1.1 | |
-| Active as of 2026-12-15 | *Responsible:*[The PreNUDGE Consortium](https://prenudge.at) | *Computable Name*:BmiQuestionnaireResponseToObservations |
+| Active as of 2026-12-16 | *Responsible:*[The PreNUDGE Consortium](https://prenudge.at) | *Computable Name*:BmiQuestionnaireResponseToObservations |
 
  
 BMI Q to Body Height, Body Weight and BMI Observations Bundle 
@@ -27,7 +27,7 @@ BMI Q to Body Height, Body Weight and BMI Observations Bundle
   "name" : "BmiQuestionnaireResponseToObservations",
   "title" : "BMI Q to Body Height, Body Weight and BMI Observations Bundle",
   "status" : "active",
-  "date" : "2026-12-15T11:55:22+00:00",
+  "date" : "2026-12-16T16:57:10+00:00",
   "publisher" : "The PreNUDGE Consortium",
   "contact" : [{
     "name" : "The PreNUDGE Consortium",

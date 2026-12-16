@@ -9,7 +9,7 @@
 | | | |
 | :--- | :--- | :--- |
 | *Official URL*:https://fhir.hl7.at/prenudge/appdata/r4/StructureMap/NutritionSugarSaltyFrequencyQuestionnaireResponseToObservation | *Version*:0.1.1 | |
-| Active as of 2026-12-15 | *Responsible:*[The PreNUDGE Consortium](https://prenudge.at) | *Computable Name*:NutritionSugarSaltyFrequencyQuestionnaireResponseToObservation |
+| Active as of 2026-12-16 | *Responsible:*[The PreNUDGE Consortium](https://prenudge.at) | *Computable Name*:NutritionSugarSaltyFrequencyQuestionnaireResponseToObservation |
 
  
 Nutrition Sugar Salty Frequency Q to O 
@@ -27,7 +27,7 @@ Nutrition Sugar Salty Frequency Q to O
   "name" : "NutritionSugarSaltyFrequencyQuestionnaireResponseToObservation",
   "title" : "Nutrition Sugar Salty Frequency Q to O",
   "status" : "active",
-  "date" : "2026-12-15T11:55:22+00:00",
+  "date" : "2026-12-16T16:57:10+00:00",
   "publisher" : "The PreNUDGE Consortium",
   "contact" : [{
     "name" : "The PreNUDGE Consortium",

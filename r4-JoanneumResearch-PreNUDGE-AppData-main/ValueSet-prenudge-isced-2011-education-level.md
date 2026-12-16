@@ -9,7 +9,7 @@
 | | | |
 | :--- | :--- | :--- |
 | *Official URL*:https://fhir.hl7.at/prenudge/appdata/r4/ValueSet/prenudge-isced-2011-education-level | *Version*:0.1.1 | |
-| Active as of 2026-12-15 | *Responsible:*[The PreNUDGE Consortium](https://prenudge.at) | *Computable Name*:AtPrenudgeValueSetIsced2011EducationLevel |
+| Active as of 2026-12-16 | *Responsible:*[The PreNUDGE Consortium](https://prenudge.at) | *Computable Name*:AtPrenudgeValueSetIsced2011EducationLevel |
 
  
 The six current answer groups for highest completed education in PreNUDGE. 
@@ -51,7 +51,7 @@ The six current answer groups for highest completed education in PreNUDGE.
   "title" : "AT PreNUDGE ISCED-based Education Category ValueSet",
   "status" : "active",
   "experimental" : false,
-  "date" : "2026-12-15T11:55:22+00:00",
+  "date" : "2026-12-16T16:57:10+00:00",
   "publisher" : "The PreNUDGE Consortium",
   "contact" : [{
     "name" : "The PreNUDGE Consortium",
