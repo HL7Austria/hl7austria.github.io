@@ -29,7 +29,7 @@ Other representations of profile: [CSV](../StructureDefinition-pgk-healthcare-se
   "name" : "PGKHealthcareService",
   "title" : "PGK Healthcare Service",
   "status" : "draft",
-  "date" : "2026-12-04T10:26:52+00:00",
+  "date" : "2026-12-18T08:55:59+00:00",
   "publisher" : "BRZ - Bundesrechenzentrum",
   "contact" : [{
     "name" : "BRZ - Bundesrechenzentrum",
@@ -90,7 +90,8 @@ Other representations of profile: [CSV](../StructureDefinition-pgk-healthcare-se
       "min" : 1,
       "type" : [{
         "code" : "Reference",
-        "targetProfile" : ["http://fhir.hl7.at/brz/providerdirectory/r4/StructureDefinition/pgk-ehvd-organization"]
+        "targetProfile" : ["http://fhir.hl7.at/brz/providerdirectory/r4/StructureDefinition/pgk-ehvd-organization",
+        "http://fhir.hl7.at/brz/providerdirectory/r4/StructureDefinition/pgk-hub-registered-organization"]
       }]
     },
     {

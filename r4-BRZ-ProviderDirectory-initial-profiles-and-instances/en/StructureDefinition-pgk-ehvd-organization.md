@@ -30,7 +30,7 @@ Other representations of profile: [CSV](../StructureDefinition-pgk-ehvd-organiza
   "name" : "PGKTL3Organization",
   "title" : "PGK eHVD Organization",
   "status" : "draft",
-  "date" : "2026-12-04T10:26:52+00:00",
+  "date" : "2026-12-18T08:55:59+00:00",
   "publisher" : "BRZ - Bundesrechenzentrum",
   "contact" : [{
     "name" : "BRZ - Bundesrechenzentrum",

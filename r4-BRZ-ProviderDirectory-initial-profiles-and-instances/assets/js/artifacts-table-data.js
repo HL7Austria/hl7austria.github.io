@@ -12,8 +12,8 @@ window.artifactsTableData = {
       "headingsNone":  "None"
     },
     "groupDescriptions": {
-      "-str-profile": "<p>These define constraints on FHIR resources for systems conforming to this implementation guide.</p>\n"
-      ,"-ex-example": "<p>These are example instances that show what data produced and consumed by systems conforming with this implementation guide might look like.</p>\n"
+      "-str-profile": "These define constraints on FHIR resources for systems conforming to this implementation guide."
+      ,"-ex-example": "These are example instances that show what data produced and consumed by systems conforming with this implementation guide might look like."
     },
     "rows": [
       { "p":1, "gid":"-str-profile", "g":"Structures: Resource Profiles", "n":"PGK Healthcare Service", "i":"pgk-healthcare-service", "t":"StructureDefinition", "u":"StructureDefinition-pgk-healthcare-service.html", "r":"StructureDefinition/pgk-healthcare-service", "d":"<p>TBD</p>" },
