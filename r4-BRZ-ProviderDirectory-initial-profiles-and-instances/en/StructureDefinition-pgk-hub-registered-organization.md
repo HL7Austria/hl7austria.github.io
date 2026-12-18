@@ -30,7 +30,7 @@ Other representations of profile: [CSV](../StructureDefinition-pgk-hub-registere
   "name" : "PGKHubRegisteredOrganization",
   "title" : "PGK Hub-Registrated Organization",
   "status" : "draft",
-  "date" : "2026-12-18T08:55:59+00:00",
+  "date" : "2026-12-18T09:37:48+00:00",
   "publisher" : "BRZ - Bundesrechenzentrum",
   "contact" : [{
     "name" : "BRZ - Bundesrechenzentrum",

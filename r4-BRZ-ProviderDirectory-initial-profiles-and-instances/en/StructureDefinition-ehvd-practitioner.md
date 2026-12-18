@@ -29,7 +29,7 @@ Other representations of profile: [CSV](../StructureDefinition-ehvd-practitioner
   "name" : "eHVDPractitioner",
   "title" : "eHVD Practitioner",
   "status" : "draft",
-  "date" : "2026-12-18T08:55:59+00:00",
+  "date" : "2026-12-18T09:37:48+00:00",
   "publisher" : "BRZ - Bundesrechenzentrum",
   "contact" : [{
     "name" : "BRZ - Bundesrechenzentrum",
@@ -73,13 +73,20 @@ Other representations of profile: [CSV](../StructureDefinition-ehvd-practitioner
     {
       "id" : "Practitioner.identifier",
       "path" : "Practitioner.identifier",
-      "min" : 1
+      "min" : 2
     },
     {
       "id" : "Practitioner.identifier:GDA-OID",
       "path" : "Practitioner.identifier",
       "sliceName" : "GDA-OID",
       "min" : 1
+    },
+    {
+      "id" : "Practitioner.identifier:VPNR",
+      "path" : "Practitioner.identifier",
+      "sliceName" : "VPNR",
+      "min" : 1,
+      "max" : "1"
     },
     {
       "id" : "Practitioner.active",

@@ -13,7 +13,7 @@
   "version" : "0.1.0",
   "name" : "ProviderDirectory",
   "status" : "draft",
-  "date" : "2026-12-18T08:55:59+00:00",
+  "date" : "2026-12-18T09:37:48+00:00",
   "publisher" : "BRZ - Bundesrechenzentrum",
   "contact" : [{
     "name" : "BRZ - Bundesrechenzentrum",
@@ -547,10 +547,10 @@
       },
       {
         "url" : "http://hl7.org/fhir/StructureDefinition/implementationguide-page",
-        "valueUri" : "StructureDefinition-pgk-hub-affiliation.html"
+        "valueUri" : "StructureDefinition-pgk-hub-affiliation-ehvd.html"
       }],
       "reference" : {
-        "reference" : "StructureDefinition/pgk-hub-affiliation"
+        "reference" : "StructureDefinition/pgk-hub-affiliation-ehvd"
       },
       "name" : "PGK Hub Affiliation",
       "description" : "This profile defines the requirements for a FHIR OrganizationAffiliation representing the relationship between a PGK Hub operator and a healthcare organization. The PGK Hub operator is referenced through the organization element, while the healthcare organization is referenced through the participatingOrganization element.",
@@ -563,10 +563,10 @@
       },
       {
         "url" : "http://hl7.org/fhir/StructureDefinition/implementationguide-page",
-        "valueUri" : "StructureDefinition-pgk-hub-affiliation-ehvd.html"
+        "valueUri" : "StructureDefinition-pgk-hub-affiliation.html"
       }],
       "reference" : {
-        "reference" : "StructureDefinition/pgk-hub-affiliation-ehvd"
+        "reference" : "StructureDefinition/pgk-hub-affiliation"
       },
       "name" : "PGK Hub Affiliation",
       "description" : "This profile defines the requirements for a FHIR OrganizationAffiliation representing the relationship between a PGK Hub operator and a healthcare organization. The PGK Hub operator is referenced through the organization element, while the healthcare organization is referenced through the participatingOrganization element.",
@@ -691,6 +691,11 @@
       "page" : [{
         "nameUrl" : "index.html",
         "title" : "Home",
+        "generation" : "markdown"
+      },
+      {
+        "nameUrl" : "oid-lifecycle.html",
+        "title" : "Oid Lifecycle",
         "generation" : "markdown"
       }]
     },
