@@ -1,0 +1,315 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE HTML>
+
+
+
+<html xml:lang="en" xmlns="http://www.w3.org/1999/xhtml" lang="en" dir="ltr">
+  <head>
+    <meta content="text/html;charset=utf-8" http-equiv="Content-Type"/>
+    <title>Gda Oid Lifecycle -  v0.1.0</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <meta name="author" content="http://hl7.org/fhir"/>
+
+    <link href="fhir.css" rel="stylesheet"/>
+
+    <!-- Bootstrap core CSS -->
+    <link href="assets/css/bootstrap-fhir.css" rel="stylesheet"/>
+
+    <!-- Project extras -->
+    <link href="assets/css/pygments-manni.css" rel="stylesheet"/>
+    <link href="assets/css/jquery-ui.css" rel="stylesheet"/>
+  	<link href="assets/css/prism.css" rel="stylesheet" />
+    <link href="assets/css/liquid.css" rel="stylesheet" />
+    <link href="assets/css/project.css" rel="stylesheet"/>
+  	<!-- Placeholder for child template CSS declarations -->
+
+    <script type="text/javascript" src="fhir-table-scripts.js"> </script>
+    <script type="text/javascript" src="fhir-publisher-scripts.js"> </script>
+    <script type="text/javascript" src="assets/js/direction-management.js"> </script>
+
+    <!-- HTML5 shim and Respond.js IE8 support of HTML5 elements and media queries -->
+    <!--[if lt IE 9]>
+    <script src="assets/js/html5shiv.js"></script>
+    <script src="assets/js/respond.min.js"></script>
+    <![endif]-->
+
+    <!-- Favicons -->
+    <link rel="fhir-logo" sizes="144x144" href="assets/ico/icon-fhir-144.png"/>
+    <link rel="fhir-logo" sizes="114x114" href="assets/ico/icon-fhir-114.png"/>
+    <link rel="fhir-logo" sizes="72x72" href="assets/ico/icon-fhir-72.png"/>
+    <link rel="fhir-logo" href="assets/ico/icon-fhir-57.png"/>
+    <link rel="shortcut icon" href="assets/ico/favicon.png"/>
+  </head>
+  <body>
+
+	  <script type="text/javascript" src="assets/js/prism.js"></script>
+	  <script type="text/javascript" src="assets/js/prism-fhirpath.js"></script>
+	  <script type="text/javascript" src="assets/js/prism-cql.js"></script>
+    <script type="text/javascript" src="assets/js/mermaid-init.js"></script>
+    <style type="text/css">h2{--heading-prefix:"2"}
+    h3,h4,h5,h6{--heading-prefix:"2"}</style>
+    <div id="segment-header" class="segment">  <!-- segment-header -->
+      <div class="container">  <!-- container -->
+
+        <!-- Placeholder for child template header declarations -->
+
+
+        <div id="ig-status" data-fhir="generated">
+          <p><span style="font-size:12pt;font-weight:bold"></span>
+            <br/>
+            <span style="display:inline-block;">0.1.0 - ci-build
+
+
+            </span>
+          </p>
+        </div>
+      </div> <!-- /container -->
+    </div>  <!-- /segment-header -->
+
+    <div id="segment-navbar" class="segment" data-fhir="generated">  <!-- segment-navbar -->
+      <div id="stripe"> </div>
+      <div class="container">  <!-- container -->
+        <!-- HEADER CONTENT -->
+
+        <nav class="navbar navbar-inverse">
+          <!--status-bar-->
+          <div class="container">
+
+            <button data-target=".navbar-inverse-collapse" class="navbar-toggle" data-toggle="collapse" type="button">
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+            </button>
+            <a class="navbar-brand hidden" href="http://hl7.org/fhir/R4/index.html">FHIR</a>
+            <div class="nav-collapse collapse navbar-inverse-collapse">
+              <!-- menu.xml  -->
+
+<ul xmlns="http://www.w3.org/1999/xhtml" class="nav navbar-nav">
+  <li>
+    <a href="index.html">Home</a>
+  </li>
+  <li>
+    <a href="artifacts.html">Artifacts</a>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="index.html" class="dropdown-toggle">Design Choices
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="gda-oid-lifecycle.html">GDA-OID Lifecycle</a>
+      </li>
+    </ul>
+  </li>
+</ul>
+            </div>  <!-- /.nav-collapse -->
+
+              
+
+          </div>  <!-- /.container -->
+        </nav>  <!-- /.navbar -->
+      <!-- /HEADER CONTENT -->
+      </div>  <!-- /container -->
+    </div>  <!-- /segment-navbar -->
+    <!--status-bar-->
+
+    <div id="segment-breadcrumb" class="segment" data-fhir="generated">  <!-- segment-breadcrumb -->
+      <div class="container">  <!-- container -->
+        <ul class="breadcrumb">
+          <li><a href='toc.html'><b>Table of Contents</b></a></li><li><b>Gda Oid Lifecycle</b></li>
+
+        </ul>
+      </div>  <!-- /container -->
+    </div>  <!-- /segment-breadcrumb -->
+
+    <a name="top"> </a>
+    <div id="segment-content" class="segment">  <!-- segment-content -->
+      <div class="container">  <!-- container -->
+        <div class="row">
+          <div class="inner-wrapper">
+
+<style type="text/css">
+h2:before{color:silver;counter-increment:section;content:var(--heading-prefix) " ";}
+h3:before{color:silver;counter-increment:sub-section;content:var(--heading-prefix) "." counter(sub-section) " ";}
+h4:before{color:silver;counter-increment:composite;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) " ";}
+h5:before{color:silver;counter-increment:detail;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) "." counter(detail) " ";}
+h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) "." counter(detail) "." counter(more-detail)" ";}
+</style>
+<div class="col-12">
+  <!--ReleaseHeader--><p id="publish-box">ProviderDirectory - Local Development build (v0.1.0) built by the FHIR (HL7® FHIR® Standard) Build Tools. See the <a href='http://fhir.hl7.at/brz/providerdirectory/r4/history.html'>Directory of published versions</a></p><!--EndReleaseHeader-->
+  <h2>Gda Oid Lifecycle</h2>
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <p><!-- white space is critical inside of capture --></p>
+<div>
+<!-- do not remove - needed to prevent Jekyll from adding a p tag to any non block level element in the markdown.-->
+</div>
+<h3 id="modellierung-von-gda-oids-ressourcen-hierarchien-und-statusverwaltung">Modellierung von GDA-OIDs, Ressourcen-Hierarchien und Statusverwaltung</h3>
+<h4 id="grundsätze">Grundsätze</h4>
+<p>Die GDA-OID (Gesundheitsdiensteanbieter-Object-Identifier) ist in diesem Implementation Guide der primäre fachliche Identifikator eines Gesundheitsdiensteanbieters (GDA).</p>
+
+<p>Dies gilt sowohl für natürliche Personen (Practitioner), beispielsweise Ärztinnen, Ärzte und Hebammen, als auch für Organisationen (Organization), beispielsweise Ordinationen, Gruppenpraxen und Krankenanstalten.</p>
+
+<p>Jedem GDA ist genau eine GDA-OID als primärer Identifikator zugeordnet. Eine GDA-OID identifiziert ausschließlich den GDA, für den sie vergeben wurde. Weitere fachliche Identifikatoren können ergänzend geführt werden. Die GDA-OID ist unabhängig von der technischen Ressourcen-ID (Resource.id).</p>
+
+<h4 id="vergabe-und-übernahme-bestehender-oids">Vergabe und Übernahme bestehender OIDs</h4>
+<p>Neu vergebene GDA-OIDs werden grundsätzlich unterhalb der folgenden Teilbäume des österreichischen eHealth-OID-Baums angelegt:</p>
+<ul>
+  <li>Organizations <code class="language-plaintext highlighter-rouge">1.2.40.0.34.3.1</code></li>
+  <li>Practitioner <code class="language-plaintext highlighter-rouge">1.2.40.0.34.3.2</code></li>
+</ul>
+
+<p>Verfügt ein GDA bereits über eine für diesen Zweck geeignete und registrierte OID, kann diese unter Berücksichtigung der geltenden Registrierungs- und Vergaberegeln als GDA-OID übernommen werden.</p>
+
+<p>Eine solche OID kann auch außerhalb der oben genannten Teilbäume liegen. Die Übernahme darf nicht zu einer mehrfachen primären Identifikation desselben GDA führen. Eine bereits offiziell zugewiesene GDA-OID ist vorrangig zu verwenden.</p>
+
+<h4 id="natürliche-personen">Natürliche Personen</h4>
+<p>Die GDA-OID einer natürlichen Person bleibt über deren gesamte Lebensdauer unverändert. Änderungen des Namens, des Tätigkeitsortes, der organisatorischen Zugehörigkeit oder der beruflichen Tätigkeit führen nicht zur Vergabe einer neuen GDA-OID. (TODO: ist das auch so, wenn GDA XY zuerst Hebamme und dann Arzt wird?)</p>
+
+<p>Die GDA-OID identifiziert die Person unabhängig von ihren jeweiligen beruflichen Rollen und den Organisationen, für die sie tätig ist.</p>
+
+<h4 id="einzelordinationen-und-gruppenpraxen">Einzelordinationen und Gruppenpraxen</h4>
+<p>Natürliche Personen und die Organisationen, in denen sie tätig sind, werden als eigenständige Entitäten identifiziert. Dies gilt gleichermaßen für Einzelordinationen und Gruppenpraxen.</p>
+
+<p>Eine Gruppenpraxis besitzt eine eigene GDA-OID. Jede darin tätige Person behält ihre persönliche GDA-OID. Auch bei einer Einzelordination unterscheiden sich die GDA-OID der Ordination und jene der dort tätigen Person.</p>
+
+<p>Der Eintritt in eine Praxis, der Austritt aus einer Praxis oder der Wechsel zwischen Praxen verändert die persönliche GDA-OID nicht.</p>
+
+<h4 id="organisationen-mit-suborganisationen">Organisationen mit Suborganisationen</h4>
+<p>Organisationen können im Rahmen ihrer Registrierungsberechtigung innerhalb ihres eigenen OID-Unterbaums weitere OIDs zur Identifikation von Suborganisationen vergeben, beispielsweise für Abteilungen einer Krankenanstalt.</p>
+
+<p>Eine solche Sub-OID identifiziert die jeweilige Suborganisation und ersetzt nicht die GDA-OID der übergeordneten Organisation. Nicht jede Sub-OID stellt automatisch eine registrierte GDA-OID dar.</p>
+
+<p>Organisatorische Beziehungen werden in FHIR explizit, mittels <code class="language-plaintext highlighter-rouge">Organization.partOf</code>, abgebildet und dürfen nicht ausschließlich aus der OID-Struktur abgeleitet werden.</p>
+
+<h4 id="krankenanstalten-mit-mehreren-standorten">Krankenanstalten mit mehreren Standorten</h4>
+<p>Eine Krankenanstalt, die eine einzige organisatorische Einheit bildet, besitzt unabhängig von der Anzahl ihrer Standorte genau eine GDA-OID. Sie tritt nach außen unter dieser gemeinsamen GDA-OID auf.</p>
+
+<p>In diesem Fall ist der Krankenanstalt eine gemeinsame vierstellige Krankenanstaltennummer (KANR) zugeordnet. Die Unterscheidung der einzelnen Standorte erfolgt über die jeweilige Sub-KANR. Unterschiedliche Sub-KANR begründen keine eigenständigen GDA-OIDs.</p>
+
+<p>Die Standorte können als eigenständige Location-Ressourcen abgebildet werden, die auf dieselbe Organization verweisen. Die bloße Existenz mehrerer Standorte ist von der Existenz eigenständiger Suborganisationen zu unterscheiden.</p>
+
+<h4 id="inaktivierung-und-wiederverwendung">Inaktivierung und Wiederverwendung</h4>
+<p>Eine einmal vergebene GDA-OID bleibt dauerhaft dem ursprünglich identifizierten GDA zugeordnet. Sie darf auch nach Beendigung der Tätigkeit einer Person, deren Ableben oder der Auflösung einer Organisation nicht an einen anderen GDA vergeben werden.</p>
+
+<p>Wird ein GDA inaktiv, ist die entsprechende FHIR-Ressource mittels <code class="language-plaintext highlighter-rouge">Practitioner.active = false</code> beziehungsweise <code class="language-plaintext highlighter-rouge">Organization.active = false</code> als inaktiv zu kennzeichnen. Die bisherige GDA-OID bleibt in der Ressource erhalten, solange diese geführt wird, und ermöglicht weiterhin die eindeutige historische Zuordnung.</p>
+
+<p>Wird derselbe GDA zu einem späteren Zeitpunkt wieder aktiv, ist bei fortbestehender Identität die bisherige GDA-OID weiterzuverwenden. Eine neue GDA-OID ist nicht allein aufgrund der zwischenzeitlichen Inaktivität zu vergeben.</p>
+
+<h5 id="zusammenspiel-von-fhir-active-und-oid-metadatenstatus">Zusammenspiel von FHIR <code class="language-plaintext highlighter-rouge">active</code> und OID-Metadatenstatus</h5>
+
+<p>Es ist strikt zwischen dem operativen Status der FHIR-Ressource im eHVD und dem Metadaten-Status der OID im zentralen OID-Repository zu unterscheiden:</p>
+
+<ul>
+  <li>FHIR-Status (<code class="language-plaintext highlighter-rouge">Practitioner.active</code> / <code class="language-plaintext highlighter-rouge">Organization.active</code>):
+    <ul>
+      <li>Kennzeichnet die fachliche/operative Aktivität des GDA im laufenden Betrieb.</li>
+      <li>Wird ein GDA inaktiv (z. B. durch Ruhestand, temporäre Schließung einer Ordination oder Ableben), wird die FHIR-Ressource über <code class="language-plaintext highlighter-rouge">active = false</code> als inaktiv gekennzeichnet.</li>
+      <li>Die vergebene GDA-OID bleibt in der FHIR-Ressource unverändert erhalten, um bestehende Referenzen und die historische Zuordnung in Alt- und Archivdokumenten eindeutig zu gewährleisten.</li>
+      <li>Bei einer späteren Wiederaufnahme der Tätigkeit wird die bestehende GDA-OID unverändert weiterverwendet.</li>
+    </ul>
+  </li>
+  <li>OID-Repository-Metadatenstatus (<code class="language-plaintext highlighter-rouge">status</code>):
+    <ul>
+      <li>Beschreibt den technisch-administrativen Zustand der OID im OID-Verzeichnis der Stammregistrierungsstelle (EHSREG):
+        <ul>
+          <li><code class="language-plaintext highlighter-rouge">active</code>: Die OID ist gültig, bestätigt und aktiv im Register eingetragen.</li>
+          <li><code class="language-plaintext highlighter-rouge">inactive</code>: Die OID wurde durch eine andere OID ersetzt.</li>
+          <li><code class="language-plaintext highlighter-rouge">retired</code>: Die OID war ehemals gültig, ist außer Kraft gesetzt und darf für neue Datenaustausch-Vorgänge nicht mehr verwendet werden.</li>
+          <li><code class="language-plaintext highlighter-rouge">invalid</code>: Der Registrierungsantrag wurde zurückgewiesen oder die OID von vornherein als ungültig erklärt.</li>
+        </ul>
+      </li>
+    </ul>
+  </li>
+</ul>
+
+<h5 id="alias-oid">Alias-OID?</h5>
+
+<p>Eine Alias-OID (Synonym-OID) ist ein Verweis auf eine andere, primäre OID. Das eigentliche Objekt existiert weiterhin nur einmal, wird aber aus technischen oder organisatorischen Gründen über eine zweite OID verlinkt.</p>
+
+<p>Alias-OIDs kommen vor allem in diesem Zusammenhang vor allem vor, wenn ein Objekt bereits in einem externen OID-Baum (z. B. international) oder einem anderen Teilbaum registriert wurde, kann im eHealth-Teilbaum eine Alias-OID hinterlegt werden, die auf die ursprüngliche OID verweist.</p>
+
+<p>Da Alias-OIDs einen erhöhten administrativen Aufwand bedeuten, müssen sie bei der Stammregistrierungsstelle (EHSREG) explizit begründet werden. Sie dienen als Brücke bei technischen Einschränkungen und ersetzen nicht die primäre OID-Struktur.</p>
+
+<h4 id="referenzen">Referenzen</h4>
+<ul>
+  <li>Leitfaden Object Identifier (OID) für das österreichische Gesundheitswesen, Version 1.0.0</li>
+  <li>OID-Verwaltung im österreichischen Gesundheitsportal https://www.gesundheit.gv.at/service/professional/it-services/oid-verwaltung.html</li>
+</ul>
+
+
+
+</div>
+        </div>  <!-- /inner-wrapper -->
+      </div>  <!-- /row -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-content -->
+
+  <script type="text/javascript" src="assets/js/jquery.js"> </script>     <!-- note keep space here, otherwise it will be transformed to empty tag -> fails -->
+  <script type="text/javascript" src="assets/js/jquery-ui.min.js"> </script>
+  <script type="text/javascript" src="assets/js/flags.js"> </script>
+
+  <script type="text/javascript" src="assets/js/window-hash.js"> </script>
+  <script type="text/javascript" src="assets/js/togglechanges.js"> </script>
+  <script type="text/javascript" src="assets/js/requirements-table.js"> </script>
+  <a name="bottom"> </a>
+  <div id="segment-footer" igtool="footer" class="segment">  <!-- segment-footer -->
+    <div class="container" data-fhir="generated">  <!-- container -->
+
+      <div class="inner-wrapper">
+        <p>
+
+
+
+          IG © 2026+ <a style="color:var(--footer-hyperlink-text-color)" href="http://brz.gv.at">BRZ - Bundesrechenzentrum</a>.  
+          Package hl7.at.fhir.brz.providerdirectory.r4#0.1.0 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>.
+          Generated 
+  <span title="2026-12-18 10:45:00 +0000">
+    2026-12-18
+  </span>
+
+          <br/>
+          <span style="color: var(--footer-highlight-text-color)">
+                      Links: <a style="color: var(--footer-hyperlink-text-color)" href="toc.html">Table of Contents</a> |
+                 <a style="color: var(--footer-hyperlink-text-color)" href="../qa.html">QA Report</a>
+                 
+                
+          </span>
+        </p>
+      </div>  <!-- /inner-wrapper -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-footer -->
+  
+  <div id="segment-post-footer" class="segment hidden">  <!-- segment-post-footer -->
+    <div class="container">  <!-- container -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-post-footer -->
+
+  <!-- JS and analytics only. -->
+  <!-- Bootstrap core JavaScript
+  ================================================== -->
+  <!-- Placed at the end of the document so the pages load faster -->
+  <script type="text/javascript" src="assets/js/bootstrap.min.js"> </script>
+  <script type="text/javascript" src="assets/js/respond.min.js"> </script>
+  <script type="text/javascript" src="assets/js/anchor.min.js"> </script>
+  <script type="text/javascript" src="assets/js/clipboard.min.js"> </script>
+  <script type="text/javascript" src="assets/js/clipboard-btn.js"> </script>
+  <script type="text/javascript" src="assets/js/anchor-hover.js"> </script>
+  <!-- Analytics Below
+  ================================================== -->
+  </body>
+</html>
+
