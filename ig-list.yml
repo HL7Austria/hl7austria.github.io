@@ -1,0 +1,185 @@
+# Curated list of the Implementation Guides shown on https://fhir.hl7.at
+#
+# Title, description, version and FHIR version are NOT maintained here. They come from
+# the sushi-config.yaml of each repository. See update_index.py.
+#
+# igs[]:
+#   repo            repository in github.com/HL7Austria (required)
+#   org             key into "orgs" below (required)
+#   official        true = official HL7 Austria IG, false = member IG (required)
+#   preview_prefix  old preview directories were named <preview_prefix>-<branch>. Used by
+#                   404.html and prune_previews.py
+#   publication     directory written by the IG Publisher's go-publish, if there is one
+#   snapshots[]     directories to keep that were not created by go-publish:
+#                     dir, kind (ballot | release), label (optional),
+#                     date (optional, YYYY-MM-DD, default: build date from the manifest),
+#                     listed (optional, false = keep the directory but do not show it)
+#   title, description   optional, override sushi-config.yaml
+#   category        optional topic, default: "category" in package-list.json
+#   superseded_by   optional, repo name of the successor
+#   ballot          optional: {start: YYYY-MM-DD, end: YYYY-MM-DD, comments_url: https://...}
+#
+# A new ballot directory must be added to "snapshots". Otherwise it is not shown, and
+# prune_previews.py treats it as an outdated preview.
+
+orgs:
+  hl7at:      {name: HL7 Austria, short: HL7AT}
+  tcfhir:     {name: TC FHIR® AG (HL7 Austria), short: TC FHIR}
+  elga:       {name: ELGA GmbH, short: ELGA}
+  ages:       {name: AGES, short: AGES}
+  aist:       {name: AIST, short: AIST}
+  ait:        {name: AIT, short: AIT}
+  brz:        {name: Bundesrechenzentrum (BRZ), short: BRZ}
+  joanneum:   {name: Joanneum Research, short: Joanneum}
+  linkedcare: {name: Linked Care Consortium, short: Linked Care}
+  naboto:     {name: Naboto, short: Naboto}
+
+igs:
+  - repo: HL7-AT-FHIR-Core-R4
+    org: hl7at
+    official: true
+    preview_prefix: r4-core
+    publication: HL7-AT-FHIR-Core-R4
+    snapshots:
+      - {dir: r4-core-ballot_2026_03, kind: ballot, label: STU3}
+      # same content as the formal publication 2.0.0
+      - {dir: r4-core-STU2, kind: release, label: STU2, listed: false}
+      - {dir: r4-core-ballot_2024_stu2, kind: ballot, label: STU2}
+      - {dir: r4-core-STU1, kind: release, label: STU1}
+      - {dir: r4-core-ballot_2021_01, kind: ballot, label: STU1}
+
+  - repo: HL7-AT-FHIR-Core-R5
+    org: hl7at
+    official: true
+    preview_prefix: r5-core
+    publication: HL7-AT-FHIR-Core-R5
+    snapshots:
+      - {dir: r5-core-ballot_2026_03, kind: ballot, label: STU3}
+      # same content as the formal publication 2.0.0
+      - {dir: r5-core-STU2, kind: release, label: STU2, listed: false}
+      - {dir: r5-core-ballot_2024_stu2, kind: ballot, label: STU2}
+
+  - repo: HL7-AT-Reference-IG
+    org: hl7at
+    official: true
+    preview_prefix: HL7-AT-Reference-IG
+
+  - repo: HL7-AT-WORKSHOP-FHIRIGInfrastructure
+    org: hl7at
+    official: true
+    preview_prefix: ig-infrastructure
+
+  - repo: TC-FHIR-AG-Messaging-R5
+    org: tcfhir
+    official: false
+    preview_prefix: r5-TC-FHIR-AG-Messaging-R5
+
+  - repo: TC-FHIR-AG-Scheduling-R5
+    org: tcfhir
+    official: false
+    preview_prefix: r5-TC-FHIR-AG-Scheduling-R5
+    publication: tc/wg/scheduling/r5
+    snapshots:
+      - {dir: r5-TC-FHIR-AG-Scheduling-R5-ballot_2025_informative, kind: ballot, label: Informative}
+
+  - repo: ELGA-AustrianPatientSummary-R4
+    org: elga
+    official: false
+    preview_prefix: r4-ELGA-AustrianPatientSummary
+    publication: elga/aps/r4
+    snapshots:
+      - {dir: r4-ELGA-AustrianPatientSummary-ballot_2025_stu1, kind: ballot, label: STU1}
+
+  - repo: ELGA-e-Diagnose-R4
+    org: elga
+    official: false
+    preview_prefix: r4-ELGA-e-Diagnose
+    snapshots:
+      - {dir: r4-ELGA-e-Diagnose-ballot_2026_03, kind: ballot}
+
+  - repo: ELGA-e-Medikation-R4
+    org: elga
+    official: false
+    preview_prefix: r4-ELGA-e-Medikation
+    snapshots:
+      - {dir: r4-ELGA-e-Medikation-ballot_2026_03, kind: ballot}
+
+  - repo: ELGA-FHIR-e-Medikation-R5
+    org: elga
+    official: false
+    preview_prefix: r5-ELGA-e-medikation
+
+  - repo: ELGA-IV-Diabetes-R4
+    org: elga
+    official: false
+    preview_prefix: r4-ELGA-IV-Diabetes
+
+  - repo: ELGA-IV-Herzinsuffizienz-R4
+    org: elga
+    official: false
+    preview_prefix: r4-ELGA-IV-Herzinsuffizienz
+
+  - repo: ELGA-MOPED-R5
+    org: elga
+    official: false
+    preview_prefix: r5-ELGA-MOPED
+
+  - repo: AGES-MedicinalProduct-R5
+    org: ages
+    official: false
+    preview_prefix: r5-AGES-MedicinalProduct
+
+  - repo: AIST-PICA-R4
+    org: aist
+    official: false
+    preview_prefix: r4-pica
+
+  - repo: AIST-PICA-R5
+    org: aist
+    official: false
+    preview_prefix: r5-pica
+
+  - repo: AIST-TrustworthyAI-R5
+    org: aist
+    official: false
+    preview_prefix: r5-aist-trustworthyai
+
+  - repo: AIT-KIOLA-R4
+    org: ait
+    official: false
+    preview_prefix: r4-kiola
+
+  - repo: BRZ-ProviderDirectory-R4
+    org: brz
+    official: false
+    preview_prefix: r4-BRZ-ProviderDirectory
+
+  - repo: JoanneumResearch-PreNUDGE-AppData-R4
+    org: joanneum
+    official: false
+    preview_prefix: r4-JoanneumResearch-PreNUDGE-AppData
+    snapshots:
+      - {dir: r4-JoanneumResearch-PreNUDGE-AppData-0.1.1, kind: release}
+      # rebuilt in December 2026, so the build date is not the release date
+      - {dir: r4-JoanneumResearch-PreNUDGE-AppData-0.1.0, kind: release, date: 2026-08-26}
+      - {dir: r4-JoanneumResearch-PreNUDGE-AppData-ballot_2026_info1, kind: ballot, label: Informative}
+
+  - repo: LinkedCare
+    org: linkedcare
+    official: false
+    preview_prefix: r5-LinkedCare
+    snapshots:
+      - {dir: r5-LinkedCare-ballot_2023_01, kind: ballot}
+
+  - repo: NABOTO-IG
+    org: naboto
+    official: false
+    preview_prefix: r4-naboto
+
+# Repositories with a sushi-config.yaml that are deliberately not listed.
+# Any other unlisted repository causes a warning in the workflow run.
+ignore:
+  - ELGA-Core-R4                        # not listed so far
+  - HL7-AT-WORKSHOP-FHIRArsonists2022   # workshop
+  - arsonists_workshop_HL7JT_2024       # workshop
+  - ig-bricks                           # technical examples

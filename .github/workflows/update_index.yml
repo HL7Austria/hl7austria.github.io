@@ -1,54 +1,69 @@
-# Workflow to create a landing page for the ig publisher based on the libraries present on server
+# Regenerates the data of the landing page (index.html).
+#
+# This file must exist on "pages" (push trigger) AND on "master" (GitHub runs schedules
+# and manual starts only from the default branch). Keep both copies identical.
 
 name: UpdateIndex
 
-# Run on updates to the master
 on:
+  # formal publications, ballot snapshots and changes to ig-list.yml
   push:
     branches: [ pages ]
+  # changes in the IG repositories and on build.fhir.org, which cause no push here
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-index
 
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
 
-    - name: Checkout the rendered Implementation Guide
+    - name: Checkout only the files the scripts need
       uses: actions/checkout@v4
       with:
-        repository: HL7Austria/hl7austria.github.io
-        path: .
+        ref: pages
+        filter: blob:none
+        sparse-checkout-cone-mode: false
+        sparse-checkout: |
+          /*.py
+          /*.yml
+          /index.html
+          package-list.json
+          package.manifest.json
+          /*/*-mappings.html
 
     - name: Install Python
-      if: success()
       uses: actions/setup-python@v5
       with:
         python-version: '3.12'
 
-    - name: Install Dependencies
-      run: |
-        python -m pip install --upgrade pip
-        pip install pyyaml
+    - name: Install dependencies
+      run: pip install pyyaml
 
-    - name: Update page with all other IG versions
-      run: |
-        python update_other.py
+    - name: Update landing page
+      env:
+        GITHUB_TOKEN: ${{ github.token }}
+      run: python update_index.py
 
-    - name: Update page for published IGs
-      run: |
-        python update_published.py
+    - name: Execute fix naming script
+      run: python fix_naming.py
 
-    - name: Execute Fix Naming Script
-      run: |
-        python fix_naming.py
-
-    - name: Commit files
+    - name: Commit and push changes
       run: |
         git config --local user.email "hl7at@github.com"
         git config --local user.name "HL7 Austria Github Action"
-        git add .
+        git add --update
+        if git diff --cached --quiet; then
+          echo "No changes"
+          exit 0
+        fi
         git commit -m "Update landing page index.html"
-    - name: Push changes
-      uses: ad-m/github-push-action@master
-      with:
-        github_token: ${{ secrets.GITHUB_TOKEN }}
-        branch: pages
+        git pull --rebase origin pages
+        git push origin HEAD:pages

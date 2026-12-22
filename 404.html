@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Seite nicht gefunden — HL7® Austria FHIR® IG-Registry</title>
+<style>
+  body{margin:0; background:#F4F6F8; color:#16202E; font:15px/1.6 system-ui,sans-serif}
+  header{background:#16202E; border-bottom:3px solid #C8102E; padding:20px 0}
+  header a{color:#fff; font-weight:700; font-size:18px; text-decoration:none}
+  .wrap{max-width:760px; margin:0 auto; padding:0 20px}
+  main{background:#fff; border:1px solid #E4E7EC; border-radius:12px; padding:8px 24px 18px; margin-top:28px}
+  h1{font-size:20px} a{color:#1F5FA8} code{word-break:break-all}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a href="/">HL7® Austria FHIR® IG-Registry</a></div></header>
+<div class="wrap"><main>
+  <h1>Seite nicht gefunden</h1>
+  <div id="msg"><p>Unter dieser Adresse gibt es keinen Inhalt.</p></div>
+  <p><a href="/">Zur Übersicht aller Implementation Guides</a></p>
+</main></div>
+<script>
+// Old preview directories were named /<prefix>-<branch>/. Point to the working version on build.fhir.org.
+(async () => {
+  const segment = decodeURIComponent(location.pathname.split('/')[1] || '');
+  const page = new DOMParser().parseFromString(await (await fetch('/index.html')).text(), 'text/html');
+  const igs = JSON.parse(page.getElementById('ig-data').textContent).igs;
+  const ig = igs.filter(i => i.prefix && segment.startsWith(i.prefix + '-'))
+    .sort((a, b) => b.prefix.length - a.prefix.length)[0];
+  if (!ig) return;
+  const branch = segment.slice(ig.prefix.length + 1);
+  const build = branch === 'main' ? ig.ci : ig.drafts.find(d => d.branch === branch);
+  const box = document.getElementById('msg');
+  box.replaceChildren();
+  const add = (text, url, label) => {
+    const p = document.createElement('p');
+    p.append(text);
+    if (url) { const a = document.createElement('a'); a.href = url; a.textContent = label; p.append(a); }
+    box.append(p);
+  };
+  add(`Arbeitsversionen werden nicht mehr auf fhir.hl7.at veröffentlicht, sondern auf build.fhir.org. Gesucht: ${ig.title}, Zweig „${branch}“.`);
+  if (build) add('', build.url, 'Diese Arbeitsversion auf build.fhir.org öffnen');
+  else {
+    add('Für diesen Zweig ist derzeit kein Build bekannt. ', `https://build.fhir.org/ig/HL7Austria/${ig.repo}/branches/`, 'Alle Zweige auf build.fhir.org');
+    add('', `https://github.com/HL7Austria/${ig.repo}`, 'Quellen auf GitHub');
+  }
+  add('', `/#${ig.repo}`, 'Publizierte Fassungen und Ballots dieses Implementation Guides');
+})();
+</script>
+</body>
+</html>
