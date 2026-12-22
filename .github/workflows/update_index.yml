@@ -1,0 +1,70 @@
+# Regenerates the data of the landing page (index.html).
+#
+# This file must exist on "pages" (push trigger) AND on "master" (GitHub runs schedules
+# and manual starts only from the default branch). Keep both copies identical.
+
+name: UpdateIndex
+
+on:
+  # formal publications, ballot snapshots
+  push:
+    branches: [ pages ]
+  # changes in the IG repositories and on build.fhir.org, which cause no push here
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-index
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+
+    - name: Checkout only the files the scripts need
+      uses: actions/checkout@v4
+      with:
+        ref: pages
+        filter: blob:none
+        sparse-checkout-cone-mode: false
+        sparse-checkout: |
+          /*.py
+          /index.html
+          /package-registry.json
+          package-list.json
+          /*/snapshot.json
+          package.manifest.json
+          /*/*-mappings.html
+
+    - name: Install Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: '3.12'
+
+    - name: Install dependencies
+      run: pip install pyyaml
+
+    - name: Update landing page
+      env:
+        GITHUB_TOKEN: ${{ github.token }}
+      run: python update_index.py
+
+    - name: Execute fix naming script
+      run: python fix_naming.py
+
+    - name: Commit and push changes
+      run: |
+        git config --local user.email "hl7at@github.com"
+        git config --local user.name "HL7 Austria Github Action"
+        git add --update
+        if git diff --cached --quiet; then
+          echo "No changes"
+          exit 0
+        fi
+        git commit -m "Update landing page index.html"
+        git pull --rebase origin pages
+        git push origin HEAD:pages
