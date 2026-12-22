@@ -4,21 +4,22 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>HL7® Austria FHIR® IG-Registry</title>
+<link rel="icon" href="assets/images/favicon.ico">
 <meta name="description" content="Alle FHIR® Implementierungsleitfäden von HL7® Austria und seinen Mitgliedern.">
 <style>
-  @font-face{font-family:'Archivo'; font-weight:500 800; font-display:swap; src:url(assets/fonts/archivo.woff2) format('woff2')}
+  @font-face{font-family:'Inter Tight'; font-weight:400 700; font-display:swap; src:url(assets/fonts/inter-tight.woff2) format('woff2')}
   @font-face{font-family:'Inter'; font-weight:400 600; font-display:swap; src:url(assets/fonts/inter.woff2) format('woff2')}
   @font-face{font-family:'IBM Plex Mono'; font-weight:400 500; font-display:swap; src:url(assets/fonts/ibm-plex-mono-400.woff2) format('woff2')}
   @font-face{font-family:'IBM Plex Mono'; font-weight:600; font-display:swap; src:url(assets/fonts/ibm-plex-mono-600.woff2) format('woff2')}
   :root{
-    --bg:#F4F6F8; --surface:#FFFFFF; --ink:#16202E; --muted:#57626F; --faint:#8A94A2;
+    --bg:#F8F9FA; --surface:#FFFFFF; --ink:#212529; --muted:#565D64; --faint:#6C757D;
     --line:#E4E7EC; --line-strong:#D2D8DF;
-    --primary:#1F5FA8; --at-red:#C8102E;
+    --primary:#D00101; --primary-dark:#840101; --at-red:#D00101; --footer:#343A40;
     --pub:#157F4B; --pub-bg:#E7F4EC; --pub-line:#BCE0C9;
     --ballot:#A66200; --ballot-bg:#FBF0DA; --ballot-line:#EAD3A0;
     --main:#2C5F94; --main-bg:#E8F0F8; --main-line:#C4D8ED;
     --draft:#5C6875; --draft-bg:#EDEFF2; --draft-line:#D8DDE3;
-    --radius:12px; --radius-sm:8px;
+    --radius:4px; --radius-sm:3px;
     --shadow:0 1px 2px rgba(22,32,46,.04), 0 6px 20px rgba(22,32,46,.05);
   }
   *{box-sizing:border-box}
@@ -28,18 +29,18 @@
     -webkit-font-smoothing:antialiased; letter-spacing:-.005em;}
   .wrap{max-width:1020px; margin:0 auto; padding:0 20px}
   a{color:var(--primary); text-decoration:none}
-  a:hover{text-decoration:underline}
+  a:hover{text-decoration:underline; color:var(--primary-dark)}
 
-  header.site{background:var(--ink); color:#EAF0F6; padding:26px 0 50px; border-bottom:3px solid var(--at-red)}
-  .brandrow{display:flex; align-items:center; gap:14px; flex-wrap:wrap}
-  .mark{font-family:'Archivo',sans-serif; font-weight:800; letter-spacing:-.02em; font-size:13px;
-    color:#fff; background:var(--at-red); padding:5px 9px; border-radius:6px; line-height:1}
-  header.site h1{font-family:'Archivo',sans-serif; font-weight:700; font-size:20px; margin:0; color:#fff}
-  header.site p.sub{margin:12px 0 0; color:#AEBAC8; max-width:64ch; font-size:14px}
+  /* Corporate Identity wie www.hl7.at */
+  header.site{background:var(--surface); border-bottom:4px solid var(--at-red); padding:12px 0}
+  .brandrow{display:flex; align-items:center; gap:20px; flex-wrap:wrap}
+  .brandrow img{display:block; height:44px; width:auto}
+  header.site h1{font-family:'Inter Tight',sans-serif; font-weight:500; font-size:24px; line-height:1.2; margin:0; color:var(--ink)}
+  p.sub{margin:22px 0; color:var(--muted); max-width:80ch; font-size:15.5px}
 
   .legend{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
-    padding:16px 18px; margin:-30px auto 22px; position:relative; box-shadow:var(--shadow); max-width:1020px}
-  .legend h2{font-family:'Archivo',sans-serif; font-size:12px; font-weight:700; text-transform:uppercase;
+    padding:16px 18px; margin:0 0 22px}
+  .legend h2{font-family:'Inter Tight',sans-serif; font-size:12px; font-weight:700; text-transform:uppercase;
     letter-spacing:.09em; color:var(--faint); margin:0 0 12px}
   .legend-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:14px}
   .lc{padding:12px 14px; border-radius:var(--radius-sm); border:1px solid transparent}
@@ -69,11 +70,11 @@
     border:1px solid var(--line-strong); background:var(--surface); color:var(--muted);
     display:inline-flex; align-items:center; gap:6px; transition:all .12s}
   .chip:hover{border-color:var(--faint); color:var(--ink)}
-  .chip.on{background:var(--ink); border-color:var(--ink); color:#fff}
+  .chip.on{background:var(--at-red); border-color:var(--at-red); color:#fff}
   .chip .c{font-family:'IBM Plex Mono',monospace; font-size:11px; opacity:.7}
 
   .countbar{display:flex; justify-content:space-between; align-items:baseline; margin:16px 0 12px; flex-wrap:wrap; gap:8px}
-  .countbar .n{font-family:'Archivo',sans-serif; font-weight:700; font-size:15px}
+  .countbar .n{font-family:'Inter Tight',sans-serif; font-weight:700; font-size:15px}
   .countbar .n b{color:var(--primary)}
   .countbar .clear{font-size:13px; color:var(--muted); cursor:pointer; background:none; border:none; font:inherit; text-decoration:underline}
 
@@ -83,13 +84,13 @@
   .card.official{border-left-color:var(--at-red)}
   .card .head{padding:16px 18px 14px}
   .card .toprow{display:flex; align-items:flex-start; gap:12px; flex-wrap:wrap}
-  .card .name{font-family:'Archivo',sans-serif; font-weight:700; font-size:17px; line-height:1.3; margin:0; color:var(--ink);
+  .card .name{font-family:'Inter Tight',sans-serif; font-weight:600; font-size:17px; line-height:1.3; margin:0; color:var(--ink);
     flex:1 1 0; min-width:0; word-break:break-word}
   .badges{display:flex; gap:6px; flex-wrap:wrap; flex:none}
-  .badge{font-size:11px; font-weight:600; padding:3px 8px; border-radius:5px; white-space:nowrap}
+  .badge{font-size:11px; font-weight:600; padding:3px 8px; border-radius:3px; white-space:nowrap}
   .badge.fhir{background:#EEF1F4; color:var(--muted); font-family:'IBM Plex Mono',monospace}
   .badge.tier-off{background:#FBE7EA; color:var(--at-red)}
-  .badge.tier-mem{background:#E8F0F8; color:var(--main)}
+  .badge.tier-mem{background:var(--draft-bg); color:var(--draft)}
   .badge.reg{background:var(--pub-bg); color:var(--pub); border:1px solid var(--pub-line)}
   .card .meta{display:flex; align-items:baseline; flex-wrap:wrap; gap:3px 16px; margin-top:8px; font-size:13px; color:var(--muted)}
   .card .org{font-weight:600; color:var(--ink)}
@@ -131,7 +132,7 @@
   .detail{display:none; border-top:1px solid var(--line); background:#FBFCFD; padding:6px 0 8px}
   .card.open .detail{display:block}
   .grp{padding:12px 18px 6px}
-  .grp h4{font-family:'Archivo',sans-serif; font-size:11.5px; font-weight:700; text-transform:uppercase;
+  .grp h4{font-family:'Inter Tight',sans-serif; font-size:11.5px; font-weight:700; text-transform:uppercase;
     letter-spacing:.08em; margin:0 0 9px; display:flex; align-items:center; gap:8px}
   .grp.pub h4{color:var(--pub)} .grp.ballot h4{color:var(--ballot)} .grp.work h4{color:var(--main)}
   .grp h4 .cnt{font-family:'IBM Plex Mono',monospace; color:var(--faint); font-weight:500}
@@ -155,7 +156,7 @@
   .group.gcol .ghbtn{border-bottom:0}
   .gchev{color:var(--muted); transition:transform .18s; flex:none}
   .group.gcol .gchev{transform:rotate(-90deg)}
-  .gname{font-family:'Archivo',sans-serif; font-weight:800; font-size:15.5px; letter-spacing:-.01em;
+  .gname{font-family:'Inter Tight',sans-serif; font-weight:600; font-size:15.5px; letter-spacing:-.01em;
     color:var(--ink)}
   .gcount{font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--muted); margin-left:auto;
     background:#fff; border:1px solid var(--line); border-radius:999px; padding:3px 10px}
@@ -170,13 +171,14 @@
   .groupbody .card.open + .card{border-top-color:var(--line-strong)}
 
   .empty{text-align:center; padding:60px 20px; color:var(--muted)}
-  .empty b{color:var(--ink); font-family:'Archivo',sans-serif}
-  footer{padding:24px 0 40px; color:var(--faint); font-size:12.5px; text-align:center; border-top:1px solid var(--line)}
-  footer code{font-family:'IBM Plex Mono',monospace; background:#EEF1F4; padding:1px 5px; border-radius:4px}
+  .empty b{color:var(--ink); font-family:'Inter Tight',sans-serif}
+  footer{background:var(--footer); color:#fff; font-size:13.5px; padding:26px 0}
+  footer .wrap{display:flex; flex-wrap:wrap; gap:10px 32px; justify-content:space-between}
+  footer nav{display:flex; flex-wrap:wrap; gap:6px 20px}
+  footer a, footer a:hover{color:#fff; text-decoration:underline; text-underline-offset:3px}
 
   @media (max-width:720px){
     .legend-grid{grid-template-columns:1fr}
-    .legend{margin-top:-24px}
     .vrow{grid-template-columns:auto auto}
     .vrow .branch{grid-column:1/-1; order:5}
     .vrow .vlink{grid-column:1/-1; order:6}
@@ -189,32 +191,33 @@
 <header class="site">
   <div class="wrap">
     <div class="brandrow">
-      <span class="mark">HL7®&nbsp;AT</span>
+      <a href="https://www.hl7.at/"><img src="assets/images/hl7austria-logo.webp" width="81" height="44" alt="HL7 Austria"></a>
       <h1>FHIR® Implementation Guide Registry</h1>
     </div>
-    <p class="sub">Alle Implementierungsleitfäden von HL7® Austria und seinen Mitgliedern - publizierte und Ballot-Versionen sowie Links zu den Arbeitsversionen auf build.fhir.org, nach Herausgeber und FHIR-Version filterbar.</p>
   </div>
 </header>
 
-<div class="legend">
-  <h2>Lebenszyklus einer Version</h2>
-  <div class="legend-grid">
-    <div class="lc work">
-      <div class="t"><span class="dot work"></span>Arbeitsversion</div>
-      <div class="d">Der laufende main-Build sowie Arbeitszweige in aktiver Entwicklung, gehostet auf <b>build.fhir.org</b>. Nicht zur produktiven Nutzung.</div>
-    </div>
-    <div class="lc ballot">
-      <div class="t"><span class="dot ballot"></span>Ballot</div>
-      <div class="d">Zur Kommentierung veröffentlichte Stände eines Abstimmungszyklus. Stabil zitierbar, aber noch nicht final freigegeben.</div>
-    </div>
-    <div class="lc pub">
-      <div class="t"><span class="dot pub"></span>Publiziert</div>
-      <div class="d">Formal veröffentlichte Editionen und frühere Release-Stände. Die aktuelle Publikation ist mit <span class="recstar">★</span> markiert und als Paket in der FHIR-Registry verfügbar.</div>
+<div class="wrap">
+  <p class="sub">Alle Implementierungsleitfäden von HL7® Austria und seinen Mitgliedern - publizierte und Ballot-Versionen sowie Links zu den Arbeitsversionen auf build.fhir.org, nach Herausgeber und FHIR-Version filterbar.</p>
+
+  <div class="legend">
+    <h2>Lebenszyklus einer Version</h2>
+    <div class="legend-grid">
+      <div class="lc work">
+        <div class="t"><span class="dot work"></span>Arbeitsversion</div>
+        <div class="d">Der laufende main-Build sowie Arbeitszweige in aktiver Entwicklung, gehostet auf <b>build.fhir.org</b>. Nicht zur produktiven Nutzung.</div>
+      </div>
+      <div class="lc ballot">
+        <div class="t"><span class="dot ballot"></span>Ballot</div>
+        <div class="d">Zur Kommentierung veröffentlichte Stände eines Abstimmungszyklus. Stabil zitierbar, aber noch nicht final freigegeben.</div>
+      </div>
+      <div class="lc pub">
+        <div class="t"><span class="dot pub"></span>Publiziert</div>
+        <div class="d">Formal veröffentlichte Editionen und frühere Release-Stände. Die aktuelle Publikation ist mit <span class="recstar">★</span> markiert und als Paket in der FHIR-Registry verfügbar.</div>
+      </div>
     </div>
   </div>
-</div>
 
-<div class="wrap">
   <div class="toolbar">
     <div class="searchrow">
       <div class="search">
@@ -242,9 +245,20 @@
   <div class="cards" id="cards"></div>
 
   <noscript>Diese Übersicht benötigt JavaScript. Die Quellen aller IGs finden Sie auf <a href="https://github.com/HL7Austria">github.com/HL7Austria</a>.</noscript>
-
-  <footer>Metadaten aus der <code>sushi-config.yaml</code> der jeweiligen Repositories · <a href="https://github.com/HL7Austria">GitHub</a> · <a href="https://hl7.at">hl7.at</a> · <a href="package-feed.xml">Package-Feed</a></footer>
 </div>
+
+<footer>
+  <div class="wrap">
+    <span>© HL7 Austria · Metadaten aus den Repositories der Implementation Guides</span>
+    <nav aria-label="Fußzeile">
+      <a href="https://www.hl7.at/">www.hl7.at</a>
+      <a href="https://github.com/HL7Austria">GitHub</a>
+      <a href="package-feed.xml">Package-Feed</a>
+      <a href="https://www.hl7.at/impressum">Impressum</a>
+      <a href="https://www.hl7.at/datenschutzerklarung">Datenschutzerklärung</a>
+    </nav>
+  </div>
+</footer>
 
 <!-- Der folgende Block wird von update_index.py erzeugt. Nicht von Hand bearbeiten. -->
 <!-- @@begin-include -->
