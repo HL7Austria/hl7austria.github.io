@@ -163,6 +163,11 @@
   .group.gcol .groupbody{display:none}
   .groupbody .card{border:0; border-radius:0; box-shadow:none}
   .groupbody .card + .card{border-top:1px solid var(--line)}
+  /* aufgeklappte Karte deutlich von der nächsten IG absetzen */
+  .detail{padding-bottom:16px}
+  .groupbody .card.open:not(:last-child){border-bottom:14px solid var(--bg)}
+  .groupbody .card.open:not(:last-child) .detail{border-bottom:1px solid var(--line-strong)}
+  .groupbody .card.open + .card{border-top-color:var(--line-strong)}
 
   .empty{text-align:center; padding:60px 20px; color:var(--muted)}
   .empty b{color:var(--ink); font-family:'Archivo',sans-serif}
@@ -420,7 +425,7 @@ function cardHtml(ig){
           ${ig.publication?link(ig.publication+'/history.html','Publikationshistorie'):''}
           ${rec?link(GH+ig.repo,'GitHub ↗'):''}
         </span>
-        <button class="expand" type="button" aria-expanded="${open}">Alle Fassungen
+        <button class="expand" type="button" aria-expanded="${open}">Alle Versionen
           <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg>
         </button>
       </div>
