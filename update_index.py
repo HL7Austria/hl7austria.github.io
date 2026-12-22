@@ -1,7 +1,12 @@
-"""Regenerate the data block of index.html from ig-list.yml.
+"""Regenerate the data block of index.html. Nothing has to be configured by hand.
 
-Sources: sushi-config.yaml of each IG repository, package-list.json and
-package.manifest.json in this repository, and build.fhir.org for working versions.
+IGs           all HL7Austria repositories with a sushi-config.yaml, except archived ones
+              and those with the GitHub topic "not-in-registry"
+Metadata      sushi-config.yaml of the repository
+Publisher     beginning of the repository name
+Publications  package-registry.json and package-list.json, both maintained by go-publish
+Snapshots     <directory>/snapshot.json (ballots and older releases), see read_snapshots
+Drafts        build.fhir.org
 
 If a remote source cannot be reached, the data of the previous run is kept. Only a
 404 counts as "does not exist".
@@ -23,6 +28,18 @@ GITHUB_ORG = 'HL7Austria'
 RAW = f'https://raw.githubusercontent.com/{GITHUB_ORG}'
 BUILD = 'https://build.fhir.org/ig'
 MAIN_BRANCH = 'main'
+OPT_OUT_TOPIC = 'not-in-registry'
+OFFICIAL_PREFIX = 'HL7-AT'
+# Only for nicer names. An unknown publisher is shown with the beginning of the repo name.
+PUBLISHERS = {
+    'HL7-AT': ('HL7 Austria', 'HL7AT'),
+    'TC-FHIR': ('TC FHIR® AG (HL7 Austria)', 'TC FHIR'),
+    'ELGA': ('ELGA GmbH', 'ELGA'),
+    'BRZ': ('Bundesrechenzentrum (BRZ)', 'BRZ'),
+    'JoanneumResearch': ('Joanneum Research', 'Joanneum'),
+    'LinkedCare': ('Linked Care Consortium', 'Linked Care'),
+    'NABOTO': ('Naboto', 'Naboto'),
+}
 BLOCK = re.compile(r'<!--\s*@@begin-include\s*-->(.*?)<!--\s*@@end-include\s*-->', re.S)
 FHIR_NAMES = {'3.0': 'STU3', '4.0': 'R4', '4.3': 'R4B', '5.0': 'R5', '6.0': 'R6'}
 
@@ -31,6 +48,10 @@ warnings = []
 
 class Unavailable(Exception):
     """The source could not be read, so nothing is known about its content."""
+
+
+class InvalidConfig(Unavailable):
+    """The repository has a sushi-config.yaml, but it cannot be parsed."""
 
 
 def warn(message):
@@ -64,17 +85,43 @@ def fhir_name(version):
     return FHIR_NAMES.get('.'.join(version.split('.')[:2]), version)
 
 
+def read_repos():
+    headers = {}
+    if os.environ.get('GITHUB_TOKEN'):
+        headers['Authorization'] = f'Bearer {os.environ["GITHUB_TOKEN"]}'
+    names, page = [], 1
+    while True:
+        body = fetch(f'https://api.github.com/orgs/{GITHUB_ORG}/repos?per_page=100&page={page}', headers=headers)
+        try:
+            repos = json.loads(body or b'')
+            names += [repo['name'] for repo in repos
+                      if not repo['archived'] and OPT_OUT_TOPIC not in repo.get('topics', [])]
+        except (ValueError, KeyError, TypeError) as error:
+            raise Unavailable(f'GitHub: invalid list of repositories: {error!r}') from error
+        if len(repos) < 100:
+            break
+        page += 1
+    if not names:
+        raise Unavailable('GitHub: empty list of repositories')
+    return sorted(names)
+
+
+def publisher_of(repo):
+    return next((prefix for prefix in PUBLISHERS if repo.startswith(prefix)), repo.split('-')[0])
+
+
 def read_sushi_config(repo):
+    """Return the needed fields, or None if the repository has no sushi-config.yaml."""
     body = fetch(f'{RAW}/{repo}/HEAD/sushi-config.yaml')
     if body is None:
-        raise Unavailable(f'{repo}: sushi-config.yaml not found')
+        return None
     try:
         # SUSHI accepts tabs after a key, PyYAML does not
         root = yaml.compose(body.decode('utf-8-sig').replace('\t', ' '), yaml.SafeLoader)
     except (yaml.YAMLError, UnicodeDecodeError) as error:
-        raise Unavailable(f'{repo}: sushi-config.yaml is invalid: {clean(error)}') from error
+        raise InvalidConfig(f'{repo}: sushi-config.yaml is invalid: {clean(error)}') from error
     if not isinstance(root, yaml.MappingNode):
-        raise Unavailable(f'{repo}: sushi-config.yaml is invalid')
+        raise InvalidConfig(f'{repo}: sushi-config.yaml is invalid')
     # Only the needed fields are evaluated. Other parts may contain keys PyYAML cannot load.
     config = {}
     for key, value in root.value:
@@ -115,6 +162,18 @@ def read_builds():
     return builds
 
 
+def read_publications():
+    """Return {repo: directory}. The ci-build URL tells which repository a package is from."""
+    publications = {}
+    for package in json.loads(Path('package-registry.json').read_text(encoding='utf-8'))['packages']:
+        match = re.search(rf'/{GITHUB_ORG}/([^/]+)', package.get('ci-build', ''))
+        if match:
+            publications[match[1]] = package['path'].rsplit('/', 1)[0]
+        else:
+            warn(f'package-registry.json: no HL7Austria repository for {package.get("package-id")}')
+    return publications
+
+
 def read_publication(directory):
     """Return (versions, category) of a directory written by go-publish."""
     package_list = json.loads(Path(directory, 'package-list.json').read_text(encoding='utf-8'))
@@ -143,44 +202,60 @@ def read_publication(directory):
     return versions, package_list.get('category', '')
 
 
-def read_snapshot(snapshot):
-    directory = snapshot['dir']
-    manifest = json.loads(Path(directory, 'package.manifest.json').read_text(encoding='utf-8'))
-    built = manifest['date']
-    return {
-        'v': manifest['version'],
-        'kind': snapshot['kind'],
-        'label': snapshot.get('label', ''),
-        'date': str(snapshot.get('date') or f'{built[:4]}-{built[4:6]}-{built[6:8]}'),
-        'dir': directory,
-        'url': f'{quote(directory)}/index.html',
-    }
+def read_snapshots():
+    """Return {repo: [version]} for all directories with a snapshot.json.
+
+    repo    source repository (required)
+    kind    "ballot" or "release" (required)
+    label   e.g. "STU3"
+    date    YYYY-MM-DD, default: build date from package.manifest.json
+    ballot  {"start": YYYY-MM-DD, "end": YYYY-MM-DD, "comments_url": URL}
+    """
+    snapshots = {}
+    for path in sorted(Path('.').glob('*/snapshot.json')):
+        directory = path.parent.name
+        try:
+            snapshot = json.loads(path.read_text(encoding='utf-8'))
+            manifest = json.loads((path.parent / 'package.manifest.json').read_text(encoding='utf-8'))
+            if snapshot['kind'] not in ('ballot', 'release'):
+                raise ValueError(f'unknown kind {snapshot["kind"]!r}')
+            built = manifest['date']
+            version = {
+                'v': manifest['version'],
+                'kind': snapshot['kind'],
+                'label': snapshot.get('label', ''),
+                'date': snapshot.get('date') or f'{built[:4]}-{built[4:6]}-{built[6:8]}',
+                'dir': directory,
+                'url': f'{quote(directory)}/index.html',
+            }
+            if snapshot.get('ballot'):
+                version['ballot'] = snapshot['ballot']
+            snapshots.setdefault(snapshot['repo'], []).append(version)
+        except (OSError, ValueError, KeyError) as error:
+            warn(f'cannot read snapshot {directory}: {error!r}')
+    return snapshots
 
 
-def build_entry(ig, previous, config, has_build, builds):
+def build_entry(repo, previous, config, has_build, builds, publication, snapshots):
     """config, has_build and builds are Unavailable instances if the source failed."""
-    repo = ig['repo']
     if isinstance(config, Unavailable):
         warn(f'{config}. Keeping the previous metadata.')
         config = {key: previous.get(key, '') for key in ('title', 'desc', 'version', 'fhir')}
     else:
         for field, name in (('title', 'title'), ('desc', 'description')):
-            if not config[field] and not ig.get(name):
+            if not config[field]:
                 warn(f'{repo}: no {name} in sushi-config.yaml')
 
     versions, category = [], ''
-    if ig.get('publication'):
+    if publication:
         try:
-            versions, category = read_publication(ig['publication'])
+            versions, category = read_publication(publication)
         except (OSError, ValueError, KeyError) as error:
-            warn(f'{repo}: cannot read publication {ig["publication"]}: {error!r}')
-    kept_dirs = {snapshot['dir'] for snapshot in ig.get('snapshots', [])}
-    for snapshot in ig.get('snapshots', []):
-        if snapshot.get('listed', True):
-            try:
-                versions.append(read_snapshot(snapshot))
-            except (OSError, ValueError, KeyError) as error:
-                warn(f'{repo}: cannot read snapshot {snapshot["dir"]}: {error!r}')
+            warn(f'{repo}: cannot read publication {publication}: {error!r}')
+    # a release that was also published formally is listed only once
+    published = {version['v'] for version in versions if version['kind'] == 'released'}
+    versions += [snapshot for snapshot in snapshots
+                 if not (snapshot['kind'] == 'release' and snapshot['v'] in published)]
     versions.sort(key=lambda version: version['date'], reverse=True)
 
     previous_ci = previous.get('ci')
@@ -197,7 +272,7 @@ def build_entry(ig, previous, config, has_build, builds):
             {**build, 'branch': branch, 'url': f'{BUILD}/{GITHUB_ORG}/{repo}/branches/{quote(branch)}/index.html'}
             for branch, build in repo_builds.items()
             # ballots that are kept here are already listed
-            if branch != MAIN_BRANCH and f'{ig.get("preview_prefix")}-{branch}' not in kept_dirs
+            if branch != MAIN_BRANCH and not any(s['dir'].endswith(f'-{branch}') for s in snapshots)
         ]
         drafts.sort(key=lambda draft: (draft['date'], draft['branch']), reverse=True)
     ci = None
@@ -205,49 +280,20 @@ def build_entry(ig, previous, config, has_build, builds):
         ci = {'v': main_build.get('v') or config['version'], 'date': main_build.get('date', ''),
               'url': f'{BUILD}/{GITHUB_ORG}/{repo}/index.html'}
 
-    entry = {
+    return {
         'repo': repo,
-        'title': clean(ig.get('title')) or config['title'] or repo,
-        'desc': clean(ig.get('description')) or config['desc'],
-        'org': ig['org'],
-        'official': bool(ig['official']),
+        'title': config['title'] or repo,
+        'desc': config['desc'],
+        'org': publisher_of(repo),
+        'official': repo.startswith(OFFICIAL_PREFIX),
         'fhir': config['fhir'],
         'version': config['version'],
-        'category': clean(ig.get('category') or category),
-        'prefix': ig.get('preview_prefix', ''),
-        'publication': ig.get('publication', ''),
+        'category': clean(category),
+        'publication': publication or '',
         'versions': versions,
         'ci': ci,
         'drafts': drafts,
     }
-    if ig.get('superseded_by'):
-        entry['supersededBy'] = ig['superseded_by']
-    if ig.get('ballot'):
-        entry['ballot'] = {key: str(value) for key, value in ig['ballot'].items()}
-    return entry
-
-
-def find_unlisted(known):
-    """Warn about repositories with a sushi-config.yaml that nobody decided on yet."""
-    headers = {}
-    if os.environ.get('GITHUB_TOKEN'):
-        headers['Authorization'] = f'Bearer {os.environ["GITHUB_TOKEN"]}'
-    try:
-        names, page = [], 1
-        while True:
-            body = fetch(f'https://api.github.com/orgs/{GITHUB_ORG}/repos?per_page=100&page={page}', headers=headers)
-            repos = json.loads(body or b'[]')
-            names += [repo['name'] for repo in repos if not repo['archived']]
-            if len(repos) < 100:
-                break
-            page += 1
-    except Unavailable as error:
-        warn(f'Cannot check for unlisted repositories: {error}')
-        return
-    for name in sorted(set(names) - known):
-        config = attempt(fetch, f'{RAW}/{name}/HEAD/sushi-config.yaml', 'HEAD')
-        if config is not None and not isinstance(config, Unavailable):
-            warn(f'{name}: has a sushi-config.yaml but is neither listed nor ignored in ig-list.yml')
 
 
 def attempt(function, *args):
@@ -257,21 +303,19 @@ def attempt(function, *args):
         return error
 
 
-def check_list(ig_list):
-    repos = [ig['repo'] for ig in ig_list['igs']]
-    problems = [f'{repo} is listed twice' for repo in set(repos) if repos.count(repo) > 1]
-    for ig in ig_list['igs']:
-        if ig.get('org') not in ig_list['orgs']:
-            problems.append(f'{ig["repo"]}: unknown org {ig.get("org")!r}')
-        if 'official' not in ig:
-            problems.append(f'{ig["repo"]}: "official" is missing')
-        if ig.get('superseded_by') and ig['superseded_by'] not in repos:
-            problems.append(f'{ig["repo"]}: superseded_by {ig["superseded_by"]!r} is not listed')
-        for snapshot in ig.get('snapshots', []):
-            if snapshot.get('kind') not in ('ballot', 'release'):
-                problems.append(f'{ig["repo"]}: {snapshot.get("dir")} needs kind ballot or release')
-    if problems:
-        sys.exit('ig-list.yml: ' + '; '.join(problems))
+def select_repos(repos, configs, previous):
+    """Return [(repo, config)] for all repositories that contain an IG."""
+    selected = []
+    for repo, config in zip(repos, configs):
+        if config is None:
+            if repo in previous:
+                warn(f'{repo}: sushi-config.yaml no longer exists, the IG is not listed any more')
+        elif isinstance(config, Unavailable) and not isinstance(config, InvalidConfig) and repo not in previous:
+            # most repositories without an IG end up here during an outage
+            warn(f'{config}. The repository is skipped.')
+        else:
+            selected.append((repo, config))
+    return selected
 
 
 def read_previous(page):
@@ -291,28 +335,43 @@ def render(orgs, entries):
 
 
 def main():
-    ig_list = yaml.safe_load(Path('ig-list.yml').read_text(encoding='utf-8'))
-    check_list(ig_list)
-    igs = ig_list['igs']
     page = Path('index.html').read_text(encoding='utf-8')
     if not BLOCK.search(page):
         sys.exit('index.html: include markers not found')
     previous = read_previous(page)
 
-    repos = [ig['repo'] for ig in igs]
+    repos = attempt(read_repos)
+    if isinstance(repos, Unavailable):
+        warn(f'{repos}. Keeping the previous list of IGs.')
+        repos = list(previous)
+    publications, snapshots = read_publications(), read_snapshots()
+
     with ThreadPoolExecutor(8) as pool:
         builds = pool.submit(attempt, read_builds)
-        configs = list(pool.map(lambda repo: attempt(read_sushi_config, repo), repos))
-        has_build = list(pool.map(lambda repo: attempt(main_build_exists, repo), repos))
+        igs = select_repos(repos, pool.map(lambda repo: attempt(read_sushi_config, repo), repos), previous)
+        has_build = list(pool.map(lambda ig: attempt(main_build_exists, ig[0]), igs))
         builds = builds.result()
     if isinstance(builds, Unavailable):
         warn(f'{builds}. Keeping the previous branches and build dates.')
 
-    entries = [build_entry(ig, previous.get(ig['repo'], {}), config, exists, builds)
-               for ig, config, exists in zip(igs, configs, has_build)]
-    find_unlisted(set(repos) | set(ig_list.get('ignore') or []))
+    entries = [build_entry(repo, previous.get(repo, {}), config, exists, builds,
+                           publications.get(repo), snapshots.get(repo, []))
+               for (repo, config), exists in zip(igs, has_build)]
+    listed = {repo for repo, _ in igs}
+    for repo in sorted((set(publications) | set(snapshots)) - listed):
+        warn(f'{repo}: has publications or snapshots here, but the repository is not listed')
+    for entry in previous.values():
+        for version in entry['versions']:
+            directory = version['dir']
+            if '/' not in directory and Path(directory, 'package.manifest.json').exists() \
+                    and not Path(directory, 'snapshot.json').exists():
+                warn(f'{directory}: snapshot.json is missing, so it is not shown any more')
 
-    block = render(ig_list['orgs'], entries)
+    orgs = {}
+    for entry in entries:
+        name, short = PUBLISHERS.get(entry['org'], (entry['org'], entry['org']))
+        orgs[entry['org']] = {'name': name, 'short': short}
+    block = render(orgs, entries)
     updated = BLOCK.sub(lambda _: block, page)
     if updated != page:
         Path('index.html').write_text(updated, encoding='utf-8', newline='\n')

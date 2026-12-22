@@ -6,7 +6,7 @@
 name: UpdateIndex
 
 on:
-  # formal publications, ballot snapshots and changes to ig-list.yml
+  # formal publications, ballot snapshots
   push:
     branches: [ pages ]
   # changes in the IG repositories and on build.fhir.org, which cause no push here
@@ -33,9 +33,10 @@ jobs:
         sparse-checkout-cone-mode: false
         sparse-checkout: |
           /*.py
-          /*.yml
           /index.html
+          /package-registry.json
           package-list.json
+          /*/snapshot.json
           package.manifest.json
           /*/*-mappings.html
 

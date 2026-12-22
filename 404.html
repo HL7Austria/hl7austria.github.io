@@ -27,14 +27,39 @@
 </main></div>
 <script>
 // Old preview directories were named /<prefix>-<branch>/. Point to the working version on build.fhir.org.
+// This list is final: new previews are no longer created here.
+const PREVIEWS = {
+  "r4-core": "HL7-AT-FHIR-Core-R4",
+  "r5-core": "HL7-AT-FHIR-Core-R5",
+  "HL7-AT-Reference-IG": "HL7-AT-Reference-IG",
+  "ig-infrastructure": "HL7-AT-WORKSHOP-FHIRIGInfrastructure",
+  "r5-TC-FHIR-AG-Messaging-R5": "TC-FHIR-AG-Messaging-R5",
+  "r5-TC-FHIR-AG-Scheduling-R5": "TC-FHIR-AG-Scheduling-R5",
+  "r4-ELGA-AustrianPatientSummary": "ELGA-AustrianPatientSummary-R4",
+  "r4-ELGA-e-Diagnose": "ELGA-e-Diagnose-R4",
+  "r4-ELGA-e-Medikation": "ELGA-e-Medikation-R4",
+  "r5-ELGA-e-medikation": "ELGA-FHIR-e-Medikation-R5",
+  "r4-ELGA-IV-Diabetes": "ELGA-IV-Diabetes-R4",
+  "r4-ELGA-IV-Herzinsuffizienz": "ELGA-IV-Herzinsuffizienz-R4",
+  "r5-ELGA-MOPED": "ELGA-MOPED-R5",
+  "r5-AGES-MedicinalProduct": "AGES-MedicinalProduct-R5",
+  "r4-pica": "AIST-PICA-R4",
+  "r5-pica": "AIST-PICA-R5",
+  "r5-aist-trustworthyai": "AIST-TrustworthyAI-R5",
+  "r4-kiola": "AIT-KIOLA-R4",
+  "r4-BRZ-ProviderDirectory": "BRZ-ProviderDirectory-R4",
+  "r4-JoanneumResearch-PreNUDGE-AppData": "JoanneumResearch-PreNUDGE-AppData-R4",
+  "r5-LinkedCare": "LinkedCare",
+  "r4-naboto": "NABOTO-IG"
+};
 (async () => {
   const segment = decodeURIComponent(location.pathname.split('/')[1] || '');
   const page = new DOMParser().parseFromString(await (await fetch('/index.html')).text(), 'text/html');
   const igs = JSON.parse(page.getElementById('ig-data').textContent).igs;
-  const ig = igs.filter(i => i.prefix && segment.startsWith(i.prefix + '-'))
-    .sort((a, b) => b.prefix.length - a.prefix.length)[0];
+  const prefix = Object.keys(PREVIEWS).filter(p => segment.startsWith(p + '-')).sort((a, b) => b.length - a.length)[0];
+  const ig = igs.find(i => i.repo === PREVIEWS[prefix]);
   if (!ig) return;
-  const branch = segment.slice(ig.prefix.length + 1);
+  const branch = segment.slice(prefix.length + 1);
   const build = branch === 'main' ? ig.ci : ig.drafts.find(d => d.branch === branch);
   const box = document.getElementById('msg');
   box.replaceChildren();
