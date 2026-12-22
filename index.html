@@ -428,9 +428,9 @@ function cardHtml(ig){
         ${grp('published','Publiziert','pub')}
         ${grp('ballot','Ballot','ballot')}
         <div class="grp work"><h4><span class="dot work"></span>Arbeitsversion${c.working?` <span class="cnt">· ${c.working}</span>`:''}</h4>
-          ${ig.ci?'':'<p class="hint">Kein CI-Build des main-Zweigs verfügbar.</p>'}
+          ${ig.ci||ig.drafts.length?'':'<p class="hint">Keine Arbeitsversionen bekannt.</p>'}
           ${rows('working')}
-          <p class="hint">Diese Liste wird etwa stündlich aktualisiert. Neuere Arbeitszweige sind eventuell schon auf build.fhir.org verfügbar: ${link(BUILD+ig.repo+'/branches/','Alle Zweige ansehen ↗')}</p>
+          <p class="hint">Diese Liste wird etwa stündlich aktualisiert. Neuere Arbeitsversionen sind eventuell schon auf build.fhir.org verfügbar: ${link(BUILD+ig.repo+'/branches/','Alle Arbeitsversionen ansehen ↗')}</p>
         </div>
       </div>
     </article>`;
