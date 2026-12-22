@@ -192,12 +192,12 @@
       <span class="mark">HL7®&nbsp;AT</span>
       <h1>FHIR® Implementation Guide Registry</h1>
     </div>
-    <p class="sub">Alle Implementierungsleitfäden von HL7® Austria und seinen Mitgliedern — publizierte Fassungen und Ballot-Stände sowie Links zu den Arbeitsversionen auf build.fhir.org, nach Herausgeber und FHIR-Version filterbar.</p>
+    <p class="sub">Alle Implementierungsleitfäden von HL7® Austria und seinen Mitgliedern — publizierte und Ballot-Versionen sowie Links zu den Arbeitsversionen auf build.fhir.org, nach Herausgeber und FHIR-Version filterbar.</p>
   </div>
 </header>
 
 <div class="legend">
-  <h2>Lebenszyklus einer Fassung</h2>
+  <h2>Lebenszyklus einer Version</h2>
   <div class="legend-grid">
     <div class="lc pub">
       <div class="t"><span class="dot pub"></span>Publiziert</div>
@@ -312,7 +312,7 @@ const famCounts = ig => { const c={published:0,ballot:0,working:0}; visVers(ig).
 const recVer = ig => ig.all.find(v=>v.rec) || ig.all.find(v=>v.kind==='main')
   || ig.all.find(v=>v.kind==='release') || ig.all.find(v=>v.kind==='ballot');
 const REC = {
-  released:['Aktuelle Publikation','pub',''], main:['Neueste Arbeitsfassung','work','nostable'],
+  released:['Aktuelle Publikation','pub',''], main:['Neueste Arbeitsversion','work','nostable'],
   release:['Letzter Release-Stand','pub',''], ballot:['Letzter Ballot-Stand','ballot','ballot'],
 };
 const verText = v => esc(v.v) + (v.label ? ` <span class="vlabel">${esc(v.label)}</span>` : '');
@@ -454,7 +454,7 @@ function render(){
   else list.sort((a,b)=>lastUpdate(b).localeCompare(lastUpdate(a))||byTitle(a,b));
 
   const total=list.reduce((n,ig)=>n+visVers(ig).length,0), orgN=new Set(list.map(ig=>ig.org)).size;
-  $('count').innerHTML=`<b>${list.length}</b> Implementation Guides · ${total} Fassungen · ${orgN} Herausgeber`;
+  $('count').innerHTML=`<b>${list.length}</b> Implementation Guides · ${total} Versionen · ${orgN} Herausgeber`;
   $('clear').hidden=!(state.q||state.fhir||state.tier||state.fam||state.orgs.size);
   $('draftToggle').textContent=state.showDrafts?'Arbeitszweige ausblenden':'Arbeitszweige einblenden';
 
