@@ -205,7 +205,7 @@
     <div class="legend-grid">
       <div class="lc work">
         <div class="t"><span class="dot work"></span>Arbeitsversion</div>
-        <div class="d">Der laufende main-Build sowie Arbeitszweige in aktiver Entwicklung, gehostet auf <b>build.fhir.org</b>. Nicht zur produktiven Nutzung.</div>
+        <div class="d">Stände in aktiver Entwicklung, gehostet auf <b>build.fhir.org</b>. Nicht zur produktiven Nutzung.</div>
       </div>
       <div class="lc ballot">
         <div class="t"><span class="dot ballot"></span>Ballot</div>
@@ -236,7 +236,6 @@
   <div class="countbar">
     <div class="n" id="count"></div>
     <div class="actions" style="display:flex;gap:14px;align-items:center">
-      <button class="clear" id="draftToggle">Arbeitszweige einblenden</button>
       <button class="clear" id="groupToggle">Gruppen einklappen</button>
       <button class="clear" id="clear" hidden>Filter zurücksetzen</button>
     </div>
@@ -300,7 +299,7 @@ const DATA = JSON.parse(document.getElementById('ig-data').textContent);
 const ORG = DATA.orgs, IGS = DATA.igs;
 const GH = 'https://github.com/HL7Austria/';
 const BUILD = 'https://build.fhir.org/ig/HL7Austria/';
-const FAM = {released:'published', release:'published', ballot:'ballot', main:'working', draft:'working'};
+const FAM = {released:'published', release:'published', ballot:'ballot', working:'working'};
 const FHIR_ORDER = ['STU3','R4','R4B','R5','R6'];
 
 // All values come from other repositories, so everything is escaped before it reaches innerHTML.
@@ -314,23 +313,22 @@ const byRepo = Object.fromEntries(IGS.map(ig => [ig.repo, ig]));
 IGS.forEach(ig => {
   ig.all = [
     ...ig.versions,
-    ...(ig.ci ? [{...ig.ci, kind:'main', branch:'main'}] : []),
-    ...ig.drafts.map(d => ({...d, kind:'draft'})),
-  ];
+    ...(ig.ci ? [{...ig.ci, kind:'working', branch:'main'}] : []),
+    ...ig.drafts.map(d => ({...d, kind:'working'})),
+  ].sort((a,b)=>(b.date||'').localeCompare(a.date||''));
 });
 
-const state = { q:'', fhir:'', tier:'', fam:'', sort:'recent', groupBy:'org', showDrafts:false,
+const state = { q:'', fhir:'', tier:'', fam:'', sort:'recent', groupBy:'org',
   orgs:new Set(), collapsed:new Set(), open:new Set() };
 const $ = id => document.getElementById(id);
 
-const visVers = ig => state.showDrafts ? ig.all : ig.all.filter(v => v.kind!=='draft');
-const lastUpdate = ig => visVers(ig).reduce((a,v) => (v.date||'')>a ? v.date : a, '');
-const famCounts = ig => { const c={published:0,ballot:0,working:0}; visVers(ig).forEach(v => c[FAM[v.kind]]++); return c; };
-// what a reader should open first: publication, main build, release snapshot, ballot
-const recVer = ig => ig.all.find(v=>v.rec) || ig.all.find(v=>v.kind==='main')
-  || ig.all.find(v=>v.kind==='release') || ig.all.find(v=>v.kind==='ballot');
+const lastUpdate = ig => ig.all.reduce((a,v) => (v.date||'')>a ? v.date : a, '');
+const famCounts = ig => { const c={published:0,ballot:0,working:0}; ig.all.forEach(v => c[FAM[v.kind]]++); return c; };
+// what a reader should open first: publication, then ballot, then working version, each the newest (ig.all is sorted by date)
+const recVer = ig => ig.all.find(v=>v.rec)
+  || ['published','ballot','working'].map(fam => ig.all.find(v=>FAM[v.kind]===fam)).find(Boolean);
 const REC = {
-  released:['Aktuelle Publikation','pub',''], main:['Neueste Arbeitsversion','work','nostable'],
+  released:['Aktuelle Publikation','pub',''], working:['Neueste Arbeitsversion','work','nostable'],
   release:['Letzter Release-Stand','pub',''], ballot:['Letzter Ballot-Stand','ballot','ballot'],
 };
 const verText = v => esc(v.v) + (v.label ? ` <span class="vlabel">${esc(v.label)}</span>` : '');
@@ -355,7 +353,6 @@ $('fTier').onchange = e=>{ state.tier=e.target.value; render(); };
 $('fFam').onchange = e=>{ state.fam=e.target.value; render(); };
 $('fSort').onchange = e=>{ state.sort=e.target.value; render(); };
 $('fGroup').onchange = e=>{ state.groupBy=e.target.value; state.collapsed.clear(); render(); };
-$('draftToggle').onclick = ()=>{ state.showDrafts=!state.showDrafts; render(); };
 $('groupToggle').onclick = ()=>{
   const keys=[...document.querySelectorAll('.group')].map(g=>g.dataset.g);
   if(keys.every(k=>state.collapsed.has(k))) state.collapsed.clear(); else keys.forEach(k=>state.collapsed.add(k));
@@ -409,8 +406,7 @@ function cardHtml(ig){
       </div>`;
   }
   const pill=(fam,label,cls)=> c[fam] ? `<span class="fampill ${cls}"><span class="dot"></span>${label} <span class="n">${c[fam]}</span></span>` : '';
-  const rows=fam=>visVers(ig).filter(v=>FAM[v.kind]===fam)
-    .sort((a,b)=>(b.kind==='main')-(a.kind==='main') || (b.date||'').localeCompare(a.date||''))
+  const rows=fam=>ig.all.filter(v=>FAM[v.kind]===fam)
     .map(v=>`
           <div class="vrow">
             <span class="ver">${verText(v)}${v.rec?' <span class="recstar" title="aktuelle Publikation">★</span>':''}</span>
@@ -448,7 +444,7 @@ function cardHtml(ig){
         ${grp('published','Publiziert','pub')}
         ${grp('ballot','Ballot','ballot')}
         <div class="grp work"><h4><span class="dot work"></span>Arbeitsversion${c.working?` <span class="cnt">· ${c.working}</span>`:''}</h4>
-          ${ig.ci||ig.drafts.length?'':'<p class="hint">Keine Arbeitsversionen bekannt.</p>'}
+          ${c.working?'':'<p class="hint">Keine Arbeitsversionen bekannt.</p>'}
           ${rows('working')}
           <p class="hint">Diese Liste wird etwa stündlich aktualisiert. Neuere Arbeitsversionen sind eventuell schon auf build.fhir.org verfügbar: ${link(BUILD+ig.repo+'/branches/','Alle Arbeitsversionen ansehen ↗')}</p>
         </div>
@@ -468,10 +464,9 @@ function render(){
   else if(state.sort==='org') list.sort((a,b)=>orgOf(a).name.localeCompare(orgOf(b).name,'de')||byTitle(a,b));
   else list.sort((a,b)=>lastUpdate(b).localeCompare(lastUpdate(a))||byTitle(a,b));
 
-  const total=list.reduce((n,ig)=>n+visVers(ig).length,0), orgN=new Set(list.map(ig=>ig.org)).size;
+  const total=list.reduce((n,ig)=>n+ig.all.length,0), orgN=new Set(list.map(ig=>ig.org)).size;
   $('count').innerHTML=`<b>${list.length}</b> Implementation Guides · ${total} Versionen · ${orgN} Herausgeber`;
   $('clear').hidden=!(state.q||state.fhir||state.tier||state.fam||state.orgs.size);
-  $('draftToggle').textContent=state.showDrafts?'Arbeitszweige ausblenden':'Arbeitszweige einblenden';
 
   const root=$('cards'), groupOf=GROUPS[state.groupBy];
   if(!list.length){
