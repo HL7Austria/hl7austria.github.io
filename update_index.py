@@ -289,7 +289,6 @@ def build_entry(repo, previous, config, has_build, builds, publication, snapshot
         'fhir': config['fhir'],
         'version': config['version'],
         'category': clean(category),
-        'publication': publication or '',
         'versions': versions,
         'ci': ci,
         'drafts': drafts,
